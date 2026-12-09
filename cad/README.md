@@ -17,10 +17,13 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
 - Extrude1 is −PlateT.
 - Sketch **Holes**, cut through as Extrude2:
   - Porthole Ø80 at (0, 800).
-  - 6 × Ø4 plug holes per shelf at x = ±20, ±60, ±100 and y = shelfY + BackFlange/2.
-    Those y values are 92.5, 327.5, 422.5, 517.5 and 707.5.
-  - Deck screw hole Ø5 at (0, 92.5).
-  - 2 keyholes at x = 0: Ø10 heads at y = 585 and 665, and 5 mm slots running up 12 mm.
+  - 6 × Ø4 plug holes per shelf at x = ±20, ±60, ±100 and y = shelfY − 11
+    (the middle of the flange that now hangs below the floor).
+    Those y values are 69, 304, 399, 494 and 684.
+  - Deck screw hole Ø5 at (0, 69).
+  - 2 keyholes at x = 0: Ø10 heads at y = 560 and 640, and 5 mm slots running up 12 mm.
+    Moved down 25 mm on 2026-12-09 so the upper slot (top at 654.5) clears the
+    top shelf's hanging flange (bottom at 671.5).
 - Fillet1: CornerR (6 mm) on the fin tips, nose tip and bottom corners.
 - **Holes are plain numbers, not parametric.** If BodyW or the shelf heights
   change, move them by hand.
@@ -36,22 +39,28 @@ of the plate and the flange is welded flat over that spot. They now sit on the
 centerline in the hanging zone under the top shelf, 80 mm apart, so both go into
 one stud.
 
-## Shelves (default bend, provisional)
+## Shelves (one bend, default K, provisional)
 
 - Component **Shelf** (sheet metal) has one part for all five shelves. The design
   rule is "Steel (mm)", edited to **1.5 mm thick** (16 ga). Bend radius is
   Thickness (1.5) and **K = 0.44**: Fusion's default, *not* measured.
 - The floor is ShelfW × ShelfD (234 × 75). The sketch dimension `d48` drives the depth.
-- Flanges are outer heights, bent up:
-  - Back flange 25 (plug-welded to the plate).
-  - Front lip 15.
-  - End returns 15, with straight relief.
+- **One bend** (Scott, 2026-12-09: the first version had too many bends). The only
+  flange is the back flange, 25 outer, and it **hangs below the floor** against the
+  plate, so the shelf top is a clean flat with no lip. Scott said the first version
+  (flange up, lip, end returns) was "upside down to my way of thinking".
+  The deleted features were EdgeFlange3 (front lip) and EdgeFlange4 (end returns).
+- In the assembly each occurrence is rotated 180° about world Z, so the flange
+  points −Y. The floor top stays at shelfY + 1.5.
 - Flat pattern bend allowance at these settings: BA = π/2·(1.5 + 0.44·1.5)
   = 3.39 mm. Each 90° bend takes 2.61 mm off the sum of the outer dimensions.
-- `out/shelf_75.dxf` is the **258.8 × 109.8 mm** flat, ×4 (S1–S3, Top).
+- `out/shelf_75.dxf` is the **234 × 97.4 mm** flat, ×4 (S1–S3, Top): 75 + 25 − 2.61.
   Layers: OUTER_PROFILES, BEND, BEND_EXTENT.
-- `out/deck_140.dxf` is the **258.8 × 174.8 mm** flat, ×1. It was exported with
-  `d48` set to DeckD and then put back to ShelfD.
+- `out/deck_140.dxf` is the **234 × 162.4 mm** flat, ×1.
+- **The Shelf component's flat pattern is broken** (DERIVED_SOURCE_MISSING: it was
+  made on Shelf:1, which was later deleted). Re-creating it failed the same way.
+  The shelf flat was exported from **Deck** with DeckD = ShelfD, then DeckD set
+  back to 140. Do the same next time, or rebuild the flat pattern on Shelf.
 - `out/shelf-iso.png` is the folded part.
 - **Redo the shelf DXFs after the Task 8 test bend.** Update the rule's K-factor
   (or bend radius) from the measured flange, then re-export both depths the same
@@ -67,7 +76,10 @@ one stud.
 ## Assembly (2026-12-09)
 
 - The shelves are placed on the plate, each with its floor bottom at its shelf Y: Deck 80, S1 315, S2 410, S3 505, Top 695.
-- The back flange sits on the plate face and covers its row of plug holes.
+- The back flange hangs from shelfY + 1.5 down to shelfY − 23.5 and covers its row of plug holes.
+- Positions are captured (Position3). Trap: a free move reverts on any recompute (a sketch
+  edit did it) until captured, and capture snaps back any occurrence still ground-to-parent.
+  Unground first, move, capture straight away.
 - **Deck** is its own component, copied from Shelf, with depth = DeckD (140).
 - Colors are for review only: plate slate, shelves gold, deck red.
 - In Fusion, the shelf side of the plate is −Z, so use the **bottom** view to see it straight on.
