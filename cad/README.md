@@ -36,10 +36,30 @@ of the plate and the flange is welded flat over that spot. They now sit on the
 centerline in the hanging zone under the top shelf, 80 mm apart, so both go into
 one stud.
 
+## Shelves (default bend, provisional)
+
+- Component **Shelf** (sheet metal) has one part for all five shelves. The design
+  rule is "Steel (mm)", edited to **1.5 mm thick** (16 ga). Bend radius is
+  Thickness (1.5) and **K = 0.44**: Fusion's default, *not* measured.
+- The floor is ShelfW × ShelfD (234 × 75). The sketch dimension `d48` drives the depth.
+- Flanges are outer heights, bent up:
+  - Back flange 25 (plug-welded to the plate).
+  - Front lip 15.
+  - End returns 15, with straight relief.
+- Flat pattern bend allowance at these settings: BA = π/2·(1.5 + 0.44·1.5)
+  = 3.39 mm. Each 90° bend takes 2.61 mm off the sum of the outer dimensions.
+- `out/shelf_75.dxf` is the **258.8 × 109.8 mm** flat, ×4 (S1–S3, Top).
+  Layers: OUTER_PROFILES, BEND, BEND_EXTENT.
+- `out/deck_140.dxf` is the **258.8 × 174.8 mm** flat, ×1. It was exported with
+  `d48` set to DeckD and then put back to ShelfD.
+- `out/shelf-iso.png` is the folded part.
+- **Redo the shelf DXFs after the Task 8 test bend.** Update the rule's K-factor
+  (or bend radius) from the measured flange, then re-export both depths the same
+  way.
+
 ## Not done
 
-- **Shelves.** The flat pattern needs the bend deduction from the Task 8 test
-  bend, so it comes after that.
+- Bend deduction (Task 8). The shelf flats use Fusion's default.
 - **All Toniebox and Tonie sizes are estimates** (BoxH, TonieH, TonieBase). The
-  plate DXF is **provisional** until those are measured.
+  DXFs are **provisional** until those are measured.
 - Not cut yet.
