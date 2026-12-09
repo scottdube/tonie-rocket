@@ -1,0 +1,104 @@
+# Tonie Rocket Shelf — design spec
+
+2026-12-09. Built at SLN, given to my grandson (grandson, 3½) for his Tonies and his room.
+Style reference: `docs/reference/grok-render-v2-flat.webp` (Grok render from Scott's
+prompt). Proportions from Etsy listing 4331083636 (TwohysWorkshop, plywood, 41"×15"×6").
+`grok-render-v1-3d-rejected.png` is kept only to show what it is NOT.
+
+## Hard requirements
+
+1. **Self-sufficient.** No Wi-Fi, no app, no Home Assistant. Plug in USB-C and it works.
+   Firmware flashed once at SLN; Wi-Fi disabled in firmware.
+2. **Toddler-safe.** No sharp steel edge anywhere a child can reach; can't be lifted off the wall.
+3. **Holds a Toniebox + charger and ~20 Tonies.**
+
+## Form
+
+A **flat** rocket silhouette mounted flush to the wall, with shelves protruding from its
+face. Not a three-dimensional rocket body (rejected 2026-12-09, Scott: "a flat rocket with
+shelves that protrude off of it").
+
+Bottom to top, ~914 mm (36") overall including the flame (the Etsy 41" also includes its flame):
+
+| Zone | Height | Contents |
+|---|---|---|
+| Flame (printed, lit) | ~150 mm | LED spine |
+| Launch deck | ~170 mm bay | Printed housing on a steel shelf; Toniebox + charger on top; LAUNCH button on front. Fins flank this zone. |
+| Tonie shelves ×3 | ~115 mm pitch | ~5 standing Tonies each |
+| Top shelf underside | ~100 mm below | ~5 Tonies hanging upside down by their magnets |
+| Nose cone | ~250 mm | Porthole cut-out with a ring |
+
+Body ~254 mm (10") wide, ~355 mm (14") across the fins. Depth: Tonie shelves ~75 mm,
+launch deck ~140 mm.
+
+**Not yet measured, sets the final numbers:** Toniebox footprint/height (assumed ~125 mm
+cube), Toniebox charger base footprint, Tonie height and base diameter (assumed ~80 mm
+tall, ~45 mm base). Shelf pitch and the 5-per-row count are estimates until then.
+
+## Steel
+
+- **Back plate:** one plasma-cut silhouette (nose, body, fins), 14 ga (~1.9 mm).
+  Porthole cut out, ring riveted or printed.
+- **Shelves:** brake-formed 16 ga: back flange against the plate, hemmed upturned front
+  lip, short end returns for stiffness.
+- **Attachment: plug welds.** ~4 mm holes in the plate behind each shelf flange, tacked
+  through from the back (Scott's proven method on similar parts). All weld on the
+  wall side; front stays clean. Shelves are permanent, so finish goes on after welding.
+  Rejected: rivnuts + flat-heads from behind (more parts, weaker; removable shelves not needed).
+- **Launch shelf:** deeper welded steel shelf that carries the load; the printed housing sits on it.
+- **Perimeter:** plasma edge ground round, then push-on rubber U-channel edge guard
+  (dark grey) around the whole outline.
+- Weight ~5 kg (estimate, calculated not weighed).
+
+## Finish
+
+Paint, not powder coat (powder coat is expensive locally, more so multi-color).
+Degrease, scuff (plate probably too big for the Eastwood cabinet), self-etching primer,
+2K urethane aerosol (e.g. SprayMax 2K; isocyanate, wear a respirator). White overall, nose
+and fins masked and shot red; the edge trim hides the color break. Silver porthole ring,
+yellow button.
+
+## Launch deck (printed housing)
+
+Screws onto the steel launch shelf; removable for service. Contains:
+- recess for the Toniebox charger base (Toniebox sits on top)
+- 60 mm arcade button with built-in LED on the front face
+- speaker grille
+- Off / Quiet / Loud slide switch on the **underside** (grown-up reachable, out of sight)
+- controller, amp, wiring; USB-C jack at the back
+- flame mount on its underside
+Front edges rounded: the most-grabbed edges are plastic, not steel.
+
+## Flame
+
+Translucent PETG with an internal diffuser, yellow at the root to orange/red at the tips
+(two-color on the H2D), ~150 mm long. ~20 WS2812B LEDs on a spine inside. Screws to the
+deck housing so it comes off for an LED repair.
+
+## Electronics
+
+- Seeed XIAO (ESP32-S3 family, as the orbs; PlatformIO). Wi-Fi off.
+- WS2812B ×~20, brightness capped in firmware: total draw under ~1 A.
+- MAX98357 I2S amp + ~40 mm speaker. Clips stored in the controller's flash (no SD card).
+- 5 V USB-C wall adapter; one cord down the wall beside the Toniebox charger cord, sharing a cord cover.
+
+## Behavior
+
+- **Idle:** button LED breathes slowly; flame off.
+- **Press:** 5 s countdown (button blinks, small flicker, "3… 2… 1…" voice) → ~15 s full
+  roaring flame + rumble ("liftoff!") → ~5 s taper → off. Presses during a launch are ignored.
+- **Hold 2 s:** dim steady amber nightlight, silent, auto-off after 30 min; a press ends it early.
+- **Sound switch:** Off / Quiet / Loud. Nightlight always silent.
+- Known conflict: a launch with sound plays over a Tonie story on the box above. The Off/Quiet setting covers it.
+
+## Mounting
+
+Two keyhole slots in the plate behind the top shelf, lagged into one stud, plus a screw
+through the launch-shelf back so it can't be lifted off. Fallback if studs don't line up:
+SnapToggle anchors. Scott installs it.
+
+## Open items
+
+- Measure Toniebox, charger base, and a Tonie (above).
+- Exact silhouette curve and nose profile: draw from the v2 render.
+- Sound clips: source or record.
