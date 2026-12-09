@@ -82,7 +82,16 @@ deck housing so it comes off for an LED repair.
 - Seeed XIAO (ESP32-S3 family, as the orbs; PlatformIO). Wi-Fi off.
 - WS2812B ×~20, brightness capped in firmware: total draw under ~1 A.
 - MAX98357 I2S amp + ~40 mm speaker. Clips stored in the controller's flash (no SD card).
-- 5 V USB-C wall adapter; one cord down the wall beside the Toniebox charger cord, sharing a cord cover.
+- **One wall wart for everything** (Scott, 2026-12-09). The original Toniebox charger is
+  **9 V DC on a 5.5 × 2.5 mm barrel** per replacement-adapter listings (1 A vs 1.5 A disputed;
+  no official spec found). So: one 9 V 3 A barrel supply, its cord up the channel into the deck
+  box, split inside: (1) short barrel jumper to the charger base sitting in the deck pocket,
+  (2) 9→5 V buck behind a polyfuse for XIAO/LEDs/amp, so a rocket fault can't stop charging.
+  One cord on the wall. my grandson's original adapter becomes the spare.
+  Rejected: Tonies' own USB charging station for v1 (5 V ≥1.5 A) to run all-5 V USB-C:
+  costs money and replaces his charger to save a buck converter.
+  **Gate before buying:** photo of the label on my grandson's actual adapter: volts, amps,
+  and polarity (center + or −).
 
 ## Behavior
 
