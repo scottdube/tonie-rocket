@@ -90,6 +90,13 @@ deck housing so it comes off for an LED repair.
   One cord on the wall. my grandson's original adapter becomes the spare.
   Rejected: Tonies' own USB charging station for v1 (5 V ≥1.5 A) to run all-5 V USB-C:
   costs money and replaces his charger to save a buck converter.
+  **Preferred if the charger base is passive:** the Toniebox drops onto an upward barrel
+  pin in the base (Scott). Drop the base: build an upward barrel plug into the printed deck
+  at the base's pin height, wired straight to leg 1, in a round seat with a lead-in. No base,
+  no jumper; my grandson's base + adapter become spares. **Checks at my grandson's (meter + calipers):**
+  (a) continuity cord-barrel → upright pin, center↔center and sleeve↔sleeve, nothing between
+  (any electronics = keep the base in a pocket as above); (b) upright pin OD/ID and height
+  above the seat (may not be 5.5×2.5); (c) the adapter label below.
   **Gate before buying:** photo of the label on my grandson's actual adapter: volts, amps,
   and polarity (center + or −).
 
