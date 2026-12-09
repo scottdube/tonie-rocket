@@ -8,4 +8,5 @@ my grandson's house: **must be self-sufficient, no Wi-Fi/HA.** Opened 2026-12-09
 - Style reference: `docs/reference/grok-render-v2-flat.webp`.
 - State: spec written, awaiting Scott's review. Nothing modeled, cut, printed, or bought.
   Toniebox / Tonie dimensions not measured yet.
+- InvenTree: project part #1555, build BO-0024 (`shop-inventory/scripts/tonie_rocket_project.py`). XIAO claimed from SLN B3-R3C4; amp + speaker only at LRD; shopping list in the part note.
 - Local repo only.
