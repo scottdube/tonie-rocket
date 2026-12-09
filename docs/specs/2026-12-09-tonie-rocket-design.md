@@ -31,8 +31,10 @@ Bottom to top, ~914 mm (36") overall including the flame (the Etsy 41" also incl
 Body ~254 mm (10") wide, ~355 mm (14") across the fins. Depth: Tonie shelves ~75 mm,
 launch deck ~140 mm.
 
-**Not yet measured, sets the final numbers:** Toniebox footprint/height (assumed ~125 mm
-cube), Toniebox charger base footprint, Tonie height and base diameter (assumed ~80 mm
+**Toniebox: the ORIGINAL (v1), not Toniebox 2** (Scott, 2026-12-09). 120×120×120 mm, ~600 g
+per two retail listings (digitec.ch, yohohongkong), not measured. **Charger base:** no published
+size found; take its pocket from MakerWorld 1018178 (NdreiD "Tonie Box Bed Shelf", the shelf
+Scott showed; 57 ratings at 5.0, so the fit is proven). **Still unmeasured:** Tonie height and base diameter (assumed ~80 mm
 tall, ~45 mm base). Shelf pitch and the 5-per-row count are estimates until then.
 
 ## Steel
