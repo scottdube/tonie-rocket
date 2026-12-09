@@ -63,3 +63,15 @@ one stud.
 - **All Toniebox and Tonie sizes are estimates** (BoxH, TonieH, TonieBase). The
   DXFs are **provisional** until those are measured.
 - Not cut yet.
+
+## Assembly (2026-12-09)
+
+- The shelves are placed on the plate, each with its floor bottom at its shelf Y: Deck 80, S1 315, S2 410, S3 505, Top 695.
+- The back flange sits on the plate face and covers its row of plug holes.
+- **Deck** is its own component, copied from Shelf, with depth = DeckD (140).
+- Colors are for review only: plate slate, shelves gold, deck red.
+- In Fusion, the shelf side of the plate is −Z, so use the **bottom** view to see it straight on.
+- Screenshots: `out/assembly-front.png` and `out/assembly-iso.png`.
+- Scott, 2026-12-09: bend radius doesn't need to be exact ("more art than machine").
+  The default K = 0.44, R = T flats are good enough to cut, so Task 8's bend
+  deduction is now a check, not a blocker.
