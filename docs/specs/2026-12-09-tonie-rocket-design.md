@@ -14,7 +14,8 @@ prompt). Proportions from Etsy listing 4331083636 (TwohysWorkshop, plywood, 41"�
 
 ## Form
 
-A **flat** rocket silhouette mounted flush to the wall, with shelves protruding from its
+A **flat** rocket silhouette **stood off the wall on a bracket** (Scott, 2026-12-10: gives it depth
+and room behind the plate for the flame mount and wiring), with shelves protruding from its
 face. Not a three-dimensional rocket body (rejected 2026-12-09, Scott: "a flat rocket with
 shelves that protrude off of it").
 
@@ -68,14 +69,23 @@ Screws onto the steel launch shelf; removable for service. Contains:
 - speaker grille
 - Off / Quiet / Loud slide switch on the **underside** (grown-up reachable, out of sight)
 - controller, amp, wiring; USB-C jack at the back
-- flame mount on its underside
+- wire hole through the plate behind it, down the standoff gap to the flame
 Front edges rounded: the most-grabbed edges are plastic, not steel.
 
 ## Flame
 
 Translucent PETG with an internal diffuser, yellow at the root to orange/red at the tips
-(two-color on the H2D), ~150 mm long. ~20 WS2812B LEDs on a spine inside. Screws to the
-deck housing so it comes off for an LED repair.
+(two-color on the H2D), ~150 mm long. ~20 WS2812B LEDs on a spine inside.
+
+**Mount (Scott, 2026-12-10):** the flame assembly sits on the **back** of the rocket, in the
+standoff gap: its printed mounting tab lies against the back of the plate's bottom edge, and
+machine screws go **through the front of the plate into heat-set inserts** in the tab. The
+flame body hangs below the plate. Comes off from the front for an LED repair.
+Proposed, not yet agreed: flat-back relief form (back near the wall, bulging forward past the
+plate front, so the flame uses the standoff depth); M4 button heads, 2–3 of them; the tab
+stays below y ≈ 50 to clear the deck's flange and plug holes at y 56.5–81.5.
+Rejected: flame on the underside of the deck housing (the housing sits on top of the steel
+deck, so it can't reach below it).
 
 ## Electronics
 
@@ -111,8 +121,11 @@ deck housing so it comes off for an LED repair.
 
 ## Mounting
 
-Two keyhole slots in the plate behind the top shelf, lagged into one stud, plus a screw
-through the launch-shelf back so it can't be lifted off. Fallback if studs don't line up:
+**Standoff bracket (Scott, 2026-12-10)** holds the plate off the wall; depth and bracket
+type not decided (proposal: ~25 mm gap, steel hat-channel rails plug-welded to the back,
+lagged into a stud, plus a bottom screw so it can't be lifted off). This replaces the two
+keyhole slots behind the top shelf, which are still in the CAD until the bracket is drawn.
+The gap also hides the plug welds, the flame wiring and the power cord. Fallback if studs don't line up:
 SnapToggle anchors. Scott installs it.
 
 ## Open items
