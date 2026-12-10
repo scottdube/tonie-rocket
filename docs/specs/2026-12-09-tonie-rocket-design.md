@@ -81,12 +81,27 @@ Translucent PETG with an internal diffuser, yellow at the root to orange/red at 
 standoff gap: its printed mounting tab lies against the back of the plate's bottom edge, and
 machine screws go **through the front of the plate into heat-set inserts** in the tab. The
 flame body hangs below the plate. Comes off from the front for an LED repair.
-**Flame v1 modeled 2026-12-10** (Fusion component `Flame`, `cad/out/flame-v1-*.png`), awaiting
-Scott's look: ~200 wide × 220 long below the plate, back on the wall (z +14), an outer layer
-24 mm deep to 8 mm proud of the plate face, plus a raised core 8 mm further (the yellow in a
-two-color print), front edges R6 / R4; tab 120 × 60 × 14 behind the plate. Tips are rounded
-(no points for a toddler). Not yet hollow, no LED channel, no insert holes. Still proposed: M4 button heads, 2–3 of them; the tab
-stays below y ≈ 50 to clear the deck's flange and plug holes at y 56.5–81.5.
+**Flame v2 modeled 2026-12-10** (Fusion component `Flame`, v9; `cad/out/flame-v2-*.png`). Scott
+approved the v1 shape ("Works"). ~200 wide × 220 long below the plate, two printed parts:
+- **Shell** (orange): outer layer z +8 → −10 (8 mm proud of the plate face), raised core
+  8 mm further to −18 (the yellow in a two-color print), hollowed 2 mm with the back open.
+  Front edges R3 outer / R2.5 core, rounded *after* the shell: R6 before the shell made the
+  2 mm shell fail (ASM_LOP_OFF_NO_SURF), and R6 over a 2 mm wall would leave ~0.3 mm.
+  Tips rounded (no points for a toddler). Three Ø8 bosses inside at (±62, −40) and (0, −180)
+  with Ø4.0 × 6 holes for M3 heat-set inserts.
+- **Backer** (white): 6 mm plate in the flame outline, z +8 → +14, bearing on the wall; the LED
+  strip goes on its front face, inside the shell. Joined to it, the **tab** 120 × 48 × 14
+  (y 0 → 48) fills the standoff gap behind the plate. Two Ø5.6 × 9 holes for M4 heat-set
+  inserts in the tab's front face at (±40, 25). Three M3 counterbored holes (Ø3.4, Ø6.5 × 3.5)
+  screw the backer to the shell bosses from the wall side.
+- **Wire path:** an 8 mm groove 4 deep down the tab's back face from its top edge, ending in
+  an Ø8 hole into the cavity at (0, −15).
+- **Plate holes for it:** Ø4.5 at (±40, 25) for the M4 screws and an Ø12 wire hole at
+  (0, 110), behind the deck housing (position proposed).
+
+Repair order: take out the two M4s from the front and lift the rocket off the flame, then the
+three M3s from the back to open it. Still proposed: M4 button heads. The tab stays below
+y ≈ 50, clear of the deck's flange and plug holes at y 56.5–81.5.
 Rejected: flame on the underside of the deck housing (the housing sits on top of the steel
 deck, so it can't reach below it).
 

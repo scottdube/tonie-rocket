@@ -22,6 +22,9 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
     (the middle of the flange that now hangs below the floor).
     Those y values are 69, 304, 399, 494 and 684.
   - Deck screw hole Ø5 at (0, 69).
+  - Flame mount: Ø4.5 at (±40, 25) for M4 screws into the flame tab, and an Ø12 wire hole
+    at (0, 110). They are cut by their own feature (Extrude3, from the same Holes sketch),
+    not by Extrude2.
   - 2 keyholes at x = 0: Ø10 heads at y = 560 and 640, and 5 mm slots running up 12 mm.
     Moved down 25 mm on 2026-12-09 so the upper slot (top at 654.5) clears the
     top shelf's hanging flange (bottom at 671.5).
@@ -30,7 +33,7 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
   change, move them by hand.
 - Bbox is **366 × 945 × 1.9 mm**. The fin arcs bulge about 5 mm past the
   355 mm tip span, at y ≈ 72.
-- `out/plate.dxf` is in mm: 24 circles plus 3 polylines (the outline and 2 keyholes).
+- `out/plate.dxf` is in mm: 25 circles plus 3 polylines (the outline and 2 keyholes).
   `out/plate-front.png` is the screenshot. The top view shows it upside down.
 
 ## Keyholes: moved from the plan
@@ -88,3 +91,23 @@ one stud.
 - Scott, 2026-12-09: bend radius doesn't need to be exact ("more art than machine").
   The default K = 0.44, R = T flats are good enough to cut, so Task 8's bend
   deduction is now a check, not a blocker.
+
+## Flame (v2, 2026-12-10)
+
+Component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
+Flame section. Two bodies:
+
+- **Body3, shell (orange).** Extrude3 FlameOutline z +8 → −10 and Extrude5 core z −10 → −18.
+  Shell1 is 2 mm with the back face (z +8) open. Fillet2 is R3 outer / R2.5 core front edges.
+  Extrude9 adds 3 Ø8 bosses (z +8 → −8) at (±62, −40) and (0, −180). Hole4 is Ø4.0 × 6 for
+  M3 inserts.
+- **Body4, backer + tab (white).** Extrude6 FlameOutline z +14 → +8. Extrude7 is the
+  FlameTab rectangle (now y 0 → 48), 14 deep. Hole1 is 2 × Ø5.6 × 9 M4 inserts at (±40, 25).
+  Extrude8 is the wire groove (WireGroove sketch, 8 wide, z +14 → +10). Hole2 is the Ø8 drop
+  into the cavity at (0, −15). Hole3 is 3 × M3 counterbored clearance.
+- **Trap:** the fillet must come **after** the shell. With R6/R4 before it, Shell1 failed at
+  2 mm and at 1.2 mm (ASM_LOP_OFF_NO_SURF).
+- Shell, backer and plate were checked for interference with the Deck: none.
+- Screenshots: `out/flame-v2-back.png` (wall side: groove, drop hole, counterbores) and
+  `out/flame-v2-iso.png`.
+- The Manufacture setup's toolpaths predate this: regenerate before posting.
