@@ -76,8 +76,14 @@ Front edges rounded: the most-grabbed edges are plastic, not steel.
 
 ## Flame
 
-Translucent PETG with an internal diffuser, yellow at the root to orange/red at the tips
-(two-color on the H2D), ~150 mm long. ~20 WS2812B LEDs on a spine inside.
+**Material (Scott, 2026-12-10): white backer, clear shell; the color comes from the LEDs**, not
+the filament (replaces translucent yellow→orange PETG, two-color on the H2D). So the firmware
+paints the yellow-root → red-tip gradient and the flicker, and the print is one color per part.
+Open: (1) clear PETG at 2 mm diffuses weakly and the LEDs sit only 18 mm (outer face) and 26 mm
+(core face) behind it, so each LED may show as a dot, and a spine of ~20 LEDs may leave the fin
+tips dark; (2) unlit, which is most of the time, it reads as a frosted-white flame, not orange.
+Settle both with a coupon (2 mm clear flat over a lit strip at 18 and 26 mm) before printing
+the shell. Original: ~20 WS2812B LEDs on a spine inside.
 
 **Mount (Scott, 2026-12-10):** the flame assembly sits on the **back** of the rocket, in the
 standoff gap: its printed mounting tab lies against the back of the plate's bottom edge, and
