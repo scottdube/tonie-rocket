@@ -69,9 +69,9 @@ Screws onto the steel launch shelf; removable for service. Contains:
 - speaker grille
 - Off / Quiet / Loud slide switch on the **underside** (grown-up reachable, out of sight)
 - controller, amp, wiring; USB-C jack at the back
-- wire hole through the plate behind it, down the standoff gap to the flame
-- **charge-cable hole** in the plate just above the launch shelf (Scott, 2026-12-10): Ø16 at
-  (−80, 93), so the cord runs from the standoff gap into the housing's back
+- wire hole through the plate behind it (Ø12 at (0, 110)), the **only** pass-through: the
+  wall wart feeds the flame behind the fuselage, and one lead comes through this hole to the
+  deck and Toniebox (Scott, 2026-12-10: "no need for a second hole")
 Front edges rounded: the most-grabbed edges are plastic, not steel.
 
 ## Flame
@@ -114,8 +114,8 @@ deck, so it can't reach below it).
 - MAX98357 I2S amp + ~40 mm speaker. Clips stored in the controller's flash (no SD card).
 - **One wall wart for everything** (Scott, 2026-12-09). The original Toniebox charger is
   **9 V DC on a 5.5 × 2.5 mm barrel** per replacement-adapter listings (1 A vs 1.5 A disputed;
-  no official spec found). So: one 9 V 3 A barrel supply, its cord up the channel into the deck
-  box, split inside: (1) short barrel jumper to the charger base sitting in the deck pocket,
+  no official spec found). So: one 9 V 3 A barrel supply, its cord runs up the standoff gap to the flame behind the
+  fuselage, and one lead goes through the Ø12 hole into the deck box, split there: (1) short barrel jumper to the charger base sitting in the deck pocket,
   (2) 9→5 V buck behind a polyfuse for XIAO/LEDs/amp, so a rocket fault can't stop charging.
   One cord on the wall. my grandson's original adapter becomes the spare.
   Rejected: Tonies' own USB charging station for v1 (5 V ≥1.5 A) to run all-5 V USB-C:
