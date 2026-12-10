@@ -27,18 +27,20 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
     through it to the deck and Toniebox (Scott, 2026-12-10; a separate Ø16 charge hole,
     Extrude4, was cut and removed the same day). They are cut by their own feature
     (Extrude3, from the same Holes sketch), not by Extrude2.
-  - 2 keyholes at x = 0: Ø10 heads at y = 560 and 640, and 5 mm slots running up 12 mm.
-    Moved down 25 mm on 2026-12-09 so the upper slot (top at 654.5) clears the
-    top shelf's hanging flange (bottom at 671.5).
+  - No keyholes: removed 2026-12-10 (Scott: "we don't need the keyholes with the rear
+    bracket"). Their curves were deleted from the Holes sketch; Extrude2 rebuilt clean.
 - Fillet1: CornerR (6 mm) on the fin tips, nose tip and bottom corners.
 - **Holes are plain numbers, not parametric.** If BodyW or the shelf heights
   change, move them by hand.
 - Bbox is **366 × 945 × 1.9 mm**. The fin arcs bulge about 5 mm past the
   355 mm tip span, at y ≈ 72.
-- `out/plate.dxf` is in mm: 25 circles plus 3 polylines (the outline and 2 keyholes).
+- `out/plate.dxf` is in mm: 25 circles plus 1 polyline (the outline).
   `out/plate-front.png` is the screenshot. The top view shows it upside down.
 
-## Keyholes: moved from the plan
+## Keyholes: moved from the plan, then removed
+
+**Removed 2026-12-10**: the top standoff bracket holds the top instead. Kept below for the
+reasoning about where a fastener can go behind the top shelf.
 
 They **cannot go behind the top-shelf back flange**: the screw head stands proud
 of the plate and the flange is welded flat over that spot. They now sit on the
@@ -112,4 +114,16 @@ Flame section. Two bodies:
 - Shell, backer and plate were checked for interference with the Deck: none.
 - Screenshots: `out/flame-v2-back.png` (wall side: groove, drop hole, counterbores) and
   `out/flame-v2-iso.png`.
-- The Manufacture setup's toolpaths predate this: regenerate before posting.
+
+## CAM (Manufacture, Setup1, plasma)
+
+- **2D Profile2 = every inner loop** of the plate's back face (z 0): porthole + 24 small
+  holes (20 plug, deck screw, 2 flame M4, Ø12 wire). **2D Profile1 = the outer loop only.**
+  Holes cut first, the outline last, so the part stays held while the holes are cut.
+- Re-selected 2026-12-10 by face + loop type (inside / outside), not by picked edges. Before
+  that, Profile2 held hand-picked contours and **missed the flame holes and the Ø12**
+  (added after the setup), and Profile1 cut the porthole. A face selection follows new holes
+  on regenerate; picked contours don't. "Valid" after regenerate did not catch it: the
+  missing contours only showed in a screenshot.
+- Regenerated 2026-12-10 (Fusion v12): both valid, no warnings. **Not ready to post:** the
+  setup has no machine assigned. Screenshot of Profile2: `out/cam-holes.png`.

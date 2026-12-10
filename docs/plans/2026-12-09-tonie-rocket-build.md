@@ -871,7 +871,7 @@ Expected: SUCCESS. Flash use reported under the 3.3 MB app slot (about 1.2 MB of
   - Fins flanking the housing and box zone.
   - A porthole of 80 mm diameter, centered in the nose.
   - A row of `PlugD` holes on each shelf's back-flange centerline at `PlugPitch`, starting 15 mm from each end.
-  - Two keyholes (10 mm head, 5 mm slot, 12 mm drop) on the centerline behind the top shelf, 80 mm apart.
+  - ~~Two keyholes~~ dropped 2026-12-10: the rear (top standoff) bracket holds the top instead.
   - One 5 mm hole through the deck shelf back flange on the centerline.
   - All outside corners radius ≥ 6 mm, so the edge trim follows them.
 - [ ] **Step 3:** Shelf flat patterns:
@@ -927,7 +927,7 @@ Expected: SUCCESS. Flash use reported under the 3.3 MB app slot (about 1.2 MB of
 
 ### Task 12: [SCOTT] Install at my grandson's
 
-- [ ] **Step 1:** Find the stud. Mark the two keyhole centers from a paper template (print it 1:1 from the plate DXF).
+- [ ] **Step 1:** Find the stud. Mark the top standoff bracket's screw holes from a paper template (bracket not drawn yet; keyholes dropped 2026-12-10).
 - [ ] **Step 2:** Drive lags into the stud, hang the rocket, and drive the screw through the deck-shelf back into the stud. If the studs don't line up, use SnapToggles.
 - [ ] **Step 3:** Run the cord down the wall, then set the switch to Quiet as delivered.
 - [ ] **Step 4:** Push up on the rocket from below: it must not lift off. Record the install in `CLAUDE.md`, and move InvenTree part #1555 to deployed per `deploy_po.py` practice.

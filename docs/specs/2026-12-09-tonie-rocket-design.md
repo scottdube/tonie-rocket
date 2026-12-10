@@ -145,7 +145,7 @@ deck, so it can't reach below it).
 **The flame assembly is the bottom standoff:** its tab fills the gap behind the plate's
 bottom edge and bears on the wall. The top bracket is not drawn yet (a 14 mm rail or
 spacers at the stud, plus something so it can't be lifted off; rejected a 25 mm gap, too deep). This replaces the two
-keyhole slots behind the top shelf, which are still in the CAD until the bracket is drawn.
+keyhole slots, which were removed from the CAD on 2026-12-10 (Scott: not needed with the rear bracket).
 The gap also hides the plug welds, the flame wiring and the power cord. Fallback if studs don't line up:
 SnapToggle anchors. Scott installs it.
 
