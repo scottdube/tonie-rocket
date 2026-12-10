@@ -43,7 +43,7 @@ tall, ~45 mm base). Shelf pitch and the 5-per-row count are estimates until then
   Porthole cut out, ring riveted or printed.
 - **Shelves:** brake-formed 16 ga, **one bend** (Scott, 2026-12-09): a flat floor with a
   25 mm back flange that hangs DOWN against the plate. No front lip, no end returns.
-- **Attachment: plug welds.** ~4 mm holes in the plate behind each shelf flange, tacked
+- **Attachment: plug welds.** ¼" (6.35 mm) holes in the plate behind each shelf flange, 4 per shelf (Scott, 2026-12-10), tacked
   through from the back (Scott's proven method on similar parts). All weld on the
   wall side; front stays clean. Shelves are permanent, so finish goes on after welding.
   Rejected: rivnuts + flat-heads from behind (more parts, weaker; removable shelves not needed).

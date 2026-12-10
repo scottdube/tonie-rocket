@@ -17,7 +17,8 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
 - Extrude1 is −PlateT.
 - Sketch **Holes**, cut through as Extrude2:
   - Porthole Ø80 at (0, 800).
-  - 6 × Ø4 plug holes per shelf at x = ±20, ±60, ±100 and y = shelfY − 11
+  - 4 × **¼" (6.35 mm)** plug holes per shelf at x = ±30, ±90 and y = shelfY − 11
+    (Scott, 2026-12-10: was 6 × Ø4; asked for ¼" and fewer)
     (the middle of the flange that now hangs below the floor).
     Those y values are 69, 304, 399, 494 and 684.
   - Deck screw hole Ø5 at (0, 69).
@@ -29,7 +30,7 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
   change, move them by hand.
 - Bbox is **366 × 945 × 1.9 mm**. The fin arcs bulge about 5 mm past the
   355 mm tip span, at y ≈ 72.
-- `out/plate.dxf` is in mm: 32 circles plus 3 polylines (the outline and 2 keyholes).
+- `out/plate.dxf` is in mm: 24 circles plus 3 polylines (the outline and 2 keyholes).
   `out/plate-front.png` is the screenshot. The top view shows it upside down.
 
 ## Keyholes: moved from the plan
