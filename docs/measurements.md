@@ -3,7 +3,7 @@
 | What | Value | Date | Notes |
 |---|---|---|---|
 | Toniebox (v1) W × D × H | | | spec assumed 120 cube |
-| Charger base W × D × H | | | Photo 2026-12-10 `docs/reference/toniebox-charger-base.jpg` (identity only, no scale): round, two steps (wide flange disc + smaller raised disc), contact pin at the center, cord **hardwired**, leaving the side of the lower disc through a molded strain relief. Need: flange Ø + thickness, raised disc Ø + height, strain-relief width, cord length, and what is on the cord's far end (plug or socket, 2.1 or 2.5 pin). **Barrel OD 5.5 mm (Scott, 2026-12-10)**; pin size and plug/socket still open |
+| Charger base W × D × H | | | Photo 2026-12-10 `docs/reference/toniebox-charger-base.jpg` (identity only, no scale): round, two steps (wide flange disc + smaller raised disc), contact pin at the center, cord **hardwired**, leaving the side of the lower disc through a molded strain relief. Need: flange Ø + thickness, raised disc Ø + height, strain-relief width, cord length, and what is on the cord's far end (plug or socket, 2.1 or 2.5 pin). **Barrel OD 5.5 mm (Scott, 2026-12-10)**; the cord's other end is the 110 V wall wart (Scott, same day). Open: does the cord unplug at the wall wart (a 5.5 barrel joint) or is base + cord + wall wart one piece; pin size |
 | Charger base pin: OD / ID / height above seat | | | |
 | Base continuity: cord barrel center ↔ pin center | | | Ω; anything but ~0 = keep the base |
 | Base continuity: cord barrel sleeve ↔ pin sleeve | | | Ω |
