@@ -1,0 +1,69 @@
+# Tonie Rocket: bill of materials
+
+Written 2026-12-10. Built at SLN, so "have" means **at SLN** unless it says LRD. Stock read
+from InvenTree the same day (name searches: PETG, translucent, clear, filament, WS2812,
+heat-set/insert, polyfuse/PTC, buck, arcade, slide switch, toggle, barrel, 5.5, edge trim).
+InvenTree part **#1555 / BO-0024** has only the four owned lines (XIAO, amp, speaker, strip);
+everything else is here. Its part note (the old shopping list) predates the 9 V supply and the
+clear-flame choice. No prices: none verified yet.
+
+## Steel
+
+| Item | Qty | Status |
+|---|---|---|
+| 14 ga (1.9 mm) mild steel, plate 366 × 945 + top bracket ~120 × 140 flat | 1 sheet | Shop remnant? Not tracked. Plate needs the CrossFire PRO bed (48.25 × 33.3 in); 945 mm = 37.2 in fits the long axis |
+| 16 ga (1.5 mm) mild steel, 5 shelves 234 × ~100 flat | ~0.12 m² | Shop remnant? Not tracked |
+| MIG wire / gas | | Shop stock |
+
+## Finish
+
+| Item | Qty | Status |
+|---|---|---|
+| Self-etching primer, aerosol | 1–2 | Buy |
+| 2K urethane aerosol, white (e.g. SprayMax 2K) | 2 | Buy |
+| 2K urethane aerosol, red (nose, fins) | 1 | Buy |
+| Silver for the porthole ring | 1 | Buy (or paint pen) |
+| Rubber U-channel edge trim for 1.9 mm, dark grey | ~3 m (perimeter not measured) | Buy |
+
+## Prints (Bambu H2D)
+
+| Item | Qty | Status |
+|---|---|---|
+| PETG clear (Bambu PETG Translucent, Clear): flame shell | 1 kg | Buy. Only black PETG in stock |
+| PETG white (PETG HF White, same profile as the black HF): flame backer, deck housing | 1 kg | Buy |
+| Deck button color: yellow per the spec, from the button itself | | |
+
+## Electronics
+
+| Item | Qty | Status |
+|---|---|---|
+| Seeed XIAO ESP32-S3 | 1 | **Have**, SLN B3-R3C4, allocated to BO-0024 |
+| MAX98357 I2S amp (#22) | 1 | **LRD only**: carry up or buy |
+| 3 W 8 Ω speaker, ~40 mm (#185) | 1 | **LRD only**: carry up or buy |
+| WS2812B strip (#328 is the 144/m) | ~20–40 LEDs | **Buy**, 0 in stock. Density depends on the diffusion coupon: 60/m vs 144/m |
+| **60 mm arcade button with LED, yellow** | 1 (+1 spare) | **Buy**. Get the **5 V LED** version (most are 12 V). LED breathes in firmware: PWM through a small N-MOSFET from the 5 V rail, not straight off a 3.3 V pin |
+| **Sound switch, Off / Quiet / Loud** | 1 | **Buy**. Spec says SP3T slide; panel-mount ones are scarce. Equivalent: a mini toggle **ON-OFF-ON** (SPDT, center off): center = Off, ends = Quiet / Loud, two GPIOs. Not in stock: the C&K on hand are ON-ON and momentary |
+| 9 V 3 A wall supply, 5.5 × 2.5 barrel | 1 | **Buy**. None on hand (closest: 12 V 1.5 A and 24 V) |
+| 5.5 × **2.5** barrel plug jumper to the Toniebox charger base | 1 | **Buy**. Stock pigtails are 5.5 × **2.1**: they won't seat in a 2.5 jack |
+| Barrel jack / splitter in the deck box | 1 | Have 5.5 × 2.1 panel jacks (#1263); match whatever the supply is |
+| 9 → 5 V buck (LM2596 module, #28) | 1 | **Have**, SLN A3-R7C2 |
+| Resettable fuse ~1.5 A hold, 5 V side | 1 | **Buy**. Stock PTC is 500 mA 1206 SMD (#870): too small |
+| N-MOSFET for the button LED (2N7002 / AO3400 class) | 1 | Check stock (not searched) |
+| Hookup wire, JST/Dupont connectors | | Shop stock |
+
+## Hardware
+
+| Item | Qty | Status |
+|---|---|---|
+| M4 heat-set insert, M4 × 8.1 (#861): flame tab, Ø5.6 × 9 holes | 2 | **Have**, SLN AT-D1 |
+| M4 button-head screw, through the plate into the tab | 2 | Check stock (not searched) |
+| M3 heat-set insert, M3 × 5.7 (#858): shell bosses, Ø4.0 × 6 holes | 3 | **Have**, SLN AT-D1 |
+| M3 screw, counterbored, backer to shell | 3 | Check stock (not searched) |
+| Screws for the deck housing to the steel deck | ~4 | Not designed yet |
+| Wall screws for the top bracket (into the stud) | 2 | Bracket not drawn yet |
+| Deck screw through the deck flange into the stud | 1 | Length set by the standoff + stud |
+| SnapToggle BB (#1050), only if the studs don't line up | 2–3 | **Have**, 17 at SLN/Triage, not claimed |
+
+## Not ours to buy
+
+Toniebox and charger base: my grandson's. His original 9 V adapter becomes the spare.
