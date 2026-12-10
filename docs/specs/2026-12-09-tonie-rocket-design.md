@@ -70,6 +70,8 @@ Screws onto the steel launch shelf; removable for service. Contains:
 - Off / Quiet / Loud slide switch on the **underside** (grown-up reachable, out of sight)
 - controller, amp, wiring; USB-C jack at the back
 - wire hole through the plate behind it, down the standoff gap to the flame
+- **charge-cable hole** in the plate just above the launch shelf (Scott, 2026-12-10): Ø16 at
+  (−80, 93), so the cord runs from the standoff gap into the housing's back
 Front edges rounded: the most-grabbed edges are plastic, not steel.
 
 ## Flame

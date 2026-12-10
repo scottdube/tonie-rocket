@@ -25,6 +25,10 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
   - Flame mount: Ø4.5 at (±40, 25) for M4 screws into the flame tab, and an Ø12 wire hole
     at (0, 110). They are cut by their own feature (Extrude3, from the same Holes sketch),
     not by Extrude2.
+  - Charge-cable hole Ø16 at (−80, 93), Extrude4: its bottom edge is 3.5 mm above the launch
+    shelf floor (top at y 81.5), so the charger cord comes through the plate into the back of
+    the deck housing. Ø16 passes a barrel or USB plug; deburr it, or fit a grommet. The position
+    is Claude's pick (Scott asked 2026-12-10 for "a hole for charge cable above bottom shelf").
   - 2 keyholes at x = 0: Ø10 heads at y = 560 and 640, and 5 mm slots running up 12 mm.
     Moved down 25 mm on 2026-12-09 so the upper slot (top at 654.5) clears the
     top shelf's hanging flange (bottom at 671.5).
@@ -33,7 +37,7 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
   change, move them by hand.
 - Bbox is **366 × 945 × 1.9 mm**. The fin arcs bulge about 5 mm past the
   355 mm tip span, at y ≈ 72.
-- `out/plate.dxf` is in mm: 25 circles plus 3 polylines (the outline and 2 keyholes).
+- `out/plate.dxf` is in mm: 26 circles plus 3 polylines (the outline and 2 keyholes).
   `out/plate-front.png` is the screenshot. The top view shows it upside down.
 
 ## Keyholes: moved from the plan
