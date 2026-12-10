@@ -81,8 +81,11 @@ Translucent PETG with an internal diffuser, yellow at the root to orange/red at 
 standoff gap: its printed mounting tab lies against the back of the plate's bottom edge, and
 machine screws go **through the front of the plate into heat-set inserts** in the tab. The
 flame body hangs below the plate. Comes off from the front for an LED repair.
-Proposed, not yet agreed: flat-back relief form (back near the wall, bulging forward past the
-plate front, so the flame uses the standoff depth); M4 button heads, 2–3 of them; the tab
+**Flame v1 modeled 2026-12-10** (Fusion component `Flame`, `cad/out/flame-v1-*.png`), awaiting
+Scott's look: ~200 wide × 220 long below the plate, back on the wall (z +14), an outer layer
+24 mm deep to 8 mm proud of the plate face, plus a raised core 8 mm further (the yellow in a
+two-color print), front edges R6 / R4; tab 120 × 60 × 14 behind the plate. Tips are rounded
+(no points for a toddler). Not yet hollow, no LED channel, no insert holes. Still proposed: M4 button heads, 2–3 of them; the tab
 stays below y ≈ 50 to clear the deck's flange and plug holes at y 56.5–81.5.
 Rejected: flame on the underside of the deck housing (the housing sits on top of the steel
 deck, so it can't reach below it).
@@ -121,9 +124,10 @@ deck, so it can't reach below it).
 
 ## Mounting
 
-**Standoff bracket (Scott, 2026-12-10)** holds the plate off the wall; depth and bracket
-type not decided (proposal: ~25 mm gap, steel hat-channel rails plug-welded to the back,
-lagged into a stud, plus a bottom screw so it can't be lifted off). This replaces the two
+**Standoff (Scott, 2026-12-10): 13–15 mm off the wall** (modeled at 14) for a shadow line.
+**The flame assembly is the bottom standoff:** its tab fills the gap behind the plate's
+bottom edge and bears on the wall. The top bracket is not drawn yet (a 14 mm rail or
+spacers at the stud, plus something so it can't be lifted off; rejected a 25 mm gap, too deep). This replaces the two
 keyhole slots behind the top shelf, which are still in the CAD until the bracket is drawn.
 The gap also hides the plug welds, the flame wiring and the power cord. Fallback if studs don't line up:
 SnapToggle anchors. Scott installs it.
