@@ -41,7 +41,7 @@ tall, ~45 mm base). Shelf pitch and the 5-per-row count are estimates until then
 ## Steel
 
 - **Back plate:** one plasma-cut silhouette (nose, body, fins), 14 ga (~1.9 mm).
-  Porthole cut out, ring riveted or printed.
+  Porthole cut out, ring painted with the silver paint pen (order list #12), so no rivet holes.
 - **Gauges CHANGED (Scott, 2026-12-11):** plate AND deck/gantry 14 ga, both from one
   48 × 19.5 in sheet he has (plate 14.40 × 37.15 in along the length, deck 15.15 × 6.39 crosswise
   at the end); the 5 Tonie shelves **20 ga**; top bracket stays 16 ga. 14 ga is over the magnetic

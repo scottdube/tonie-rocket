@@ -229,3 +229,24 @@ Scott: screw the shelves on so they paint apart from the plate; bolt the deck to
 - Checks: timeline healthy, interference none, plate CAM regenerated (2 ops valid, still no machine).
 - Hardware: M4 × 10 button head (1.9 deck or 0.91 shelf + 1.9 plate leaves 6–7 mm for a 5 mm
   nylon-insert nut), lock nut on the wall side. Not modeled.
+
+## Plate hole check before cutting (2026-12-11, v27)
+
+Every plate hole against what goes through it. No hole is missing: the top bracket is welded
+on the back, the LAUNCH pod hangs off a gantry side with its wires under the deck, and the wall
+fixing is the bracket keyholes plus the stud screw.
+
+| Hole | Count | For | Size check |
+|---|---|---|---|
+| Ø80 porthole | 1 | look-through, ring painted | fine |
+| Ø4.5 | 14 | M4 × 10 button heads, shelves + deck | M4 normal clearance. Below the ~6 mm the spec calls the plasma pierce limit: chase each with a 3/16" (4.76) drill. The button head (Ø7.6) covers a ragged hole up to ~6 |
+| Ø4.5 | 2 | M4 into the flame tab inserts at (±40, 25) | same; chase with 3/16" |
+| Ø5 | 1 | stud screw at (0, 69) | clears a #8 wood screw (4.2); a #10 (4.8) is too tight |
+| Ø12 | 1 | 9 V lead + flame LED wires into the bell | fits; deburr hard or add a grommet, the cord rides on the edge |
+
+**Found:** at (0, 69) nothing fills the 14 mm gap behind the plate (the flame tab stops at
+y 48, the bracket starts at 550), so the stud screw would pull the plate in and bow it. It needs a
+**14 mm spacer** behind the plate there (printed Ø14 × 14, Ø5 bore). Screw length: 1.9 deck + 1.9
+plate + 14 gap + 12.7 drywall (assumed ½") + ~30 into the stud ≈ #8 × 2½" pan head (head fits the
+bell's Ø16 × 8 pocket).
+

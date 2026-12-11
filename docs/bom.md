@@ -59,6 +59,8 @@ clear-flame choice. No prices: none verified yet.
 | M4 button-head screw, through the plate into the tab | 2 | **Have**: M4 × 10 button head SS (#995, SLN B1-R2C3, 90): 1.9 plate + 8.1 into the insert, hole is 9 deep. M4 × 8 (#994) also fits |
 | M4 × 10 button head, shelves and deck bolted to the plate (3 per shelf × 4 + 2 on the deck; the deck's third fastener is the stud screw) | 14 | **Have**: #995 (SLN B1-R2C3, 90; same as the flame screws, 16 in all) |
 | M4 nylon-insert lock nut, wall side of the plate | 14 | **Buy** (none in InvenTree 2026-12-11; order list #15, Scott). Fallback on hand: plain M4 hex nut #990 (SLN B1-R2C1, 76) + blue threadlocker |
+| #8 × 2½" pan head wood screw, deck flange + plate into the stud at (0, 69) | 1 | Check stock (½" drywall assumed) |
+| Spacer Ø14 × 14, Ø5 bore, behind the plate at (0, 69) so the stud screw doesn't bow the plate | 1 | Print (PETG) |
 | M3 heat-set insert, M3 × 5.7 (#858): shell bosses, Ø4.0 × 6 holes | 3 | **Have**, SLN AT-D1 |
 | M3 screw, counterbored, backer to shell | 3 | **Buy M3 × 8** (pan or socket head, head under Ø6.5 × 3.5). Stock starts at M3 × 10 pan head (#983, SLN B1, 100): 2.5 mm under the counterbore + 10 = 7.5 into a 6 mm hole, bottoms out. Or grind 2 mm off three M3 × 10 |
 | M3 heat-set insert, M3 × 5.7 (#858): bell (4 deck ears, 4 board posts, 3 floor bosses), Ø4.0 holes | 11 | **Have**, SLN AT-D1 (check the count covers 3 + 11 = 14) |
