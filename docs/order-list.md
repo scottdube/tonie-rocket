@@ -21,5 +21,7 @@ built-in browser and Claude in Chrome (2026-12-10). No prices verified. Nothing 
 12. Silver oil-based paint pen (porthole ring)
 13. Rubber U-channel edge trim for 1.5–2 mm sheet, ~3 m, black/dark grey
 
-Still to check in InvenTree before buying: N-MOSFET (2N7002 / AO3400), M4 button-head and
-M3 screws.
+14. M3 × 8 screws, pan or socket head, ×3 (small pack). Stock starts at M3 × 10, which
+    bottoms out in the shell's insert holes.
+
+Checked in InvenTree 2026-12-10, no need to buy: MOSFET (AO3400A / 2N7002), M4 × 10 button heads.

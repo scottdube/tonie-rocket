@@ -48,7 +48,7 @@ clear-flame choice. No prices: none verified yet.
 | Barrel jack / splitter in the deck box | 1 | Have 5.5 × 2.1 panel jacks (#1263); match whatever the supply is |
 | 9 → 5 V buck (LM2596 module, #28) | 1 | **Have**, SLN A3-R7C2 |
 | Resettable fuse ~1.5 A hold, 5 V side | 1 | **Buy**. Stock PTC is 500 mA 1206 SMD (#870): too small |
-| N-MOSFET for the button LED (2N7002 / AO3400 class) | 1 | Check stock (not searched) |
+| N-MOSFET for the button LED | 1 | **Have**: AO3400A SOT-23 (#872, SLN RB-12, 20) or 2N7002 (#871, RB-12, 50); both SMD. Through-hole fallback: 2N3904 TO-92 + 1 k base resistor (#641, kit in L2-D4), plenty for a ~20 mA LED |
 | Hookup wire, JST/Dupont connectors | | Shop stock |
 
 ## Hardware
@@ -56,9 +56,9 @@ clear-flame choice. No prices: none verified yet.
 | Item | Qty | Status |
 |---|---|---|
 | M4 heat-set insert, M4 × 8.1 (#861): flame tab, Ø5.6 × 9 holes | 2 | **Have**, SLN AT-D1 |
-| M4 button-head screw, through the plate into the tab | 2 | Check stock (not searched) |
+| M4 button-head screw, through the plate into the tab | 2 | **Have**: M4 × 10 button head SS (#995, SLN B1-R2C3, 90): 1.9 plate + 8.1 into the insert, hole is 9 deep. M4 × 8 (#994) also fits |
 | M3 heat-set insert, M3 × 5.7 (#858): shell bosses, Ø4.0 × 6 holes | 3 | **Have**, SLN AT-D1 |
-| M3 screw, counterbored, backer to shell | 3 | Check stock (not searched) |
+| M3 screw, counterbored, backer to shell | 3 | **Buy M3 × 8** (pan or socket head, head under Ø6.5 × 3.5). Stock starts at M3 × 10 pan head (#983, SLN B1, 100): 2.5 mm under the counterbore + 10 = 7.5 into a 6 mm hole, bottoms out. Or grind 2 mm off three M3 × 10 |
 | Screws for the deck housing to the steel deck | ~4 | Not designed yet |
 | Wall screws for the top bracket (into the stud) | 2 | Keyhole heads Ø10, slots 5 wide: a #10 / M5 pan or washer head under 10 mm, shank under 5 mm |
 | Deck screw through the deck flange into the stud | 1 | Length set by the standoff + stud |
