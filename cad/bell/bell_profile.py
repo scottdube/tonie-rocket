@@ -6,9 +6,11 @@ Run: python3 bell_profile.py  -> prints key numbers, writes bell_proposal.svg
 """
 import math
 
-TOP_Y, EXIT_Y = 80.0, 3.0        # deck underside; exit stays above the plate bottom (y 0) and flame
-AXIS_Z = -76.0                   # bell axis: exit rim back at z -12, clear of the flame core (-18 below y 0)
-R_THROAT, R_EXIT = 42.0, 64.0
+TOP_Y, EXIT_Y = 80.0, -27.0      # deck underside; exit 27 below the plate bottom (Scott 2026-12-11: "bigger";
+                                 # fatter AND longer). The flame drops 30 to stay under it (was EXIT_Y 3).
+AXIS_Z = -76.0                   # bell axis; the plate (z -1.9) limits the back, see bell_geometry.py check
+R_THROAT, R_EXIT = 50.0, 70.0     # was 42 / 64. 55/68 with scaled handles made a waist (r fell below the
+                                 # mid-height bulge then rose): keep r growing all the way down
 A0, A1 = 45.0, 8.0               # wall angle from vertical at the throat / at the exit (deg); 45 = printable
 H = TOP_Y - EXIT_Y
 
@@ -16,7 +18,7 @@ def bez(t, p):
     u = 1 - t
     return tuple(u**3*a + 3*u*u*t*b + 3*u*t*t*c + t**3*d for a, b, c, d in zip(*p))
 
-a, b = 25.0, 30.0
+a, b = 25.0, 40.0                 # Bezier handle lengths at throat / exit (was 25, 30 on the 77 mm bell)
 P = [(R_THROAT, 0.0),
      (R_THROAT + a*math.sin(math.radians(A0)), a*math.cos(math.radians(A0))),
      (R_EXIT - b*math.sin(math.radians(A1)), H - b*math.cos(math.radians(A1))),
@@ -27,7 +29,7 @@ def r_at(h):
     return min(prof, key=lambda q: abs(q[1]-h))[0]
 
 if __name__ == "__main__":
-    for h in (0, 10, 20, 40, 60, 77):
+    for h in (0, 10, 20, 40, 60, 80, H):
         print(f"h {h:4.0f} (y {TOP_Y-h:5.1f}): r {r_at(h):5.1f}")
     vol = sum(math.pi*((prof[i][0]+prof[i+1][0])/2)**2*(prof[i+1][1]-prof[i][1]) for i in range(60))
     print(f"inside volume ~{vol/1000:.0f} cm3 (outer surface)")

@@ -9,7 +9,7 @@ from bell_profile import P, bez, TOP_Y, EXIT_Y, AXIS_Z, R_THROAT, R_EXIT
 
 WALL = 2.4            # wall thickness, normal to the surface
 LID_Y = 75.0          # underside of the top plate (plate is LID_Y..TOP_Y)
-BAND_H = (20.0, 38.0, 56.0)   # hat bands: depth below the deck underside (h) of each band's top
+BAND_H = (26.0, 50.0, 73.0)   # was 20/38/56 on the 77 mm bell; scaled to 107   # hat bands: depth below the deck underside (h) of each band's top
 BAND_OUT, BAND_LAND = 3.0, 1.5  # band stands 3 proud; 1.5 vertical land under the 45 deg top face
 LIP_H, LIP_OUT = 5.0, 1.5     # exit lip: last 5 mm thickened outward 1.5 (45 deg top face)
 
@@ -57,18 +57,18 @@ def band(h1, out, land):
 
 geo = {
     "axis_z": AXIS_Z,
-    "outer_spline": [(round(outer_r(h), 3), round(Y(h), 3)) for h in [0, 2, 5, 9, 14, 20, 28, 37, 47, 57, 67, H_EXIT]],
+    "outer_spline": [(round(outer_r(h), 3), round(Y(h), 3)) for h in [0, 2, 5, 9, 14, 20, 28, 37, 47, 57, 67, 77, 87, 97, H_EXIT]],
     "inner_spline": [],
     "bands": [band(h, BAND_OUT, BAND_LAND) for h in BAND_H],
     "lip": band(H_EXIT - LIP_H - LIP_OUT, LIP_OUT, LIP_H),
 }
 # inner curve from the plate underside down past the exit
-hs = [TOP_Y - LID_Y] + [8, 12, 17, 23, 30, 38, 47, 57, 67, H_EXIT]
+hs = [TOP_Y - LID_Y] + [8, 12, 17, 23, 30, 38, 47, 57, 67, 77, 87, 97, H_EXIT]
 geo["inner_spline"] = [(round(inner_r(h), 3), round(Y(h), 3)) for h in hs]
 geo["inner_exit_r"] = round(inner_r(H_EXIT), 3)
 
 if __name__ == "__main__":
-    for h in (0, 5, 10, 20, 25, 30, 40, 50, 60, 70, 77):
+    for h in (0, 5, 10, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, H_EXIT):
         print(f"y {Y(h):5.1f}: outer r {outer_r(h):5.1f}  inner r {inner_r(h):5.1f}")
     for b in geo["bands"]: print("band", b)
     print("lip", geo["lip"])

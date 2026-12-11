@@ -61,3 +61,20 @@ Toniebox placeholder.
 Bell vs deck read clean, but the deck screw at (0, 69) (front of the deck flange into the stud)
 would have hit the bell's umbilical block: no screw is modeled. After any part that sits against
 another, list the fasteners through that face by hand (README plate holes) and check each one.
+
+## Making the bell bigger (2026-12-11, Fusion v24–v25)
+
+- **Scaling a Bezier bell profile can put a waist in it.** Throat 55 / exit 68–70 with the
+  handles scaled in proportion pinched the wall in partway down. Check the profile is monotone
+  (radius only grows going down) in `bell_profile.py` before touching Fusion.
+- **Reshape a revolve in place, don't rebuild it:** `sketch_move` on the profile's points, then
+  compare the profile area with the Python number. Every downstream feature survived.
+- **`sketch_move scale_factor` about the origin scales a circle's radius too.** Moving the floor
+  inserts from r 57 to r 63 by scaling made them Ø4.42; scale each circle back by the inverse
+  about its own new centre.
+- **WireGroove and Bosses are sketches in the ROOT component on Flame faces**, while their
+  extrudes belong to Flame. After moving Flame:1, `sketch_get` still reported their pre-move
+  numbers; `find_geometry` on the resulting faces is the only trustworthy read.
+- **Moving an extrude's start plane** (`model_edit_extrude action:start`) puts warnings on the
+  cuts that depended on its faces; they clear once those cuts are moved too. Don't undo on the
+  first warning.

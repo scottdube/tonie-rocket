@@ -137,7 +137,8 @@ Flame section. Two bodies:
   Extrude9 adds 3 Ø8 bosses (z +8 → −8) at (±62, −40) and (0, −180). Hole4 is Ø4.0 × 6 for
   M3 inserts.
 - **Body4, backer + tab (white).** Extrude6 FlameOutline z +14 → +8. Extrude7 is the
-  FlameTab rectangle (now y 0 → 48), 14 deep. Hole1 is 2 × Ø5.6 × 9 M4 inserts at (±40, 25).
+  FlameTab rectangle (flame-local y 0 → 78, world −30 → 48 since v25), 14 deep. Hole1 is
+  2 × Ø5.6 × 9 M4 inserts at flame-local (±40, 55) = world (±40, 25).
   Extrude8 is the wire groove (WireGroove sketch, 8 wide, z +14 → +10). Hole2 is the Ø8 drop
   into the cavity at (0, −15). Hole3 is 3 × M3 counterbored clearance.
 - **Trap:** the fillet must come **after** the shell. With R6/R4 before it, Shell1 failed at
@@ -175,24 +176,30 @@ Flame section. Two bodies:
   Shelf:1 (see `docs/TRAPS.md`). `out/shelf-flat-20ga.dxf` is now Fusion's own export: 234 × 98.42,
   bend line 24.21 from the back edge (= 74.21 from the front), identical to the ezdxf version.
 
-## Bell, charger boss, bell floor (2026-12-11, Fusion v21–v23)
+## Bell, charger boss, bell floor (2026-12-11, Fusion v21–v25)
 
 Three printed components, all with their origin at (0, 0, −76) (the bell axis). Sketch frames
 inside them: xy plane = world x/y at z −76; xz plane: sketch x = world x, sketch y = −(world z + 76),
 start_offset = world y. Design in `docs/specs/` (Launch deck section); profile numbers from
 `bell/bell_profile.py`, band points from `bell/bell_geometry.py` (→ `bell_geometry.json`).
 
-- **Bell** (`out/bell.3mf`): BellOuter Revolve1, hat bands Revolve2–5 (bands at 20/38/56 below the
-  deck, 45° tops, first point 1 mm inside the wall), BellPlate Extrude1 152 × 100, y 75–80, R20,
+- **v25 (bigger bell):** throat Ø100, exit Ø140 at y −27 (was Ø84 / Ø128 at y 3). Reshaped in
+  place: `sketch_move` on the revolve profiles' points, each checked by profile area against
+  `bell_geometry.json`; no feature rebuilt. Flame:1 moved dy −30 (Position5), its FlameTab top
+  edge, Sketch4 insert points and WireGroove top end moved +30 in flame coordinates, so the
+  plate-side features stay at world (±40, 25), (0, 46).
+- **Bell** (`out/bell.3mf`): BellOuter Revolve1, hat bands Revolve2–5 (bands at 26/50/73 below the
+  deck, 45° tops, first point 1 mm inside the wall), BellPlate Extrude1 152 × 116, y 75–80, R20,
   BellUmbilical Extrude2, BellCavity Revolve6, BellEars Extrude3 (4 × Ø9 at (±68, z −51/−101)),
-  BellPosts Extrude4 (4 × Ø7 at (±28, z −58/−94), y 55–75), floor bosses Revolve7 + C-Pattern1,
+  BellPosts Extrude4 (4 × Ø7 at (±28, z −58/−94), y 55–75), floor bosses Revolve7 + C-Pattern1
+  (r 63, y −24..−16; inserts InsertsFloor/Extrude7 from y −24),
   insert holes Extrude5–7 (Ø4 for M3 × 5.7), BossRecess Extrude8 (Ø64.6, y 77–80), CableHole
   Extrude9, WireChannel Extrude10 (Ø10 at y 46, z −26 → −3), Chamfer1 (2.5 on the umbilical's
   top-back edge, clears the deck bend), Extrude11 = DeckScrewPocket Ø16 × 8 at (0, 69).
 - **ChargerBoss** (`out/charger-boss.3mf`): one revolve of a closed profile in sketch BossProfile.
   Flange Ø64 × 3 (y 77–80), boss Ø52 to y 98.1 (16.2 over the deck top at 81.9), Ø12 bore,
   Ø6 collar at the top.
-- **BellFloor** (`out/bell-floor.3mf`): disc r 60.9, y 3–6; speaker pocket Ø40.6 at world
+- **BellFloor** (`out/bell-floor.3mf`): disc r 66.9, y −27..−24; speaker pocket Ø40.6 at world
   z −84; 31 × Ø3 grille + switch slot 10 × 4 + 2 × Ø2.2 (GrilleAndSwitch); Hole1 3 × M3
   countersink from below.
 - **Deck** (re-exported `out/deck-gantry-flat.dxf`, 385.0 × 161.7 unchanged): Hole1 Ø53 at the
@@ -201,7 +208,7 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   regenerated (v22), 25 holes, Ø12 at (0, 46).
 - **Toniebox placeholder** moved to z center −76 (Position4) with a Ø54 × 17 pocket (Hole1) over
   the boss.
-- Interference over Bell, ChargerBoss, BellFloor, Deck, Flame, Toniebox: none (v21, after
+- Interference over Bell, ChargerBoss, BellFloor, Deck, Flame, Toniebox: none (v25; first at v21, after
   Chamfer1). Screws are not modeled, which is how the deck-screw clash at (0, 69) was missed
   by the check and found by reading the README.
 - Screenshot: `out/bell-iso-below.png`.

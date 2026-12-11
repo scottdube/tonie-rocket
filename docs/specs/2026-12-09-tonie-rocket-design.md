@@ -116,25 +116,28 @@ a bracket off the outside of a gantry side (there is no room beside the box: 58.
 for a 60 mm button), facing forward or slightly up (settle once the mounting height is known).
 No charger-base dimensions are needed: we build the boss.
 
-**Bell as modeled (Fusion v23, 2026-12-11; numbers approved by Scott, `cad/bell/bell_profile.py`
-and `bell_geometry.py`):** a round bell (revolved, axis vertical at x 0, z −76) hanging from the
-deck underside (y 80) to an exit at y 3, just above the plate's bottom edge so the flame appears
-to come out of it. Throat Ø84, exit Ø128, wall 45° off vertical at the throat easing to 8° at the
-exit (outward bow). Open-topped: the steel deck is its lid. No LAUNCH button on it (see above).
+**Bell as modeled (Fusion v25, 2026-12-11; `cad/bell/bell_profile.py` and `bell_geometry.py`):**
+a round bell (revolved, axis vertical at x 0, z −76) hanging from the deck underside (y 80) to an
+exit at **y −27, 27 mm below the plate's bottom edge**. **Throat Ø100, exit Ø140** (outer Ø141.8
+at the lip), outward bow. Scott, 2026-12-11: "I think the bell could be bigger", then "fatter and
+longer"; the first bell (v23) was throat Ø84, exit Ø128, exit at y 3. The flame moved down 30 mm
+with it (Flame section). Rejected on the way: throat 55 / exit 136–140 with the Bezier handles
+scaled to match: the wall pinched in (a waist) or a band ended up 1.6 mm off the plate. Kept the
+v23 handle lengths (25, 40) with throat 50 / exit 70 radius, which is monotone (no waist). Open-topped: the steel deck is its lid. No LAUNCH button on it (see above).
 Three printed parts, PETG on the H2D, none needs supports:
 
-- **Bell** (`cad/out/bell.3mf`, 168 cm³). Prints **lid-down** (the flat top plate on the bed).
+- **Bell** (`cad/out/bell.3mf`, 207 cm³). Prints **lid-down** (the flat top plate on the bed).
   - **Hat bands** (Scott's "ribs" from the pictures; on the J-2 these are the stiffener rings
-    around the nozzle): three raised rings at 20, 38 and 56 mm below the deck, each with a 45°
+    around the nozzle): three raised rings at 26, 50 and 73 mm below the deck, each with a 45°
     top so it prints without support. The other reading, ribs running top to bottom, was not
     modeled; say if that's what the pictures meant.
-  - **Top plate** 152 × 100 × 5 (y 75–80), corners R20, the face that meets the deck.
+  - **Top plate** 152 × 116 × 5 (y 75–80), corners R20, the face that meets the deck.
   - **Deck fixing: 4 M3 heat-set inserts** in ears at (±68, z −51 / −101), **outside** the
     Toniebox footprint, so the box can't sit on a screw head. Screws come down through 4 × Ø3.4
     holes in the steel deck (M3 × 8 button head: 1.9 deck + 5.7 insert).
   - **Board posts:** 4 × Ø7 posts with M3 inserts at (±28, z −58 / −94), y 55–75, for a 40 × 60
     perfboard (XIAO ESP32-S3, MAX98357 amp, buck, polyfuse) hanging upside-down under the deck.
-  - **Floor bosses:** 3 with M3 inserts at (0, z −133) and (±49.4, z −47.5) for the floor.
+  - **Floor bosses:** 3 with M3 inserts at r 63: (0, z −139) and (±54.6, z −44.5), y −24..−16.
   - **Umbilical** block at the back, x ±14, from the bell to the deck flange (z −3.8), y 38–80.
     A Ø10 wire channel runs through it from the plate hole at (0, 46) into the bell. Its
     top-back edge is chamfered 2.5 to clear the deck's inside bend radius (the one clash the
@@ -147,7 +150,7 @@ Three printed parts, PETG on the H2D, none needs supports:
   deck top** (my grandson's base, measured), 1 mm chamfer. Ø12 bore up the middle for the plug body,
   Ø6 at the top for the 5.5 × 2.1 barrel; the barrel tip must stand 10.55 above the boss top
   (a long-barrel plug, glued; check against the real plug before printing).
-- **Floor / service hatch** (`cad/out/bell-floor.3mf`), a 3 mm disc Ø121.8 in the exit, 3
+- **Floor / service hatch** (`cad/out/bell-floor.3mf`), a 3 mm disc Ø133.8 in the exit (y −27..−24), 3
   countersunk M3 screws from below into the floor bosses. Ø40.6 pocket for the ~40 mm speaker
   with a hex grille of 31 × Ø3 holes under it (sound comes out of the nozzle), and a 10 × 4 slot
   with 2 × Ø2.2 screw holes for the Off/Quiet/Loud slide switch, toward the wall. Take it off to
@@ -156,12 +159,13 @@ Three printed parts, PETG on the H2D, none needs supports:
 **Wire path:** the 9 V lead comes up behind the plate (the wall wart feeds the flame behind the
 fuselage), through the **Ø12 plate hole, moved to (0, 46)** (it was at (0, 110), above the deck,
 where the bell can't reach it), through the umbilical channel into the bell, to the board and up
-through the charger boss. The hole overlaps the flame tab (y 0–48), so the **tab has a 16 × 10
-notch at the top** (x ±8, y 38–48, full depth) to let the cord through. The bell covers the
+through the charger boss. The hole overlaps the flame tab (world y −30–48), so the **tab has a
+16 × 10 notch at the top** (x ±8, y 38–48, full depth) to let the cord through. The bell covers the
 flame's two M4 screws at (±40, 25): take the bell off first to service the flame.
 
 **Checked in CAD:** bell, boss, floor, deck, flame and Toniebox placeholder: no interference
-(v21). Toniebox placeholder moved onto the bell axis (z −76) with a Ø54 × 17 pocket over the boss.
+(v21, again at v25 after the bell grew). Bell back to the plate's front face: 3.2 mm. The rocket
+is now 30 mm taller overall (flame tip at y −250). Toniebox placeholder moved onto the bell axis (z −76) with a Ø54 × 17 pocket over the boss.
 Not checked: the fit of the real plug, speaker, switch and board; that the bands read as the
 pictures do.
 
@@ -191,9 +195,12 @@ approved the v1 shape ("Works"). ~200 wide × 220 long below the plate, two prin
   Tips rounded (no points for a toddler). Three Ø8 bosses inside at (±62, −40) and (0, −180)
   with Ø4.0 × 6 holes for M3 heat-set inserts.
 - **Backer** (white): 6 mm plate in the flame outline, z +8 → +14, bearing on the wall; the LED
-  strip goes on its front face, inside the shell. Joined to it, the **tab** 120 × 48 × 14
-  (y 0 → 48) fills the standoff gap behind the plate. Two Ø5.6 × 9 holes for M4 heat-set
-  inserts in the tab's front face at (±40, 25). Three M3 counterbored holes (Ø3.4, Ø6.5 × 3.5)
+  strip goes on its front face, inside the shell. Joined to it, the **tab** 120 × 78 × 14
+  (world y −30 → 48) fills the standoff gap behind the plate. Two Ø5.6 × 9 holes for M4 heat-set
+  inserts in the tab's front face at world (±40, 25). **Moved 2026-12-11 (v25):** the whole flame
+  dropped 30 mm to sit under the bigger bell; the tab grew 30 mm downward so the screws, notch
+  and wire hole stay where the plate has them (plate DXF unchanged). Flame-local numbers below
+  (bosses, drop hole) are world y − 30 now: bosses at (±62, −70) and (0, −210), drop at (0, −45). Three M3 counterbored holes (Ø3.4, Ø6.5 × 3.5)
   screw the backer to the shell bosses from the wall side.
 - **Wire path:** an 8 mm groove 4 deep down the tab's back face from its top edge, ending in
   an Ø8 hole into the cavity at (0, −15).
