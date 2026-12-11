@@ -171,3 +171,6 @@ Flame section. Two bodies:
   still cuts through.
 - Toniebox placeholder still starts at y 81.5, so it sits 0.4 mm into the deck. Headroom above a
   Tonie to Shelf:2 is now **~33.7 mm** (was 34.1).
+- **Shelf flat pattern rebuilt 2026-12-11 (Fusion v20).** The broken one referenced the removed
+  Shelf:1 (see `docs/TRAPS.md`). `out/shelf-flat-20ga.dxf` is now Fusion's own export: 234 × 98.42,
+  bend line 24.21 from the back edge (= 74.21 from the front), identical to the ezdxf version.
