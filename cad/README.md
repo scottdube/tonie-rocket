@@ -37,25 +37,29 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
 - `out/plate.dxf` is in mm: 25 circles plus 1 polyline (the outline).
   `out/plate-front.png` is the screenshot. The top view shows it upside down.
 
-## Top bracket (done 2026-12-10, Fusion v13)
+## Top bracket (done 2026-12-10, Fusion v14)
 
-- Component **TopBracket** (sheet metal), rule **"Steel 14ga (mm)"** (design rule
-  index 1: 1.9 mm, bend radius = Thickness, K 0.44 default, not measured). The
-  shelves keep "Steel (mm)" at 1.5.
-- **U-channel, 120 wide × 115 tall × 14 deep overall**, x −60..60, y 550..665
+- Component **TopBracket** (sheet metal), **16 ga, 1.5 mm** (Scott, 2026-12-10: "16 is
+  more than adequate"; v13 was 14 ga). Its rule is still **named "Steel 14ga (mm) (Convert)"**
+  but set to 1.5 mm, bend radius = Thickness, K 0.44 default, not measured: the tool can only
+  rename a rule by copying it, and the component keeps its first rule. Read the thickness,
+  not the name.
+- **Hat channel, 157 wide × 115 tall × 14 deep overall**, y 550..665, centered on x 0
   (clear of the S3 plug holes at y 494 and the top-shelf holes at y 684).
-  The base lies on the wall (z 12.1–14); the two legs at x = ±60 run to the plate
-  back (z 0), and their edges are welded to it. Inside depth 12.1 mm clears the
-  screw heads.
+  - The base (x ±60) lies on the wall at z 12.5–14.
+  - Two legs at x ±58.5..60 run to the plate back.
+  - **Two weld flanges** (Scott, 2026-12-10) fold outward from the leg ends and lie flat on
+    the plate back (z 0–1.5) out to x ±78.5. Each has **two ¼" (6.35) plug holes** at
+    x ±70, y 575 and 640: weld through them to the plate.
 - **Two keyholes on the centerline** for one stud: Ø10 heads at y 580 and 640, each
   with a 5 mm slot running **up** 12 mm (hang it, drop it onto the screws). The
   deck screw at (0, 69) stops it lifting off.
 - Interference check over the whole design: none.
-- `out/top-bracket-flat.dxf` (mm, bend lines on layer BEND): flat blank
-  **141.4 × 115**, 2 bends, 2 keyhole profiles. `out/top-bracket.png` is the iso view.
+- `out/top-bracket-flat.dxf` (mm, bend lines on layer BEND): blank **177.6 × 115**, 4 bends,
+  4 plug holes + 2 keyholes. The circles are written with extrusion −Z, so a raw read of
+  their group-10 x looks negative and off the blank; CAD reads them right (x 8.5 and 169.1).
+  `out/top-bracket.png` is the iso view.
 - Material is not assigned (mass reads as aluminum); colour not set.
-- **Not checked: whether the brake can make a 14 mm flange in 14 ga.** The Baileigh
-  is rated 16 ga full width; the SWAG needs a die narrow enough for a 14 mm leg.
 
 ## Keyholes: moved from the plan, then removed
 

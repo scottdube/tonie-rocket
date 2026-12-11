@@ -11,8 +11,8 @@ clear-flame choice. No prices: none verified yet.
 
 | Item | Qty | Status |
 |---|---|---|
-| 14 ga (1.9 mm) mild steel, plate 366 × 945 + top bracket 141.4 × 115 flat | 1 sheet | Shop remnant? Not tracked. Plate needs the CrossFire PRO bed (48.25 × 33.3 in); 945 mm = 37.2 in fits the long axis |
-| 16 ga (1.5 mm) mild steel, 5 shelves 234 × ~100 flat | ~0.12 m² | Shop remnant? Not tracked |
+| 14 ga (1.9 mm) mild steel, plate 366 × 945 | 1 sheet | Shop remnant? Not tracked. Plate needs the CrossFire PRO bed (48.25 × 33.3 in); 945 mm = 37.2 in fits the long axis |
+| 16 ga (1.5 mm) mild steel, 5 shelves 234 × ~100 flat + top bracket 177.6 × 115 flat | ~0.14 m² | Shop remnant? Not tracked |
 | MIG wire / gas | | Shop stock |
 
 ## Finish
