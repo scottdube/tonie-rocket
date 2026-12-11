@@ -99,7 +99,18 @@ just below the throat (the deck), then run nearly straight down to the wide exit
 sketch had the opposite curve (a trumpet: narrow, then flaring only at the rim). That was wrong; don't repeat it. The
 outward bow also leaves more room inside near the top for the electronics.
 
-**Bell housing PROPOSED (2026-12-11, `cad/bell/bell_profile.py`, not yet approved):** a round bell
+**Headroom (modeled 2026-12-11, Fusion v18, component `Toniebox`):** a 120 mm cube sitting
+straight on the steel deck (top y 81.5) tops out at y 200.9; the shelf above (Shelf:2) is at
+y 315, so **114 mm over the box**, and **34 mm over an 80 mm Tonie** set on top (Tonie height
+still assumed). Sitting the charger base ON the deck would eat into that; under it does not.
+
+**Scott's revision (2026-12-11):** the bell is standalone, no button on it. It holds ALL the
+electronics including my grandson's charger base (its Ø52 boss pokes up through a hole in the deck),
+and hangs from the deck on 4 screws down through the deck. The LAUNCH button moves to a pod on
+a bracket off the outside of a gantry side (there is no room beside the box: 58.8 mm each side
+for a 60 mm button). Needs: the charger base's outside diameter and thickness under the boss.
+
+, `cad/bell/bell_profile.py`, not yet approved):** a round bell
 (revolved, axis vertical at x 0, z −76), hanging from the deck underside (y 80) to an exit at y 3,
 just above the plate's bottom edge so the flame appears to come out of it. Throat Ø84, exit Ø128,
 wall 45° off vertical at the throat easing to 8° at the exit (outward bow; 45° keeps it printable
