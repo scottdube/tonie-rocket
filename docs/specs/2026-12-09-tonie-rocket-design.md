@@ -63,6 +63,8 @@ yellow button.
 
 ## Launch deck (printed housing)
 
+**Placement decided (Scott, 2026-12-11): the housing HANGS UNDER the steel deck** (option B; the build plan's correction 4). The Toniebox sits on a thin printed seat on top of the steel; screws go from the seat down through the deck into the housing. Rejected: housing on top (the Tonie on the box would hit S1, so every shelf would move up ~50 mm). Scott's ideas, same day, design not yet approved: the housing shaped like a rocket **nozzle extension (bell)**; the deck's sides **bent down like the launch-pad gantry** to stiffen it.
+
 Screws onto the steel launch shelf; removable for service. Contains:
 - recess for the Toniebox charger base (Toniebox sits on top)
 - 60 mm arcade button with built-in LED on the front face
@@ -110,8 +112,8 @@ approved the v1 shape ("Works"). ~200 wide × 220 long below the plate, two prin
 Repair order: take out the two M4s from the front and lift the rocket off the flame, then the
 three M3s from the back to open it. Still proposed: M4 button heads. The tab stays below
 y ≈ 50, clear of the deck's flange and plug holes at y 56.5–81.5.
-Rejected: flame on the underside of the deck housing (the housing sits on top of the steel
-deck, so it can't reach below it).
+Rejected: flame on the underside of the deck housing (written when the housing sat on top of the
+steel deck; since 2026-12-11 it hangs under, so revisit if the nozzle idea goes ahead).
 
 ## Electronics
 
