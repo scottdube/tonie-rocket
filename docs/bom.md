@@ -43,8 +43,8 @@ clear-flame choice. No prices: none verified yet.
 | WS2812B strip (#328 is the 144/m) | ~20–40 LEDs | **Buy**, 0 in stock. Density depends on the diffusion coupon: 60/m vs 144/m |
 | **60 mm arcade button with LED, yellow** | 1 (+1 spare) | **Buy**. Get the **5 V LED** version (most are 12 V). LED breathes in firmware: PWM through a small N-MOSFET from the 5 V rail, not straight off a 3.3 V pin |
 | **Sound switch, Off / Quiet / Loud** | 1 | **Buy**. Spec says SP3T slide; panel-mount ones are scarce. Equivalent: a mini toggle **ON-OFF-ON** (SPDT, center off): center = Off, ends = Quiet / Loud, two GPIOs. Not in stock: the C&K on hand are ON-ON and momentary |
-| 9 V 3 A wall supply, 5.5 × 2.5 barrel | 1 | **Buy**. None on hand (closest: 12 V 1.5 A and 24 V) |
-| 5.5 × **2.5** barrel plug jumper to the Toniebox charger base | 1 | **Buy**. Stock pigtails are 5.5 × **2.1**: they won't seat in a 2.5 jack |
+| 9 V 3 A wall supply, 5.5 × 2.1 barrel, center + | 1 | **Buy**. None on hand (closest: 12 V 1.5 A and 24 V) |
+| Upward 5.5 × 2.1 barrel plug in the deck's Ø52 boss (the deck replaces my grandson's base) | 1 | **Have**: male plug pigtails #1201 (16, SLN B0-R1C3). The Toniebox takes 2.1 (gauged 2026-12-10), not the 2.5 the listings said |
 | Barrel jack / splitter in the deck box | 1 | Have 5.5 × 2.1 panel jacks (#1263); match whatever the supply is |
 | 9 → 5 V buck (LM2596 module, #28) | 1 | **Have**, SLN A3-R7C2 |
 | Resettable fuse ~1.5 A hold, 5 V side | 1 | **Buy**. Stock PTC is 500 mA 1206 SMD (#870): too small |

@@ -119,8 +119,8 @@ deck, so it can't reach below it).
 - WS2812B ×~20, brightness capped in firmware: total draw under ~1 A.
 - MAX98357 I2S amp + ~40 mm speaker. Clips stored in the controller's flash (no SD card).
 - **One wall wart for everything** (Scott, 2026-12-09). The original Toniebox charger is
-  **9 V DC on a 5.5 × 2.5 mm barrel** per replacement-adapter listings (1 A vs 1.5 A disputed;
-  no official spec found). So: one 9 V 3 A barrel supply, its cord runs up the standoff gap to the flame behind the
+  **9 V DC, 1.5 A, center +** (my grandson's adapter label), into the box through a **5.5 × 2.1 mm
+  barrel** (the base's upward plug: 0.090" pin gauge no-go, Scott 2026-12-10; listings had said 2.5). So: one 9 V 3 A barrel supply, its cord runs up the standoff gap to the flame behind the
   fuselage, and one lead goes through the Ø12 hole into the deck box, split there: (1) short barrel jumper to the charger base sitting in the deck pocket,
   (2) 9→5 V buck behind a polyfuse for XIAO/LEDs/amp, so a rocket fault can't stop charging.
   One cord on the wall. my grandson's original adapter becomes the spare.
@@ -133,6 +133,9 @@ deck, so it can't reach below it).
   (a) continuity cord-barrel → upright pin, center↔center and sleeve↔sleeve, nothing between
   (any electronics = keep the base in a pocket as above); (b) upright pin OD/ID and height
   above the seat (may not be 5.5×2.5); (c) the adapter label below.
+  **2026-12-10:** (b) done: plug 5.5 × 2.1, Ø52 boss, 10.55 mm high (Scott). (a) can't be done as
+  written: the cord is molded into both the base and the wall wart, no barrel between. Substitute:
+  wall wart plugged in, meter on the upward plug reads ~9 V center + (= the label).
   **Gate before buying:** photo of the label on my grandson's actual adapter: volts, amps,
   and polarity (center + or −).
 
