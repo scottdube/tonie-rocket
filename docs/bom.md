@@ -59,7 +59,12 @@ clear-flame choice. No prices: none verified yet.
 | M4 button-head screw, through the plate into the tab | 2 | **Have**: M4 × 10 button head SS (#995, SLN B1-R2C3, 90): 1.9 plate + 8.1 into the insert, hole is 9 deep. M4 × 8 (#994) also fits |
 | M3 heat-set insert, M3 × 5.7 (#858): shell bosses, Ø4.0 × 6 holes | 3 | **Have**, SLN AT-D1 |
 | M3 screw, counterbored, backer to shell | 3 | **Buy M3 × 8** (pan or socket head, head under Ø6.5 × 3.5). Stock starts at M3 × 10 pan head (#983, SLN B1, 100): 2.5 mm under the counterbore + 10 = 7.5 into a 6 mm hole, bottoms out. Or grind 2 mm off three M3 × 10 |
-| Screws for the deck housing to the steel deck | ~4 | Not designed yet |
+| M3 heat-set insert, M3 × 5.7 (#858): bell (4 deck ears, 4 board posts, 3 floor bosses), Ø4.0 holes | 11 | **Have**, SLN AT-D1 (check the count covers 3 + 11 = 14) |
+| M3 × 8 button head, down through the steel deck into the bell | 4 | Buy or check stock (1.9 deck + 5.7 insert) |
+| M3 × 8 flat (countersunk) head, bell floor into the floor bosses | 3 | Buy or check stock (90° countersink Ø6.5) |
+| M3 × 6 pan head, perfboard onto the bell posts | 4 | Buy or check stock |
+| Perfboard 40 × 60 | 1 | Check stock |
+| 5.5 × 2.1 male barrel plug, **long barrel** (tip 10.55 above the boss top), glued in the charger boss | 1 | Buy; measure before printing the boss |
 | Wall screws for the top bracket (into the stud) | 2 | Keyhole heads Ø10, slots 5 wide: a #10 / M5 pan or washer head under 10 mm, shank under 5 mm |
 | Deck screw through the deck flange into the stud | 1 | Length set by the standoff + stud |
 | SnapToggle BB (#1050), only if the studs don't line up | 2–3 | **Have**, 17 at SLN/Triage, not claimed |

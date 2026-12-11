@@ -37,3 +37,27 @@ browser → Delete (the MCP can't: a flat pattern isn't a timeline feature, and 
 Delete key is ignored), then `sheet_create_flat_pattern` on the floor's underside face.
 The rebuilt flat matched the hand-made ezdxf DXF to 0.01 mm. The Deck's blue flat-pattern
 icon is its normal icon, not a warning (its menu offers no Update).
+
+## `model_revolve axis: "line:N"` counts lines only, in draw order (2026-12-11)
+Splines don't count, and a closed_path's segments come first. The first bell revolve went
+around the profile's top line, not its x = 0 line: bbox y 3–157, 1208 cm³. Read the ids back
+with `find_geometry kind=sketch_line` before revolving; `model_edit_feature` action "axis"
+fixes it in place. Also: `target_bodies` takes the qualified name ("Bell:1:Body1"), and
+for a join you omit it (join with `target_bodies` errors).
+
+## A sketch on a face picks up the face's edges, so `profile_index: "all"` cuts them too (2026-12-11)
+A 16 mm rectangle sketched on the flame tab's top face gave 5 profiles (the face's own
+outline is linked into the sketch). "all" cut the whole tab top down 10 mm. Read
+`sketch_get` profiles (area + centroid) and pass only the ones inside your shape. A
+plane sketch (xy/xz/yz) has no linked edges, so "all" is safe there. Also: sketch_create
+puts the sketch in the ACTIVE component, not the face's: activate the owner first.
+
+## `model_hole` on another component's face needs `target_bodies` (2026-12-11)
+A hole placed on the Deck's face while root (or another component) was active failed with
+NO_TARGET_BODY. Pass `target_bodies: ["Deck:1:Body1"]` (qualified name). Same for cutting the
+Toniebox placeholder.
+
+## The interference check doesn't see screws (2026-12-11)
+Bell vs deck read clean, but the deck screw at (0, 69) (front of the deck flange into the stud)
+would have hit the bell's umbilical block: no screw is modeled. After any part that sits against
+another, list the fasteners through that face by hand (README plate holes) and check each one.

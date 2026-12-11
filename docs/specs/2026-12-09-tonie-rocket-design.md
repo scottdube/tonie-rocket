@@ -116,25 +116,55 @@ a bracket off the outside of a gantry side (there is no room beside the box: 58.
 for a 60 mm button), facing forward or slightly up (settle once the mounting height is known).
 No charger-base dimensions are needed: we build the boss.
 
-, `cad/bell/bell_profile.py`, not yet approved):** a round bell
-(revolved, axis vertical at x 0, z −76), hanging from the deck underside (y 80) to an exit at y 3,
-just above the plate's bottom edge so the flame appears to come out of it. Throat Ø84, exit Ø128,
-wall 45° off vertical at the throat easing to 8° at the exit (outward bow; 45° keeps it printable
-exit-down without supports). Open-topped: the steel deck is its lid. The exit is closed by a
-removable floor disc carrying the speaker (sound comes out of the nozzle) and the sound switch;
-it is the service hatch. The 60 mm LAUNCH button sits on a flat pad on the front (y ~10–70, so it
-fills the face). An umbilical block at the back joins the bell to the plate and carries the 9 V
-lead from a plate hole moved below the deck (the Ø12 at (0, 110) is above it). The bell covers the
+**Bell as modeled (Fusion v23, 2026-12-11; numbers approved by Scott, `cad/bell/bell_profile.py`
+and `bell_geometry.py`):** a round bell (revolved, axis vertical at x 0, z −76) hanging from the
+deck underside (y 80) to an exit at y 3, just above the plate's bottom edge so the flame appears
+to come out of it. Throat Ø84, exit Ø128, wall 45° off vertical at the throat easing to 8° at the
+exit (outward bow). Open-topped: the steel deck is its lid. No LAUNCH button on it (see above).
+Three printed parts, PETG on the H2D, none needs supports:
+
+- **Bell** (`cad/out/bell.3mf`, 168 cm³). Prints **lid-down** (the flat top plate on the bed).
+  - **Hat bands** (Scott's "ribs" from the pictures; on the J-2 these are the stiffener rings
+    around the nozzle): three raised rings at 20, 38 and 56 mm below the deck, each with a 45°
+    top so it prints without support. The other reading, ribs running top to bottom, was not
+    modeled; say if that's what the pictures meant.
+  - **Top plate** 152 × 100 × 5 (y 75–80), corners R20, the face that meets the deck.
+  - **Deck fixing: 4 M3 heat-set inserts** in ears at (±68, z −51 / −101), **outside** the
+    Toniebox footprint, so the box can't sit on a screw head. Screws come down through 4 × Ø3.4
+    holes in the steel deck (M3 × 8 button head: 1.9 deck + 5.7 insert).
+  - **Board posts:** 4 × Ø7 posts with M3 inserts at (±28, z −58 / −94), y 55–75, for a 40 × 60
+    perfboard (XIAO ESP32-S3, MAX98357 amp, buck, polyfuse) hanging upside-down under the deck.
+  - **Floor bosses:** 3 with M3 inserts at (0, z −133) and (±49.4, z −47.5) for the floor.
+  - **Umbilical** block at the back, x ±14, from the bell to the deck flange (z −3.8), y 38–80.
+    A Ø10 wire channel runs through it from the plate hole at (0, 46) into the bell. Its
+    top-back edge is chamfered 2.5 to clear the deck's inside bend radius (the one clash the
+    interference check found). A **Ø16 × 8 pocket** in its back face at (0, 69) clears the head
+    of the deck screw into the stud: that screw goes in first, the bell after.
+  - **Boss recess** Ø64.6 × 3 in the top plate, centered on the axis, for the charger-boss flange.
+- **Charger boss** (`cad/out/charger-boss.3mf`), separate so the plug height can be reprinted
+  without the bell. Flange Ø64 × 3 sits in the bell's recess and is clamped between bell and
+  deck; the Ø52 boss comes up through a **Ø53 hole in the deck** and stands **16.2 above the
+  deck top** (my grandson's base, measured), 1 mm chamfer. Ø12 bore up the middle for the plug body,
+  Ø6 at the top for the 5.5 × 2.1 barrel; the barrel tip must stand 10.55 above the boss top
+  (a long-barrel plug, glued; check against the real plug before printing).
+- **Floor / service hatch** (`cad/out/bell-floor.3mf`), a 3 mm disc Ø121.8 in the exit, 3
+  countersunk M3 screws from below into the floor bosses. Ø40.6 pocket for the ~40 mm speaker
+  with a hex grille of 31 × Ø3 holes under it (sound comes out of the nozzle), and a 10 × 4 slot
+  with 2 × Ø2.2 screw holes for the Off/Quiet/Loud slide switch, toward the wall. Take it off to
+  reach the XIAO's USB-C.
+
+**Wire path:** the 9 V lead comes up behind the plate (the wall wart feeds the flame behind the
+fuselage), through the **Ø12 plate hole, moved to (0, 46)** (it was at (0, 110), above the deck,
+where the bell can't reach it), through the umbilical channel into the bell, to the board and up
+through the charger boss. The hole overlaps the flame tab (y 0–48), so the **tab has a 16 × 10
+notch at the top** (x ±8, y 38–48, full depth) to let the cord through. The bell covers the
 flame's two M4 screws at (±40, 25): take the bell off first to service the flame.
-Screws onto the steel launch shelf; removable for service. Contains:
-- recess for the Toniebox charger base (Toniebox sits on top)
-- 60 mm arcade button with built-in LED on the front face
-- speaker grille
-- Off / Quiet / Loud slide switch on the **underside** (grown-up reachable, out of sight)
-- controller, amp, wiring; USB-C jack at the back
-- wire hole through the plate behind it (Ø12 at (0, 110)), the **only** pass-through: the
-  wall wart feeds the flame behind the fuselage, and one lead comes through this hole to the
-  deck and Toniebox (Scott, 2026-12-10: "no need for a second hole")
+
+**Checked in CAD:** bell, boss, floor, deck, flame and Toniebox placeholder: no interference
+(v21). Toniebox placeholder moved onto the bell axis (z −76) with a Ø54 × 17 pocket over the boss.
+Not checked: the fit of the real plug, speaker, switch and board; that the bands read as the
+pictures do.
+
 Front edges rounded: the most-grabbed edges are plastic, not steel.
 
 ## Flame
@@ -168,7 +198,8 @@ approved the v1 shape ("Works"). ~200 wide × 220 long below the plate, two prin
 - **Wire path:** an 8 mm groove 4 deep down the tab's back face from its top edge, ending in
   an Ø8 hole into the cavity at (0, −15).
 - **Plate holes for it:** Ø4.5 at (±40, 25) for the M4 screws and an Ø12 wire hole at
-  (0, 110), behind the deck housing (position proposed).
+  (0, 46), behind the bell's umbilical (moved from (0, 110) on 2026-12-11). The tab has a
+  16 × 10 notch at its top (x ±8, y 38–48) where the hole overlaps it.
 
 Repair order: take out the two M4s from the front and lift the rocket off the flame, then the
 three M3s from the back to open it. Still proposed: M4 button heads. The tab stays below
@@ -196,7 +227,7 @@ steel deck; since 2026-12-11 it hangs under, so revisit if the nozzle idea goes 
   (a) continuity cord-barrel → upright pin, center↔center and sleeve↔sleeve, nothing between
   (any electronics = keep the base in a pocket as above); (b) upright pin OD/ID and height
   above the seat (may not be 5.5×2.5); (c) the adapter label below.
-  **2026-12-10:** (b) done: plug 5.5 × 2.1, Ø52 boss, 10.55 mm high (Scott). (a) can't be done as
+  **2026-12-10:** (b) done: plug 5.5 × 2.1, Ø52 boss 16.2 mm high, plug tip 10.55 above the boss top (Scott; boss height re-measured 2026-12-11, the 10.55 was the plug). (a) can't be done as
   written: the cord is molded into both the base and the wall wart, no barrel between. Substitute:
   wall wart plugged in, meter on the upward plug reads ~9 V center + (= the label).
   **Gate before buying:** photo of the label on my grandson's actual adapter: volts, amps,

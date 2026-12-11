@@ -23,7 +23,7 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
     Those y values are 69, 304, 399, 494 and 684.
   - Deck screw hole Ø5 at (0, 69).
   - Flame mount: Ø4.5 at (±40, 25) for M4 screws into the flame tab, and an Ø12 wire hole
-    at (0, 110), the only pass-through: power arrives behind the plate and one lead runs
+    at (0, 46) (moved from (0, 110) 2026-12-11, Fusion v21, into the bell's umbilical), the only pass-through: power arrives behind the plate and one lead runs
     through it to the deck and Toniebox (Scott, 2026-12-10; a separate Ø16 charge hole,
     Extrude4, was cut and removed the same day). They are cut by their own feature
     (Extrude3, from the same Holes sketch), not by Extrude2.
@@ -174,3 +174,35 @@ Flame section. Two bodies:
 - **Shelf flat pattern rebuilt 2026-12-11 (Fusion v20).** The broken one referenced the removed
   Shelf:1 (see `docs/TRAPS.md`). `out/shelf-flat-20ga.dxf` is now Fusion's own export: 234 × 98.42,
   bend line 24.21 from the back edge (= 74.21 from the front), identical to the ezdxf version.
+
+## Bell, charger boss, bell floor (2026-12-11, Fusion v21–v23)
+
+Three printed components, all with their origin at (0, 0, −76) (the bell axis). Sketch frames
+inside them: xy plane = world x/y at z −76; xz plane: sketch x = world x, sketch y = −(world z + 76),
+start_offset = world y. Design in `docs/specs/` (Launch deck section); profile numbers from
+`bell/bell_profile.py`, band points from `bell/bell_geometry.py` (→ `bell_geometry.json`).
+
+- **Bell** (`out/bell.3mf`): BellOuter Revolve1, hat bands Revolve2–5 (bands at 20/38/56 below the
+  deck, 45° tops, first point 1 mm inside the wall), BellPlate Extrude1 152 × 100, y 75–80, R20,
+  BellUmbilical Extrude2, BellCavity Revolve6, BellEars Extrude3 (4 × Ø9 at (±68, z −51/−101)),
+  BellPosts Extrude4 (4 × Ø7 at (±28, z −58/−94), y 55–75), floor bosses Revolve7 + C-Pattern1,
+  insert holes Extrude5–7 (Ø4 for M3 × 5.7), BossRecess Extrude8 (Ø64.6, y 77–80), CableHole
+  Extrude9, WireChannel Extrude10 (Ø10 at y 46, z −26 → −3), Chamfer1 (2.5 on the umbilical's
+  top-back edge, clears the deck bend), Extrude11 = DeckScrewPocket Ø16 × 8 at (0, 69).
+- **ChargerBoss** (`out/charger-boss.3mf`): one revolve of a closed profile in sketch BossProfile.
+  Flange Ø64 × 3 (y 77–80), boss Ø52 to y 98.1 (16.2 over the deck top at 81.9), Ø12 bore,
+  Ø6 collar at the top.
+- **BellFloor** (`out/bell-floor.3mf`): disc r 60.9, y 3–6; speaker pocket Ø40.6 at world
+  z −84; 31 × Ø3 grille + switch slot 10 × 4 + 2 × Ø2.2 (GrilleAndSwitch); Hole1 3 × M3
+  countersink from below.
+- **Deck** (re-exported `out/deck-gantry-flat.dxf`, 385.0 × 161.7 unchanged): Hole1 Ø53 at the
+  axis for the boss, Hole2 4 × Ø3.4 at (±68, z −51/−101) for the bell screws.
+- **Flame:** Extrude11 = 16 × 10 cord notch in the tab top (sketch CordNotch). Plate DXF and CAM
+  regenerated (v22), 25 holes, Ø12 at (0, 46).
+- **Toniebox placeholder** moved to z center −76 (Position4) with a Ø54 × 17 pocket (Hole1) over
+  the boss.
+- Interference over Bell, ChargerBoss, BellFloor, Deck, Flame, Toniebox: none (v21, after
+  Chamfer1). Screws are not modeled, which is how the deck-screw clash at (0, 69) was missed
+  by the check and found by reading the README.
+- Screenshot: `out/bell-iso-below.png`.
+
