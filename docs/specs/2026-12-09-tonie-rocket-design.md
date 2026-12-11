@@ -42,7 +42,11 @@ tall, ~45 mm base). Shelf pitch and the 5-per-row count are estimates until then
 
 - **Back plate:** one plasma-cut silhouette (nose, body, fins), 14 ga (~1.9 mm).
   Porthole cut out, ring riveted or printed.
-- **Shelves:** brake-formed 16 ga, **one bend** (Scott, 2026-12-09): a flat floor with a
+- **Gauges CHANGED (Scott, 2026-12-11):** plate AND deck/gantry 14 ga, both from one
+  48 × 19.5 in sheet he has (plate 14.40 × 37.15 in along the length, deck 15.15 × 6.39 crosswise
+  at the end); the 5 Tonie shelves **20 ga**; top bracket stays 16 ga. 14 ga is over the magnetic
+  brake's full-width rating (16 ga): bend the deck on the SWAG press brake.
+- **Shelves:** brake-formed (was 16 ga, now 20 ga), **one bend** (Scott, 2026-12-09): a flat floor with a
   25 mm back flange that hangs DOWN against the plate. No front lip, no end returns.
 - **Attachment: plug welds.** ¼" (6.35 mm) holes in the plate behind each shelf flange, 4 per shelf (Scott, 2026-12-10), tacked
   through from the back (Scott's proven method on similar parts). All weld on the
