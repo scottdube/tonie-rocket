@@ -73,6 +73,12 @@ at the front (`GantryFront`)**, with a triangular cutout (wall side 43 mm tall, 
 Baileigh: back flange and both sides, with corner reliefs. The gussets carry the deck's load into the plate in shear,
 so the back-flange weld no longer carries it alone.
 
+**Lattice detail OPEN (Scott, 2026-12-11):** the single triangle cutout reads as a shelf bracket, not a gantry. The
+bracket photo was only for the front-to-back taper. The sides need a lattice of many small members. Three
+to-scale options were shown (A: Warren zigzag, 5 bays; B: posts + X-bracing, 5 bays; C: finer X-bracing,
+8 bays). Scott is finding an example; nothing chosen. Limit to check before choosing: how small a hole and how
+thin a web the plasma cuts cleanly in 16 ga. Cut a coupon and measure; don't assume a number.
+
 **Nozzle bell profile (Scott, 2026-12-11, from the J-2 engine drawing):** the sides **bow OUTWARD**: they flare fast
 just below the throat (the deck), then run nearly straight down to the wide exit, like a real bell nozzle. My first
 sketch had the opposite curve (a trumpet: narrow, then flaring only at the rim). That was wrong; don't repeat it. The
