@@ -1,0 +1,25 @@
+# Tonie Rocket: order list (2026-12-10)
+
+Everything marked Buy in `bom.md`, written as search lines for an Amazon list. Claude could not
+make the list or read prices: amazon.com is refused "due to safety restrictions" in both the
+built-in browser and Claude in Chrome (2026-12-10). No prices verified. Nothing bought.
+
+**Order first** (the diffusion coupon waits on these):
+1. Bambu Lab PETG Translucent, Clear, 1 kg (or any clear PETG 1.75 mm)
+2. WS2812B strip, 5 V, **144 LEDs/m, 1 m, IP30** (not waterproof), white PCB
+
+**Rest of the build:**
+3. Bambu Lab PETG HF, White, 1 kg
+4. 60 mm arcade button with LED, yellow, **5 V LED** (most are 12 V), ×2
+5. Mini toggle ON-OFF-ON, SPDT, center off, 6 mm (1/4") bushing
+6. 9 V 3 A wall supply, 5.5 × 2.1 barrel, center positive, UL listed
+7. Resettable PTC fuse ~1.5 A hold, radial (RXEF150 / MF-R150 class), small kit fine
+8. MAX98357A I2S amp breakout (one is at LRD; cheaper to buy than wait)
+9. Speaker 3 W 8 Ω ~40 mm (one is at LRD)
+10. Self-etching primer aerosol, ×2
+11. SprayMax 2K gloss, white ×2, red ×1 (2K colors may only come from SprayMax dealers)
+12. Silver oil-based paint pen (porthole ring)
+13. Rubber U-channel edge trim for 1.5–2 mm sheet, ~3 m, black/dark grey
+
+Still to check in InvenTree before buying: N-MOSFET (2N7002 / AO3400), M4 button-head and
+M3 screws.

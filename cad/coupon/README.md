@@ -1,0 +1,37 @@
+# Flame diffusion coupon (2026-12-10)
+
+Settles the spec's open flame question before printing the shell: do the LEDs show as dots
+through clear PETG, and is 60/m or 144/m needed? Built by `build_coupon.py` (trimesh +
+manifold3d; run instructions in its docstring). STLs in `out/`. Not printed yet: needs clear
+PETG and a WS2812B strip, neither on hand.
+
+## Parts
+
+| STL | Size | Print in | Slicer settings (Bambu Studio, per object) |
+|---|---|---|---|
+| `tile1-2mm` (1 notch) | 60 × 60 × 2 | clear PETG | Solid: 100% infill. The shell today. **Flip it** to see the textured-plate face |
+| `tile2-4mm` (2 notches) | 60 × 60 × 4 | clear PETG | 2 walls, top + bottom shell 4 layers (0.8 mm), **gyroid 15%** |
+| `tile3-4mm` (3 notches) | 60 × 60 × 4 | clear PETG | same, **gyroid 30%** |
+| `tile4-5mm` (4 notches) | 60 × 60 × 5 | clear PETG | same as tile 2 (gyroid 15%), 1 mm thicker |
+| `jig` | 68.8 × 68.8 × 28 | black PETG HF (have) | defaults |
+| `spacer-8mm` | 60 × 60 × 8 frame | black PETG HF | defaults |
+
+Tile numbers are the notch count on one edge. Print the tiles on the textured PEI plate.
+Optional: a second tile 1 printed cooler and faster (cloudier PETG, no geometry change).
+Fuzzy skin was left out: Bambu applies it to walls, not top surfaces, so it would not frost
+the face of a shell printed lying down.
+
+## Jig
+
+The strip lies in the 10.5 mm groove on the floor, wires out the back-wall slot. The tile drops
+onto the ledge: LED top → tile underside **18 mm** (flame outer face, per spec). Put the spacer
+frame on the ledge first for **26 mm** (core face). The jig is black, the real backer is white:
+lay white paper on the floor to stand in for it.
+
+## Test
+
+Dim room. Strip lit warm orange at one fixed brightness; then every other LED only (≈72/m,
+stands in for 60/m). Phone photo of each tile at 18 and 26 mm with exposure locked.
+Pick the thinnest/lightest-infill tile that shows no dots at 18 mm with every other LED lit.
+Also look at the tiles **unlit** in room light against white: that is how the flame looks most
+of the day.
