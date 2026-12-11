@@ -17,10 +17,11 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
 - Extrude1 is −PlateT.
 - Sketch **Holes**, cut through as Extrude2:
   - Porthole Ø80 at (0, 800).
-  - 4 × **¼" (6.35 mm)** plug holes per shelf at x = ±30, ±90 and y = shelfY − 11
-    (Scott, 2026-12-10: was 6 × Ø4; asked for ¼" and fewer)
-    (the middle of the flange that now hangs below the floor).
-    Those y values are 69, 304, 399, 494 and 684.
+  - **Ø4.5 bolt holes** (M4, since v26, 2026-12-11; were ¼" plug-weld holes 4 per shelf at
+    x ±30, ±90) at y = shelfY − 11, the middle of the flange that hangs below the floor:
+    **3 per shelf at x 0, ±90** on y 304, 399, 494, 684, and **4 on the deck row** at x ±30, ±90,
+    y 69. Moved and shrunk in place (sketch_move: dx, then scale about each centre), the
+    +30 circles deleted, so Extrude2 kept its profiles.
   - Deck screw hole Ø5 at (0, 69).
   - Flame mount: Ø4.5 at (±40, 25) for M4 screws into the flame tab, and an Ø12 wire hole
     at (0, 46) (moved from (0, 110) 2026-12-11, Fusion v21, into the bell's umbilical), the only pass-through: power arrives behind the plate and one lead runs
@@ -115,7 +116,7 @@ one stud.
 ## Assembly (2026-12-09)
 
 - The shelves are placed on the plate, each with its floor bottom at its shelf Y: Deck 80, S1 315, S2 410, S3 505, Top 695.
-- The back flange hangs from shelfY + 1.5 down to shelfY − 23.5 and covers its row of plug holes.
+- The back flange hangs from shelfY + 1.5 down to shelfY − 23.5 and covers its row of bolt holes.
 - Positions are captured (Position3). Trap: a free move reverts on any recompute (a sketch
   edit did it) until captured, and capture snaps back any occurrence still ground-to-parent.
   Unground first, move, capture straight away.
@@ -150,7 +151,7 @@ Flame section. Two bodies:
 ## CAM (Manufacture, Setup1, plasma)
 
 - **2D Profile2 = every inner loop** of the plate's back face (z 0): porthole + 24 small
-  holes (20 plug, deck screw, 2 flame M4, Ø12 wire). **2D Profile1 = the outer loop only.**
+  holes (16 M4 bolt, deck screw, 2 flame M4, Ø12 wire; 20 before v26). **2D Profile1 = the outer loop only.**
   Holes cut first, the outline last, so the part stays held while the holes are cut.
 - Re-selected 2026-12-10 by face + loop type (inside / outside), not by picked edges. Before
   that, Profile2 held hand-picked contours and **missed the flame holes and the Ø12**
@@ -213,3 +214,17 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   by the check and found by reading the README.
 - Screenshot: `out/bell-iso-below.png`.
 
+## Bolted shelves and deck (2026-12-11, Fusion v26)
+
+Scott: screw the shelves on so they paint apart from the plate; bolt the deck too, 3 per shelf.
+- Plate Holes sketch: see the plate section (16 × Ø4.5). `out/plate.dxf` re-exported from the back
+  face: **21 circles** (16 × Ø4.5 bolt, Ø5 deck screw, 2 × Ø4.5 flame, Ø12 wire, Ø80 porthole) + outline.
+- **Shelf** component: Hole1, 3 × Ø4.5 through the back flange at x 0, ±90 (one feature, all four
+  instances). `out/shelf-flat-20ga.dxf` re-exported: 234 × 98.42 unchanged, 3 holes 13.09 from the
+  back edge.
+- **Deck**: Hole3, 4 × Ø4.5 at x ±30, ±90, y 69; **Hole4, Ø5 at (0, 69)** for the stud screw. The deck
+  flange never had that hole (the screw was only in the plate), found while bolting.
+  `out/deck-gantry-flat.dxf` re-exported: 385.0 × 161.7 unchanged.
+- Checks: timeline healthy, interference none, plate CAM regenerated (2 ops valid, still no machine).
+- Hardware: M4 × 10 button head (1.9 deck or 0.91 shelf + 1.9 plate leaves 6–7 mm for a 5 mm
+  nylon-insert nut), lock nut on the wall side. Not modeled.

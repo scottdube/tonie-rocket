@@ -48,17 +48,19 @@ tall, ~45 mm base). Shelf pitch and the 5-per-row count are estimates until then
   brake's full-width rating (16 ga): bend the deck on the SWAG press brake.
 - **Shelves:** brake-formed (was 16 ga, now 20 ga), **one bend** (Scott, 2026-12-09): a flat floor with a
   25 mm back flange that hangs DOWN against the plate. No front lip, no end returns.
-- **Attachment: plug welds.** ¼" (6.35 mm) holes in the plate behind each shelf flange, 4 per shelf (Scott, 2026-12-10), tacked
-  through from the back (Scott's proven method on similar parts). All weld on the
-  wall side; front stays clean. Shelves are permanent, so finish goes on after welding.
-  Rejected: rivnuts + flat-heads from behind (more parts, weaker; removable shelves not needed).
-- **CHANGED (Scott, 2026-12-11): screw the shelves on instead of welding them**, because welding
-  them on before painting makes the finish "a real hassle" (shelves and plate get painted apart).
-  Proposed, not yet approved: **M4 button heads from the front through the shelf flange and the
-  plate into nuts welded to the plate back** (weld nuts go on before paint, on the wall side, in
-  the 14 mm gap); Ø4.5 holes replace the 4 ¼" plug-weld holes per shelf. The heads under each
-  shelf read as rivets. Open: whether the launch deck is screwed the same way (its back flange;
-  the gantry sides' back edges then just bear on the plate).
+- **Attachment: bolted, not welded (Scott, 2026-12-11; Fusion v26).** Shelves and the launch deck are
+  painted apart from the plate and bolted on after: welding them on first made the finish "a real
+  hassle". **M4 × 10 button heads from the front** through the flange and the plate into **M4
+  nylon-insert lock nuts** on the back, in the 14 mm standoff gap. Ø4.5 holes in plate and flanges:
+  - **Shelves (S1–S3, Top): 3 per shelf** at x 0, ±90, y = shelfY − 11 (304, 399, 494, 684)
+    (Scott: "3 per shelf is plenty"). A 20 ga shelf with a few Tonies is far inside three M4s.
+  - **Launch deck: 4** at x ±30, ±90, y 69, plus the existing **Ø5 deck screw at (0, 69)** that goes
+    through the deck flange and the plate into the stud (the deck flange lacked that Ø5 hole until v26).
+  - The heads under each shelf read as rivets. Nuts and threads stay on the wall side.
+  - The **top bracket stays plug-welded** (it is behind the plate and painted with it).
+  - Rejected: **weld nuts** on the plate back (proposed first; welding to do and threads to mask for
+    paint; a lock nut does the same job loose); **plug welds** (the old way, ¼" holes 4 per shelf:
+    shelves had to be painted on the plate); rivnuts + flat heads from behind (more parts, weaker).
 - **Launch shelf:** deeper welded steel shelf that carries the load; the printed housing sits on it.
 - **Perimeter:** plasma edge ground round, then push-on rubber U-channel edge guard
   (dark grey) around the whole outline.
@@ -79,10 +81,11 @@ yellow button.
 **Gantry sides as modeled (Fusion, 2026-12-11; Scott: "front 10-20mm and the back full height like the pic"):** 16 ga
 edge flanges bent DOWN off both deck edges, **75 mm deep at the wall (`GantryH`), tapering in a straight line to 15 mm
 at the front (`GantryFront`)**, with a triangular cutout (wall side 43 mm tall, 96 mm long, ~10 mm web all round). A
-3 mm tab carries each side back to the plate so its back edge welds to the plate as a gusset. Deck outer width is now
+3 mm tab carries each side back to the plate so its back edge bears on the plate as a gusset (welded until
+2026-12-11; now the deck is bolted, so the edge just bears). Deck outer width is now
 **240 mm** (was 234). Flat blank **385 × 162 mm**, 3 bends (`cad/out/deck-gantry-flat.dxf`). Bend it as a pan on the
 Baileigh: back flange and both sides, with corner reliefs. The gussets carry the deck's load into the plate in shear,
-so the back-flange weld no longer carries it alone.
+so the back-flange bolts don't carry it alone (the bearing edges take the tipping load).
 
 **Lattice CHOSEN (Scott, 2026-12-11: option B, "X-braced bays"); modeled in Fusion v16:** three posts at
 42 / 76 / 108 mm from the wall. The two deep bays are X-braced; the two shallow front bays get one diagonal each,
@@ -259,7 +262,7 @@ on the wall with two keyholes (Ø10 + 5 mm slot up 12) at y 580 and 640, both in
 legs end in outward flanges flat on the plate back, plug-welded through two ¼" holes each. The deck screw at (0, 69) stops it lifting off. Rejected:
 Z-clips (each offset would be ~7 mm, too short to bend in 14 ga) and a 25 mm gap (too deep). This replaces the two
 keyhole slots, which were removed from the CAD on 2026-12-10 (Scott: not needed with the rear bracket).
-The gap also hides the plug welds, the flame wiring and the power cord. Fallback if studs don't line up:
+The gap also hides the lock nuts, the bracket's plug welds, the flame wiring and the power cord. Fallback if studs don't line up:
 SnapToggle anchors. Scott installs it.
 
 ## Open items
