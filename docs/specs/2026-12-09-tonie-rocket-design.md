@@ -82,6 +82,10 @@ Generator: `cad/gantry/lattice.py` (shapely), rerun if the widths change. **Plas
 (1) the widths hold only if FireControl's kerf compensation is on; without it every web loses about a
 kerf width; (2) the ~6 mm holes are near the limit of what a pierce plus lead-in fits; (3) thin webs in
 16 ga may warp from heat. All three get settled with a coupon of one side cut from scrap, not by a number.
+**Front tips rounded R16 (Scott, 2026-12-11, "make it safer"), Fusion v17:** the bottom-front corner of
+each side, the point a child's head finds, is a 16 mm radius. That is about the largest that fits: the
+front edge below the bend is 12 mm long and the round uses 10.4 of it. Break every plasma edge on the
+deck after cutting anyway; dross and the pierce marks are sharper than any corner.
 
 **Nozzle bell profile (Scott, 2026-12-11, from the J-2 engine drawing):** the sides **bow OUTWARD**: they flare fast
 just below the throat (the deck), then run nearly straight down to the wide exit, like a real bell nozzle. My first
