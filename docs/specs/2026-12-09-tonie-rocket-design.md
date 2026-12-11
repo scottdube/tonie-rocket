@@ -63,7 +63,7 @@ yellow button.
 
 ## Launch deck (printed housing)
 
-**Placement decided (Scott, 2026-12-11): the housing HANGS UNDER the steel deck** (option B; the build plan's correction 4). The Toniebox sits on a thin printed seat on top of the steel; screws go from the seat down through the deck into the housing. Rejected: housing on top (the Tonie on the box would hit S1, so every shelf would move up ~50 mm). Scott's ideas, same day, design not yet approved: the housing shaped like a rocket **nozzle extension (bell)**; the deck's sides **bent down like the launch-pad gantry** to stiffen it.
+**Placement decided (Scott, 2026-12-11): the housing HANGS UNDER the steel deck** (option B; the build plan's correction 4). The Toniebox sits on a thin printed seat on top of the steel; screws go from the seat down through the deck into the housing. Rejected: housing on top (the Tonie on the box would hit S1, so every shelf would move up ~50 mm). Scott's ideas, same day, design not yet approved: the housing shaped like a rocket **nozzle extension (bell)**; the deck's sides **bent down like the launch-pad gantry** to stiffen it. Shape reference (Scott, 2026-12-11): `docs/reference/gusset-shelf-bracket-example.jpg`, a sheet-metal shelf whose sides bend down as triangular gussets (deep at the wall, tapering to the front) with a triangular lightening cutout.
 
 Screws onto the steel launch shelf; removable for service. Contains:
 - recess for the Toniebox charger base (Toniebox sits on top)
