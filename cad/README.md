@@ -88,7 +88,7 @@ one stud.
   = 3.39 mm. Each 90° bend takes 2.61 mm off the sum of the outer dimensions.
 - `out/shelf_75.dxf` is the **234 × 97.4 mm** flat, ×4 (S1–S3, Top): 75 + 25 − 2.61.
   Layers: OUTER_PROFILES, BEND, BEND_EXTENT.
-- `out/deck-gantry-flat.dxf` is the deck flat, **384.8 × 162.4 mm**, ×1 (2026-12-11): floor + back flange + two tapered gantry sides with triangle cutouts, 3 bends; it replaced `deck_140.dxf` (234 × 162.4, no sides). Bend allowance is still the Fusion default, untested.
+- `out/deck-gantry-flat.dxf` is the deck flat, **384.8 × 162.4 mm**, ×1 (2026-12-11): floor + back flange + two tapered gantry sides with an X-braced lattice (11 holes per side, Fusion v16; `gantry/lattice.py` generates them), 3 bends; it replaced `deck_140.dxf` (234 × 162.4, no sides). Bend allowance is still the Fusion default, untested.
 - **The Shelf component's flat pattern is broken** (DERIVED_SOURCE_MISSING: it was
   made on Shelf:1, which was later deleted). Re-creating it failed the same way.
   The shelf flat was exported from **Deck** with DeckD = ShelfD, then DeckD set

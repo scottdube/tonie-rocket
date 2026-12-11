@@ -73,11 +73,15 @@ at the front (`GantryFront`)**, with a triangular cutout (wall side 43 mm tall, 
 Baileigh: back flange and both sides, with corner reliefs. The gussets carry the deck's load into the plate in shear,
 so the back-flange weld no longer carries it alone.
 
-**Lattice detail OPEN (Scott, 2026-12-11):** the single triangle cutout reads as a shelf bracket, not a gantry. The
-bracket photo was only for the front-to-back taper. The sides need a lattice of many small members. Three
-to-scale options were shown (A: Warren zigzag, 5 bays; B: posts + X-bracing, 5 bays; C: finer X-bracing,
-8 bays). Scott is finding an example; nothing chosen. Limit to check before choosing: how small a hole and how
-thin a web the plasma cuts cleanly in 16 ga. Cut a coupon and measure; don't assume a number.
+**Lattice CHOSEN (Scott, 2026-12-11: option B, "X-braced bays"); modeled in Fusion v16:** three posts at
+42 / 76 / 108 mm from the wall. The two deep bays are X-braced; the two shallow front bays get one diagonal each,
+because an X there would leave 2–4 mm holes. The front ~10 mm stays solid. **Member widths as cut:**
+bend strip 12 mm from the deck top (bend plus 9 mm flat), bottom chord 6, back post 8 (the weld edge),
+posts 5, diagonals 4. That leaves 11 holes per side; the smallest are ~6 mm across, the largest ~15.
+Generator: `cad/gantry/lattice.py` (shapely), rerun if the widths change. **Plasma caveats, unmeasured:**
+(1) the widths hold only if FireControl's kerf compensation is on; without it every web loses about a
+kerf width; (2) the ~6 mm holes are near the limit of what a pierce plus lead-in fits; (3) thin webs in
+16 ga may warp from heat. All three get settled with a coupon of one side cut from scrap, not by a number.
 
 **Nozzle bell profile (Scott, 2026-12-11, from the J-2 engine drawing):** the sides **bow OUTWARD**: they flare fast
 just below the throat (the deck), then run nearly straight down to the wide exit, like a real bell nozzle. My first
