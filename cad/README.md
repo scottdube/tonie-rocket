@@ -88,13 +88,14 @@ one stud.
   = 3.39 mm. Each 90° bend takes 2.61 mm off the sum of the outer dimensions.
 - `out/shelf_75.dxf` is the **234 × 97.4 mm** flat, ×4 (S1–S3, Top): 75 + 25 − 2.61.
   Layers: OUTER_PROFILES, BEND, BEND_EXTENT.
-- `out/deck-gantry-flat.dxf` is the deck flat, **384.8 × 162.4 mm**, ×1 (2026-12-11): floor + back flange + two tapered gantry sides with an X-braced lattice (11 holes per side, Fusion v16; `gantry/lattice.py` generates them), 3 bends; it replaced `deck_140.dxf` (234 × 162.4, no sides). Bend allowance is still the Fusion default, untested.
+- `out/deck-gantry-flat.dxf` is the deck flat, **385.0 × 161.7 mm at 14 ga** (re-exported 2026-12-11; it was 384.8 × 162.4 at 16 ga), ×1: floor + back flange + two tapered gantry sides with an X-braced lattice (11 holes per side, Fusion v16; `gantry/lattice.py` generates them), 3 bends; it replaced `deck_140.dxf` (234 × 162.4, no sides). Bend allowance is still the Fusion default, untested.
 - **The Shelf component's flat pattern is broken** (DERIVED_SOURCE_MISSING: it was
   made on Shelf:1, which was later deleted). Re-creating it failed the same way.
   The shelf flat was exported from **Deck** with DeckD = ShelfD, then DeckD set
   back to 140. Do the same next time, or rebuild the flat pattern on Shelf.
-- **2026-12-11: shelves are 20 ga** (rule "Steel (mm)" set to 0.91 mm; Shelf is now the only
-  part on it). `out/shelf-flat-20ga.dxf` = **234 × 98.42 mm**, bend line 74.21 from the front
+- **2026-12-11: shelves are 20 ga.** Scott moved Shelf to the library rule **"Steel (in) 20 Gauge"**,
+  which Fusion ships at **0.0312 in (0.79 mm)**; set to **0.0359 in (0.912 mm)**, mild-steel 20 ga
+  (caliper the real sheet). Rule "Steel (mm)" (0.91 mm) is now unused. `out/shelf-flat-20ga.dxf` = **234 × 98.42 mm**, bend line 74.21 from the front
   edge, written with ezdxf from the same rule numbers (R = t, K 0.44), because the Shelf flat
   pattern is still broken and the Deck trick no longer works (the deck now has gantry sides).
   Cross-check: Fusion's folded volume 20975 mm³ / 0.91 / 234 = 98.50 = 98.42 + the 0.09 the
@@ -157,3 +158,16 @@ Flame section. Two bodies:
   missing contours only showed in a screenshot.
 - Regenerated 2026-12-10 (Fusion v12): both valid, no warnings. **Not ready to post:** the
   setup has no machine assigned. Screenshot of Profile2: `out/cam-holes.png`.
+
+## Deck at 14 ga (2026-12-11, Fusion v19)
+
+- Deck on rule **"Steel 14ga deck"**, 1.9 mm, R = t, K 0.44 (assigned by Scott in the UI; the
+  MCP can't change a component's rule, see `docs/TRAPS.md`). TopBracket stays on rule
+  "Steel 14ga (mm) (Convert)", which is **1.5 mm** despite the name.
+- The thicker deck grew outward and up: outside x ±120.8 (was ±120), floor top y 81.9 (was 81.5).
+- The two back-corner filler tabs (sketch GantryTabR, Extrude1/Extrude3) were drawn for 1.5 mm
+  and came loose as separate bodies at 1.9. Redrawn as 71.2 × 3.8 (2t) and extruded 1.9; the left
+  tab's start offset is now -239.7 mm (was -238.5). The deck is one body again, and the lattice
+  still cuts through.
+- Toniebox placeholder still starts at y 81.5, so it sits 0.4 mm into the deck. Headroom above a
+  Tonie to Shelf:2 is now **~33.7 mm** (was 34.1).

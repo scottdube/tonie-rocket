@@ -109,10 +109,12 @@ y 315, so **114 mm over the box**, and **34 mm over an 80 mm Tonie** set on top 
 still assumed). Sitting the charger base ON the deck would eat into that; under it does not.
 
 **Scott's revision (2026-12-11):** the bell is standalone, no button on it. It holds ALL the
-electronics including my grandson's charger base (its Ø52 boss pokes up through a hole in the deck),
+electronics, including our OWN printed charger boss (Ø52, upward 5.5×2.1 barrel plug, poking up
+through a hole in the deck at whatever height puts the plug right; my grandson's base is not used),
 and hangs from the deck on 4 screws down through the deck. The LAUNCH button moves to a pod on
 a bracket off the outside of a gantry side (there is no room beside the box: 58.8 mm each side
-for a 60 mm button). Needs: the charger base's outside diameter and thickness under the boss.
+for a 60 mm button), facing forward or slightly up (settle once the mounting height is known).
+No charger-base dimensions are needed: we build the boss.
 
 , `cad/bell/bell_profile.py`, not yet approved):** a round bell
 (revolved, axis vertical at x 0, z −76), hanging from the deck underside (y 80) to an exit at y 3,
