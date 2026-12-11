@@ -11,7 +11,7 @@ clear-flame choice. No prices: none verified yet.
 
 | Item | Qty | Status |
 |---|---|---|
-| 14 ga (1.9 mm) mild steel, plate 366 × 945 + top bracket ~120 × 140 flat | 1 sheet | Shop remnant? Not tracked. Plate needs the CrossFire PRO bed (48.25 × 33.3 in); 945 mm = 37.2 in fits the long axis |
+| 14 ga (1.9 mm) mild steel, plate 366 × 945 + top bracket 141.4 × 115 flat | 1 sheet | Shop remnant? Not tracked. Plate needs the CrossFire PRO bed (48.25 × 33.3 in); 945 mm = 37.2 in fits the long axis |
 | 16 ga (1.5 mm) mild steel, 5 shelves 234 × ~100 flat | ~0.12 m² | Shop remnant? Not tracked |
 | MIG wire / gas | | Shop stock |
 
@@ -60,7 +60,7 @@ clear-flame choice. No prices: none verified yet.
 | M3 heat-set insert, M3 × 5.7 (#858): shell bosses, Ø4.0 × 6 holes | 3 | **Have**, SLN AT-D1 |
 | M3 screw, counterbored, backer to shell | 3 | Check stock (not searched) |
 | Screws for the deck housing to the steel deck | ~4 | Not designed yet |
-| Wall screws for the top bracket (into the stud) | 2 | Bracket not drawn yet |
+| Wall screws for the top bracket (into the stud) | 2 | Keyhole heads Ø10, slots 5 wide: a #10 / M5 pan or washer head under 10 mm, shank under 5 mm |
 | Deck screw through the deck flange into the stud | 1 | Length set by the standoff + stud |
 | SnapToggle BB (#1050), only if the studs don't line up | 2–3 | **Have**, 17 at SLN/Triage, not claimed |
 

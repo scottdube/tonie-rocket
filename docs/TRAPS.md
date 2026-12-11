@@ -10,3 +10,11 @@ M4 holes and the Ø12 had no toolpath. Only a top-view screenshot with the flame
 Fix: select by **face + loop type** (inner loops / outer loop) so new holes join on regenerate.
 Check after any hole change: screenshot each op isolated, flame hidden, and count the loops
 (`cam_select_geometry` reports `curve_paths`: 25 inner, 1 outer as of Fusion v12).
+
+## Edge flange direction follows the edge you pick (2026-12-10)
+
+Making the TopBracket legs (fusion-essentials `sheet_create_flange`, outer height 14): flanges on
+the base's **wall-side** edges (z 14) went **away from the plate** (bbox z to 26.1), with
+`start_edge` and with `tangent_to_side` alike. Picking the **plate-side** edges (z 12.1) with
+`tangent_to_side` put the legs where wanted (bbox z 0–14). Read the bbox after every flange;
+`created: true` says nothing about which way it went.

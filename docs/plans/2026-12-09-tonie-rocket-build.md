@@ -927,7 +927,7 @@ Expected: SUCCESS. Flash use reported under the 3.3 MB app slot (about 1.2 MB of
 
 ### Task 12: [SCOTT] Install at my grandson's
 
-- [ ] **Step 1:** Find the stud. Mark the top standoff bracket's screw holes from a paper template (bracket not drawn yet; keyholes dropped 2026-12-10).
+- [ ] **Step 1:** Find the stud. Mark the top bracket's two screws on the stud, 60 mm apart vertically, from a paper print of `cad/out/top-bracket-flat.dxf` (keyhole heads at plate y 580 and 640).
 - [ ] **Step 2:** Drive lags into the stud, hang the rocket, and drive the screw through the deck-shelf back into the stud. If the studs don't line up, use SnapToggles.
 - [ ] **Step 3:** Run the cord down the wall, then set the switch to Quiet as delivered.
 - [ ] **Step 4:** Push up on the rocket from below: it must not lift off. Record the install in `CLAUDE.md`, and move InvenTree part #1555 to deployed per `deploy_po.py` practice.

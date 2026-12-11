@@ -152,8 +152,11 @@ deck, so it can't reach below it).
 
 **Standoff (Scott, 2026-12-10): 13–15 mm off the wall** (modeled at 14) for a shadow line.
 **The flame assembly is the bottom standoff:** its tab fills the gap behind the plate's
-bottom edge and bears on the wall. The top bracket is not drawn yet (a 14 mm rail or
-spacers at the stud, plus something so it can't be lifted off; rejected a 25 mm gap, too deep). This replaces the two
+bottom edge and bears on the wall. **The top bracket** (drawn 2026-12-10, Scott approved the
+design) is a 14 ga U-channel, 120 × 115 × 14 deep, behind the plate at y 550–665: its base lies
+on the wall with two keyholes (Ø10 + 5 mm slot up 12) at y 580 and 640, both in one stud; its two
+legs are welded to the plate back. The deck screw at (0, 69) stops it lifting off. Rejected:
+Z-clips (each offset would be ~7 mm, too short to bend in 14 ga) and a 25 mm gap (too deep). This replaces the two
 keyhole slots, which were removed from the CAD on 2026-12-10 (Scott: not needed with the rear bracket).
 The gap also hides the plug welds, the flame wiring and the power cord. Fallback if studs don't line up:
 SnapToggle anchors. Scott installs it.
