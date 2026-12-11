@@ -253,9 +253,9 @@ bell's Ø16 × 8 pocket).
 
 ## Gantry coupon (2026-12-11)
 `cad/out/gantry-coupon.dxf` (`cad/gantry/coupon.py`): the right gantry side clipped straight out of
-the deck flat, plus 60 mm of deck past the bend line, 133.35 × 136.20 mm. Same 11 lattice holes,
-R16 tip, bend line (BEND layer, x 60) and the two Ø3.4 bell-screw holes. Tests the small holes and
-thin webs (kerf compensation), the relief lines on the bend, and the bend itself (60 mm clamps
-under the BB-4816M bar, which wants ≥ 2 in). Preview `cad/out/gantry-coupon.png`.
+the deck flat, plus 25 mm of deck past the bend line, 98.35 × 136.20 mm (cut down from 60 the same day, Scott:
+"just the gantry"). Same 11 lattice holes, R16 tip, bend line (BEND layer, x 25); no deck holes. Tests the small holes and
+thin webs (kerf compensation), the relief lines on the bend, and the bend itself (clamp the 73 mm side
+under the BB-4816M bar, which wants ≥ 2 in, and fold the strip). Preview `cad/out/gantry-coupon.png`.
 **Flat DXFs fixed the same day:** deck, shelf and top-bracket flats had their circles stored
 mirrored (TRAPS.md); `cad/fix_dxf_ocs.py` rewrote them, every hole now checked inside its outline.

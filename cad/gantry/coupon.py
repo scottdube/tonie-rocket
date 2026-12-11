@@ -3,9 +3,9 @@
 Clips cad/out/deck-gantry-flat.dxf (run fix_dxf_ocs.py on it first) to the right gantry side
 plus STRIP mm of deck past its bend line, and writes cad/out/gantry-coupon.dxf at the origin.
 Same lattice, same R16 tip, same bend line (BEND layer) so the relief lines go on the same way.
-STRIP 60: the BB-4816M wants >= 2 in (50.8) under the clamp bar, and 60 keeps the coupon edge
-clear of the two Ø3.4 bell-screw holes at deck x 185 (55 would leave a 2 mm web), which then
-get tested too. Run: uv run -q --with ezdxf --with shapely python cad/gantry/coupon.py
+STRIP 25 (Scott, 2026-12-11: "just the gantry", saving steel): just enough deck to fold; the
+gantry side (73 mm) goes under the BB-4816M clamp bar (wants >= 2 in), the strip folds up. No
+bell-screw holes (they sit at deck x 185, 51 mm from the bend). Run: uv run -q --with ezdxf --with shapely python cad/gantry/coupon.py
 """
 import ezdxf
 from pathlib import Path
@@ -13,7 +13,7 @@ from shapely.geometry import box, Point, Polygon
 from ezdxf import path
 
 OUT = Path(__file__).resolve().parents[1] / "out"
-STRIP, BEND_X, Y0, Y1 = 60.0, 236.15, 25.498, 161.698
+STRIP, BEND_X, Y0, Y1 = 25.0, 236.15, 25.498, 161.698
 X0 = BEND_X - STRIP
 src = ezdxf.readfile(OUT / "deck-gantry-flat.dxf").modelspace()
 doc = ezdxf.new("R2010", setup=True); doc.units = ezdxf.units.MM
