@@ -78,3 +78,16 @@ another, list the fasteners through that face by hand (README plate holes) and c
 - **Moving an extrude's start plane** (`model_edit_extrude action:start`) puts warnings on the
   cuts that depended on its faces; they clear once those cuts are moved too. Don't undo on the
   first warning.
+
+## Fusion flat-pattern DXFs store their holes mirrored (2026-12-11)
+`design_export` dxf_flat_pattern writes every CIRCLE with extrusion (0,0,-1), so the stored
+centre x is the negative of the real one (deck: Ø53 at stored x −117, really +117; the outline runs
+−75..309, so read naively every hole sits off the part). Full CAD readers apply the extrusion; a
+CAM importer that ignores it mirrors the holes. Found while building the gantry coupon, after
+deck-gantry-flat.dxf had already been called PASS on hole counts alone. The plate DXF (face
+export) was already +Z. Fix: `cad/fix_dxf_ocs.py` on every flat DXF after export, then check each
+hole lies inside the outline (counts and sizes are not enough).
+
+## Deleting a Hole feature's sketch points doesn't remove its holes (2026-12-11)
+The Hole keeps cutting the old points until a recompute, then drops to a warning. Delete the Hole
+feature and make a new one. Deleting a sketch circle used by an extrude cut does drop that hole.
