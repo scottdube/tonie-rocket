@@ -6,7 +6,7 @@ my grandson's house: **must be self-sufficient, no Wi-Fi/HA.** Opened 2026-12-09
 
 - Spec: `docs/specs/2026-12-09-tonie-rocket-design.md` (read first).
 - Style reference: `docs/reference/grok-render-v2-flat.webp`.
-- State (2026-12-11): steel modeled in Fusion doc "Tonie Rocket" (v14): plate, 5 shelves, deck,
+- State (2026-12-11): steel modeled in Fusion doc "Tonie Rocket" (v15): plate, 5 shelves, deck with tapered gantry sides (2026-12-11, 75→15 mm, triangle cutouts; housing hangs under, shaped as a nozzle bell whose sides bow OUTWARD),
   flame v2 (shell + backer), 16 ga hat-channel top bracket with plug-weld flanges; plate CAM
   regenerated; flat DXFs in `cad/out/`. Flame diffusion coupon (tiles + jig) in `cad/coupon/`,
   not printed. BOM `docs/bom.md`, buy list `docs/order-list.md` (nothing bought; Amazon blocked to

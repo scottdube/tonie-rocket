@@ -65,6 +65,19 @@ yellow button.
 
 **Placement decided (Scott, 2026-12-11): the housing HANGS UNDER the steel deck** (option B; the build plan's correction 4). The Toniebox sits on a thin printed seat on top of the steel; screws go from the seat down through the deck into the housing. Rejected: housing on top (the Tonie on the box would hit S1, so every shelf would move up ~50 mm). Scott's ideas, same day, design not yet approved: the housing shaped like a rocket **nozzle extension (bell)**; the deck's sides **bent down like the launch-pad gantry** to stiffen it. Shape reference (Scott, 2026-12-11): `docs/reference/gusset-shelf-bracket-example.jpg`, a sheet-metal shelf whose sides bend down as triangular gussets (deep at the wall, tapering to the front) with a triangular lightening cutout.
 
+**Gantry sides as modeled (Fusion, 2026-12-11; Scott: "front 10-20mm and the back full height like the pic"):** 16 ga
+edge flanges bent DOWN off both deck edges, **75 mm deep at the wall (`GantryH`), tapering in a straight line to 15 mm
+at the front (`GantryFront`)**, with a triangular cutout (wall side 43 mm tall, 96 mm long, ~10 mm web all round). A
+3 mm tab carries each side back to the plate so its back edge welds to the plate as a gusset. Deck outer width is now
+**240 mm** (was 234). Flat blank **385 × 162 mm**, 3 bends (`cad/out/deck-gantry-flat.dxf`). Bend it as a pan on the
+Baileigh: back flange and both sides, with corner reliefs. The gussets carry the deck's load into the plate in shear,
+so the back-flange weld no longer carries it alone.
+
+**Nozzle bell profile (Scott, 2026-12-11, from the J-2 engine drawing):** the sides **bow OUTWARD**: they flare fast
+just below the throat (the deck), then run nearly straight down to the wide exit, like a real bell nozzle. My first
+sketch had the opposite curve (a trumpet: narrow, then flaring only at the rim). That was wrong; don't repeat it. The
+outward bow also leaves more room inside near the top for the electronics.
+
 Screws onto the steel launch shelf; removable for service. Contains:
 - recess for the Toniebox charger base (Toniebox sits on top)
 - 60 mm arcade button with built-in LED on the front face
