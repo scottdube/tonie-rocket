@@ -257,5 +257,6 @@ the deck flat, plus 25 mm of deck past the bend line, 98.35 × 136.20 mm (cut do
 "just the gantry"). Same 11 lattice holes, R16 tip, bend line (BEND layer, x 25); no deck holes. Tests the small holes and
 thin webs (kerf compensation), the relief lines on the bend, and the bend itself (clamp the 73 mm side
 under the BB-4816M bar, which wants ≥ 2 in, and fold the strip). Preview `cad/out/gantry-coupon.png`.
+Fusion doc **`Tonie Rocket Gantry Coupon`** (Shop / Tonie Rocket): the DXF imported (one sketch per layer) and extruded 1.9 mm, holes cut; no CAM yet (Scott adds it).
 **Flat DXFs fixed the same day:** deck, shelf and top-bracket flats had their circles stored
 mirrored (TRAPS.md); `cad/fix_dxf_ocs.py` rewrote them, every hole now checked inside its outline.
