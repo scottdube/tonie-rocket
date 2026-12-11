@@ -6,8 +6,12 @@ my grandson's house: **must be self-sufficient, no Wi-Fi/HA.** Opened 2026-12-09
 
 - Spec: `docs/specs/2026-12-09-tonie-rocket-design.md` (read first).
 - Style reference: `docs/reference/grok-render-v2-flat.webp`.
-- State: spec written, awaiting Scott's review. Nothing modeled, cut, printed, or bought.
-  Toniebox / Tonie dimensions not measured yet.
+- State (2026-12-11): steel modeled in Fusion doc "Tonie Rocket" (v14): plate, 5 shelves, deck,
+  flame v2 (shell + backer), 16 ga hat-channel top bracket with plug-weld flanges; plate CAM
+  regenerated; flat DXFs in `cad/out/`. Flame diffusion coupon (tiles + jig) in `cad/coupon/`,
+  not printed. BOM `docs/bom.md`, buy list `docs/order-list.md` (nothing bought; Amazon blocked to
+  Claude, see anthropics/claude-code#114233). Firmware not started. Open: charger boss height
+  (~20 mm estimate), Toniebox/Tonie dimensions, bend allowance (Fusion default, untested).
 - InvenTree: project part #1555, build BO-0024 (`shop-inventory/scripts/tonie_rocket_project.py`). XIAO claimed from SLN B3-R3C4; amp + speaker only at LRD; shopping list in the part note.
 - Sound: `sounds/firmware/launch.wav` APPROVED by Scott 2026-12-09 ("goosebumps"); flame cue ~5 s. See `sounds/README.md`.
 - Local repo only.
