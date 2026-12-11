@@ -19,7 +19,7 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
   - Porthole Ø80 at (0, 800).
   - **Ø4.5 bolt holes** (M4, since v26, 2026-12-11; were ¼" plug-weld holes 4 per shelf at
     x ±30, ±90) at y = shelfY − 11, the middle of the flange that hangs below the floor:
-    **3 per shelf at x 0, ±90** on y 304, 399, 494, 684, and **4 on the deck row** at x ±30, ±90,
+    **3 per shelf at x 0, ±90** on y 304, 399, 494, 684, and **2 on the deck row** at x ±90 (v27; ±30 dropped),
     y 69. Moved and shrunk in place (sketch_move: dx, then scale about each centre), the
     +30 circles deleted, so Extrude2 kept its profiles.
   - Deck screw hole Ø5 at (0, 69).
@@ -151,7 +151,7 @@ Flame section. Two bodies:
 ## CAM (Manufacture, Setup1, plasma)
 
 - **2D Profile2 = every inner loop** of the plate's back face (z 0): porthole + 24 small
-  holes (16 M4 bolt, deck screw, 2 flame M4, Ø12 wire; 20 before v26). **2D Profile1 = the outer loop only.**
+  holes (14 M4 bolt, deck screw, 2 flame M4, Ø12 wire; 20 before v26, 22 at v26). **2D Profile1 = the outer loop only.**
   Holes cut first, the outline last, so the part stays held while the holes are cut.
 - Re-selected 2026-12-10 by face + loop type (inside / outside), not by picked edges. Before
   that, Profile2 held hand-picked contours and **missed the flame holes and the Ø12**
@@ -217,12 +217,13 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
 ## Bolted shelves and deck (2026-12-11, Fusion v26)
 
 Scott: screw the shelves on so they paint apart from the plate; bolt the deck too, 3 per shelf.
-- Plate Holes sketch: see the plate section (16 × Ø4.5). `out/plate.dxf` re-exported from the back
-  face: **21 circles** (16 × Ø4.5 bolt, Ø5 deck screw, 2 × Ø4.5 flame, Ø12 wire, Ø80 porthole) + outline.
+- Plate Holes sketch: see the plate section (14 × Ø4.5 since v27). `out/plate.dxf` re-exported from the back
+  face: **19 circles** (14 × Ø4.5 bolt, Ø5 deck screw, 2 × Ø4.5 flame, Ø12 wire, Ø80 porthole) + outline.
 - **Shelf** component: Hole1, 3 × Ø4.5 through the back flange at x 0, ±90 (one feature, all four
   instances). `out/shelf-flat-20ga.dxf` re-exported: 234 × 98.42 unchanged, 3 holes 13.09 from the
   back edge.
-- **Deck**: Hole3, 4 × Ø4.5 at x ±30, ±90, y 69; **Hole4, Ø5 at (0, 69)** for the stud screw. The deck
+- **Deck**: Hole5, 2 × Ø4.5 at x ±90, y 69 (v27; replaced Hole3, which had ±30 too and went to a
+  warning when its sketch points were deleted, so it was deleted and redone); **Hole4, Ø5 at (0, 69)** for the stud screw. The deck
   flange never had that hole (the screw was only in the plate), found while bolting.
   `out/deck-gantry-flat.dxf` re-exported: 385.0 × 161.7 unchanged.
 - Checks: timeline healthy, interference none, plate CAM regenerated (2 ops valid, still no machine).

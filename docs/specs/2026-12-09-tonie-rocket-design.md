@@ -54,8 +54,9 @@ tall, ~45 mm base). Shelf pitch and the 5-per-row count are estimates until then
   nylon-insert lock nuts** on the back, in the 14 mm standoff gap. Ø4.5 holes in plate and flanges:
   - **Shelves (S1–S3, Top): 3 per shelf** at x 0, ±90, y = shelfY − 11 (304, 399, 494, 684)
     (Scott: "3 per shelf is plenty"). A 20 ga shelf with a few Tonies is far inside three M4s.
-  - **Launch deck: 4** at x ±30, ±90, y 69, plus the existing **Ø5 deck screw at (0, 69)** that goes
-    through the deck flange and the plate into the stud (the deck flange lacked that Ø5 hole until v26).
+  - **Launch deck: 2 bolts** at x ±90, y 69, plus the **Ø5 deck screw at (0, 69)** that goes through the
+    deck flange and the plate into the stud: 3 fasteners, like a shelf (Scott, v27: "I dont think we need
+    5 on the deck"; v26 had 4 bolts at ±30, ±90 + the screw). The deck flange lacked the Ø5 until v26.
   - The heads under each shelf read as rivets. Nuts and threads stay on the wall side.
   - The **top bracket stays plug-welded** (it is behind the plate and painted with it).
   - Rejected: **weld nuts** on the plate back (proposed first; welding to do and threads to mask for
