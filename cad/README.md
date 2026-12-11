@@ -93,6 +93,12 @@ one stud.
   made on Shelf:1, which was later deleted). Re-creating it failed the same way.
   The shelf flat was exported from **Deck** with DeckD = ShelfD, then DeckD set
   back to 140. Do the same next time, or rebuild the flat pattern on Shelf.
+- **2026-12-11: shelves are 20 ga** (rule "Steel (mm)" set to 0.91 mm; Shelf is now the only
+  part on it). `out/shelf-flat-20ga.dxf` = **234 × 98.42 mm**, bend line 74.21 from the front
+  edge, written with ezdxf from the same rule numbers (R = t, K 0.44), because the Shelf flat
+  pattern is still broken and the Deck trick no longer works (the deck now has gantry sides).
+  Cross-check: Fusion's folded volume 20975 mm³ / 0.91 / 234 = 98.50 = 98.42 + the 0.09 the
+  mid-surface adds in the bend. `shelf_75.dxf` (16 ga, 97.4) is superseded.
 - `out/shelf-iso.png` is the folded part.
 - **Redo the shelf DXFs after the Task 8 test bend.** Update the rule's K-factor
   (or bend radius) from the measured flange, then re-export both depths the same
