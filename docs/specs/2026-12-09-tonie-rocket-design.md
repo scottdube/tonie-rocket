@@ -48,6 +48,13 @@ tall, ~45 mm base). Shelf pitch and the 5-per-row count are estimates until then
   through from the back (Scott's proven method on similar parts). All weld on the
   wall side; front stays clean. Shelves are permanent, so finish goes on after welding.
   Rejected: rivnuts + flat-heads from behind (more parts, weaker; removable shelves not needed).
+- **CHANGED (Scott, 2026-12-11): screw the shelves on instead of welding them**, because welding
+  them on before painting makes the finish "a real hassle" (shelves and plate get painted apart).
+  Proposed, not yet approved: **M4 button heads from the front through the shelf flange and the
+  plate into nuts welded to the plate back** (weld nuts go on before paint, on the wall side, in
+  the 14 mm gap); Ø4.5 holes replace the 4 ¼" plug-weld holes per shelf. The heads under each
+  shelf read as rivets. Open: whether the launch deck is screwed the same way (its back flange;
+  the gantry sides' back edges then just bear on the plate).
 - **Launch shelf:** deeper welded steel shelf that carries the load; the printed housing sits on it.
 - **Perimeter:** plasma edge ground round, then push-on rubber U-channel edge guard
   (dark grey) around the whole outline.
@@ -92,6 +99,16 @@ just below the throat (the deck), then run nearly straight down to the wide exit
 sketch had the opposite curve (a trumpet: narrow, then flaring only at the rim). That was wrong; don't repeat it. The
 outward bow also leaves more room inside near the top for the electronics.
 
+**Bell housing PROPOSED (2026-12-11, `cad/bell/bell_profile.py`, not yet approved):** a round bell
+(revolved, axis vertical at x 0, z −76), hanging from the deck underside (y 80) to an exit at y 3,
+just above the plate's bottom edge so the flame appears to come out of it. Throat Ø84, exit Ø128,
+wall 45° off vertical at the throat easing to 8° at the exit (outward bow; 45° keeps it printable
+exit-down without supports). Open-topped: the steel deck is its lid. The exit is closed by a
+removable floor disc carrying the speaker (sound comes out of the nozzle) and the sound switch;
+it is the service hatch. The 60 mm LAUNCH button sits on a flat pad on the front (y ~10–70, so it
+fills the face). An umbilical block at the back joins the bell to the plate and carries the 9 V
+lead from a plate hole moved below the deck (the Ø12 at (0, 110) is above it). The bell covers the
+flame's two M4 screws at (±40, 25): take the bell off first to service the flame.
 Screws onto the steel launch shelf; removable for service. Contains:
 - recess for the Toniebox charger base (Toniebox sits on top)
 - 60 mm arcade button with built-in LED on the front face
