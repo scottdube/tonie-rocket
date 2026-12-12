@@ -13,9 +13,10 @@ built-in browser and Claude in Chrome (2026-12-10). No prices verified. Nothing 
 4. ~~60 mm arcade button~~ **BOUGHT 2026-12-12 (Scott):** Fayelume 24 mm 5 V LED illuminated push button, 5 pcs, $10.59
 5. Mini toggle ON-OFF-ON, SPDT, center off, 6 mm (1/4") bushing
 6. 9 V 3 A wall supply, 5.5 × 2.1 barrel, center positive, UL listed
-7. Resettable PTC fuse ~1.5 A hold, radial (RXEF150 / MF-R150 class), small kit fine
-8. MAX98357A I2S amp breakout (one is at LRD; cheaper to buy than wait)
-9. Speaker 3 W 8 Ω ~40 mm (one is at LRD)
+7. Resettable PTC fuse **2 A hold**, radial, 9 V or more (RXEF200 / MF-R200 class), small kit fine.
+   Was 1.5 A; raised 2026-12-12 (Scott) because the launch peak on 5 V is ~1.9 A with the Dayton.
+8. ~~MAX98357A I2S amp breakout~~ **not needed (2026-12-12):** Scott has one at SLN from the voice-assistant build
+9. ~~Speaker 3 W 8 Ω ~40 mm~~ **not needed (2026-12-12):** using Scott's Dayton DMA45-4
 10. Self-etching primer aerosol, ×2
 11. SprayMax 2K gloss, white ×2, red ×1 (2K colors may only come from SprayMax dealers)
 12. Silver oil-based paint pen (porthole ring)
