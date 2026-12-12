@@ -113,8 +113,8 @@ Images: `cad/out/carrier-board-scratch-bottom.png` (underside), `-iso.png` (insi
   there is room. **Photo read (`docs/reference/pigtail-1201-plug-ruler.jpg`, plug lying on the mat beside
   its cm scale, so about ±1 mm; calipers not yet):** barrel about 11.5 out of the body; molded
   body Ø about 10, full diameter for about 15 behind the barrel shoulder, then a taper to a
-  slotted strain relief about Ø7.5. The molding is **30 mm long, bottom to top (Scott, measured, 2026-12-12)**;
-  the photo read about 32. The leads are a red/black zip pair.
+  slotted strain relief about Ø7.5. The molding is **29 mm long, bottom to top (Scott, calipers, 2026-12-12)**;
+  his first tape reading was 30, the photo read about 32. The leads are a red/black zip pair.
   On the rough stack-up (shoulder about 40 above the board top), the molding ends about **10 above the
   board**, so the plug itself may not reach the board. That 10 is inside the stack-up's error,
   so plan a **center hole sized for the strain relief (Ø9)** that works either way. If the Ø10
@@ -122,7 +122,7 @@ Images: `cad/out/carrier-board-scratch-bottom.png` (underside), `-iso.png` (insi
   **Widest point Ø10.1 (Scott, measured, 2026-12-12).** On the bell side, the bell's top plate already
   has a Ø12 CableHole on the axis (y 75–80), and the charger boss has a Ø12 bore, so the
   molding passes both with 0.95 mm a side. No change there. CAD stack-up: boss top y 98.1,
-  molding 30 long, so its bottom lands at about y 68. That is below the bell plate but about 13
+  molding 29 long, so its bottom lands at about y 69. That is below the bell plate but about 14
   above the board top (y 55): **by the CAD numbers the molding doesn't reach the board.**
   **Carrier: Ø12 center hole anyway** (matches the bell; costs nothing, lets the zip leads
   drop straight through, and covers the plug sitting lower than the CAD says). The 4 posts
