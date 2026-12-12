@@ -113,10 +113,10 @@ Images: `cad/out/carrier-board-scratch-bottom.png` (underside), `-iso.png` (insi
   there is room. **Photo read (`docs/reference/pigtail-1201-plug-ruler.jpg`, plug lying on the mat beside
   its cm scale, so about ±1 mm; calipers not yet):** barrel about 11.5 out of the body; molded
   body Ø about 10, full diameter for about 15 behind the barrel shoulder, then a taper to a
-  slotted strain relief about Ø7.5. The molding totals about **32 mm** behind the shoulder
-  (Scott's "almost 25" was the body without the relief). The leads are a red/black zip pair.
-  On the rough stack-up (shoulder about 40 above the board top), the molding ends about **8 above the
-  board**, so the plug itself may not reach the board. That 8 is inside the stack-up's error,
+  slotted strain relief about Ø7.5. The molding is **30 mm long, bottom to top (Scott, measured, 2026-12-12)**;
+  the photo read about 32. The leads are a red/black zip pair.
+  On the rough stack-up (shoulder about 40 above the board top), the molding ends about **10 above the
+  board**, so the plug itself may not reach the board. That 10 is inside the stack-up's error,
   so plan a **center hole sized for the strain relief (Ø9)** that works either way. If the Ø10
   body turns out to reach the board, open it to Ø11. Settle with the real deck stack-up in CAD.
 - Not checked: M3 screw heads under the board (they clear every block by at least 3.7 mm in x/u
