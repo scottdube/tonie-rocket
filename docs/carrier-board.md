@@ -98,8 +98,13 @@ Images: `cad/out/carrier-board-scratch-bottom.png` (underside), `-iso.png` (insi
   (taken as 12 × 7) went 0.7 mm into the board. On 8.5 sockets the overmold clears the board
   by 7.8 mm. The port still faces the center: facing outward leaves 11 mm to the bell wall, and a
   plug needs about 25. Interference check v3: nothing touches the board or the parts.
-- No center hole for the charger cable: one would sit in the USB plug path. If the cable has to
-  pass through the board, the options are a donut board or a notch at the rim.
+- **Hole for the Toniebox pigtail leads (2026-12-12, after v3):** the red block in the images is
+  not a part. It is the USB-C plug keep-out, x −5.5..19.5, u −6..6, hanging 7.8 mm below the
+  board on sockets. With the speaker terminal gone (it moved to the amp), x −20..−6, u −20..−6
+  is empty, so a lead hole at about (−10, −12), 15 mm off the axis, clears the plug, the
+  small-parts block and the switch terminal. The Toniebox-out terminal can sit beside the hole,
+  which frees its slot in the back row. A hole dead center also works on sockets, but the leads
+  would hang over the USB plug path. Hole size waits on the #1201 cable OD (not measured).
 - Not checked: M3 screw heads under the board (they clear every block by at least 3.7 mm in x/u
   on paper), routing area, and heat from the buck.
 - The other interference, inside Bell (ref) itself, is the simplified plate disc overlapping the
