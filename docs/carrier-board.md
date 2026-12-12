@@ -23,7 +23,7 @@ draft, Task "main.cpp"), power in the spec's Electronics section, parts in `docs
 | Flame WS2812B strip | 3 | 5 V, GND, DIN |
 | LAUNCH console | 4 | button switch, GND, LED +5 V, LED − (switched by the MOSFET; button LED + the 3 backlight LEDs in parallel) |
 | Sound switch (Off/Quiet/Loud) | 3 | Quiet, Loud, GND |
-| *Optional:* 9 V out to the Toniebox charger plug | 2 | +9 V, GND, unfused (spec: a rocket fault must not stop charging). Puts the split on the board instead of a splice in the bell |
+| *Optional:* 9 V out to the Toniebox charger plug | 2 | +9 V, GND, unfused (spec: a rocket fault must not stop charging). Puts the split on the board instead of a splice in the bell. **Lead = the male 5.5 × 2.1 plug pigtail, UltraPoE CT-DCCORD-M, #1201, 12 in leads (Scott, 2026-12-12)**: the plug points up in the deck boss on the bell axis, and its leads come down to the board. The plug sits above the board (y 62–75) and the terminals are underneath, so the leads either go round the rim (11 mm gap to the bell wall), through a small wire hole near the center, or to a terminal on the board's top face. 12 in is far more than the ~5 cm needed: trim |
 
 The 3 × 150 Ω backlight resistors stay at the hood, so the console run stays 4 wires.
 
