@@ -8,6 +8,9 @@ prompt). Proportions from Etsy listing 4331083636 (TwohysWorkshop, plywood, 41"Ã
 ## Hard requirements
 
 1. **Self-sufficient.** No Wi-Fi, no app, no Home Assistant. Plug in USB-C and it works.
+   **Amended 2026-12-12 (Scott): OTA updates through the rocket's own on-demand hotspot** (button
+   gesture at power-up, a few minutes, then off). Still no house Wi-Fi, app or HA; the radio is off
+   in normal use. Details: `docs/carrier-board.md`.
    Firmware flashed once at SLN; Wi-Fi disabled in firmware.
 2. **Toddler-safe.** No sharp steel edge anywhere a child can reach; can't be lifted off the wall.
 3. **Holds a Toniebox + charger and ~20 Tonies.**

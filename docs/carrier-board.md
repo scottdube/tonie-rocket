@@ -40,7 +40,26 @@ The 3 × 150 Ω backlight resistors stay at the hood, so the console run stays 4
 | Flame bulk cap | 1000 µF on 5 V at the flame terminal | |
 | Decoupling | 100 nF at the buffer; buck in/out caps if chip-down | |
 
-## Not decided
+## Decided for the KiCad schematic (Scott, 2026-12-12)
+
+- **Board is ordered from JLCPCB** (2-layer), not milled.
+- **Buck = LM2596 module #28 on pin headers**, swappable like the XIAO and amp. A chip-down buck
+  was rejected: nothing to swap if it dies, and it needs SMD assembly. The module sets Ø96.
+- **Fuse = PTC 1.1 A hold on the 9 V side**, ahead of the buck, so a failed buck trips it too.
+  The Toniebox leg branches off before the fuse and is never fused. Rejected: 2 A on 5 V (doesn't
+  protect against the buck failing).
+- **Connectors = 3.5 mm screw terminals** (KF350 2-pos, DB301V 3-pos, on hand). JST XH rejected:
+  crimps on every wire, and plugs work loose.
+- **Toniebox split on the board**: the #1201 pigtail comes down the Ø12 center hole to a 2-pos
+  terminal.
+- **OTA: the rocket's own hotspot, on demand** (Scott: "flash it once, never get at it again").
+  A button gesture at power-up (e.g. hold LAUNCH) starts a softAP for a few minutes for a
+  laptop upload; otherwise the radio stays off. No house Wi-Fi. Joining my grandson's network was
+  rejected: a stored password and the radio always on break the spec's self-sufficient rule.
+  Board consequences: no copper or pour under the XIAO's antenna end. USB access only matters
+  for a dead board, and a **right-angle USB-C adapter is allowed** (Scott) if the plug path is tight.
+
+## Not decided (older list; the first four are settled above)
 
 - Modules on a carrier vs chips down (amp, buck). Modules = parts on hand, bigger board.
 - Fuse side and rating (above).
