@@ -391,9 +391,9 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   **First result (Scott, 2026-12-12): FAILS.** He lit one LED straight off the bench supply at 2.7–3.0 V.
   The red wall bleeds a lot of light, and the full-depth white letters block most if not all of it.
   Scott's direction: **the letters must be much thinner**, and print the red console face at **100 % infill**.
-  The supply was set below the design point: a white LED at 2.7–3.0 V runs at a few mA, while the design is about 13 mA
-  (5 V through 150 Ω, ~3.1 V across the LED). So the absolute brightness was low. The red-glow-versus-letter ratio does not
-  depend on current, though, so the conclusion stands. Next step: a thin white letter skin flush with the face, an open
+  The bench supply's photo shows **2.70 V, 0.018 A (CV)**: one #760 LED ran at 18 mA, MORE than the design point. So
+  the failure was not low drive. (I had first guessed that a white LED at 2.7 V runs at only a few mA. Wrong: this #760
+  has a low Vf.) At 5 V through 150 Ω it gets (5 − 2.7)/150 ≈ 15 mA, so the design point is fine. Next step: a thin white letter skin flush with the face, an open
   pocket behind each letter, and a red surround at full depth and 100 % infill. A graded-thickness coupon is proposed;
   nothing is modelled yet.
   Photo `docs/reference/launch-mockup-hood-one-led.jpg` (same test, front wall off, looking into the hood in its red cap,

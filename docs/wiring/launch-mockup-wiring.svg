@@ -77,9 +77,9 @@
 
   <!-- notes -->
   <g font-size="13">
-    <text x="30" y="568"><tspan font-weight="bold" fill="#090">Stage A</tspan> (brightness, hot spots, red glow, cap on/off): jumper in, transistor and D1 wire out. Each LED (5 − 3.1 V) / 150 Ω ≈ 13 mA.</text>
+    <text x="30" y="568"><tspan font-weight="bold" fill="#090">Stage A</tspan> (brightness, hot spots, red glow, cap on/off): jumper in, transistor and D1 wire out. Each LED (5 − 2.7 V) / 150 Ω ≈ 15 mA (#760 measured 2.70 V at 18 mA).</text>
     <text x="30" y="590"><tspan font-weight="bold" fill="#a0a">Stage B</tspan> (how dim still reads as lit): jumper OUT, 2N3904 in, sketch fades D1. 2N3904 flat face toward you, legs down: E B C.</text>
-    <text x="30" y="612">Power is the laptop's USB through the XIAO 5V pin: ~40 mA for 3 LEDs, ~60 mA with the button LED. Common GND for everything.</text>
+    <text x="30" y="612">Power is the laptop's USB through the XIAO 5V pin: ~45 mA for 3 LEDs, ~65 mA with the button LED. Common GND for everything.</text>
     <text x="30" y="634" fill="#555">The carrier board does the same switch with an AO3400A MOSFET (SMD); the 2N3904 is the breadboard stand-in (BOM: TO-92 kit, L2-D4).</text>
   </g>
 </svg>
