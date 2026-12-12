@@ -81,6 +81,19 @@ Images: `cad/out/carrier-board-scratch-bottom.png` (underside), `-iso.png` (insi
   The amp breakout carries its own speaker terminal, so the speaker wires land on the amp and the
   carrier has **5 terminals, not 6**. The socketed amp with its terminal is the deepest part,
   down to y 33 (20 mm under the board).
+- **What the socketed amp really looks like** (Scott's photo, `docs/reference/max98357-on-sockets.jpg`,
+  2026-12-12): the MAX98357A breakout has **one 1×7 header row** (LRC, BCLK, DIN, GAIN, SD, GND,
+  Vin) along one edge. It plugs into a single 1×7 female socket, and the green 2-pos speaker
+  terminal sits on the opposite edge with its wire entry facing sideways, out past that edge.
+  Three things follow:
+  1. The amp needs only a 1×7 socket footprint (about 18 × 2.5) on the carrier. Its body can
+     overhang low parts or the board edge, the way the photo shows. The scratch block, 11.6 deep
+     across the whole footprint, overstates what it takes.
+  2. Under the hanging board, the terminal's screws face down, so a screwdriver reaches them from
+     below. The wire entry must face open space, so put the terminal edge toward the rim (in the
+     scratch it already sits at x −40, toward the rim).
+  3. The space under a socketed module (8.5 mm) holds low parts: under the amp, and between the
+     XIAO's two rows.
 - **USB-C: no clash on sockets.** v2 had the XIAO soldered flat, and a straight plug's overmold
   (taken as 12 × 7) went 0.7 mm into the board. On 8.5 sockets the overmold clears the board
   by 7.8 mm. The port still faces the center: facing outward leaves 11 mm to the bell wall, and a
