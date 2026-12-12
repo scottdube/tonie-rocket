@@ -98,3 +98,18 @@ wall 42° max, bands and floor bosses 45°), but the **Ø64.6 × 3 charger-boss 
 was never looked at in print orientation: the recess opens to the bed, so the 2 mm of plate left
 over it (y 75–77, between the Ø12 hole and r 32.3) prints as a 64.6 mm bridge. Scott caught it by
 asking. Check every face that points at the bed side, not only the revolved profile.
+
+## Inserting an xref can leave the SOURCE doc active (2026-12-12)
+
+`doc_insert_occurrence` of "Tonie Rocket" into the new "Tonie Rocket Launch Button" doc left the
+source doc (which had Scott's unsaved edits) as the active document. The next `sketch_create`
+landed in the MAIN doc (a stray sketch "PodFlat", deleted at once). Every write after an insert
+must carry `expect_document` with the target doc's handle/URN, so a switch is refused, not obeyed.
+
+## Launch-button v1 rejected (2026-12-12)
+
+- Pod: a round booster-shaped pod was built; Scott wants a **console** look, with the button where
+  the screen would be and LAUNCH lettering below it.
+- Raceway: v1 was open on the top against the deck. Scott: that can't be reached once it's
+  mounted, and it didn't visibly connect to the umbilical. It must be **open to the bottom with a
+  snap-in cover**. Both kept in the Fusion doc history (v1 save), not used.
