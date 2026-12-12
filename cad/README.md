@@ -396,4 +396,8 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   depend on current, though, so the conclusion stands. Next step: a thin white letter skin flush with the face, an open
   pocket behind each letter, and a red surround at full depth and 100 % infill. A graded-thickness coupon is proposed;
   nothing is modelled yet.
+  Photo `docs/reference/launch-mockup-hood-one-led.jpg` (same test, front wall off, looking into the hood in its red cap,
+  only LED 1 lit): the light stays as a tight bright patch at its own pocket. The neighbouring pockets and most of the
+  sloped roof get little light, so expect hot spots in front of each LED and dim letters between them. No red glow shows
+  from inside the cap in this view.
 
