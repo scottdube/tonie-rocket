@@ -191,3 +191,13 @@ Found while generating `kicad/carrier/carrier.kicad_pcb` with `gen_pcb.py` (KiCa
   folder it found 32: library footprints carry Datasheet "" and MountingHole/SolderJumper are
   `exclude_from_bom`, while the generated symbols have "~" and `in_bom yes`. Run DRC in the
   project folder, and look for the "schematic parity issues" line.
+
+## Bambu elephant foot compensation opens a gap at a face-down two-colour face (2026-12-12)
+Default 0.15 mm shrinks layer 1 of every object. Printed face down, layer 1 is the visible face, so the red and each
+white letter both pull back from their shared edge: light shone straight through the outlines of the LAUNCH coupon.
+Set it to 0 for inlaid multi-colour faces.
+
+## Fusion tapered extrude fails on font outlines (2026-12-12)
+A 45° outward taper cut from projected letter outlines (to chamfer pocket mouths) built on L but failed on U, C and A
+("taper angle is too large" / "sweep could not create a valid body"), also at 30° and 0.5 mm. The font's fixed
+splines and the A's small counter can't be offset that far. Pockets were left straight.

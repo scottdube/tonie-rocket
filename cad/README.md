@@ -411,6 +411,21 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   In the photo every letter is lit, and the red around them looks flat, no longer glowing as in the full-depth photo.
   There are bright rims along the letter edges, where light seems to escape at the seam between skin and red. Scott's
   eye verdict is still to come; photos are not the judge here.
+  **Scott by eye (2026-12-12, 3 LEDs in series at 7.7 V, ~2.6 V each, dim):** bright outlines round some letters,
+  "shining right through" as if the print did not fill the space between red and white; the red still bleeds.
+  Likely cause of the outlines: Bambu **elephant foot compensation 0.15 mm** (Scott found it at 0.15) shrinks layer 1,
+  which is the visible face when printed face down, on the red and on every letter: up to 0.3 mm gap at the edge.
+  Set it to 0 for these prints.
+- **Black-core coupon** (Fusion doc `Tonie Rocket LAU Coupon Black Core` v2, copied from the thin-letter coupon):
+  red face 0.8 mm (split at z −142.2, plane RedFacePlane), **black core** behind it (rest of the wall and of the
+  A's island, coloured #202020), white skins 0.6 mm unchanged. **Red border** the cap sits inside: 3 mm tall rim on
+  the back, 0.2 mm clearance round the cap (cap 47.6 × 17.7 at x −169.6..−122.0, y 54..71.7), walls 1.0 sides /
+  1.2 bottom / 2.1 top; the wall grew a 1.4 mm red strip at the bottom because the cap sits flush with that edge.
+  Rim + strip + face are one red body. The black core shows on the coupon's side edges (hidden in the real console).
+  **45° pocket chamfer dropped:** tapered cut from the letter outlines worked on L but failed on U, C and A (font
+  splines; taper 30° and 0.5 mm failed too), so the pockets stay straight. `cad/out/launch-coupon-black-core.3mf`,
+  10 objects: red 1 (face+border) and 3 (A island face), black 7 (core) and 9 (island core), white 5/11/13/15/17/19.
+  Print face down, three colours, elephant foot 0, red and black at 100 % infill.
   Photo `docs/reference/launch-mockup-hood-one-led.jpg` (same test, front wall off, looking into the hood in its red cap,
   only LED 1 lit): the light stays as a tight bright patch at its own pocket. The neighbouring pockets and most of the
   sloped roof get little light, so expect hot spots in front of each LED and dim letters between them. No red glow shows
