@@ -404,6 +404,10 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   has 8 objects: red wall, island, 6 letter skins. Print face down, paint the skins white, **red at 100 % infill**. Use the
   same hood and cap (`launch-mockup-hood/cap.3mf`). If hot spots show through, the next step is 0.8. If the red still
   glows at 100 %, the next step is a black core behind a thin red face.
+  **Printed and lit (Scott, 2026-12-12; photo `docs/reference/launch-coupon-thin-letters-lit.jpg`, room light):** all six
+  letters now light, evenly enough to read as one word; slightly brighter patches show in the A, U and C. The letters
+  look pinkish white. **The red wall still glows strongly**, so the letters stand out less than they should. The infill
+  used for this print and the LED drive were not recorded.
   Photo `docs/reference/launch-mockup-hood-one-led.jpg` (same test, front wall off, looking into the hood in its red cap,
   only LED 1 lit): the light stays as a tight bright patch at its own pocket. The neighbouring pockets and most of the
   sloped roof get little light, so expect hot spots in front of each LED and dim letters between them. No red glow shows
