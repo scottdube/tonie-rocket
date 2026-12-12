@@ -12,7 +12,7 @@ clear-flame choice. No prices: none verified yet.
 | Item | Qty | Status |
 |---|---|---|
 | 14 ga (1.9 mm) mild steel, plate 366 × 945 | 1 sheet | Shop remnant? Not tracked. Plate needs the CrossFire PRO bed (48.25 × 33.3 in); 945 mm = 37.2 in fits the long axis |
-| 16 ga (1.5 mm) mild steel, 5 shelves 234 × ~100 flat + top bracket 177.6 × 115 flat + deck with gantry sides 385 × 162 flat (2026-12-11) | ~0.20 m² | Shop remnant? Not tracked |
+| 20 ga mild steel, 5 half-moon shelves 234 × 123.4 flat (2026-12-12); 16 ga + top bracket 177.6 × 115 flat + deck with gantry sides 385 × 162 flat (2026-12-11) | ~0.20 m² | Shop remnant? Not tracked |
 | MIG wire / gas | | Shop stock |
 
 ## Finish
@@ -57,8 +57,8 @@ clear-flame choice. No prices: none verified yet.
 |---|---|---|
 | M4 heat-set insert, M4 × 8.1 (#861): flame tab, Ø5.6 × 9 holes | 2 | **Have**, SLN AT-D1 |
 | M4 button-head screw, through the plate into the tab | 2 | **Have**: M4 × 10 button head SS (#995, SLN B1-R2C3, 90): 1.9 plate + 8.1 into the insert, hole is 9 deep. M4 × 8 (#994) also fits |
-| M4 × 10 button head, shelves and deck bolted to the plate (3 per shelf × 4 + 2 on the deck; the deck's third fastener is the stud screw) | 14 | **Have**: #995 (SLN B1-R2C3, 90; same as the flame screws, 16 in all) |
-| M4 nylon-insert lock nut, wall side of the plate | 14 | **Buy** (none in InvenTree 2026-12-11; order list #15, Scott). Fallback on hand: plain M4 hex nut #990 (SLN B1-R2C1, 76) + blue threadlocker |
+| M4 × 10 button head, shelves and deck bolted to the plate (3 per shelf × 5 + 2 on the deck; the deck's third fastener is the stud screw; fifth shelf 2026-12-12) | 17 | **Have**: #995 (SLN B1-R2C3, 90; same as the flame screws, 19 in all) |
+| M4 nylon-insert lock nut, wall side of the plate | 17 | **Buy** (none in InvenTree 2026-12-11; order list #15, Scott). Fallback on hand: plain M4 hex nut #990 (SLN B1-R2C1, 76) + blue threadlocker |
 | #8 × 2½" pan head wood screw, deck flange + plate into the stud at (0, 69) | 1 | Check stock (½" drywall assumed) |
 | Spacer Ø14 × 14, Ø5 bore, behind the plate at (0, 69) so the stud screw doesn't bow the plate | 1 | Print (PETG) |
 | M3 heat-set insert, M3 × 5.7 (#858): shell bosses, Ø4.0 × 6 holes | 3 | **Have**, SLN AT-D1 |

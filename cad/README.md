@@ -19,7 +19,8 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
   - Porthole Ø80 at (0, 800).
   - **Ø4.5 bolt holes** (M4, since v26, 2026-12-11; were ¼" plug-weld holes 4 per shelf at
     x ±30, ±90) at y = shelfY − 11, the middle of the flange that hangs below the floor:
-    **3 per shelf at x 0, ±90** on y 304, 399, 494, 684, and **2 on the deck row** at x ±90 (v27; ±30 dropped),
+    **3 per shelf at x 0, ±90** on y 304, 399, 494, 589, 684 (589 added 2026-12-12 for the fifth shelf, own cut Extrude5;
+    the plate was already cut, so these 3 get **drilled**), and **2 on the deck row** at x ±90 (v27; ±30 dropped),
     y 69. Moved and shrunk in place (sketch_move: dx, then scale about each centre), the
     +30 circles deleted, so Extrude2 kept its profiles.
   - Deck screw hole Ø5 at (0, 69).
@@ -35,7 +36,7 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
   change, move them by hand.
 - Bbox is **366 × 945 × 1.9 mm**. The fin arcs bulge about 5 mm past the
   355 mm tip span, at y ≈ 72.
-- `out/plate.dxf` is in mm: 25 circles plus 1 polyline (the outline).
+- `out/plate.dxf` is in mm: **22 circles** plus 1 polyline (the outline), re-exported 2026-12-12.
   `out/plate-front.png` is the screenshot. The top view shows it upside down.
 
 ## Top bracket (done 2026-12-10, Fusion v14)
@@ -77,7 +78,10 @@ one stud.
 - Component **Shelf** (sheet metal) has one part for all five shelves. The design
   rule is "Steel (mm)", edited to **1.5 mm thick** (16 ga). Bend radius is
   Thickness (1.5) and **K = 0.44**: Fusion's default, *not* measured.
-- The floor is ShelfW × ShelfD (234 × 75). The sketch dimension `d48` drives the depth.
+- **Half-moon floor since 2026-12-12** (Scott: "sleek, this is a rocket"; option A of two): one arc from back
+  corner to back corner, ShelfW wide (234), **ShelfD = 100 deep at the centre**, 0 at the sides. Sketch
+  ShelfFloor = the back line + the arc; arc radius `d231` = (ShelfW²/4 + ShelfD²)/(2·ShelfD) = 118.445,
+  centre 18.445 behind the plate. Was a 234 × 75 rectangle (`d48`, deleted with the side and front lines).
 - **One bend** (Scott, 2026-12-09: the first version had too many bends). The only
   flange is the back flange, 25 outer, and it **hangs below the floor** against the
   plate, so the shelf top is a clean flat with no lip. Scott said the first version
@@ -87,8 +91,11 @@ one stud.
   points −Y. The floor top stays at shelfY + 1.5.
 - Flat pattern bend allowance at these settings: BA = π/2·(1.5 + 0.44·1.5)
   = 3.39 mm. Each 90° bend takes 2.61 mm off the sum of the outer dimensions.
-- `out/shelf_75.dxf` is the **234 × 97.4 mm** flat, ×4 (S1–S3, Top): 75 + 25 − 2.61.
-  Layers: OUTER_PROFILES, BEND, BEND_EXTENT.
+- `out/shelf-flat-20ga-halfmoon.dxf` is the shelf flat, **234 × 123.42 mm, ×5** (S1, S2, S3, S4, Top), Fusion's own
+  flat-pattern export (2026-12-12), circles flipped to +Z by `fix_dxf_ocs.py`: back flange 24.21 to the
+  bend line, arc apex 99.21 past it, 3 × Ø4.5 at x 27/117/207, 13.09 from the back edge, all inside.
+  Layers: OUTER_PROFILES, INTERIOR_PROFILES, BEND, BEND_EXTENT. Preview `out/shelf-flat-halfmoon.png`
+  (5 Tonies drawn on the arc). `shelf_75.dxf` and `shelf-flat-20ga.dxf` (rectangles) deleted 2026-12-12.
 - `out/deck-gantry-flat.dxf` is the deck flat, **385.0 × 161.7 mm at 14 ga** (re-exported 2026-12-11; it was 384.8 × 162.4 at 16 ga), ×1: floor + back flange + two tapered gantry sides with an X-braced lattice (11 holes per side, Fusion v16; `gantry/lattice.py` generates them), 3 bends; it replaced `deck_140.dxf` (234 × 162.4, no sides). Bend allowance is still the Fusion default, untested.
 - **The Shelf component's flat pattern is broken** (DERIVED_SOURCE_MISSING: it was
   made on Shelf:1, which was later deleted). Re-creating it failed the same way.
@@ -115,7 +122,8 @@ one stud.
 
 ## Assembly (2026-12-09)
 
-- The shelves are placed on the plate, each with its floor bottom at its shelf Y: Deck 80, S1 315, S2 410, S3 505, Top 695.
+- The shelves are placed on the plate, each with its floor bottom at its shelf Y: Deck 80, S1 315, S2 410, S3 505,
+  **S4 600** (Shelf:6, added 2026-12-12, captured as Position6), Top 695. 95 mm pitch from S1 to Top.
 - The back flange hangs from shelfY + 1.5 down to shelfY − 23.5 and covers its row of bolt holes.
 - Positions are captured (Position3). Trap: a free move reverts on any recompute (a sketch
   edit did it) until captured, and capture snaps back any occurrence still ground-to-parent.
@@ -218,7 +226,7 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
 
 Scott: screw the shelves on so they paint apart from the plate; bolt the deck too, 3 per shelf.
 - Plate Holes sketch: see the plate section (14 × Ø4.5 since v27). `out/plate.dxf` re-exported from the back
-  face: **19 circles** (14 × Ø4.5 bolt, Ø5 deck screw, 2 × Ø4.5 flame, Ø12 wire, Ø80 porthole) + outline.
+  face: **19 circles** at v27, **22 since 2026-12-12** (17 × Ø4.5 bolt; then 14 × Ø4.5 bolt, Ø5 deck screw, 2 × Ø4.5 flame, Ø12 wire, Ø80 porthole) + outline.
 - **Shelf** component: Hole1, 3 × Ø4.5 through the back flange at x 0, ±90 (one feature, all four
   instances). `out/shelf-flat-20ga.dxf` re-exported: 234 × 98.42 unchanged, 3 holes 13.09 from the
   back edge.
@@ -272,3 +280,21 @@ that centre and squares it. Front edge, not back: the back is the flange bend, t
 edge, and the fence (±75) fits between the gantry bends. Ø44 window to see the ring seat.
 Print fence-up (top face on the bed), no supports. Ring + fence both locate in y: if the plasma
 hole sits off, the ring decides and the fence only squares. Drill 9/64" or 3.5 mm.
+
+## Half-moon shelves and a fifth shelf (2026-12-12)
+
+Scott: add a shelf at 600 (the 190 mm hanging zone between S3 and Top became one more shelf), and make
+the shelves "1 long arc from side to side". He picked **A, half-moon, 100 at the centre** over B (arc with
+40 mm shoulders at the sides), and pointed out that **5 Tonies fit when set along the arc** (a straight
+row fits only 4 on any of the shapes, the 75 rectangle included).
+- 5 along the arc, Ø45 base assumed (unmeasured): centres on R 94.9 about the arc centre, at (±81.0, 31.0),
+  (±46.4, 64.3), (0, 76.5) from the plate; 3 mm gaps, 1 mm from the edge (the middle one sits ~1 mm in).
+- Capacity: **5 shelves × 5 = 25**, plus 1 on the box. Was 4 × 4 standing + ~5 hanging.
+- Shelf:6 at floor bottom y 600 (bbox y 575.9..600.9, z −1.9..−101.9, same as the other four).
+- Plate: 3 × Ø4.5 at (0/±90, 589) in the Holes sketch, cut by Extrude5. **The plate is already cut:
+  drill these 3 (3/16" or 4.5 mm)**, e.g. through a shelf flange clamped at the line as the template.
+- Checks: recompute 0 errors, timeline healthy, interference none (15 bodies), CAM 5 of 5 valid.
+- Hardware: 3 more M4 × 10 button heads + nylocks (17 in all).
+- Open: the arc edge is plasma-cut 20 ga at a kid's height, deburr and round it; a 100 mm cantilever
+  of 20 ga with no lip may flex under a hand (test a cut shelf before cutting five).
+- Screenshots `out/assembly-front.png`, `out/assembly-iso.png` re-taken.

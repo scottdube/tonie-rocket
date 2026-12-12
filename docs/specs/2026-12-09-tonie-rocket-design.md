@@ -25,8 +25,8 @@ Bottom to top, ~914 mm (36") overall including the flame (the Etsy 41" also incl
 |---|---|---|
 | Flame (printed, lit) | ~150 mm | LED spine |
 | Launch deck | ~170 mm bay | Printed housing on a steel shelf; Toniebox + charger on top; LAUNCH button on front. Fins flank this zone. |
-| Tonie shelves ×3 | ~115 mm pitch | ~5 standing Tonies each |
-| Top shelf underside | ~100 mm below | ~5 Tonies hanging upside down by their magnets |
+| Tonie shelves ×5 (S1–S4, Top) | 95 mm pitch, floor bottoms 315/410/505/600/695 | 5 Tonies each, set along the arc (2026-12-12) |
+| ~~Top shelf underside~~ | — | Hanging zone dropped 2026-12-12: S4 at 600 took its place |
 | Nose cone | ~250 mm | Porthole cut-out with a ring |
 
 Body ~254 mm (10") wide, ~355 mm (14") across the fins. Depth: Tonie shelves ~75 mm,
@@ -48,11 +48,16 @@ tall, ~45 mm base). Shelf pitch and the 5-per-row count are estimates until then
   brake's full-width rating (16 ga): bend the deck on the SWAG press brake.
 - **Shelves:** brake-formed (was 16 ga, now 20 ga), **one bend** (Scott, 2026-12-09): a flat floor with a
   25 mm back flange that hangs DOWN against the plate. No front lip, no end returns.
+  **Half-moon floor (Scott, 2026-12-12):** one arc from back corner to back corner, 234 wide, **100 deep at
+  the centre** ("this is a rocket"). Rejected: B, the arc with 40 mm straight shoulders at the sides (same
+  4-in-a-row count, less sleek); keeping the 75 rectangle. 5 Tonies fit set along the arc (Scott's catch),
+  so **25 Tonies on 5 shelves + 1 on the box**.
 - **Attachment: bolted, not welded (Scott, 2026-12-11; Fusion v26).** Shelves and the launch deck are
   painted apart from the plate and bolted on after: welding them on first made the finish "a real
   hassle". **M4 × 10 button heads from the front** through the flange and the plate into **M4
   nylon-insert lock nuts** on the back, in the 14 mm standoff gap. Ø4.5 holes in plate and flanges:
-  - **Shelves (S1–S3, Top): 3 per shelf** at x 0, ±90, y = shelfY − 11 (304, 399, 494, 684)
+  - **Shelves (S1–S4, Top): 3 per shelf** at x 0, ±90, y = shelfY − 11 (304, 399, 494, 589, 684; 589 drilled
+    in the already-cut plate, 2026-12-12)
     (Scott: "3 per shelf is plenty"). A 20 ga shelf with a few Tonies is far inside three M4s.
   - **Launch deck: 2 bolts** at x ±90, y 69, plus the **Ø5 deck screw at (0, 69)** that goes through the
     deck flange and the plate into the stud: 3 fasteners, like a shelf (Scott, v27: "I dont think we need

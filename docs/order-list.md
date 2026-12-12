@@ -23,7 +23,7 @@ built-in browser and Claude in Chrome (2026-12-10). No prices verified. Nothing 
 
 14. M3 × 8 screws, pan or socket head, ×3 (small pack). Stock starts at M3 × 10, which
     bottoms out in the shell's insert holes.
-15. M4 × 0.7 nylon-insert lock nuts (nylock), zinc or stainless, ×14 (a 25 pack).
+15. M4 × 0.7 nylon-insert lock nuts (nylock), zinc or stainless, ×17 (a 25 pack; 17 since the fifth shelf, 2026-12-12).
     For the shelf and deck bolts (2026-12-11); InvenTree has none, only plain M4 hex nuts.
 
 Checked in InvenTree 2026-12-10, no need to buy: MOSFET (AO3400A / 2N7002), M4 × 10 button heads.
