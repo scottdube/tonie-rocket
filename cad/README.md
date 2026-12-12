@@ -360,14 +360,19 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   −132.8, for 2 × 5 × 7 mm white LEDs (#760) aimed at the letters, leads out the back. Volume
   1413.3 mm³ = hand number. Interference clean in the Launch Button doc; main doc v35 shows only
   the two known overlaps. `cad/out/launch-backlight.3mf`. Print back wall down, no supports.
-- **LAU backlight mockup (2026-12-12, Fusion doc `Tonie Rocket LAU Mockup` v2, project Shop / Tonie
-  Rocket):** a 25.7 mm slice (x −150 → −124.3) of the Launch Button v8 console front, cut from a
-  local copy (break_link of an inserted Launch Button, then intersect with a box), plus the matching
-  hood slice capped at the cut. Holds L, A (with island), U and the first stroke of the N, so both
-  LED pockets sit at their real positions (x −132.8 behind the A, −145.8 at the U/N edge). Files:
-  `cad/out/lau-mockup-front.3mf` (red wall + 5 white bodies as separate objects: paint red/white in
-  Bambu Studio, print face down) and `cad/out/lau-mockup-hood.3mf` (white, back wall down);
-  `lau-mockup.png`, `lau-mockup-front.png`. **Test:** 2 × #760 LEDs, 150 Ω each, 5 V; look in a
-  dim room and daylight for brightness, hot spots behind each LED, red wall glowing around the
-  letters, the A's island, and how far down a PWM dim still reads as lit. Not printed.
+- **LAUNCH backlight mockup (2026-12-12, Fusion doc `Tonie Rocket LAU Mockup` v3, project Shop /
+  Tonie Rocket; the doc name is left over from the first, LAU-only version):** cut from a local
+  copy of the Launch Button v8 (break_link of an inserted Launch Button), so it has the real letters,
+  wall and hood. Three parts:
+  - `cad/out/launch-mockup-front.3mf`: the console front wall alone, 50 × 20 × 3.5, red body + 6
+    white letters + the A's island as separate objects (paint in Bambu Studio, print face down).
+  - `cad/out/launch-mockup-hood.3mf`: the full white hood, 3 LED pockets (x −158.8 / −145.8 / −132.8).
+  - `cad/out/launch-mockup-cap.3mf`: **red slip-on cap** (component RedCap) over the hood, 2.5 walls
+    (bottom 1.8), 0.2 clearance all round, seats on the back of the front wall; 3 lead slots 6 × 3
+    behind the LEDs. Scott's point: without it the hood's sides leak light behind the red and you
+    cannot tell letter light from red-wall glow; in the real console the console body boxes the
+    hood in red. Tape it on so it comes off, to compare cap on/off and to try white paint inside.
+  **Test:** 3 × #760 LEDs, 150 Ω each, 5 V; dim room and daylight: brightness, hot spots behind each
+  LED, red glowing around the letters (cap on vs off), the A's island, pink glow through the cap
+  walls, how far down a PWM dim still reads as lit. Not printed.
 
