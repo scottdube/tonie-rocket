@@ -363,8 +363,14 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   hood back wall). **The LED has a ~1 mm shoulder round its back end (Scott)**, so it stops against
   the hood's back face with ~6.2 inside: tip ~2.3 behind the letters, fixed by the shoulder. The
   shoulder (a molding lip ~0.5 out along the two 5 mm sides only, so ~5 × 3) then sits in the 0.2 gap between hood and cap, so the mockup
-  cap's lead slots were widened to 7 × 4 (doc v4). **Not checked in the real console:** whether the
-  shoulder and leads have room behind the hood in the Launch Button doc. Volume
+  cap's lead slots were widened to 7 × 4 (doc v4). **Room behind the hood, checked 2026-12-12**
+  (temporary 5 × 3 × 10 blocks behind each pocket in the Launch Button doc, discarded unsaved):
+  nothing modeled is in the way (console, raceway, cover, umbilical). The button isn't modeled;
+  against a Ø24 × 30 cylinder on its axis (scaled from the listing photo) the two **outer LEDs have
+  10 mm+ free**, but the **middle LED (x −145.8) has only ~1.2 mm** before the button's lower end
+  (end rim low point ≈ y 58.7, z −128.7): room for the shoulder, then its leads must bend flat
+  sideways at once, right where the button's terminals are. Settle it with the real button's length
+  under the bezel; the photo figure may be long or short. Volume
   1413.3 mm³ = hand number. Interference clean in the Launch Button doc; main doc v35 shows only
   the two known overlaps. `cad/out/launch-backlight.3mf`. Print back wall down, no supports.
 - **LAUNCH backlight mockup (2026-12-12, Fusion doc `Tonie Rocket LAU Mockup` v3, project Shop /
