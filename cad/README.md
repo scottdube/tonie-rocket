@@ -357,7 +357,12 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   the Fayelume 24 mm: Ø24 thread ~22 long, ~30 overall below the bezel, nut ~Ø32 × 8 against the
   wall (scaled from the photo's 24 and 27.6 mm marks, not measured). The square v7 hood hit the
   thread by ~2 mm. 3 pockets 5.2 × 2.2 in the short back wall at y 59.7, x −158.8 / −145.8 /
-  −132.8, for 2 × 5 × 7 mm white LEDs (#760) aimed at the letters, leads out the back. Volume
+  −132.8, for 2 × 5 × 7 mm white LEDs (#760) aimed at the letters, leads out the back. **LED measured
+  by Scott 2026-12-12: 5.0 × 2.0, 7.2 long** — pockets kept at 5.2 × 2.2 (0.1 a side; FDM holes run
+  a little small, so expect a snug push fit, file if tight). The cavity is 7.3 deep (front wall to
+  hood back wall), so the LED's depth is set by hand: pushed flush with the back face its tip sits
+  ~1.3 behind the letters; pulled back it spreads wider (the mockup cap's 6 × 3 slots let the body
+  stick out behind). Find the depth on the mockup. Volume
   1413.3 mm³ = hand number. Interference clean in the Launch Button doc; main doc v35 shows only
   the two known overlaps. `cad/out/launch-backlight.3mf`. Print back wall down, no supports.
 - **LAUNCH backlight mockup (2026-12-12, Fusion doc `Tonie Rocket LAU Mockup` v3, project Shop /
