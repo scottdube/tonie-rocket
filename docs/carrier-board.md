@@ -46,3 +46,45 @@ The 3 × 150 Ω backlight resistors stay at the hood, so the console run stays 4
 - Fuse side and rating (above).
 - Whether the Toniebox 9 V split lives on the board.
 - Connector type: screw terminals (KF350 3.5 mm on hand, 2-pos; DB301V 3-pos) vs JST XH (kit on hand).
+
+## Real-estate scratch (Fusion, 2026-12-12)
+
+Fusion doc **`Tonie Rocket Carrier Board Scratch`** (Shop / Tonie Rocket, v2), outside the main
+doc. A study of how much board area is needed. It is not a layout; the layout happens in KiCad.
+Images: `cad/out/carrier-board-scratch-bottom.png` (underside), `-iso.png` (inside the bell ref).
+
+- Frame: origin on the bell axis, y up, z = main-doc z + 76 (+z toward the wall). The
+  **Bell (ref)** component is a simplified revolve of `cad/bell/bell_geometry.json` with posts,
+  plate, speaker magnet, charger plug and umbilical wire entry. It is for reference only and is
+  not the printed bell.
+- Board: round, user parameter **`BoardDia` = 96**, 1.6 thick, top face at y 55 against the
+  posts, 4 × Ø3.2 on the 56 × 36 post pattern. The bell's inside is about Ø118 at y 55, so the
+  board leaves about 11 mm all round.
+- Parts are blocks hanging under the board (all modules, chosen from what is on hand). Footprint
+  areas:
+
+| Block | Size (mm) | Area mm² |
+|---|---|---|
+| LM2596 buck module | 43 × 21 × 14 | 903 |
+| XIAO ESP32-S3 | 21 × 17.8 × 4.4 | 374 |
+| MAX98357 breakout | 19.3 × 17.8 × 3 | 344 |
+| 6 screw terminals (3.5 mm; 4+3+2+2+2+3 = 16 ways) | 7.6 deep × 10 tall | 448 |
+| Small parts block (fuse, MOSFET, buffer, R, C) | 12 × 10 × 2 | 120 |
+| 1000 µF cap | Ø10 × 16 | 79 |
+| **Total** | | **2,267 = 31 % of a Ø96 board** |
+
+- **The buck sets the diameter.** Its corners sit at r 45.9, so it needs Ø96. Every other part
+  fits inside r 41.5 (Ø87 with a margin). The 4 holes on the post pattern alone need about Ø78.
+  A chip-down buck would let the board shrink to about Ø88.
+- **USB-C clash (the one interference found).** With the XIAO soldered flat to the board
+  underside and its port facing the center, a straight USB-C plug's overmold (taken as 12 × 7)
+  goes **0.7 mm into the board** (0.21 cm³, which matches 25 × 12 × 0.7). Ways out, none chosen:
+  raise the XIAO on ~2.5 mm headers or a spacer; cut a 12 × 25 slot in the board under the plug
+  path; or accept flashing with the board unscrewed. Facing the port outward does not work: it
+  leaves 11 mm to the bell wall, and a plug needs about 25 mm.
+- No center hole for the charger cable: one would sit in the USB plug path. If the cable has to
+  pass through the board, the options are a donut board or a notch at the rim.
+- Not checked: M3 screw heads under the board (they clear every block by at least 3.7 mm in x/u
+  on paper), routing area, and heat from the buck.
+- The other interference, inside Bell (ref) itself, is the simplified plate disc overlapping the
+  revolve's top lip. It has no effect on the board.
