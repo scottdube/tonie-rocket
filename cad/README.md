@@ -407,6 +407,10 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   **Printing 2026-12-12** (Scott; red at 100 % infill set in Bambu Studio, 0.2 layers). Photo `docs/reference/launch-mockup-full-letters-lit.jpg` is the **first, full-depth front** lit
   (Scott, 2026-12-12). **Scott says the camera does not capture it:** in the photo the letters look lit and the red
   glows. By eye the letters were mostly blocked. Don't judge this test from photos.
+  **Thin-letter coupon printed and lit (2026-12-12):** photo `docs/reference/launch-coupon-thin-letters-lit.jpg`.
+  In the photo every letter is lit, and the red around them looks flat, no longer glowing as in the full-depth photo.
+  There are bright rims along the letter edges, where light seems to escape at the seam between skin and red. Scott's
+  eye verdict is still to come; photos are not the judge here.
   Photo `docs/reference/launch-mockup-hood-one-led.jpg` (same test, front wall off, looking into the hood in its red cap,
   only LED 1 lit): the light stays as a tight bright patch at its own pocket. The neighbouring pockets and most of the
   sloped roof get little light, so expect hot spots in front of each LED and dim letters between them. No red glow shows
