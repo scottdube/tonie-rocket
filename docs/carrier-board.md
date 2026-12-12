@@ -119,6 +119,15 @@ Images: `cad/out/carrier-board-scratch-bottom.png` (underside), `-iso.png` (insi
   board**, so the plug itself may not reach the board. That 10 is inside the stack-up's error,
   so plan a **center hole sized for the strain relief (Ø9)** that works either way. If the Ø10
   body turns out to reach the board, open it to Ø11. Settle with the real deck stack-up in CAD.
+  **Widest point Ø10.1 (Scott, measured, 2026-12-12).** On the bell side, the bell's top plate already
+  has a Ø12 CableHole on the axis (y 75–80), and the charger boss has a Ø12 bore, so the
+  molding passes both with 0.95 mm a side. No change there. CAD stack-up: boss top y 98.1,
+  molding 30 long, so its bottom lands at about y 68. That is below the bell plate but about 13
+  above the board top (y 55): **by the CAD numbers the molding doesn't reach the board.**
+  **Carrier: Ø12 center hole anyway** (matches the bell; costs nothing, lets the zip leads
+  drop straight through, and covers the plug sitting lower than the CAD says). The 4 posts
+  are 33 from the axis, so no clash. **The USB-C keep-out (x −5.5..19.5) crosses the axis, so the
+  XIAO moves** so its plug path misses r 6. The KiCad layout does that; the scratch doc is not changed.
 - Not checked: M3 screw heads under the board (they clear every block by at least 3.7 mm in x/u
   on paper), routing area, and heat from the buck.
 - The other interference, inside Bell (ref) itself, is the simplified plate disc overlapping the
