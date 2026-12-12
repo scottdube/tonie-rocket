@@ -404,7 +404,7 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   has 8 objects: red wall, island, 6 letter skins. Print face down, paint the skins white, **red at 100 % infill**. Use the
   same hood and cap (`launch-mockup-hood/cap.3mf`). If hot spots show through, the next step is 0.8. If the red still
   glows at 100 %, the next step is a black core behind a thin red face.
-  Not printed yet. Photo `docs/reference/launch-mockup-full-letters-lit.jpg` is the **first, full-depth front** lit
+  **Printing 2026-12-12** (Scott; red at 100 % infill set in Bambu Studio, 0.2 layers). Photo `docs/reference/launch-mockup-full-letters-lit.jpg` is the **first, full-depth front** lit
   (Scott, 2026-12-12). **Scott says the camera does not capture it:** in the photo the letters look lit and the red
   glows. By eye the letters were mostly blocked. Don't judge this test from photos.
   Photo `docs/reference/launch-mockup-hood-one-led.jpg` (same test, front wall off, looking into the hood in its red cap,
