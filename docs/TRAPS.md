@@ -160,3 +160,11 @@ Console component the face belongs to. Activate the component first.
 Filleting the cover's bottom front edge with tangent chain rounded all 7 bottom edges, including
 the gantry-side one meant to stay square (it is hidden against the steel, so it was kept). Pick
 edges one by one when an edge must stay sharp.
+
+## Generated KiCad schematic: rotated parts pass ERC with swapped pins (2026-12-12)
+
+In `kicad/gen_sch.py` the first rotation transform for rot 90 was the wrong sign. Every rotated
+resistor and the fuse came out with pin 1 and pin 2 swapped. ERC still read 0 errors, because
+labels at the swapped ends are still connected. Only comparing KiCad's exported netlist against
+the intent (`kicad/check_netlist.py`) caught it. For KiCad 10, (at x y 90) maps symbol pin
+(px, py) to sheet offset (-py, -px). Always run the netlist check after a generator change.
