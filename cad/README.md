@@ -349,4 +349,12 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   3.5 wall** (d88 −0.8 → −3.5) so light behind them shows; the inside of the "A" is a loose red
   island, glue it or print it with the letters. Interference (Launch Button v6, then main doc
   v34): only the two known overlaps. Print the cover flat, countersinks down.
+- **Backlight hood, Launch Button v7 (2026-12-12, not yet in the main doc):** **Backlight:1**, white
+  PETG box glued to the apron's inside face behind the letters: x −166.9 → −124.7, y 54.6–69,
+  z −139.5 → −131 (open toward the letters), 1.2 walls, back wall z −132.2 → −131 with 3 pockets
+  5.2 × 2.2 at y 62, x −158.8 / −145.8 / −132.8 for 2 × 5 × 7 mm white LEDs (#760), leads out the
+  back. Volume 1637.6 mm³, matches the hand number; clears Console and BottomCover. **Not checked
+  against the button:** the button sits right above the letters (axis through (−145.8, 90.9,
+  −130.5), tilted 25°). A Ø25 button body longer than ~18 mm below its face reaches the hood's
+  top-back corner (y 69, z −131). Waits on Scott measuring the button.
 
