@@ -362,8 +362,9 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   a little small, so expect a snug push fit, file if tight). The cavity is 7.3 deep (front wall to
   hood back wall). **The LED has a ~1 mm shoulder round its back end (Scott)**, so it stops against
   the hood's back face with ~6.2 inside: tip ~2.3 behind the letters, fixed by the shoulder. The
-  shoulder then sits in the 0.2 gap between hood and cap, so it must pass through the cap's 6 × 3
-  lead slot (shoulder outline not measured). Volume
+  shoulder (~0.5 a side, so ~6 × 3) then sits in the 0.2 gap between hood and cap, so the mockup
+  cap's lead slots were widened to 7 × 4 (doc v4). **Not checked in the real console:** whether the
+  shoulder and leads have room behind the hood in the Launch Button doc. Volume
   1413.3 mm³ = hand number. Interference clean in the Launch Button doc; main doc v35 shows only
   the two known overlaps. `cad/out/launch-backlight.3mf`. Print back wall down, no supports.
 - **LAUNCH backlight mockup (2026-12-12, Fusion doc `Tonie Rocket LAU Mockup` v3, project Shop /
@@ -374,8 +375,8 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
     white letters + the A's island as separate objects (paint in Bambu Studio, print face down).
   - `cad/out/launch-mockup-hood.3mf`: the full white hood, 3 LED pockets (x −158.8 / −145.8 / −132.8).
   - `cad/out/launch-mockup-cap.3mf`: **red slip-on cap** (component RedCap) over the hood, 2.5 walls
-    (bottom 1.8), 0.2 clearance all round, seats on the back of the front wall; 3 lead slots 6 × 3
-    behind the LEDs. Scott's point: without it the hood's sides leak light behind the red and you
+    (bottom 1.8), 0.2 clearance all round, seats on the back of the front wall; 3 lead slots
+    behind the LEDs (7 × 4 since v4, to pass the LED shoulder). Scott's point: without it the hood's sides leak light behind the red and you
     cannot tell letter light from red-wall glow; in the real console the console body boxes the
     hood in red. Tape it on so it comes off, to compare cap on/off and to try white paint inside.
   **Test:** 3 × #760 LEDs, 150 Ω each, 5 V; dim room and daylight: brightness, hot spots behind each
