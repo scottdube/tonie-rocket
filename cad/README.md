@@ -208,8 +208,11 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
 - **ChargerBoss** (`out/charger-boss.3mf`): one revolve of a closed profile in sketch BossProfile.
   Flange Ø64 × 3 (y 77–80), boss Ø52 to y 98.1 (16.2 over the deck top at 81.9), Ø12 bore,
   Ø6 collar at the top.
-- **BellFloor** (`out/bell-floor.3mf`): disc r 66.9, y −27..−24; speaker pocket Ø40.6 at world
-  z −84; 31 × Ø3 grille + switch slot 10 × 4 + 2 × Ø2.2 (GrilleAndSwitch); Hole1 3 × M3
+- **BellFloor** (`out/bell-floor.3mf`): disc r 66.9, y −27..−24; speaker pocket at world
+  z −84 (v34: 46.6 square, 1.5 deep, Extrude4 from sketch SpeakerPocket; was Ø40.6 round, Extrude2
+  deleted because removing its circle broke it) + Hole2 4 × Ø3.4 through at (±17.75, z −84 ± 17.75)
+  for the Dayton DMA45-4; placeholder component **SpeakerDMA45** (frame 46 × 46 × 3, y −25.5..−22.5,
+  body Ø40 to y 3.6) clears everything in the v34 interference check; 31 × Ø3 grille + switch slot 10 × 4 + 2 × Ø2.2 (GrilleAndSwitch); Hole1 3 × M3
   countersink from below.
 - **Deck** (re-exported `out/deck-gantry-flat.dxf`, 385.0 × 161.7 unchanged): Hole1 Ø53 at the
   axis for the boss, Hole2 4 × Ø3.4 at (±68, z −51/−101) for the bell screws.
@@ -333,4 +336,17 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   Button doc (which also dropped the stale v31 copy of the main doc it had loaded) cleared it,
   with no need to close the main doc. Inserted at the origin, bound to v5. To change any launch
   part: edit the Launch Button doc, save, then update the out-of-date reference in the main doc.
+- **Bottom cover, Launch Button v6 (2026-12-12, main doc v34 refreshed to it):** Scott: the front
+  gantry-side corner was a scratch hazard and the console had no bottom. **BottomCover:1**
+  (`out/launch-bottom-cover.3mf`): 3 mm plate under the open bottom, x −170.8 → −120.8,
+  z −143 → −88, y 51–54 (hangs 3 below the console); r2.5 round on the bottom edge chain (Fillet1,
+  7 edges, including the gantry-side bottom edge, which sits against the steel); 2 × M3
+  countersunk (Ø3.4, Ø6.5 × 90°) at (x −128.3 / −163.3, z −95.5). Console: DeleteFace1 healed the
+  r2.5 outboard bottom edge so the cover's round makes that corner; Fillet2 r2.5 on the
+  gantry-side apron corner and sloped-face edge (the corner Scott marked); CoverBosses Ø8 × 10
+  (Extrude12, y 54–64) with Hole1 Ø4 × 7 for M3 × 5.7 inserts, kept back by the rear wall so the
+  space behind the apron stays open for a **backlight**. **LAUNCH letters now run through the full
+  3.5 wall** (d88 −0.8 → −3.5) so light behind them shows; the inside of the "A" is a loose red
+  island, glue it or print it with the letters. Interference (Launch Button v6, then main doc
+  v34): only the two known overlaps. Print the cover flat, countersinks down.
 

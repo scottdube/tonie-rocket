@@ -189,8 +189,9 @@ hole and the recess wall is a 64.6 mm bridge over the open recess. See `cad/out/
   Ø6 at the top for the 5.5 × 2.1 barrel; the barrel tip must stand 10.55 above the boss top
   (a long-barrel plug, glued; check against the real plug before printing).
 - **Floor / service hatch** (`cad/out/bell-floor.3mf`), a 3 mm disc Ø133.8 in the exit (y −27..−24), 3
-  countersunk M3 screws from below into the floor bosses. Ø40.6 pocket for the ~40 mm speaker
-  with a hex grille of 31 × Ø3 holes under it (sound comes out of the nozzle), and a 10 × 4 slot
+  countersunk M3 screws from below into the floor bosses. 46.6 square pocket 1.5 deep for the
+  **Dayton DMA45-4** speaker (Scott 2026-12-12; 46 × 46 frame, 4 × Ø3.4 on a Ø50.2 circle, M3
+  screws from below with nuts on the flange; magnet body Ø40 stands 29 above the floor) with a hex grille of 31 × Ø3 holes under it (sound comes out of the nozzle), and a 10 × 4 slot
   with 2 × Ø2.2 screw holes for the Off/Quiet/Loud slide switch, toward the wall. Take it off to
   reach the XIAO's USB-C.
 
@@ -256,7 +257,7 @@ steel deck; since 2026-12-11 it hangs under, so revisit if the nozzle idea goes 
 
 - Seeed XIAO (ESP32-S3 family, as the orbs; PlatformIO). Wi-Fi off.
 - WS2812B ×~20, brightness capped in firmware: total draw under ~1 A.
-- MAX98357 I2S amp + ~40 mm speaker. Clips stored in the controller's flash (no SD card).
+- MAX98357 I2S amp + Dayton DMA45-4 (4 Ω, 10 W, 46 mm square frame; Scott 2026-12-12). Clips stored in the controller's flash (no SD card).
 - **One wall wart for everything** (Scott, 2026-12-09). The original Toniebox charger is
   **9 V DC, 1.5 A, center +** (my grandson's adapter label), into the box through a **5.5 × 2.1 mm
   barrel** (the base's upward plug: 0.090" pin gauge no-go, Scott 2026-12-10; listings had said 2.5). So: one 9 V 3 A barrel supply, its cord runs up the standoff gap to the flame behind the

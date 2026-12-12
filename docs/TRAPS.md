@@ -140,3 +140,23 @@ into the main doc failed with "if you undo or redo recent actions ... it will cr
 reference". The undo history and a loaded copy of the main doc (v31, no tab, flagged modified)
 still held the old link. Closing the Launch Button doc dropped both and the insert went through;
 the main doc did not need closing.
+
+## Deleting the only curve of an extrude's sketch breaks the extrude (2026-12-12)
+
+BellFloor Extrude2 cut a Ø40.6 pocket from sketch SpeakerPocket. Drawing a square there and
+deleting the circle left Extrude2 with no profile; `model_edit_extrude action=profile` then
+refused ("The feature's profile is unreadable"). Deleting the feature and making a new cut with the
+same start offset (−25.5) and depth (1.5) worked; the pocket floor area (1952.4 mm², square minus
+the 31 grille holes) matched the hand number. To swap a profile, add the new curves first, repoint
+the feature, then delete the old curve, or rebuild the cut.
+
+## A sketch on another component's face goes into the ACTIVE component (2026-12-12)
+
+`sketch_create on_face` with root active put the console's CoverBosses sketch in root, not in the
+Console component the face belongs to. Activate the component first.
+
+## Fillet tangent chain takes more edges than intended (2026-12-12)
+
+Filleting the cover's bottom front edge with tangent chain rounded all 7 bottom edges, including
+the gantry-side one meant to stay square (it is hidden against the steel, so it was kept). Pick
+edges one by one when an edge must stay sharp.

@@ -39,7 +39,7 @@ clear-flame choice. No prices: none verified yet.
 |---|---|---|
 | Seeed XIAO ESP32-S3 | 1 | **Have**, SLN B3-R3C4, allocated to BO-0024 |
 | MAX98357 I2S amp (#22) | 1 | **Have at SLN** (Scott 2026-12-12): take it from the voice-assistant build. InvenTree still shows #22 only at LRD (RB-04 ×1, F1-R2C6 ×2) |
-| Speaker: **Dayton DMA45-4** (#52) proposed, in place of the 3 W 8 Ω ~40 mm (#185) | 1 | **Have** (Scott bought it 2026-04-13 for voice-assistant approach B). Dayton spec sheet 295-580: 4 Ω, Re 3.7 Ω, 10 W RMS, 82 dB @ 2.83 V/1 m, Fs 151 Hz, 150–20 kHz, Vas 0.085 L. **Square 46 × 46 frame, 3.0 thick, 4 × Ø3.3 holes on a Ø50.2 circle, body Ø40.0, 26.1 deep below the flange.** It does not fit the BellFloor's round Ø40.6 pocket, so the floor needs a square seat and 4 screws. On the MAX98357A at 5 V a 4 Ω load gets more power than 8 Ω and draws about 0.8 A on peaks, so check the 5 V buck. Not decided until Scott picks |
+| Speaker: **Dayton DMA45-4** (#52), **chosen by Scott 2026-12-12** in place of the 3 W 8 Ω ~40 mm (#185) | 1 | **Have** (Scott bought it 2026-04-13 for voice-assistant approach B). Dayton spec sheet 295-580: 4 Ω, Re 3.7 Ω, 10 W RMS, 82 dB @ 2.83 V/1 m, Fs 151 Hz, 150–20 kHz, Vas 0.085 L. **Square 46 × 46 frame, 3.0 thick, 4 × Ø3.3 holes on a Ø50.2 circle, body Ø40.0, 26.1 deep below the flange.** BellFloor redrawn for it (main doc v34): 46.6 square pocket + 4 × Ø3.4. On the MAX98357A at 5 V a 4 Ω load gets more power than 8 Ω and draws about 0.8 A on peaks, so **check the 5 V buck rating** |
 | WS2812B strip (#328 is the 144/m) | ~20–40 LEDs | **Buy**, 0 in stock. Density depends on the diffusion coupon: 60/m vs 144/m |
 | **24 mm illuminated push button, 5 V LED, with micro switch** (Fayelume, 5 pcs) | 1 (+4 spare) | **BOUGHT** by Scott, Amazon, 2026-12-12, $10.59 for 5. Console hole Ø24.2. **Dimmed in firmware** (Scott 2026-12-12: "we'll need to dim this button's light"): PWM from a XIAO pin through the N-MOSFET below, LED fed from the 5 V rail; soft glow idle, full on press, follows Off/Quiet/Loud. Measure its LED current and whether the 5 V LED has its own resistor before wiring |
 | **Sound switch, Off / Quiet / Loud** | 1 | **Buy**. Spec says SP3T slide; panel-mount ones are scarce. Equivalent: a mini toggle **ON-OFF-ON** (SPDT, center off): center = Off, ends = Quiet / Loud, two GPIOs. Not in stock: the C&K on hand are ON-ON and momentary |
@@ -67,6 +67,9 @@ clear-flame choice. No prices: none verified yet.
 | M3 × 8 button head, down through the steel deck into the bell | 4 | Buy or check stock (1.9 deck + 5.7 insert) |
 | M3 × 8 flat (countersunk) head, bell floor into the floor bosses | 3 | Buy or check stock (90° countersink Ø6.5) |
 | M3 × 6 pan head, perfboard onto the bell posts | 4 | Buy or check stock |
+| M3 × 8 pan head + M3 nut, speaker frame to the bell floor (head under the floor, nut on the flange: 1.5 floor + 3 flange) | 4 | Buy or check stock (#983 is M3 × 10: also fits) |
+| M3 heat-set insert, M3 × 5.7 (#858): launch console cover bosses, Ø4.0 × 7 holes | 2 | **Have**, SLN AT-D1 (brings the M3 insert total to 16) |
+| M3 × 8 flat (countersunk) head, launch console bottom cover into the bosses | 2 | Buy or check stock (same as the bell floor screws: 5 in all) |
 | M3 × 12 button head, raceway + gantry + console pad (head inside the raceway, driver through the Ø6.4 access holes) | 2 | Buy or check stock |
 | M3 nylon-insert lock nut, captured in the console pad's hex pockets | 2 | Buy or check stock |
 | Perfboard 40 × 60 | 1 | Check stock |
