@@ -387,5 +387,5 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
     hood in red. Tape it on so it comes off, to compare cap on/off and to try white paint inside.
   **Test:** 3 × #760 LEDs, 150 Ω each, 5 V; dim room and daylight: brightness, hot spots behind each
   LED, red glowing around the letters (cap on vs off), the A's island, pink glow through the cap
-  walls, how far down a PWM dim still reads as lit. Not printed.
+  walls, how far down a PWM dim still reads as lit. Printing 2026-12-12.
 
