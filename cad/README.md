@@ -360,9 +360,10 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   −132.8, for 2 × 5 × 7 mm white LEDs (#760) aimed at the letters, leads out the back. **LED measured
   by Scott 2026-12-12: 5.0 × 2.0, 7.2 long** — pockets kept at 5.2 × 2.2 (0.1 a side; FDM holes run
   a little small, so expect a snug push fit, file if tight). The cavity is 7.3 deep (front wall to
-  hood back wall), so the LED's depth is set by hand: pushed flush with the back face its tip sits
-  ~1.3 behind the letters; pulled back it spreads wider (the mockup cap's 6 × 3 slots let the body
-  stick out behind). Find the depth on the mockup. Volume
+  hood back wall). **The LED has a ~1 mm shoulder round its back end (Scott)**, so it stops against
+  the hood's back face with ~6.2 inside: tip ~2.3 behind the letters, fixed by the shoulder. The
+  shoulder then sits in the 0.2 gap between hood and cap, so it must pass through the cap's 6 × 3
+  lead slot (shoulder outline not measured). Volume
   1413.3 mm³ = hand number. Interference clean in the Launch Button doc; main doc v35 shows only
   the two known overlaps. `cad/out/launch-backlight.3mf`. Print back wall down, no supports.
 - **LAUNCH backlight mockup (2026-12-12, Fusion doc `Tonie Rocket LAU Mockup` v3, project Shop /
