@@ -241,7 +241,7 @@ Scott: screw the shelves on so they paint apart from the plate; bolt the deck to
 ## Plate hole check before cutting (2026-12-11, v27)
 
 Every plate hole against what goes through it. No hole is missing: the top bracket is welded
-on the back, the LAUNCH pod hangs off a gantry side with its wires under the deck, and the wall
+on the back, the LAUNCH console hangs off a gantry side with its wires under the deck, and the wall
 fixing is the bracket keyholes plus the stud screw.
 
 | Hole | Count | For | Size check |
@@ -298,3 +298,32 @@ row fits only 4 on any of the shapes, the 75 rectangle included).
 - Open: the arc edge is plasma-cut 20 ga at a kid's height, deburr and round it; a 100 mm cantilever
   of 20 ga with no lip may flex under a hand (test a cut shelf before cutting five).
 - Screenshots `out/assembly-front.png`, `out/assembly-iso.png` re-taken.
+
+## Launch console, raceway, umbilical change (2026-12-12, doc `Tonie Rocket Launch Button` v4)
+
+Separate Fusion doc (project Shop, folder Tonie Rocket) holding an xref of the main doc for
+reference; every part is drawn in main-doc world coordinates, so it can go into the main doc at
+the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
+
+- **Console:1** (`out/launch-console.3mf`, red body + 6 white letter bodies): desk profile on the
+  yz plane, extruded x −120.8 → −170.8; shell 3.5, open bottom; mount pads with chamfer, 2 × Ø3.4,
+  hex nyloc pockets, Ø5 pin, Ø6 wire hole; bezel recess 1.5 and Ø24.2 button hole; LAUNCH 6 mm
+  Arial Black inlaid 0.8; r2.5 on the outer side edges. Print open-bottom down.
+- **Raceway:1** (`out/launch-raceway.3mf`, `launch-cover-gantry.3mf`, `launch-cover-deck.3mf`):
+  leg 1 (sketch RwLeg1Outer, xy) x −118.9 → −109.7, y 69.5–80, z −7 → −128, chamfered for the
+  deck bend; leg 2 (RwLeg2Outer, yz) z −7 → −16.2, x −111 → −17. Channels 5.2 / 6.2 wide, 8.5
+  deep, open at y 69.5; cover grooves 0.6 × 1.2 each side. RwScrewHoles Ø3.4 and RwDriverAccess
+  Ø6.4 at z −109.7 / −123.7. Covers 1.0 thick with a 0.4 lead-in chamfer; CoverGantry has a wire
+  notch at z −101 → −107 where the wire turns into the console. Volumes checked against hand
+  numbers (outer 20265 vs 20264 mm³, covers 666 / 643).
+- **UmbilicalMod:1** (tool bodies, not printed): UmbPadSocket_ADD and UmbPadMirror_ADD (pads
+  x −20 → −14 and 14 → 20, y 38–80), UmbWireTunnel_CUT (tunnel x −17.2 → 4, y 70–78, plus the Ø8
+  bore at x 0, z −11.6, y 46 → 78 to the Ø10 WireChannel). To apply in the main doc: join both
+  pads to Bell, cut the tunnel.
+- **PodDrillJig:1** (`out/launch-drill-jig.3mf`): drills the 2 × Ø3.4 in the gantry flange.
+- **Interference (v4, whole design):** only PodDrillJig vs Console (3.51 cm³, same spot, never
+  fitted together) and Bell vs UmbilicalMod (1.53 cm³, the tunnel tool inside the umbilical, by
+  design). Raceway clears deck, bolt heads, bell and plate.
+- **Not checked:** cover snap force (print a 30 mm coupon of channel + cover first); leg 2's
+  deck-side wall is only 0.9 mm at the groove; the button's real body depth under the bezel.
+

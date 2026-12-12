@@ -113,3 +113,22 @@ must carry `expect_document` with the target doc's handle/URN, so a switch is re
 - Raceway: v1 was open on the top against the deck. Scott: that can't be reached once it's
   mounted, and it didn't visibly connect to the umbilical. It must be **open to the bottom with a
   snap-in cover**. Both kept in the Fusion doc history (v1 save), not used.
+
+## On-face sketch: profile "all" includes the face outline (2026-12-12)
+
+A sketch made on a body face carries the face's own outline as a profile. Extruding
+`profile_index: "all"` to cut the console's screen bezel took that region too and recessed the
+whole sloped face (3641 mm³ removed, 2394 expected). Pick explicit profile indices on an on-face
+sketch and check the removed volume against the hand number.
+
+## Sketch text can't be moved with sketch_move (2026-12-12)
+
+`sketch_move` refuses "text:0". Resize with `sketch_set_text` (it needs `text` even when only the
+height changes), extrude the letters, then place them with `model_move` on the letter bodies.
+Joining the letters into one body does nothing (they don't touch); leave them as separate bodies.
+
+## Interference volume short? Look for existing voids (2026-12-12)
+
+The umbilical wire tunnel overlapped the bell by 1.53 cm³ against ~2.05 expected. The gap was the
+bell's Ø16 × 8 deck-screw pocket at (0, 69), already empty; the tunnel passes through it (closed
+by the plate behind). Read the part's feature list before trusting a hand estimate.

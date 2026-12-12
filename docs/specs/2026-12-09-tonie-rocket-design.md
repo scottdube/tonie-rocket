@@ -125,6 +125,32 @@ a bracket off the outside of a gantry side (there is no room beside the box: 58.
 for a 60 mm button), facing forward or slightly up (settle once the mounting height is known).
 No charger-base dimensions are needed: we build the boss.
 
+**Launch console (v2, 2026-12-12; Fusion doc `Tonie Rocket Launch Button` v4).** v1 (round booster
+pod, raceway open on top) was rejected by Scott: he wants a console look and a raceway he can
+reach. v2:
+- **Console:** a red PETG desk console off the outside of the right gantry (x −120.8 to −170.8),
+  apron at z −143, screen face sloped 25°, flat top back to z −88, 3.5 mm shell, **open bottom**
+  (prints on it, and the button's nut goes in from below). The button sits where the screen would
+  be, in a 1.5 mm bezel recess; **LAUNCH** below it in white, **inlaid flush** 0.8 deep (6 mm
+  Arial Black, white from the H2D's second nozzle). Raised letters rejected: Scott, printing face
+  down makes them hard.
+- **Button:** Fayelume 24 mm illuminated push button, 5 V LED, micro switch (bought 2026-12-12),
+  Ø24.2 hole. Replaces the 60 mm arcade button. **The LED is dimmed in firmware**: PWM from a XIAO
+  pin through an N-MOSFET, LED on the 5 V rail; soft glow when idle, full on a press, and it
+  follows Off/Quiet/Loud.
+- **Mount:** 2 × M3 × 12 button heads through the raceway leg, the gantry flange (2 × Ø3.4
+  drilled with the printed PodDrillJig at y 74.5, z −109.7 / −123.7) and into M3 nylocks captured
+  in hex pockets in the console pad; a Ø5 pin in the gantry's front opening takes the turning
+  load, so the screws aren't the only thing holding against a 3-year-old.
+- **Raceway:** a printed U channel, **open to the bottom**, with two snap-in covers (1.0 thick in
+  1.2 mm grooves, 0.4 engagement each side). Leg 1 runs down the gantry flange's inner face, leg 2
+  along under the deck (z −7 to −16.2, between the deck bolt heads and the bell top plate) to the
+  bell's umbilical. The covers come off from below with the rocket on the wall.
+- **Umbilical change (not yet applied to the Bell):** a side pad on the umbilical with a socket
+  for the raceway end, a wire tunnel 6.2 × 8 through it, and a Ø8 bore down to the existing Ø10
+  wire channel at y 46. Modeled as ADD/CUT tool bodies in the Launch Button doc; it gets cut into
+  the Bell in the main doc once Scott says go, and the bell is reprinted with it.
+
 **Bell as modeled (Fusion v25, 2026-12-11; `cad/bell/bell_profile.py` and `bell_geometry.py`):**
 a round bell (revolved, axis vertical at x 0, z −76) hanging from the deck underside (y 80) to an
 exit at **y −27, 27 mm below the plate's bottom edge**. **Throat Ø100, exit Ø140** (outer Ø141.8

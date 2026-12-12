@@ -10,7 +10,7 @@ built-in browser and Claude in Chrome (2026-12-10). No prices verified. Nothing 
 
 **Rest of the build:**
 3. Bambu Lab PETG HF, White, 1 kg
-4. 60 mm arcade button with LED, yellow, **5 V LED** (most are 12 V), ×2
+4. ~~60 mm arcade button~~ **BOUGHT 2026-12-12 (Scott):** Fayelume 24 mm 5 V LED illuminated push button, 5 pcs, $10.59
 5. Mini toggle ON-OFF-ON, SPDT, center off, 6 mm (1/4") bushing
 6. 9 V 3 A wall supply, 5.5 × 2.1 barrel, center positive, UL listed
 7. Resettable PTC fuse ~1.5 A hold, radial (RXEF150 / MF-R150 class), small kit fine
@@ -25,5 +25,7 @@ built-in browser and Claude in Chrome (2026-12-10). No prices verified. Nothing 
     bottoms out in the shell's insert holes.
 15. M4 × 0.7 nylon-insert lock nuts (nylock), zinc or stainless, ×17 (a 25 pack; 17 since the fifth shelf, 2026-12-12).
     For the shelf and deck bolts (2026-12-11); InvenTree has none, only plain M4 hex nuts.
+
+16. M3 × 12 button head ×2 and M3 nylock ×2 (launch console, 2026-12-12), unless in stock.
 
 Checked in InvenTree 2026-12-10, no need to buy: MOSFET (AO3400A / 2N7002), M4 × 10 button heads.

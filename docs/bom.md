@@ -31,7 +31,7 @@ clear-flame choice. No prices: none verified yet.
 |---|---|---|
 | PETG clear (Bambu PETG Translucent, Clear): flame shell | 1 kg | Buy. Only black PETG in stock |
 | PETG white (PETG HF White, same profile as the black HF): flame backer, deck housing | 1 kg | Buy |
-| Deck button color: yellow per the spec, from the button itself | | |
+| Launch console: PETG red body + white LAUNCH inlay (H2D second nozzle); raceway + 2 covers; drill jig | | Print. 3MFs `cad/out/launch-*.3mf` (2026-12-12) |
 
 ## Electronics
 
@@ -41,7 +41,7 @@ clear-flame choice. No prices: none verified yet.
 | MAX98357 I2S amp (#22) | 1 | **LRD only**: carry up or buy |
 | 3 W 8 Ω speaker, ~40 mm (#185) | 1 | **LRD only**: carry up or buy |
 | WS2812B strip (#328 is the 144/m) | ~20–40 LEDs | **Buy**, 0 in stock. Density depends on the diffusion coupon: 60/m vs 144/m |
-| **60 mm arcade button with LED, yellow** | 1 (+1 spare) | **Buy**. Get the **5 V LED** version (most are 12 V). LED breathes in firmware: PWM through a small N-MOSFET from the 5 V rail, not straight off a 3.3 V pin |
+| **24 mm illuminated push button, 5 V LED, with micro switch** (Fayelume, 5 pcs) | 1 (+4 spare) | **BOUGHT** by Scott, Amazon, 2026-12-12, $10.59 for 5. Console hole Ø24.2. **Dimmed in firmware** (Scott 2026-12-12: "we'll need to dim this button's light"): PWM from a XIAO pin through the N-MOSFET below, LED fed from the 5 V rail; soft glow idle, full on press, follows Off/Quiet/Loud. Measure its LED current and whether the 5 V LED has its own resistor before wiring |
 | **Sound switch, Off / Quiet / Loud** | 1 | **Buy**. Spec says SP3T slide; panel-mount ones are scarce. Equivalent: a mini toggle **ON-OFF-ON** (SPDT, center off): center = Off, ends = Quiet / Loud, two GPIOs. Not in stock: the C&K on hand are ON-ON and momentary |
 | 9 V 3 A wall supply, 5.5 × 2.1 barrel, center + | 1 | **Buy**. None on hand (closest: 12 V 1.5 A and 24 V) |
 | Upward 5.5 × 2.1 barrel plug in the deck's Ø52 boss (the deck replaces my grandson's base) | 1 | **Have**: male plug pigtails #1201 (16, SLN B0-R1C3). The Toniebox takes 2.1 (gauged 2026-12-10), not the 2.5 the listings said |
@@ -67,6 +67,8 @@ clear-flame choice. No prices: none verified yet.
 | M3 × 8 button head, down through the steel deck into the bell | 4 | Buy or check stock (1.9 deck + 5.7 insert) |
 | M3 × 8 flat (countersunk) head, bell floor into the floor bosses | 3 | Buy or check stock (90° countersink Ø6.5) |
 | M3 × 6 pan head, perfboard onto the bell posts | 4 | Buy or check stock |
+| M3 × 12 button head, raceway + gantry + console pad (head inside the raceway, driver through the Ø6.4 access holes) | 2 | Buy or check stock |
+| M3 nylon-insert lock nut, captured in the console pad's hex pockets | 2 | Buy or check stock |
 | Perfboard 40 × 60 | 1 | Check stock |
 | 5.5 × 2.1 male barrel plug, **long barrel** (tip 10.55 above the boss top), glued in the charger boss | 1 | Buy; measure before printing the boss |
 | Wall screws for the top bracket (into the stud) | 2 | Keyhole heads Ø10, slots 5 wide: a #10 / M5 pan or washer head under 10 mm, shank under 5 mm |
