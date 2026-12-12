@@ -110,7 +110,15 @@ Images: `cad/out/carrier-board-scratch-bottom.png` (underside), `-iso.png` (insi
   barrel sticks 10.6 out of the boss, whose top is 16.2 above the deck. That puts the jacket's
   bottom only about 15 mm above the board top, too short for the cable to bend 90° above the board.
   A center hole means the XIAO's USB plug path has to move off the axis (turn or shift the XIAO);
-  there is room. Photo pending; wanted: jacket OD × length, and cable OD.
+  there is room. **Photo read (`docs/reference/pigtail-1201-plug-ruler.jpg`, plug lying on the mat beside
+  its cm scale, so about ±1 mm; calipers not yet):** barrel about 11.5 out of the body; molded
+  body Ø about 10, full diameter for about 15 behind the barrel shoulder, then a taper to a
+  slotted strain relief about Ø7.5. The molding totals about **32 mm** behind the shoulder
+  (Scott's "almost 25" was the body without the relief). The leads are a red/black zip pair.
+  On the rough stack-up (shoulder about 40 above the board top), the molding ends about **8 above the
+  board**, so the plug itself may not reach the board. That 8 is inside the stack-up's error,
+  so plan a **center hole sized for the strain relief (Ø9)** that works either way. If the Ø10
+  body turns out to reach the board, open it to Ø11. Settle with the real deck stack-up in CAD.
 - Not checked: M3 screw heads under the board (they clear every block by at least 3.7 mm in x/u
   on paper), routing area, and heat from the buck.
 - The other interference, inside Bell (ref) itself, is the simplified plate disc overlapping the
