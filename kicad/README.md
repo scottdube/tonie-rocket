@@ -22,11 +22,119 @@ Close KiCad before regenerating (check for `~*.lck` in `carrier/`).
   intended (see `docs/TRAPS.md`, rotation entry).
 
 State 2026-12-12: rev 0.1 schematic, ERC 0 errors 0 warnings, netlist matches intent
-(21 nets + 4 deliberate no-connects: XIAO D6, D7, 3V3, amp GAIN). No PCB yet.
+(21 nets + 4 deliberate no-connects: XIAO D6, D7, 3V3, amp GAIN).
+**PCB V1 laid out 2026-12-12: DRC 0 violations (errors and warnings), 0 unconnected,
+0 schematic-parity issues; every pad checked against carrier.net. Review-ready, NOT ordered.**
 
 LM2596 module = `carrier:LM2596_Module_THT` (from sln-geo-aux-heat, built; 17.75 × 40.5).
 
-Before layout:
-- socket rows: stock 1.70 mm pads are fine for JLCPCB;
-- outline round ~96, 4 x M3 at 56 x 36 with ~6.5 keepouts, 12 mm NPTH at the centre,
-  XIAO off the centre (right-angle USB-C allowed), no copper under the XIAO antenna end.
+## PCB (generated too)
+
+```
+cd kicad
+P=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
+$P gen_pcb.py                            # writes carrier/carrier.kicad_pcb, adds the Power net class to .kicad_pro
+python3 check_pcb.py                     # every pad's net vs carrier.net, pin by pin: must say PASS
+K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
+cd carrier
+$K pcb drc --schematic-parity --severity-all -o drc.rpt carrier.kicad_pcb
+$K pcb render --side top    -w 1600 -h 1600 --quality high -o plots/carrier-top.png    carrier.kicad_pcb
+$K pcb render --side bottom -w 1600 -h 1600 --quality high -o plots/carrier-bottom.png carrier.kicad_pcb
+$K pcb export svg --layers F.Cu,F.Silkscreen,Edge.Cuts --mode-single --fit-page-to-board --exclude-drawing-sheet -o plots/carrier-front-copper-silk.svg carrier.kicad_pcb
+$K pcb export svg --layers B.Cu,B.Silkscreen,Edge.Cuts --mode-single --mirror --fit-page-to-board --exclude-drawing-sheet -o plots/carrier-back-copper-silk.svg carrier.kicad_pcb
+$K pcb export pdf --layers F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Fab --common-layers Edge.Cuts --mode-multipage --include-border-title -o plots/carrier-plots.pdf carrier.kicad_pcb
+```
+
+Run DRC inside `carrier/`, next to the .kicad_sch: elsewhere the parity check is skipped
+without a word (TRAPS.md). Hand edits in KiCad are lost at the next `gen_pcb.py` run: move a
+part in `PLACE`, re-run, re-check.
+
+- **Fab:** JLCPCB, 2 layers, 1.6 mm, 1 oz. Rules in the board: clearance 0.2, track min 0.2,
+  edge 0.5, via 0.6/0.3. Net classes: Default 0.25, Power 1.0 (+9V_IN, +9V, +5V, GND).
+- **Outline:** Ø96 circle; Ø12 routed cutout at the centre for the Toniebox pigtail
+  (#1201 molding Ø10.1), drawn on Edge.Cuts, so F8 cannot delete it; a Ø16 copper keepout
+  round it. 4 × M3 NPTH Ø3.2 at (±28, ±18) = the bell's 56 × 36 posts, Ø7 keepout each (the
+  post / an M3 washer; the skill says ~6.5). The holes are the schematic's H1–H4.
+- **Routing:** everything is routed, by `gridroute.py` (a small A* grid router written for
+  this board: no autorouter is installed). Power: +9V_IN, +9V, +5V, the GND trunk J1/J3/J6/J5/J2
+  at 1.0 mm; +5V to U1/C3 and LED_K 0.5; signals 0.25. GND pour on both layers (thermal
+  reliefs, 0.6 spokes, 0.3 clearance, islands removed) + 127 stitching vias on a 6.5 mm grid,
+  each kept only if both pours reach it. The router never rips up, so `ROUTE_PLAN` order matters.
+- **Silk:** function label on every terminal pin, a title per terminal (J1 9V IN, J2 TONIEBOX,
+  J7 CONSOLE, J8 FLAME, J9 SWITCH), "Tonie Rocket carrier V1 2026-12-12" on both sides,
+  IN+/IN-/OUT+/OUT- at the module (its own footprint text), WALL ^ / FRONT v, "COMPONENT SIDE
+  DOWN", "THIS SIDE UP (toward the plate)" on the solder side. XIAO outline on F.Fab only.
+
+### Orientation: how the KiCad view maps to the bell
+
+The board hangs **component side DOWN** from the 4 bell posts (solder face up against the
+post ends at bell y 55; component face at y 53.4).
+
+- KiCad's **front (F) view = lying under the rocket looking UP**, wall at the top of the
+  picture. No mirroring in that view: KiCad +x = main-doc world +x; KiCad +y (down the
+  screen) = toward the rocket's **front** (world −z); KiCad −y = the **wall**. Board centre =
+  bell axis (world x 0, z −76). Posts at world (±28, z −58/−94) = KiCad (±28, ∓18).
+- Standing in front of the rocket, world +x is on **your left**, so KiCad's right half is on
+  your left. The 3D "bottom" render is the solder side seen from above (mirrored).
+- The 56 × 36 pattern also fits rotated 180°: nothing keys it. Fit it with the WALL ^ mark
+  toward the wall.
+
+**Height below the board** (component side, bell numbers from `cad/README.md`):
+~49.8 mm over the speaker (DMA45-4 magnet top at y 3.6, Ø40 centred at KiCad (0, +8));
+~77 mm elsewhere to the floor (floor top y −24); the floor bosses at r 63 reach y −16.
+Tallest parts: amp on 8.5 sockets + its terminal ~20, LM2596 ~14 + headers, C4 16,
+XIAO 8.5 + 4.4. Everything clears by 28 mm or more. Leads poke ~2 mm up out of the solder side:
+trim them flush. The bell's inner wall is ~11 mm beyond the board rim (Ø118 at y 55).
+
+**Where the cables come from and where the terminals went** (compass angle in the F view,
+0 = toward the wall, + = clockwise = toward KiCad +x):
+
+| Terminal | Pins (silk) | Position | Cable comes from |
+|---|---|---|---|
+| J1 9V IN | +9V GND | rim, +24° | umbilical (wall side) |
+| J7 CONSOLE | BTN GND +5V LED- | rim, −8° | umbilical (wall side) |
+| J8 FLAME | +5V DIN GND | rim, −33° | umbilical (wall side) |
+| J9 SWITCH | QUIET GND LOUD | rim, −56° | floor-hatch switch |
+| J2 TONIEBOX | +9V GND | beside the centre cutout, entry facing it | down the centre hole |
+
+- The 9 V lead, the flame wires and the console wires all arrive through the umbilical
+  WireChannel (Ø10, world x 0, z −26 → −3), which opens into the cavity at about KiCad
+  (0, −50), ~7 mm below the board. So J1, J7 and J8 sit on the wall arc round it.
+- The sound switch is in the floor hatch slot, "toward the wall" (spec). The docs do not say
+  left or right: J9 is on the wall arc's left end, next to J8.
+- J2 is NOT at the rim on purpose: its cable is the Toniebox pigtail coming down the centre
+  hole, so the terminal faces the hole (body front ~5.5 mm from the hole edge).
+- Wire entries face out radially; the screws face down (component side).
+
+### Placement notes
+
+- **XIAO ESP32-S3** on two 1×7 sockets J4/J5, centred at (−20, 0), rows 15.24 apart (600 mil:
+  measure the real XIAO before ordering), USB-C end toward the centre cutout. The XIAO plugs in
+  front side down (away from the board). **USB-C is not reachable when fitted, on purpose:**
+  firmware is OTA (the rocket's on-demand hotspot); pull the XIAO to flash it by cable.
+- **Antenna:** the XIAO ESP32-S3 (non-Sense) has no PCB or ceramic antenna, only a U.FL
+  connector ("U.FL-R-SMT1", bottom-left of the front, Seeed wiki) and an FPC antenna in the
+  box. So no keepout is needed and the pour runs under the XIAO. The U.FL sits at the XIAO
+  corner near KiCad (−30, −8) (silk "<- U.FL"), toward H1. **Stick the FPC antenna on the
+  printed bell's inner wall on the KiCad-left / wall-left side, below the board level, away
+  from the steel plate and steel deck above.** Check the antenna's pigtail reaches (~15–25 mm).
+- **MAX98357A** on a 1×7 socket J6 at x 11, LRC at the wall end; the breakout and its own
+  speaker terminal stand out toward +x (between H2 and H4). JP1 (SD jumper) sits under it.
+- **LM2596 module** across the front band, IN end on the right (IN+ front-right, fed from F1
+  around the right rim outside H2/H4), OUT+ front-left. Its corners reach r 45.9: it sets the Ø96.
+- C2 (100 nF) 2.7 mm from the XIAO 5V pin, C1 (220 µF) next to it; C3 at U1 VCC; C4 (1000 µF)
+  between J8 and J7 on the flame +5V; F1 between J1 and IN+.
+
+### Open before ordering (for Scott)
+
+- XIAO row pitch 15.24 is taken from the XIAO family drawing, not measured on the S3.
+- Amp breakout: confirm its body and speaker terminal stand toward +x when LRC is at the wall
+  end (read off `docs/reference/max98357-on-sockets.jpg`), and that the speaker leads reach.
+- Nothing keys the 180° fit (WALL ^ silk only). An offset post or a notch would.
+- H1–H4 and JP1 are `in_bom yes` in the schematic (gen_sch.py); the board follows it for
+  parity. Probably want `in_bom no` there (a schematic change: not made).
+- Socket pads are the stock 1.70 mm (fine at JLCPCB; the milled-board 1.78 rule does not apply).
+- The flame +5V runs on 1.0 mm tracks (~2 A on 1 oz); the flame's real current is not set yet.
+- ~11 mm from the terminal wire entries to the bell wall: enough to bend 22 AWG? Try it.
+- Nothing printed or fitted yet: board outline and posts not yet checked against the bell
+  model by DXF export.

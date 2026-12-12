@@ -175,3 +175,19 @@ The LAUNCH mockup front has white letters cut through the full 3.5 mm wall, set 
 default infill. Lit from behind, the white letters stayed nearly dark while the red wall glowed. White
 PLA a few mm thick is close to opaque. A sparse-infill wall is a light pipe. For backlit lettering,
 use a thin white skin (well under 1.5 mm) with an open pocket behind it, and a dense or solid surround.
+
+## KiCad PCB scripting: four things that cost a run each (2026-12-12)
+
+Found while generating `kicad/carrier/carrier.kicad_pcb` with `gen_pcb.py` (KiCad 10.0.3):
+- `pcbnew.SaveBoard` REWRITES the `.kicad_pro` next to the board: it adds the board design
+  settings and leaves only the Default net class. Net classes have to be added to the JSON
+  after the save (`gen_pcb.py` `net_classes()`).
+- A rule-area keepout with "no pads" set flags the NPTH mounting hole that sits inside it
+  (`items_not_allowed`). Hole keepouts must allow pads and forbid tracks, vias and zone fill.
+- A GND zone outline drawn past the board edge (r 48.5 on a Ø96 board) gave 2
+  `copper_edge_clearance` errors at the outline after a scripted fill. Outline at r 47.5: clean.
+- `kicad-cli pcb drc --schematic-parity` run on a board copied to a folder WITHOUT the
+  `.kicad_sch` says nothing about parity at all: no error, no "0 issues" line. In the project
+  folder it found 32: library footprints carry Datasheet "" and MountingHole/SolderJumper are
+  `exclude_from_bom`, while the generated symbols have "~" and `in_bom yes`. Run DRC in the
+  project folder, and look for the "schematic parity issues" line.
