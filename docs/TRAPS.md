@@ -168,3 +168,10 @@ resistor and the fuse came out with pin 1 and pin 2 swapped. ERC still read 0 er
 labels at the swapped ends are still connected. Only comparing KiCad's exported netlist against
 the intent (`kicad/check_netlist.py`) caught it. For KiCad 10, (at x y 90) maps symbol pin
 (px, py) to sheet offset (-py, -px). Always run the netlist check after a generator change.
+
+## Backlit letters: full-depth white PLA blocks the light, sparse red PLA glows (2026-12-12)
+
+The LAUNCH mockup front has white letters cut through the full 3.5 mm wall, set in a red wall at
+default infill. Lit from behind, the white letters stayed nearly dark while the red wall glowed. White
+PLA a few mm thick is close to opaque. A sparse-infill wall is a light pipe. For backlit lettering,
+use a thin white skin (well under 1.5 mm) with an open pocket behind it, and a dense or solid surround.

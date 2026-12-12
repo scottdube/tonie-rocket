@@ -388,4 +388,12 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   **Test:** 3 × #760 LEDs, 150 Ω each, 5 V; dim room and daylight: brightness, hot spots behind each
   LED, red glowing around the letters (cap on vs off), the A's island, pink glow through the cap
   walls, how far down a PWM dim still reads as lit. Printing 2026-12-12.
+  **First result (Scott, 2026-12-12): FAILS.** He lit one LED straight off the bench supply at 2.7–3.0 V.
+  The red wall bleeds a lot of light, and the full-depth white letters block most if not all of it.
+  Scott's direction: **the letters must be much thinner**, and print the red console face at **100 % infill**.
+  The supply was set below the design point: a white LED at 2.7–3.0 V runs at a few mA, while the design is about 13 mA
+  (5 V through 150 Ω, ~3.1 V across the LED). So the absolute brightness was low. The red-glow-versus-letter ratio does not
+  depend on current, though, so the conclusion stands. Next step: a thin white letter skin flush with the face, an open
+  pocket behind each letter, and a red surround at full depth and 100 % infill. A graded-thickness coupon is proposed;
+  nothing is modelled yet.
 
