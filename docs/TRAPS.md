@@ -91,3 +91,10 @@ hole lies inside the outline (counts and sizes are not enough).
 ## Deleting a Hole feature's sketch points doesn't remove its holes (2026-12-11)
 The Hole keeps cutting the old points until a recompute, then drops to a warning. Delete the Hole
 feature and make a new one. Deleting a sketch circle used by an extrude cut does drop that hole.
+
+## "No supports" was checked on the walls, not on the lid face (2026-12-12)
+The spec said all three printed parts need no supports. The bell's walls do pass lid-down (outer
+wall 42° max, bands and floor bosses 45°), but the **Ø64.6 × 3 charger-boss recess in the lid face**
+was never looked at in print orientation: the recess opens to the bed, so the 2 mm of plate left
+over it (y 75–77, between the Ø12 hole and r 32.3) prints as a 64.6 mm bridge. Scott caught it by
+asking. Check every face that points at the bed side, not only the revolved profile.

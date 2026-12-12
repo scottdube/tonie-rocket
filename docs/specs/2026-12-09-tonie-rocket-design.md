@@ -133,7 +133,10 @@ longer"; the first bell (v23) was throat Ø84, exit Ø128, exit at y 3. The flam
 with it (Flame section). Rejected on the way: throat 55 / exit 136–140 with the Bezier handles
 scaled to match: the wall pinched in (a waist) or a band ended up 1.6 mm off the plate. Kept the
 v23 handle lengths (25, 40) with throat 50 / exit 70 radius, which is monotone (no waist). Open-topped: the steel deck is its lid. No LAUNCH button on it (see above).
-Three printed parts, PETG on the H2D, none needs supports:
+Three printed parts, PETG on the H2D. The bell's walls, bands and bosses need no support lid-down
+(outer wall 42° max from vertical at the lid, ~8° at the exit; band and boss undersides 45°), **but the
+Ø64.6 × 3 boss recess in the lid face does** (found 2026-12-12): the 2 mm ring of plate between the Ø12
+hole and the recess wall is a 64.6 mm bridge over the open recess. See `cad/out/bell-print-section.png`.
 
 - **Bell** (`cad/out/bell.3mf`, 207 cm³). Prints **lid-down** (the flat top plate on the bed).
   - **Hat bands** (Scott's "ribs" from the pictures; on the J-2 these are the stiffener rings
