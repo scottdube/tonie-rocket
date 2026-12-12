@@ -318,12 +318,19 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   numbers (outer 20265 vs 20264 mm³, covers 666 / 643).
 - **UmbilicalMod:1** (tool bodies, not printed): UmbPadSocket_ADD and UmbPadMirror_ADD (pads
   x −20 → −14 and 14 → 20, y 38–80), UmbWireTunnel_CUT (tunnel x −17.2 → 4, y 70–78, plus the Ø8
-  bore at x 0, z −11.6, y 46 → 78 to the Ø10 WireChannel). To apply in the main doc: join both
-  pads to Bell, cut the tunnel.
+  bore at x 0, z −11.6, y 46 → 78 to the Ø10 WireChannel). Applied in the main doc v33: Bell
+  Combine1 joins both pads, Combine2 cuts the tunnel, keep tools on, tools reached through the
+  link (hidden there along with PodDrillJig). Bell 207446 → 211392 mm³ (+5476 pads, −1530 tunnel).
 - **PodDrillJig:1** (`out/launch-drill-jig.3mf`): drills the 2 × Ø3.4 in the gantry flange.
 - **Interference (v4, whole design):** only PodDrillJig vs Console (3.51 cm³, same spot, never
   fitted together) and Bell vs UmbilicalMod (1.53 cm³, the tunnel tool inside the umbilical, by
   design). Raceway clears deck, bolt heads, bell and plate.
 - **Not checked:** cover snap force (print a 30 mm coupon of channel + cover first); leg 2's
   deck-side wall is only 0.9 mm at the groove; the button's real body depth under the bezel.
+- **Into the main doc (v33, 2026-12-12):** the xref of the main doc was deleted from the Launch
+  Button doc (v5) first, because a linked insert back into the main doc would be circular. The
+  first insert was still refused ("undo or redo ... circular reference"); closing the Launch
+  Button doc (which also dropped the stale v31 copy of the main doc it had loaded) cleared it,
+  with no need to close the main doc. Inserted at the origin, bound to v5. To change any launch
+  part: edit the Launch Button doc, save, then update the out-of-date reference in the main doc.
 

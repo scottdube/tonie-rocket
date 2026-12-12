@@ -146,10 +146,10 @@ reach. v2:
   1.2 mm grooves, 0.4 engagement each side). Leg 1 runs down the gantry flange's inner face, leg 2
   along under the deck (z −7 to −16.2, between the deck bolt heads and the bell top plate) to the
   bell's umbilical. The covers come off from below with the rocket on the wall.
-- **Umbilical change (not yet applied to the Bell):** a side pad on the umbilical with a socket
+- **Umbilical change (cut into the Bell in main doc v33, 2026-12-12):** a side pad on the umbilical with a socket
   for the raceway end, a wire tunnel 6.2 × 8 through it, and a Ø8 bore down to the existing Ø10
-  wire channel at y 46. Modeled as ADD/CUT tool bodies in the Launch Button doc; it gets cut into
-  the Bell in the main doc once Scott says go, and the bell is reprinted with it.
+  wire channel at y 46. Modeled as ADD/CUT tool bodies in the Launch Button doc; the Bell's
+  Combine1 (join) and Combine2 (cut) use them through the link, so they follow that doc.
 
 **Bell as modeled (Fusion v25, 2026-12-11; `cad/bell/bell_profile.py` and `bell_geometry.py`):**
 a round bell (revolved, axis vertical at x 0, z −76) hanging from the deck underside (y 80) to an

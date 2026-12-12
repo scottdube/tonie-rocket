@@ -132,3 +132,11 @@ Joining the letters into one body does nothing (they don't touch); leave them as
 The umbilical wire tunnel overlapped the bell by 1.53 cm³ against ~2.05 expected. The gap was the
 bell's Ø16 × 8 deck-screw pocket at (0, 69), already empty; the tunnel passes through it (closed
 by the plate behind). Read the part's feature list before trusting a hand estimate.
+
+## Linked insert refused as circular after the xref was already deleted (2026-12-12)
+
+Deleting the main-doc xref from the Launch Button doc and saving was not enough: inserting it back
+into the main doc failed with "if you undo or redo recent actions ... it will create a circular
+reference". The undo history and a loaded copy of the main doc (v31, no tab, flagged modified)
+still held the old link. Closing the Launch Button doc dropped both and the insert went through;
+the main doc did not need closing.
