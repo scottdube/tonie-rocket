@@ -362,7 +362,7 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   a little small, so expect a snug push fit, file if tight). The cavity is 7.3 deep (front wall to
   hood back wall). **The LED has a ~1 mm shoulder round its back end (Scott)**, so it stops against
   the hood's back face with ~6.2 inside: tip ~2.3 behind the letters, fixed by the shoulder. The
-  shoulder (~0.5 a side, so ~6 × 3) then sits in the 0.2 gap between hood and cap, so the mockup
+  shoulder (a molding lip ~0.5 out along the two 5 mm sides only, so ~5 × 3) then sits in the 0.2 gap between hood and cap, so the mockup
   cap's lead slots were widened to 7 × 4 (doc v4). **Not checked in the real console:** whether the
   shoulder and leads have room behind the hood in the Launch Button doc. Volume
   1413.3 mm³ = hand number. Interference clean in the Launch Button doc; main doc v35 shows only
