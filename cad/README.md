@@ -260,3 +260,15 @@ under the BB-4816M bar, which wants ≥ 2 in, and fold the strip). Preview `cad/
 Fusion doc **`Tonie Rocket Gantry Coupon`** (Shop / Tonie Rocket): the DXF imported (one sketch per layer) and extruded 1.9 mm, holes cut; no CAM yet (Scott adds it).
 **Flat DXFs fixed the same day:** deck, shelf and top-bracket flats had their circles stored
 mirrored (TRAPS.md); `cad/fix_dxf_ocs.py` rewrote them, every hole now checked inside its outline.
+
+## Deck drill jig (2026-12-11)
+The 4 × Ø3.4 bell-screw holes were too small to plasma (Scott), so they get drilled through a
+printed jig: Fusion doc **`Tonie Rocket Deck Drill Jig`** (Shop / Tonie Rocket), `cad/out/deck-drill-jig.3mf`.
+Plate 164 × 105.9 × 8 with Ø3.5 guide holes at (±68, ±25) from the Ø53 hole's centre (+y toward
+the front edge; numbers from the deck flat DXF: Ø53 at (117, 95.8), screws at x 49/185, y 70.8/120.8,
+front edge y 161.7). A ring under it (Ø52.6, 0.2 radial clearance, 3 deep, 0.8 lead-in chamfer)
+drops into the Ø53 hole; a fence (150 long, 6 down) bears on the deck's front edge at 65.9 from
+that centre and squares it. Front edge, not back: the back is the flange bend, the front is a cut
+edge, and the fence (±75) fits between the gantry bends. Ø44 window to see the ring seat.
+Print fence-up (top face on the bed), no supports. Ring + fence both locate in y: if the plasma
+hole sits off, the ring decides and the fence only squares. Drill 9/64" or 3.5 mm.
