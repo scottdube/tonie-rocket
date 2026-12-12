@@ -394,8 +394,16 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   The bench supply's photo shows **2.70 V, 0.018 A (CV)**: one #760 LED ran at 18 mA, MORE than the design point. So
   the failure was not low drive. (I had first guessed that a white LED at 2.7 V runs at only a few mA. Wrong: this #760
   has a low Vf.) At 5 V through 150 Ω it gets (5 − 2.7)/150 ≈ 15 mA, so the design point is fine. Next step: a thin white letter skin flush with the face, an open
-  pocket behind each letter, and a red surround at full depth and 100 % infill. A graded-thickness coupon is proposed;
-  nothing is modelled yet.
+  pocket behind each letter, and a red surround at full depth and 100 % infill. A graded-thickness coupon was proposed
+  and **rejected by Scott**: the letters are too small to judge a difference between them, so every letter gets the same
+  skin and the next print changes it if needed.
+- **Thin-letter coupon (2026-12-12, Fusion doc `Tonie Rocket LAU Coupon Thin Letters` v2, project Shop / Tonie Rocket,
+  copied from LAU Mockup v4):** every letter is split at z −142.4 (plane LetterSkinPlane) and the back piece removed,
+  so each letter is a **0.6 mm white skin** (3 layers at 0.2) flush with the front face, with an open pocket the letter's
+  shape behind it, 2.9 deep. The red wall and the A's island stay full depth, 3.5. `cad/out/launch-coupon-thin-front.3mf`
+  has 8 objects: red wall, island, 6 letter skins. Print face down, paint the skins white, **red at 100 % infill**. Use the
+  same hood and cap (`launch-mockup-hood/cap.3mf`). If hot spots show through, the next step is 0.8. If the red still
+  glows at 100 %, the next step is a black core behind a thin red face.
   Photo `docs/reference/launch-mockup-hood-one-led.jpg` (same test, front wall off, looking into the hood in its red cap,
   only LED 1 lit): the light stays as a tight bright patch at its own pocket. The neighbouring pockets and most of the
   sloped roof get little light, so expect hot spots in front of each LED and dim letters between them. No red glow shows
