@@ -360,4 +360,14 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   −132.8, for 2 × 5 × 7 mm white LEDs (#760) aimed at the letters, leads out the back. Volume
   1413.3 mm³ = hand number. Interference clean in the Launch Button doc; main doc v35 shows only
   the two known overlaps. `cad/out/launch-backlight.3mf`. Print back wall down, no supports.
+- **LAU backlight mockup (2026-12-12, Fusion doc `Tonie Rocket LAU Mockup` v2, project Shop / Tonie
+  Rocket):** a 25.7 mm slice (x −150 → −124.3) of the Launch Button v8 console front, cut from a
+  local copy (break_link of an inserted Launch Button, then intersect with a box), plus the matching
+  hood slice capped at the cut. Holds L, A (with island), U and the first stroke of the N, so both
+  LED pockets sit at their real positions (x −132.8 behind the A, −145.8 at the U/N edge). Files:
+  `cad/out/lau-mockup-front.3mf` (red wall + 5 white bodies as separate objects: paint red/white in
+  Bambu Studio, print face down) and `cad/out/lau-mockup-hood.3mf` (white, back wall down);
+  `lau-mockup.png`, `lau-mockup-front.png`. **Test:** 2 × #760 LEDs, 150 Ω each, 5 V; look in a
+  dim room and daylight for brightness, hot spots behind each LED, red wall glowing around the
+  letters, the A's island, and how far down a PWM dim still reads as lit. Not printed.
 
