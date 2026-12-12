@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/scottdube/code/tonie-rocket/kicad/carrier/carrier.kicad_sch")
-		(date "2026-12-12T16:22:44")
+		(date "2026-12-12T16:28:33")
 		(tool "Eeschema 10.0.3")
 		(sheet
 			(number "1")
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "afcecb47-c5df-5449-a64f-5a876179829b")
+			(tstamps "eb65044d-4f9c-505b-8047-cf9cb9dc05d2")
 			(units
 				(unit
 					(name "A")
@@ -147,7 +147,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3cbc40dd-8614-54ce-9993-3f9ac20322d5")
+			(tstamps "a07e0c6b-d35e-5e19-8835-a48a831bb3a7")
 			(units
 				(unit
 					(name "A")
@@ -201,7 +201,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8a978c96-d20a-58e8-a51d-f3d5b30ee149")
+			(tstamps "ade7f087-7c2d-5f93-bc12-f237315da5cf")
 			(units
 				(unit
 					(name "A")
@@ -255,7 +255,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "be91b4fb-0718-5275-bb02-d5fbc9fe8eaa")
+			(tstamps "d9916ef0-b75c-5642-9d9d-324c0c999754")
 			(units
 				(unit
 					(name "A")
@@ -363,7 +363,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a7c99a0a-072c-5a61-8112-cf7790bd087f")
+			(tstamps "94c91de6-cfa0-522c-8a23-263c8202d005")
 			(units
 				(unit
 					(name "A")
@@ -410,7 +410,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f4ead892-cf00-5a85-91a8-c1079eee8e66")
+			(tstamps "fcf829d7-48dd-5101-974a-0f31f5f3e6a2")
 			(units
 				(unit
 					(name "A")
@@ -457,7 +457,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5d325a53-6abf-5009-98da-3d008f6815f6")
+			(tstamps "cea34853-620b-5e1f-be5e-6f6a77ec695b")
 			(units
 				(unit
 					(name "A")
@@ -504,7 +504,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "94c91de6-cfa0-522c-8a23-263c8202d005")
+			(tstamps "b5692d92-315b-59c0-b66e-40d49d9f4bf3")
 			(units
 				(unit
 					(name "A")
@@ -622,12 +622,12 @@
 		)
 		(comp
 			(ref "J3")
-			(value "LM2596 module IN (#28)")
-			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(value "LM2596 module #28 (blue), set 5.0 V")
+			(footprint "carrier:LM2596_Module_THT")
 			(datasheet "~")
 			(fields
 				(field
-					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+					(name "Footprint") "carrier:LM2596_Module_THT")
 				(field
 					(name "Datasheet") "~")
 				(field
@@ -636,8 +636,8 @@
 			)
 			(libsource
 				(lib "Connector_Generic")
-				(part "Conn_01x02")
-				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+				(part "Conn_01x04")
+				(description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			)
 			(property
 				(name "Sheetname")
@@ -670,66 +670,18 @@
 						(pin
 							(num "2")
 						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "J4")
-			(value "LM2596 module OUT, set to 5.0 V")
-			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
-			(datasheet "~")
-			(fields
-				(field
-					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
-				(field
-					(name "Datasheet") "~")
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x02")
-				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "Sheetname")
-				(value "")
-			)
-			(property
-				(name "Sheetfile")
-				(value "carrier.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "621725cb-57c8-5044-8e1b-466f3bb27537")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J5")
 			(value "XIAO left row D0-D6")
 			(footprint "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical")
 			(datasheet "~")
@@ -767,7 +719,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f45b0f78-78e7-5ffc-bb99-b6a0ce7c0a68")
+			(tstamps "5cac25d4-0544-50d1-aadd-37e34a4d9ef1")
 			(units
 				(unit
 					(name "A")
@@ -798,7 +750,7 @@
 			)
 		)
 		(comp
-			(ref "J6")
+			(ref "J5")
 			(value "XIAO right row 5V..D7")
 			(footprint "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical")
 			(datasheet "~")
@@ -836,7 +788,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f00ede25-8438-52cf-97f4-e2ff96c93621")
+			(tstamps "0e3bfd81-2409-528d-b8a5-16dd22e273fb")
 			(units
 				(unit
 					(name "A")
@@ -867,7 +819,7 @@
 			)
 		)
 		(comp
-			(ref "J7")
+			(ref "J6")
 			(value "MAX98357A breakout")
 			(footprint "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical")
 			(datasheet "~")
@@ -905,7 +857,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7ee2ecb5-6100-5fba-a106-8282525ba50c")
+			(tstamps "76b5b9f4-e3cc-5126-862e-85fb00921923")
 			(units
 				(unit
 					(name "A")
@@ -936,7 +888,7 @@
 			)
 		)
 		(comp
-			(ref "J8")
+			(ref "J7")
 			(value "CONSOLE")
 			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal")
 			(datasheet "~")
@@ -974,7 +926,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c863a553-486b-5d4b-8f60-c36b1d940a0a")
+			(tstamps "bab4a4e6-0782-56cd-9618-1206a27f8bf3")
 			(units
 				(unit
 					(name "A")
@@ -996,7 +948,7 @@
 			)
 		)
 		(comp
-			(ref "J9")
+			(ref "J8")
 			(value "FLAME")
 			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal")
 			(datasheet "~")
@@ -1034,7 +986,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dfbeb696-31e7-58ca-a06d-5d7671592215")
+			(tstamps "8fb1e1fb-4919-51dd-8beb-076b553555ed")
 			(units
 				(unit
 					(name "A")
@@ -1053,7 +1005,7 @@
 			)
 		)
 		(comp
-			(ref "J10")
+			(ref "J9")
 			(value "SWITCH (2 = common)")
 			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal")
 			(datasheet "~")
@@ -1091,7 +1043,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6df03421-80e8-51b5-a0e2-58cddc773421")
+			(tstamps "d4ed2547-44c8-57a9-a746-840a3998c9e0")
 			(units
 				(unit
 					(name "A")
@@ -1148,7 +1100,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "53b7d1f0-9bd7-557e-913d-7bae26442a9f")
+			(tstamps "9af1fc05-aead-562d-aa51-83dedb40d485")
 			(units
 				(unit
 					(name "A")
@@ -1198,7 +1150,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "eb186bce-4a45-5316-8edd-dbd0865d688b")
+			(tstamps "44bb9a09-f99c-5137-b28d-23dc8487ecf1")
 			(units
 				(unit
 					(name "A")
@@ -1255,7 +1207,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0fbbd7d0-2800-537b-91f2-dc1720ad3e8e")
+			(tstamps "18a4a71f-3ebe-5f00-bc45-4ba06e2b35b4")
 			(units
 				(unit
 					(name "A")
@@ -1309,7 +1261,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "11b37b42-9cf3-572e-a5b0-b9dff3b93dc3")
+			(tstamps "5bf60898-e68e-5b18-afbc-0fef1ddf3fdf")
 			(units
 				(unit
 					(name "A")
@@ -1363,7 +1315,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "51a47f4f-d947-53f1-8652-a7aea4dbf937")
+			(tstamps "4158e4b2-005e-505b-906f-e76fcc22810f")
 			(units
 				(unit
 					(name "A")
@@ -1417,7 +1369,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d84354a0-87e2-5b04-914d-192b785defd5")
+			(tstamps "730fcaac-2586-5b7f-a6ae-6d939e26b313")
 			(units
 				(unit
 					(name "A")
@@ -1471,7 +1423,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c1c1ac6d-7cc4-5d36-ac0b-2aa33377bddb")
+			(tstamps "806a4036-91a2-5f40-98f5-4a2210cd4584")
 			(units
 				(unit
 					(name "A")
@@ -1525,7 +1477,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "deeaf3cd-b604-58c8-b826-0579bce91efe")
+			(tstamps "21772e20-dd62-507e-84c0-e2ae8e9f2704")
 			(units
 				(unit
 					(name "A")
@@ -1579,7 +1531,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "40ad5679-e69f-534b-a7cd-25d328aa555a")
+			(tstamps "8377278e-0559-5348-aa6a-283393c61777")
 			(units
 				(unit
 					(name "A")
@@ -2117,31 +2069,31 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J4")
+				(ref "J3")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
 				(pin "1")
 				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
 			(node
 				(ref "J6")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J7")
 				(pin "7")
 				(pinfunction "Pin_7_7")
 				(pintype "passive")
 			)
 			(node
-				(ref "J8")
+				(ref "J7")
 				(pin "3")
 				(pinfunction "Pin_3_3")
 				(pintype "passive")
 			)
 			(node
-				(ref "J9")
+				(ref "J8")
 				(pin "1")
 				(pinfunction "Pin_1_1")
 				(pintype "passive")
@@ -2196,7 +2148,7 @@
 			(name "/AMP_SD")
 			(class "Default")
 			(node
-				(ref "J7")
+				(ref "J6")
 				(pin "5")
 				(pinfunction "Pin_5_5")
 				(pintype "passive")
@@ -2213,7 +2165,7 @@
 			(name "/AMP_SD_IO")
 			(class "Default")
 			(node
-				(ref "J5")
+				(ref "J4")
 				(pin "6")
 				(pinfunction "Pin_6_6")
 				(pintype "passive")
@@ -2230,7 +2182,7 @@
 			(name "/BTN")
 			(class "Default")
 			(node
-				(ref "J8")
+				(ref "J7")
 				(pin "1")
 				(pinfunction "Pin_1_1")
 				(pintype "passive")
@@ -2246,7 +2198,7 @@
 			(name "/BTN_IO")
 			(class "Default")
 			(node
-				(ref "J5")
+				(ref "J4")
 				(pin "1")
 				(pinfunction "Pin_1_1")
 				(pintype "passive")
@@ -2277,7 +2229,7 @@
 			(name "/FLAME_DIN")
 			(class "Default")
 			(node
-				(ref "J9")
+				(ref "J8")
 				(pin "2")
 				(pinfunction "Pin_2_2")
 				(pintype "passive")
@@ -2293,7 +2245,7 @@
 			(name "/FLAME_IO")
 			(class "Default")
 			(node
-				(ref "J5")
+				(ref "J4")
 				(pin "3")
 				(pinfunction "Pin_3_3")
 				(pintype "passive")
@@ -2335,12 +2287,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J10")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "J2")
 				(pin "2")
 				(pinfunction "Pin_2_2")
@@ -2353,33 +2299,39 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J4")
+				(ref "J3")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
 				(pin "2")
 				(pinfunction "Pin_2_2")
 				(pintype "passive")
 			)
 			(node
 				(ref "J6")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J7")
 				(pin "6")
 				(pinfunction "Pin_6_6")
 				(pintype "passive")
 			)
 			(node
-				(ref "J8")
+				(ref "J7")
 				(pin "2")
 				(pinfunction "Pin_2_2")
 				(pintype "passive")
 			)
 			(node
-				(ref "J9")
+				(ref "J8")
 				(pin "3")
 				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J9")
+				(pin "2")
+				(pinfunction "Pin_2_2")
 				(pintype "passive")
 			)
 			(node
@@ -2410,13 +2362,13 @@
 			(name "/I2S_BCLK")
 			(class "Default")
 			(node
-				(ref "J6")
+				(ref "J5")
 				(pin "6")
 				(pinfunction "Pin_6_6")
 				(pintype "passive")
 			)
 			(node
-				(ref "J7")
+				(ref "J6")
 				(pin "2")
 				(pinfunction "Pin_2_2")
 				(pintype "passive")
@@ -2427,13 +2379,13 @@
 			(name "/I2S_DIN")
 			(class "Default")
 			(node
-				(ref "J6")
+				(ref "J5")
 				(pin "4")
 				(pinfunction "Pin_4_4")
 				(pintype "passive")
 			)
 			(node
-				(ref "J7")
+				(ref "J6")
 				(pin "3")
 				(pinfunction "Pin_3_3")
 				(pintype "passive")
@@ -2444,13 +2396,13 @@
 			(name "/I2S_LRC")
 			(class "Default")
 			(node
-				(ref "J6")
+				(ref "J5")
 				(pin "5")
 				(pinfunction "Pin_5_5")
 				(pintype "passive")
 			)
 			(node
-				(ref "J7")
+				(ref "J6")
 				(pin "1")
 				(pinfunction "Pin_1_1")
 				(pintype "passive")
@@ -2482,7 +2434,7 @@
 			(name "/LED_GATE_IO")
 			(class "Default")
 			(node
-				(ref "J5")
+				(ref "J4")
 				(pin "2")
 				(pinfunction "Pin_2_2")
 				(pintype "passive")
@@ -2498,7 +2450,7 @@
 			(name "/LED_K")
 			(class "Default")
 			(node
-				(ref "J8")
+				(ref "J7")
 				(pin "4")
 				(pinfunction "Pin_4_4")
 				(pintype "passive")
@@ -2515,7 +2467,7 @@
 			(name "/LOUD")
 			(class "Default")
 			(node
-				(ref "J10")
+				(ref "J9")
 				(pin "3")
 				(pinfunction "Pin_3_3")
 				(pintype "passive")
@@ -2531,7 +2483,7 @@
 			(name "/LOUD_IO")
 			(class "Default")
 			(node
-				(ref "J5")
+				(ref "J4")
 				(pin "5")
 				(pinfunction "Pin_5_5")
 				(pintype "passive")
@@ -2547,7 +2499,7 @@
 			(name "/QUIET")
 			(class "Default")
 			(node
-				(ref "J10")
+				(ref "J9")
 				(pin "1")
 				(pinfunction "Pin_1_1")
 				(pintype "passive")
@@ -2563,7 +2515,7 @@
 			(name "/QUIET_IO")
 			(class "Default")
 			(node
-				(ref "J5")
+				(ref "J4")
 				(pin "4")
 				(pinfunction "Pin_4_4")
 				(pintype "passive")
@@ -2576,6 +2528,28 @@
 		)
 		(net
 			(code "22")
+			(name "unconnected-(J4-Pin_7-Pad7)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "23")
+			(name "unconnected-(J5-Pin_3-Pad3)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "24")
 			(name "unconnected-(J5-Pin_7-Pad7)")
 			(class "Default")
 			(node
@@ -2586,33 +2560,11 @@
 			)
 		)
 		(net
-			(code "23")
-			(name "unconnected-(J6-Pin_3-Pad3)")
-			(class "Default")
-			(node
-				(ref "J6")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "24")
-			(name "unconnected-(J6-Pin_7-Pad7)")
-			(class "Default")
-			(node
-				(ref "J6")
-				(pin "7")
-				(pinfunction "Pin_7_7")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
 			(code "25")
-			(name "unconnected-(J7-Pin_4-Pad4)")
+			(name "unconnected-(J6-Pin_4-Pad4)")
 			(class "Default")
 			(node
-				(ref "J7")
+				(ref "J6")
 				(pin "4")
 				(pinfunction "Pin_4_4")
 				(pintype "passive+no_connect")

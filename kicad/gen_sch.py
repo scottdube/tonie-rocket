@@ -273,18 +273,19 @@ def build():
               ref_off=(0, -3.81), val_off=(0, 3.81))
     tie(f1, "1", "+9V_IN")
     tie(f1, "2", "+9V")
-    jb_in = comp("Connector_Generic", "Conn_01x02", "J3", "LM2596 module IN (#28)",
-                 116.84, 55.88, footprint=HDR2, ref_off=(0, -5.08), val_off=(0, 7.62))
-    tie(jb_in, "1", "+9V")
-    tie(jb_in, "2", "GND")
-    jb_out = comp("Connector_Generic", "Conn_01x02", "J4", "LM2596 module OUT, set to 5.0 V",
-                  116.84, 76.2, footprint=HDR2, ref_off=(0, -5.08), val_off=(0, 7.62))
-    tie(jb_out, "1", "+5V")
-    tie(jb_out, "2", "GND")
-    note("J3/J4 = pins into the LM2596 module's 4 corner pads.\n"
-         "Footprint is a placeholder: MEASURE #28's pad positions before layout.\n"
+    jb = comp("Connector_Generic", "Conn_01x04", "J3", "LM2596 module #28 (blue), set 5.0 V",
+              116.84, 63.5, footprint="carrier:LM2596_Module_THT",
+              ref_off=(0, -7.62), val_off=(0, 10.16))
+    for pin, net in zip("1234", ["+9V", "GND", "+5V", "GND"]):
+        tie(jb, pin, net)
+    for i, silk in enumerate(["IN+", "IN-", "OUT+", "OUT-"]):
+        pt, _ = jb.pins[str(i + 1)]
+        note(silk, (round(pt[0] + 7.6, 4), round(pt[1] - 0.6, 4)), size=1.0)
+    note("J3 = the module itself, pins straight into its 4 corner pads.\n"
+         "Footprint from sln-geo-aux-heat (built, milled): 17.75 x 40.5 mm, 1.0 drill,\n"
+         "IN+/OUT+ on the right seen from the component side. Pad 1 = IN+.\n"
          "Set the module to 5.0 V on the bench BEFORE it goes on the board.",
-         (101.6, 86.36))
+         (101.6, 83.82))
     flag(147.32, 50.8, "+9V")
     flag(157.48, 50.8, "+5V")
     flag(167.64, 50.8, "GND")
@@ -298,9 +299,9 @@ def build():
             "D4": "LOUD_IO", "D5": "AMP_SD_IO", "D6": None,
             "5V": "+5V", "GND": "GND", "3V3": None,
             "D10": "I2S_DIN", "D9": "I2S_LRC", "D8": "I2S_BCLK", "D7": None}
-    for ref, x, names, mirror in (("J5", 50.8, left, None), ("J6", 101.6, right, "y")):
+    for ref, x, names, mirror in (("J4", 50.8, left, None), ("J5", 101.6, right, "y")):
         j = comp("Connector_Generic", "Conn_01x07", ref,
-                 "XIAO left row D0-D6" if ref == "J5" else "XIAO right row 5V..D7",
+                 "XIAO left row D0-D6" if ref == "J4" else "XIAO right row 5V..D7",
                  x, 132.08, mirror=mirror, footprint=SOCK7,
                  ref_off=(0, -12.7), val_off=(0, 12.7))
         for i, silk in enumerate(names, 1):
@@ -323,7 +324,7 @@ def build():
     amp_pins = ["LRC", "BCLK", "DIN", "GAIN", "SD", "GND", "Vin"]
     anet = {"LRC": "I2S_LRC", "BCLK": "I2S_BCLK", "DIN": "I2S_DIN", "GAIN": None,
             "SD": "AMP_SD", "GND": "GND", "Vin": "+5V"}
-    ja = comp("Connector_Generic", "Conn_01x07", "J7", "MAX98357A breakout", 228.6, 66.04,
+    ja = comp("Connector_Generic", "Conn_01x07", "J6", "MAX98357A breakout", 228.6, 66.04,
               mirror="y", footprint=SOCK7, ref_off=(0, -12.7), val_off=(0, 12.7))
     for i, silk in enumerate(amp_pins, 1):
         tie(ja, str(i), anet[silk])
@@ -342,7 +343,7 @@ def build():
     # ---------------- LAUNCH console: button + LED driver
     note("LAUNCH CONSOLE",
          (190.5, 116.84), size=2.5)
-    terminal("J8", "CONSOLE", 205.74, 132.08, 4,
+    terminal("J7", "CONSOLE", 205.74, 132.08, 4,
              ["BTN", "GND", "+5V", "LED_K"])
     resistor("R1", "1k", 243.84, 129.54, "BTN_IO", "BTN")
     q = comp("Transistor_FET", "Q_NMOS_GSD", "Q1", "AO3400A", 289.56, 147.32,
@@ -368,17 +369,17 @@ def build():
     tie(u, "5", "+5V")
     cap("C3", "100nF", 360.68, 50.8, "+5V", "GND")
     resistor("R4", "330R", 363.22, 76.2, "FLAME_5V", "FLAME_DIN", rot=90)
-    terminal("J9", "FLAME", 335.28, 101.6, 3,
+    terminal("J8", "FLAME", 335.28, 101.6, 3,
              ["+5V", "FLAME_DIN", "GND"])
     cap("C4", "1000uF 10V", 360.68, 101.6, "+5V", "GND", polar=True,
         fp="Capacitor_THT:CP_Radial_D10.0mm_P5.00mm")
     note("74AHCT1G125 is in the LVC1G125 symbol (same pinout: 1 OE#, 2 A, 3 GND, 4 Y, 5 VCC).\n"
-         "C4 at J9. The 74AHCT input reads 3.3 V as high (VIH 2.0 V).",
+         "C4 at J8. The 74AHCT input reads 3.3 V as high (VIH 2.0 V).",
          (304.8, 121.92))
 
     # ---------------- sound switch
     note("SOUND SWITCH  Off / Quiet / Loud", (304.8, 134.62), size=2.5)
-    terminal("J10", "SWITCH (2 = common)", 320.04, 152.4, 3,
+    terminal("J9", "SWITCH (2 = common)", 320.04, 152.4, 3,
              ["QUIET", "GND", "LOUD"])
     resistor("R5", "1k", 355.6, 149.86, "QUIET_IO", "QUIET")
     resistor("R6", "1k", 355.6, 160.02, "LOUD_IO", "LOUD")

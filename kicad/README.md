@@ -24,8 +24,9 @@ Close KiCad before regenerating (check for `~*.lck` in `carrier/`).
 State 2026-12-12: rev 0.1 schematic, ERC 0 errors 0 warnings, netlist matches intent
 (21 nets + 4 deliberate no-connects: XIAO D6, D7, 3V3, amp GAIN). No PCB yet.
 
+LM2596 module = `carrier:LM2596_Module_THT` (from sln-geo-aux-heat, built; 17.75 × 40.5).
+
 Before layout:
-- measure LM2596 module #28's corner pads (J3/J4 footprints are placeholder 1x2 headers);
 - socket rows: stock 1.70 mm pads are fine for JLCPCB;
 - outline round ~96, 4 x M3 at 56 x 36 with ~6.5 keepouts, 12 mm NPTH at the centre,
   XIAO off the centre (right-angle USB-C allowed), no copper under the XIAO antenna end.
