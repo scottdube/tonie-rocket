@@ -105,6 +105,12 @@ Images: `cad/out/carrier-board-scratch-bottom.png` (underside), `-iso.png` (insi
   small-parts block and the switch terminal. The Toniebox-out terminal can sit beside the hole,
   which frees its slot in the back row. A hole dead center also works on sockets, but the leads
   would hang over the USB plug path. Hole size waits on the #1201 cable OD (not measured).
+  **Then (Scott, same day): the #1201 plug has about 25 mm of molded jacket below the barrel**, so
+  it probably has to go **dead center, through the board**. Rough stack-up (not measured): the
+  barrel sticks 10.6 out of the boss, whose top is 16.2 above the deck. That puts the jacket's
+  bottom only about 15 mm above the board top, too short for the cable to bend 90° above the board.
+  A center hole means the XIAO's USB plug path has to move off the axis (turn or shift the XIAO);
+  there is room. Photo pending; wanted: jacket OD × length, and cable OD.
 - Not checked: M3 screw heads under the board (they clear every block by at least 3.7 mm in x/u
   on paper), routing area, and heat from the buck.
 - The other interference, inside Bell (ref) itself, is the simplified plate disc overlapping the
