@@ -1,0 +1,48 @@
+# Carrier board: what has to go on it
+
+Written 2026-12-12. Scott is strongly considering a **custom carrier board** (JLCPCB) instead
+of perfboard, and wants the board mocked up in **its own Fusion doc**, not the main one (he
+plans to move every major component into its own model and then use the intent-driven design
+workflow). Sources: pin map in `docs/plans/2026-12-09-tonie-rocket-build.md` (wiring.md
+draft, Task "main.cpp"), power in the spec's Electronics section, parts in `docs/bom.md`.
+
+## Fixed interface (so the bell can print before the board exists)
+
+- Hangs face-down under the deck on the bell's **4 × M3 posts at (±28, z −58 / −94)** =
+  **56 × 36 mm hole pattern**, post tops at y 55. A custom board takes this hole pattern; its
+  outline is free inside the bell cavity at y 55 (cavity size at that height: measure in CAD).
+- USB-C on the XIAO must be reachable for flashing with the floor hatch off (straight plug
+  ~20–25 mm long).
+
+## Wires leaving the board: 5 terminals, 6 if the Toniebox split moves onto it
+
+| Terminal | Pos | Wires |
+|---|---|---|
+| 9 V in (from the wall wart lead) | 2 | +9 V, GND |
+| Speaker (Dayton DMA45-4, 4 Ω) | 2 | amp OUT+, OUT− |
+| Flame WS2812B strip | 3 | 5 V, GND, DIN |
+| LAUNCH console | 4 | button switch, GND, LED +5 V, LED − (switched by the MOSFET; button LED + the 3 backlight LEDs in parallel) |
+| Sound switch (Off/Quiet/Loud) | 3 | Quiet, Loud, GND |
+| *Optional:* 9 V out to the Toniebox charger plug | 2 | +9 V, GND, unfused (spec: a rocket fault must not stop charging). Puts the split on the board instead of a splice in the bell |
+
+The 3 × 150 Ω backlight resistors stay at the hood, so the console run stays 4 wires.
+
+## On the board
+
+| Block | Parts | Note |
+|---|---|---|
+| Controller | Seeed XIAO ESP32-S3 | stays a module (USB-C for flashing) |
+| Audio | MAX98357A | module (#22) or the chip on a custom board; GAIN floating (9 dB); SD to spare D5 if idle hiss |
+| 9 → 5 V | buck, ≥2 A | LM2596 module (#28) is 43 × 21 × 14, the biggest thing on the board; a chip-down buck on a custom board is ~10 × 10 |
+| Fuse | PTC resettable, ~2 A hold | **open:** BOM puts it on the 5 V side at 2 A; the wiring draft puts 1.1 A on the 9 V side ahead of the buck. Pick one |
+| Button LED driver | AO3400A + 100 Ω gate + 100 k gate→GND | drives button LED + backlight together |
+| Flame data | 330 Ω series + 74AHCT1G125 (3.3 → 5 V) | the plan made the buffer conditional ("if LED 1 flickers"); on a custom board just fit it |
+| Flame bulk cap | 1000 µF on 5 V at the flame terminal | |
+| Decoupling | 100 nF at the buffer; buck in/out caps if chip-down | |
+
+## Not decided
+
+- Modules on a carrier vs chips down (amp, buck). Modules = parts on hand, bigger board.
+- Fuse side and rating (above).
+- Whether the Toniebox 9 V split lives on the board.
+- Connector type: screw terminals (KF350 3.5 mm on hand, 2-pos; DB301V 3-pos) vs JST XH (kit on hand).
