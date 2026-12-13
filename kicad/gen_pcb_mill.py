@@ -88,8 +88,10 @@ PLACE = {
     "R2": (-3.0, -25.54, 90.0),            # pad 2 (-3.0, -35.7) -> Q1 gate
     "R3": (-7.2, -28.08, 90.0),            # pad 1 gate (bottom), pad 2 GND (-7.2, -35.7)
     "Q1": (-5.0, -38.4, 90.0),             # drain (3) up to J7.3, gate (1) to R2, source (2) by R3.2
-    # Toniebox out, turned so +9V_IN (pad 1) is on the J1 side
-    "J2": (8.5, -16.5, 180.0),
+    # Toniebox out: wire entry faces the centre hole, where the #1201 pigtail comes down. Until
+    # 2026-12-13 it was rot 180 with the entry 2 mm from C4 (Scott, 3D preview). Pin order swapped
+    # in the mill schematic (1 GND, 2 +9V_IN) so both pads keep their holes and nets.
+    "J2": (5.0, -16.5, 0.0),
 }
 SMD_ON_B = ("F1", "Q1")
 
@@ -98,7 +100,7 @@ SMD_ON_B = ("F1", "Q1")
 DEFAULT_ORDER = "18,13,8,9,17,12,14,10,11,20,19,22,16,21,15"
 PINNED = 8                                     # ORDER_SEED shuffles only after these
 ROUTE_PLAN = [
-    ("/+9V_IN", PWR_W, [("J1", "1"), ("F1", "1"), ("J2", "1")]),
+    ("/+9V_IN", PWR_W, [("J1", "1"), ("F1", "1"), ("J2", "2")]),
     ("/+9V", PWR_W, [("F1", "2"), ("J3", "1")]),
     # pinned order (PINNED): the I2S three INNER first (DIN, BCLK, LRC), each outer one
     # going round the last, then AMP_SD_IO (D7) outside them, over the top of the amp column.  Outer-first
@@ -125,7 +127,7 @@ ROUTE_PLAN = [
     ("/+5V", SIG_W, [("U1", "5"), ("U1", "4"), ("U1", "2"), ("U1", "1"), ("U1", "14"),
                      ("U1", "13"), ("U1", "12")]),
     ("/GND", SIG_W, [("J3", "2"), ("J3", "4"), ("C1", "2"), ("C2", "2"), ("J5", "2"),
-                     ("J6", "6"), ("J1", "2"), ("J2", "2"), ("J7", "3"), ("J8", "3"),
+                     ("J6", "6"), ("J1", "2"), ("J2", "1"), ("J7", "3"), ("J8", "3"),
                      ("J9", "2"), ("Q1", "2"), ("R3", "2"), ("C3", "2"), ("C4", "2"),
                      ("U1", "7"), ("U1", "10")]),
 ]
@@ -428,6 +430,7 @@ def add_gnd_pour(board, ni):
 
 TERM_LABELS = dict(g.TERM_LABELS)
 TERM_LABELS["J7"] = ("CONSOLE", ["BTN", "LED-", "GND", "+5V"])
+TERM_LABELS["J2"] = (g.TERM_LABELS["J2"][0], list(reversed(g.TERM_LABELS["J2"][1])))   # pins swapped on the mill board
 
 
 def silk(board, fps):

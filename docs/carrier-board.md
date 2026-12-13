@@ -250,3 +250,10 @@ with schematic parity: 0 unconnected, 0 copper or footprint errors, 13 notes (si
 **Still open:** F1 (1.1 A 1812 PTC) is a buy: the only PTC in stock is #870, 500 mA 1206.
 Blank: **Scott ordered 1.5 mm single-sided blanks 2026-12-13** (100 × 150; vendor not recorded), because the 0.8 mm PATIKIL stock flexes about 8× more and the LM2596 and terminals load it. The Ø96 board fits the 100 side with 2 mm a side, the same fit as the 0.8 PATIKIL 150 × 100. Silk is
 cosmetic: J9's title clips U1's outline, and a few pin labels touch pads.
+
+**J2 turned (2026-12-13, Scott, from the 3D preview):** its wire entry faced C4 (1000 µF, Ø10) 2 mm
+away. Now rot 0 at (5.0, −16.5) with the entry toward the centre hole, where the #1201 pigtail comes
+down; **mill J2 pin order is 1 GND, 2 +9V_IN** (V1 unchanged), so both pads kept their holes and nets.
+The router re-ran 17 segments near J2/U1 (J2's body moved); DRC 12 cosmetic, 0 unconnected, 0
+parity, netlist 0 mismatches. The rim terminals keep facing out: about 12 mm to the bell wall, which
+Scott judged "probably doable" (not tried).

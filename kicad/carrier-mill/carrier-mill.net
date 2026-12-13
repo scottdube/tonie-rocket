@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/scottdube/code/tonie-rocket/kicad/carrier-mill/carrier-mill.kicad_sch")
-		(date "2026-12-13T00:49:07")
+		(date "2026-12-13T09:40:07")
 		(tool "Eeschema 10.0.3")
 		(sheet
 			(number "1")
@@ -2368,8 +2368,8 @@
 			)
 			(node
 				(ref "J2")
-				(pin "1")
-				(pinfunction "Pin_1_1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
 				(pintype "passive")
 			)
 		)
@@ -2518,8 +2518,8 @@
 			)
 			(node
 				(ref "J2")
-				(pin "2")
-				(pinfunction "Pin_2_2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
 			(node

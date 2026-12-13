@@ -334,3 +334,12 @@ there was no way to fan the wires out and solder them (Scott caught it in the mo
   project's `.kicad_dru` (one-spoke rule), so it removed islands KiCad keeps: 6 pieces vs 9 from a
   KiCad refill (the committed board had 7, from some earlier run). Same tracks, same DRC result.
   The flow now ends with `pcb drc --refill-zones --save-board`, so the saved pour is KiCad's.
+
+## A tall part in front of a terminal's wire entry (2026-12-13, Scott, from the 3D preview)
+
+- **J2 (Toniebox out) faced C4** (1000 µF, Ø10, about 13 tall) with the cap body 2 mm in front of the
+  entry: no way to get a wire in. Neither the 2D layout nor DRC shows it (courtyards don't overlap);
+  it showed the first time the board was looked at in 3D with every part modelled. Check each
+  connector's wire path, insertion and screwdriver in 3D before calling a layout done.
+- The rim terminals face out with about 12 mm from the fronts to the bell wall. I flagged that as
+  probably impossible to wire; **Scott judged 11 mm "probably doable"**, so they stay. Not tried.

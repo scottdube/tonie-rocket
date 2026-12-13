@@ -2859,7 +2859,7 @@
 		)
 		(uuid "5841e1b7-4ab5-5767-a810-8f6564ea0855")
 	)
-	(label "+9V_IN"
+	(label "GND"
 		(at 48.26 76.2 0)
 		(effects
 			(font
@@ -2879,7 +2879,7 @@
 		)
 		(uuid "04247061-dd27-5073-9c67-d704958b1ad9")
 	)
-	(label "GND"
+	(label "+9V_IN"
 		(at 48.26 78.74 0)
 		(effects
 			(font

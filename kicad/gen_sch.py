@@ -280,7 +280,7 @@ def build():
     note("POWER", (25.4, 40.64), size=2.5)
     terminal("J1", "9V IN (wall wart)", 38.1, 55.88, 2, ["+9V_IN", "GND"])
     terminal("J2", "TONIEBOX OUT (#1201 pigtail, via the center hole)", 38.1, 76.2, 2,
-             ["+9V_IN", "GND"])
+             ["GND", "+9V_IN"] if MILL else ["+9V_IN", "GND"])   # mill: entry turned to the hole
     note("J2 is upstream of F1 on purpose: a rocket fault must not stop charging.",
          (25.4, 86.36))
     f1 = comp("Device", "Polyfuse", "F1", "1.1A hold PTC 1812", 76.2, 55.88,
