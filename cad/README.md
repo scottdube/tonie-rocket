@@ -379,6 +379,17 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   under the bezel; the photo figure may be long or short. Volume
   1413.3 mm³ = hand number. Interference clean in the Launch Button doc; main doc v35 shows only
   the two known overlaps. `cad/out/launch-backlight.3mf`. Print back wall down, no supports.
+- **LAUNCH wall to the coupon recipe, Launch Button v10 (2026-12-12; v9 = save test):** the settled
+  coupon layering carried into the real console. **0.8 red face** (Body1) round a **BlackCore**
+  #202020 at x −167.3..−124.3, y 55.2..69.22, z −142.2..−139.5 (sketch BlackCoreOutline on
+  RedFacePlane, XY −142.2; intersected with the old wall so the letter holes stay open, then cut out of
+  Body1). Red stays on every outside face: the side walls, the slope above y 69.22 and a 1.2 strip at
+  the bottom (y 54–55.2). **Letters** (Body2–7) split at LetterSkinPlane (XY −142.4) and the back
+  pieces removed: 0.6 white skins at z −143..−142.4 with open pockets behind for the backlight.
+  **A island** split at 0.8: Body13 red face, **IslandCore** black behind. `cad/out/launch-console.3mf`
+  re-exported as 10 objects (Body1 red, Body2–7 white, Body13 red, BlackCore + IslandCore black).
+  In Bambu Studio: assign colours per object, elephant foot 0, red + black at 100 % infill.
+  **The main doc still links v8**: update the reference when Tonie Rocket is next open.
 - **LAUNCH backlight mockup (2026-12-12, Fusion doc `Tonie Rocket LAU Mockup` v3, project Shop /
   Tonie Rocket; the doc name is left over from the first, LAU-only version):** cut from a local
   copy of the Launch Button v8 (break_link of an inserted Launch Button), so it has the real letters,

@@ -205,3 +205,13 @@ through, Scott): elephant foot at that seam or under-extrusion, not settled. A F
 A 45° outward taper cut from projected letter outlines (to chamfer pocket mouths) built on L but failed on U, C and A
 ("taper angle is too large" / "sweep could not create a valid body"), also at 30° and 0.5 mm. The font's fixed
 splines and the A's small counter can't be offset that far. Pockets were left straight.
+
+## Saving a linked doc that was never opened as a tab (2026-12-12)
+
+- **A doc Fusion loaded only as another doc's reference can be edited through the API, but
+  `doc_save` makes no version.** The Launch Button v8 was loaded in the background by the main doc
+  (no tab; Scott saw only 3 docs open while doc_get listed 3 "Tonie Rocket Launch Button" copies:
+  v5 modified, v6, v8). doc_activate on the v8 copy worked and every edit landed, but doc_save
+  returned true and the cloud stayed at v8 with the doc still modified. Open the doc top-level
+  (its own tab) before editing it: that means closing the main doc first, which drops the
+  background copies. The stale "modified" v5 copy was only the old link, with v5's exact timeline.
