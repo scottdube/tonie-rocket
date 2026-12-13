@@ -3,6 +3,8 @@
 // Serial commands (115200), one character:
 //   f = flame idle   l = launch, synced to launch.wav (27 s; ignites at 5 s)
 //   r g b w = hold red, green, blue, white   o = off   c = cycle colors (1 s each)
+//   a = diffusion coupon: warm orange, every LED   e = warm orange, every other LED
+//       (stands in for 60/m; cad/coupon/README.md)
 //   + / - = brightness cap up / down by 10
 #include <Arduino.h>
 #include <Adafruit_NeoPixel.h>
@@ -79,6 +81,14 @@ void loop() {
     if (k == 'f') { mode = FLAME; Serial.println("flame"); }
     else if (k == 'l') { mode = LAUNCH; launchStart = millis(); Serial.println("launch"); }
     else if (k == 'c') { mode = CYCLE; lastCycle = 0; Serial.println("cycle"); }
+    else if (k == 'a' || k == 'e') {   // coupon test: fixed warm orange, all or every other
+      mode = HOLD;
+      strip.clear();
+      for (uint16_t i = 0; i < NUM_LEDS; i += (k == 'a' ? 1 : 2))
+        strip.setPixelColor(i, strip.Color(255 * cap / 255, 100 * cap / 255, 0));
+      strip.show();
+      Serial.printf("HOLD orange %s (cap %u)\n", k == 'a' ? "all" : "every other", cap);
+    }
     else if (k == '+' || k == '-') {
       cap = constrain(cap + (k == '+' ? 10 : -10), 10, 255);
       Serial.printf("cap %u\n", cap);
