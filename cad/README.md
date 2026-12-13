@@ -649,6 +649,8 @@ side) and linked into the Assy as `Tonie Rocket Carrier Board:1` at (0, 55, −7
 
 ## Shelf nest CAM (2026-12-13)
 
+**All shelves plasma cut 2026-12-13 (Scott).**
+
 Fusion doc `Tonie Rocket Shelf` v2, Manufacture: setup **`Shelves x4 (nest)`** cuts four shelves from
 the Nesting Study sheet (`Manufacturing Models › Nesting Study.1 › Nest.1 › Sheet.1`). Setup1 (one shelf,
 Body4) is left as it was.
