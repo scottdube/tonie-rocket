@@ -28,5 +28,8 @@ Run C soldered into the backer (19 of its 22 LEDs; the last 3 not yet wired), dr
 `tools/led-test` on a XIAO ESP32-S3: D2 → 330–470 Ω → DIN, strip on the bench supply at
 4.6 V / 0.5 A limit, grounds common, XIAO on USB only. **Scott: all colors cycle** (red,
 green, blue, white). 4.6 V because the XIAO's 3.3 V data is marginal against WS2812B
-V_IH = 0.7 × VDD at 5.0 V; the board's AHCT125 buffer removes that. Supply current on
-white not recorded.
+V_IH = 0.7 × VDD at 5.0 V; the board's AHCT125 buffer removes that. **Supply current, 19 LEDs at brightness 40/255, 4.6 V (Scott's reading): 60 mA
+(lowest single color) to 125 mA (white).** That is 6.6 mA per LED on white at 40/255. Scaled
+linearly to 255 it would be ~42 mA per LED, so ~4.7 A for all 111 on full white: an extrapolation,
+not a measurement. The reading includes the LEDs' idle draw, which was not measured (the "off"
+step's current would give it). Firmware caps brightness well below that anyway.
