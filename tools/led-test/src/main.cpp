@@ -7,6 +7,7 @@
 //       (stands in for 60/m; cad/coupon/README.md)
 //   + / - = brightness cap up / down by 10
 //   #RRGGBB = hold any color (hex, scaled by cap), e.g. #87CEEB sky blue
+//   p = breathe the last '#' color (idle-look test: slow swell, never fully off)
 //   m = toggle SQUEEZE: the whole flame, root to tip, on the first SQ_LEDS LEDs (the 8-LED
 //       coupon piece), instead of run C's real spacing (which shows only the root on 8)
 #include <Arduino.h>
@@ -23,7 +24,9 @@ bool squeeze = false;
 
 Adafruit_NeoPixel strip(NUM_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);
 
-enum Mode { FLAME, LAUNCH, HOLD, CYCLE };
+enum Mode { FLAME, LAUNCH, HOLD, CYCLE, BREATHE };
+uint32_t holdColor = 0x22343B;     // last '#' color, for BREATHE
+constexpr float BREATH_S = 5.0f, BREATH_FLOOR = 0.35f;
 Mode mode = FLAME;
 uint8_t cap = 90;                   // brightness cap, of 255 (same default as the preview)
 uint32_t launchStart = 0, lastCycle = 0;
@@ -91,10 +94,12 @@ void loop() {
       char hex[7] = {0};
       if (Serial.readBytes(hex, 6) == 6) {
         uint32_t c = strtoul(hex, nullptr, 16);
+        holdColor = c;
         mode = HOLD; fillScaled(c >> 16, (c >> 8) & 0xFF, c & 0xFF);
         Serial.printf("HOLD #%s (cap %u)\n", hex, cap);
       }
     }
+    else if (k == 'p') { mode = BREATHE; Serial.printf("breathe %06X\n", (unsigned)holdColor); }
     else if (k == 'm') { squeeze = !squeeze; Serial.printf("squeeze %s\n", squeeze ? "on" : "off"); }
     else if (k == 'c') { mode = CYCLE; lastCycle = 0; Serial.println("cycle"); }
     else if (k == 'a' || k == 'e') {   // coupon test: fixed warm orange, all or every other
@@ -130,6 +135,10 @@ void loop() {
     else if (lt < END) boost = 1 - (lt - FADE_START) / (END - FADE_START);
     else { boost = 0; mode = FLAME; Serial.println("flame"); }
     drawFlame(t, boost);
+  } else if (mode == BREATHE) {
+    float w = 0.5f - 0.5f * cosf(2 * PI * t / BREATH_S);   // 0..1, smooth
+    float lvl = BREATH_FLOOR + (1 - BREATH_FLOOR) * w * w;  // squared: lingers dim, swells briefly
+    fillScaled((holdColor >> 16) * lvl, ((holdColor >> 8) & 0xFF) * lvl, (holdColor & 0xFF) * lvl);
   } else if (mode == CYCLE && now - lastCycle >= 1000) {
     const Step &s = steps[cycleIdx];
     fillScaled(s.r, s.g, s.b);
