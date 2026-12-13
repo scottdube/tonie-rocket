@@ -473,9 +473,9 @@ def silk(board, fps):
                 r.SetPosition(V((ax + bx) / 2, (ay + by) / 2))
                 r.SetTextAngleDegrees(a)
                 r.SetKeepUpright(False)
-    g.add_text(board, "Tonie Rocket carrier V1-mill 2026-12-13", -40.0, 6.0, 90.0, 1.2)
+    g.add_text(board, "Tonie Rocket carrier V1-mill 2026-12-13", -40.0, 2.0, 90.0, 1.2)   # Scott moved, 12-13
     # repo link (2026-12-13, Scott), outboard of the title: inboard, R5/R6 stand at y -16..-4
-    g.add_text(board, "github.com/scottdube/tonie-rocket", -42.0, 6.0, 90.0, 1.0)
+    g.add_text(board, "github.com/scottdube/tonie-rocket", -42.5, 2.5, 90.0, 1.0)   # Scott moved, 12-13
     g.add_text(board, "XIAO ESP32-S3  USB-C ->", -20.0, -5.0, 0.0, 0.9)
     g.add_text(board, "MAX98357A", 15.2, -11.0, 0.0, 0.9)
 
