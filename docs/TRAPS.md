@@ -212,6 +212,8 @@ splines and the A's small counter can't be offset that far. Pockets were left st
   `doc_save` makes no version.** The Launch Button v8 was loaded in the background by the main doc
   (no tab; Scott saw only 3 docs open while doc_get listed 3 "Tonie Rocket Launch Button" copies:
   v5 modified, v6, v8). doc_activate on the v8 copy worked and every edit landed, but doc_save
-  returned true and the cloud stayed at v8 with the doc still modified. Open the doc top-level
-  (its own tab) before editing it: that means closing the main doc first, which drops the
-  background copies. The stale "modified" v5 copy was only the old link, with v5's exact timeline.
+  returned true and the cloud stayed at v8 with the doc still modified. Closing the main doc did
+  NOT drop the background copies, and the save still failed with every other copy closed. What
+  worked: close the edited copy (edits lost), `doc_open` the lineage URN with force_api_open, redo
+  the edits, save (v9 test, v10 real). So open a linked doc top-level BEFORE editing it. The stale
+  "modified" v5 copy was only the old link, with v5's exact timeline.
