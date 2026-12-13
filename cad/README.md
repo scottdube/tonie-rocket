@@ -224,6 +224,12 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   Chamfer1). Screws are not modeled, which is how the deck-screw clash at (0, 69) was missed
   by the check and found by reading the README.
 - Screenshot: `out/bell-iso-below.png`.
+- **Pre-print check of `out/bell.3mf` (2026-12-12, before Scott's 7.3 h print), read off the mesh:** one object,
+  211239 mm³ (Fusion said 211392 at v33: tessellation), exported 12:39 after the last Bell change (v33; v34 touched only
+  BellFloor, v35 only the console). All 11 M3 insert holes are Ø4.00 (#858 M3 × 5.7): 4 deck ears 8 deep from the
+  lid face (y 72–80), 4 board posts 7 deep (y 55–62), 3 floor bosses at r 63.0 (−90°, 30°, 150°) 7 deep (y −24..−17);
+  the floor circles are back to Ø4 after the v24 scaling trap. Posts are Ø7, so ~1.2 mm of plastic round an insert:
+  print them solid (enough wall loops). Supports only in the Ø64.6 boss recess (bridge, TRAPS).
 
 ## Bolted shelves and deck (2026-12-11, Fusion v26)
 
