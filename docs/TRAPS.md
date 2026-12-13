@@ -225,3 +225,6 @@ splines and the A's small counter can't be offset that far. Pockets were left st
   the API it was the other way round: with the marker rolled back before step 18, `doc_update_xref`
   failed (`InternalValidationError : res`), because the linked occurrence (step 133) wasn't computed.
   With the marker at the END it refreshed v8 → v10 cleanly, 143/143 healthy, Bell volume unchanged.
+- The warning dialog is a snapshot taken when the doc opens: after the update it stayed up with the
+  same text (Scott: "looks the same"). Close and reopen the doc to see the real state; on reopen it
+  was gone and the corner ⚠ with it.
