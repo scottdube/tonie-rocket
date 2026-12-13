@@ -37,3 +37,9 @@ stands in for 60/m). Phone photo of each tile at 18 and 26 mm with exposure lock
 Pick the thinnest/lightest-infill tile that shows no dots at 18 mm with every other LED lit.
 Also look at the tiles **unlit** in room light against white: that is how the flame looks most
 of the day.
+
+## Results (2026-12-13, SLN, 8 LEDs of the 144/m strip, cap 90, warm orange 255/100/0)
+
+| Tile | Gap | LEDs | What the photo shows |
+|---|---|---|---|
+| 1 (2 mm solid, top face up) | 18 | all 8 | No separate dots: one soft band along the strip, mild blotches along it, one brighter spot at the wire end. The diagonal print lines of the top face show plainly. (A first shot was overexposed, band center white: re-shot with exposure locked low.) |
