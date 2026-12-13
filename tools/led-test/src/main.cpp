@@ -1,7 +1,7 @@
 // WS2812B bench test for the flame runs, on the XIAO ESP32-S3 (data on D2).
 // Starts in FLAME mode (the idle flicker from the browser preview, run C's 22 LEDs).
 // Serial commands (115200), one character:
-//   f = flame idle   l = launch (5 s burst, then back to idle)
+//   f = flame idle   l = launch, synced to launch.wav (27 s; ignites at 5 s)
 //   r g b w = hold red, green, blue, white   o = off   c = cycle colors (1 s each)
 //   + / - = brightness cap up / down by 10
 #include <Arduino.h>
@@ -94,10 +94,14 @@ void loop() {
   float t = now / 1000.0f;
   if (mode == FLAME) drawFlame(t, 0);
   else if (mode == LAUNCH) {
+    // Synced to sounds/firmware/launch.wav (27.0 s): countdown, "lift off" at ~4.7-5.6 s,
+    // roar from 8 s, 4 s fade-out ending at 27 s (sounds/README.md).
+    constexpr float IGNITE = 5.0f, RAMP = 1.0f, FADE_START = 23.0f, END = 27.0f;
     float lt = (now - launchStart) / 1000.0f, boost;
-    if (lt < 0.6f) boost = lt / 0.6f;
-    else if (lt < 3.5f) boost = 1;
-    else if (lt < 5.0f) boost = 1 - (lt - 3.5f) / 1.5f;
+    if (lt < IGNITE) boost = 0;
+    else if (lt < IGNITE + RAMP) boost = (lt - IGNITE) / RAMP;
+    else if (lt < FADE_START) boost = 1;
+    else if (lt < END) boost = 1 - (lt - FADE_START) / (END - FADE_START);
     else { boost = 0; mode = FLAME; Serial.println("flame"); }
     drawFlame(t, boost);
   } else if (mode == CYCLE && now - lastCycle >= 1000) {
