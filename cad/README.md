@@ -558,6 +558,7 @@ component (history kept) and inserted back at the old pose:
 | `Tonie Rocket Speaker DMA45` | origin | identity |
 | `Tonie Rocket Toniebox Placeholder` | (0, 0.4, −2.6), hidden | identity |
 | `Tonie Rocket Flame` (v6), `Tonie Rocket Launch Button` (v10) | as before | |
+| `Tonie Rocket Carrier Board` (v1, 2026-12-13) | (0, 55, −76) | rotate_x +90 |
 
 - **Check:** every body volume in v46 equals the v44 baseline to the 6th decimal (plate 451,998.455;
   deck 83,099.096; bell 211,392.303; shelf 21,097.491 each; …), boxes identical, assembly healthy.
@@ -577,3 +578,20 @@ component (history kept) and inserted back at the old pose:
   was never established; after the swap it selects nothing and reads out of date. Setup1 (the
   plate) still reads valid. Setup2 is Scott's; not regenerated or re-pointed.
 - Edit a part in its own doc, save, then update its reference in the Assy.
+
+## Carrier board in the Assy (2026-12-13)
+
+`kicad/carrier-mill/carrier-mill.step` (b5f1c7a: big pads, module models) imported into its own doc
+**`Tonie Rocket Carrier Board`** (Shop / Tonie Rocket, v1; origin = board centre, KiCad +Z = component
+side) and linked into the Assy as `Tonie Rocket Carrier Board:1` at (0, 55, −76), rotate_x +90 (STEP Z
+→ world −Y, so the components hang down into the bell).
+
+- **Fit checked:** the four Ø3.2 board holes land on the bell posts (hole at world (28, 55, −58); post
+  Ø7 boss y 55–75 with its Ø4 pilot hole y 55–62). Board box x −48..48, y 32.1..59.7, z −124..−28:
+  components hang to y 32; the 4.7 mm above the solder face are THT lead tails between the posts.
+- **Interference** (board leaf parts vs Bell, Bell Floor, Speaker DMA45, Charger Boss, Deck): none.
+  The only two hits are inside the board model itself (the amp model's own bodies; F1's borrowed
+  body touching the PCB), both harmless.
+- On a STEP change: re-export, open the Carrier Board doc, replace the import, save, update the
+  reference in the Assy.
+

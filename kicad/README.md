@@ -178,6 +178,8 @@ silk in `plots/carrier-mill-3d-top.png` / `-iso.png`. F1 (TE5 square fuse, `Fuse
 it borrows the BelFuse 0ZRE radial PTC body, turned onto its pads (`F1_MODEL_ROT`). Known model quirks: the LM2596 model's pads are 39.9 × 16.9 vs the proven footprint's
 40.5 × 17.75 (model centred); the XIAO model (from the Info Orbs doc) has a solid hanging 7.5 mm under
 its USB-C end that a bare XIAO doesn't have, clear of every carrier part.
+In Fusion it is the linked doc `Tonie Rocket Carrier Board`, placed in the Assy at (0, 55, −76), rotate_x +90
+(`cad/README.md`, Carrier board in the Assy).
 ```
 $K pcb export step --subst-models --include-tracks --include-pads --include-zones --include-silkscreen --no-dnp --force \
   --user-origin 150x100mm -o carrier-mill/carrier-mill.step carrier-mill/carrier-mill.kicad_pcb
