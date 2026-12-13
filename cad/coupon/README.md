@@ -2,8 +2,10 @@
 
 Settles the spec's open flame question before printing the shell: do the LEDs show as dots
 through clear PETG, and is 60/m or 144/m needed? Built by `build_coupon.py` (trimesh +
-manifold3d; run instructions in its docstring). STLs in `out/`. Not printed yet: needs clear
-PETG and a WS2812B strip, neither on hand.
+manifold3d; run instructions in its docstring). STLs in `out/`. **Printed by 2026-12-13 (Scott).**
+Strip for the test: **8 LEDs** of the 144/m strip (6.94 mm pitch, 55.5 mm) fill the 54.8 mm light
+well, input end toward the back-wall slot. The strip on hand measures 12 mm wide, so it sits on top
+of the 10.5 mm groove rather than in it: LED → tile gap is ~17.4 mm, not 18.
 
 ## Parts
 
