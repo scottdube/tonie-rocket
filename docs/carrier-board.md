@@ -262,10 +262,13 @@ Scott judged "probably doable" (not tried).
 `grow_pads()` runs after routing, so the tracks are identical to the stock-pad route (283 of 283).
 Each plated pad grows into the room it has: round up to 2.6 (or drill + 1.6); where a neighbour is
 closer, an oval up to 3.0 long across the row. It keeps 1.0 to other pads and 0.55 to other nets'
-tracks, and square pin-1 pads are checked by their corners. Result: 26 of 105 pads stay under 2.3,
-mostly the J4/J5/J6 socket rows and U1 ends, where tracks run close; elsewhere the pads are 2.5–2.6
-round or 1.6–2.5 × 3.0 ovals. Q1's SOT-23 pads stay stock (tracks too close to lengthen them).
-DRC: 0 clearance, 0 unconnected, parity 0, 119 cosmetic silk notes (silk clipped by the larger pads),
+tracks, and square pin-1 pads are checked by their corners. Each end of an oval grows on its own, so where a track passes one side of a row the pad
+reaches out the other side, and the copper sits offset from the hole (KiCad pad offset; the ring
+across the row stays 0.30 on the 1.181 bit). The socket rows are mostly 1.78 × 3.0 now (Scott asked,
+same day), the DIP 1.6 × 3.0. 11 plated pads stay under 2.3 where tracks pass on both sides
+(J4.1, J4.5, J5.1, J5.3, J6.1, J6.2, J6.6 among them); elsewhere 2.5–2.6 round or ovals to 3.0.
+The pads show grey in the STEP: that is KiCad's colour for exposed pads, not a finish; the board is bare copper. Q1's SOT-23 pads stay stock (tracks too close to lengthen them).
+DRC: 0 clearance, 0 unconnected, parity 0, 134 cosmetic silk notes (silk clipped by the larger pads),
 `lib_footprint_mismatch` set to ignore (the pads differ from the library on purpose). Growing the
 pads before routing failed: TRAPS.md.
 The STEP had no pads at all until this day (`--include-pads` was missing): tracks ended at bare holes.

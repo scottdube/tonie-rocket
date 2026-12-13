@@ -256,6 +256,14 @@ def grow_pads(board, fps):
                     return False
         return True
 
+    def reach(p, x, y, vx, vy, r, cap):
+        """how far (<= cap) a capsule of radius r can run from the hole centre along +v"""
+        e = 0.0
+        while e + 0.05 <= cap + 1e-9 and fits(p, x + vx * (e + 0.05) / 2, y + vy * (e + 0.05) / 2,
+                                                vx, vy, (e + 0.05) / 2, r):
+            e += 0.05
+        return e
+
     plan = []
     for ref, p in pads:
         if p.GetAttribute() != pcbnew.PAD_ATTRIB_PTH:
@@ -278,17 +286,25 @@ def grow_pads(board, fps):
             wide = max(min(d - PAD_GAP, target), min(sz.x, sz.y) / 1e6)
             ang = math.degrees(math.atan2(uy, ux)) + 90.0
             vx, vy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-            side = [dd for dd, ax, ay in near if abs(ax * vx + ay * vy) > 0.7 * dd]
-            L = PAD_LONG if not side else min(PAD_LONG, side[0] - PAD_GAP)
             while wide > 0.5 and not fits(p, x, y, vx, vy, 0.0, k * wide / 2):
                 wide -= 0.05
-            while L > wide and not fits(p, x, y, vx, vy, (L - wide) / 2, k * wide / 2):
-                L -= 0.05
-            if L > wide and wide * L > (best[1] ** 2 if best else w0 * w0) * 1.05:
-                best = ("oval", wide, L, ang)
+            # each end grows on its own as far as tracks allow (tracks often pass one side of a
+            # row only), half the gap to a pad that way; the copper is offset from the hole
+            ext = []
+            for sg in (1, -1):
+                way = [dd for dd, ax, ay in near if sg * (ax * vx + ay * vy) > 0.7 * dd]
+                cap = (PAD_LONG - wide) if not way else min(PAD_LONG - wide, (way[0] - PAD_GAP - wide) / 2)
+                ext.append(reach(p, x, y, sg * vx, sg * vy, k * wide / 2, max(cap, 0.0)))
+            room = PAD_LONG - wide
+            ep, em = min(ext[0], room / 2), min(ext[1], room / 2)
+            left = room - ep - em
+            ep, em = ep + min(left, ext[0] - ep), em + min(left - min(left, ext[0] - ep), ext[1] - em)
+            L = wide + ep + em
+            if L > wide + 0.05 and wide * L > (best[1] ** 2 if best else w0 * w0) * 1.05:
+                best = ("oval", wide, L, ang, (ep - em) / 2)
         if best:
             plan.append((p, best))
-    for p, (kind, a, b, ang) in plan:
+    for p, (kind, a, b, ang, *off) in plan:
         square = p.GetShape() in (pcbnew.PAD_SHAPE_RECT, pcbnew.PAD_SHAPE_ROUNDRECT)  # pin-1 marks stay square
         if kind == "circle":
             p.SetShape(pcbnew.PAD_SHAPE_RECT if square else pcbnew.PAD_SHAPE_CIRCLE)
@@ -297,6 +313,18 @@ def grow_pads(board, fps):
             p.SetShape(pcbnew.PAD_SHAPE_RECT if square else pcbnew.PAD_SHAPE_OVAL)
             p.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(b), mm(a)))   # x = long
             p.SetOrientationDegrees(-ang)   # KiCad angles are CCW on screen, ang is y-down math
+            o = off[0] if off else 0.0
+            if abs(o) > 0.01:
+                # offset is in the pad's own frame: pick the sign that lands the copper along +v
+                want = (math.cos(math.radians(ang)) * o, math.sin(math.radians(ang)) * o)
+                c0 = unV(p.GetPosition())
+                for sgn in (1, -1):
+                    p.SetOffset(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(sgn * o), 0))
+                    sx, sy = unV(p.ShapePos(pcbnew.F_Cu))
+                    if math.hypot(sx - c0[0] - want[0], sy - c0[1] - want[1]) < 0.02:
+                        break
+                else:
+                    raise RuntimeError("pad offset sign: %s" % p.GetParentFootprint().GetReference())
     q1 = fps.get("Q1")
     if q1:
         for p in q1.Pads():
