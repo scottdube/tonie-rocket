@@ -564,9 +564,12 @@ component (history kept) and inserted back at the old pose:
   So: edit the Launch Button, save, update its reference in the Bell doc, save, then in the Assy.
   The nested Launch Button copy is hidden in both docs and lies exactly on the Assy's own one;
   whole-design mass in the Assy counts the Launch Button twice.
-- **Deck doc:** Hole1/2/4 carry warnings ("Body 1 missing"): in the main doc they also cut a body
-  that isn't in the Deck doc. The Deck geometry is correct (cached, volume identical); clear the
-  warnings (edit participants or redo the holes) before the next Deck edit.
+- **Deck doc v2 (2026-12-12):** Hole1/2/4 had warned ("Body 1 missing"): in the main doc they also
+  cut the plate. Fusion's hole tools would not re-target them (participants not editable; a new Hole
+  failed `logicalSelection`), so they are replaced by sketch cuts scoped to the deck body:
+  `DeckFloorHoles` / Extrude5 (Ø53 wire hole at (0, 74.1), 4 × Ø3.4 bell screws at (±68, 49.1 / 99.1),
+  cut −1.9 through the floor) and `DeckStudHole` / Extrude6 (Ø5 at x 0, z 11 through the back flange).
+  Volume 83,099.096415 unchanged, timeline healthy; Assy v47 links Deck v2. Sketch7/8/10 are left over.
 - **CAM Setup2 (2D Profile3–5) lost its model.** Before the swap it selected a "Body4" whose owner
   was never established; after the swap it selects nothing and reads out of date. Setup1 (the
   plate) still reads valid. Setup2 is Scott's; not regenerated or re-pointed.

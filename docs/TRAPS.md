@@ -260,3 +260,6 @@ there was no way to fan the wires out and solder them (Scott caught it in the mo
 - A CombineFeature whose tool bodies came from a link that isn't in the doc can't be re-pointed:
   `model_edit_feature action=tools` refuses ("operand collection is empty"). Insert the link, move it
   ahead of the combine in the timeline, delete the combine and make it again; check the volume.
+- A HoleFeature's participant bodies can't be edited through fusion-essentials, and in a doc whose
+  root came in hidden (doc_copy) a new `model_hole` fails `InternalValidationError: logicalSelection`
+  even with the body bulb on. A sketch circle + `model_extrude` cut with `target_bodies` works.
