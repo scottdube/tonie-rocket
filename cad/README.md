@@ -152,10 +152,10 @@ and `cad/out/flame-backer.3mf` (Body4, white PETG HF, 200.4 × 298 × 14), expor
 100 % and check the 50 mm bar) is the template for sticking the WS2812B 144/m strip to the white backer's
 front face inside the shell. 111 LEDs (771 mm) in 8 vertical runs, chain L1 L2 L3 R1 R2 R3 C T, data in
 from the wire hole; `cad/flame/led_map.csv` gives each LED's position for the firmware. Made by
-`cad/flame/strip_layout.py`, which fits a 10 mm strip + 1 mm clearance into the cavity measured from
+`cad/flame/strip_layout.py`, which fits a 12 mm strip (Scott measured the reel 2026-12-12) + 1 mm clearance into the cavity measured from
 `flame-shell.3mf` and checks no jumper crosses a strip. **Rejected:** strips run out along the tongues and
-fins: below their roots they are under 12 mm wide, so the tips are lit from behind. Strip width 10 mm is
-assumed, not measured: if the reel is 12 mm, change `WIDTH` and rerun.
+fins: below their roots they are under 12 mm wide, so the tips are lit from behind. At 10 mm the runs were
+1.5–2.5 mm longer but held the same whole LEDs, so 12 mm still gives 111.
 
 Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:

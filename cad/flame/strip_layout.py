@@ -10,7 +10,7 @@ Run: python3 strip_layout.py
 import math, csv
 from mesh_loops import load, loops_at, area, inside, dist_to_loop
 
-WIDTH = 10.0          # strip width, mm (MEASURE the strip; 144/m strips come 10 or 12 wide)
+WIDTH = 12.0          # strip width, mm (MEASURE the strip; 144/m strips come 10 or 12 wide)
 PITCH = 1000 / 144    # 6.944 mm per LED
 CLEAR = 1.0           # strip edge to shell wall / obstacle
 OBST = [(62, -40, 4.0), (-62, -40, 4.0), (0, -180, 4.0), (0, -15, 4.0)]  # bosses + drop hole radii
@@ -52,7 +52,7 @@ def segment(start, aim, maxn=99):
 
 # Segments in chain order, (name, top point = upper edge of the top LED, data direction).
 # The two middle tongues below y -135 and the side fins are under 12 mm wide (measured from the
-# cavity 2026-12-12), so a 10 mm strip stops at their roots; their tips glow from the LEDs behind.
+# cavity 2026-12-12), so a 12 mm strip stops at their roots; their tips glow from the LEDs behind.
 # Fusion +x is the viewer's LEFT (the front looks along +z): "left" below = +x.
 # The four inner columns start one LED low (y -10.4, not -3.5) to leave a wiring channel across
 # the top, so no jumper ever lies across a strip; the centre tip goes LAST so nothing comes back
