@@ -1,16 +1,27 @@
-// WS2812B solder-joint and current test.
-// Starts in CYCLE mode: red, green, blue, white, off, one second each.
-// Send one character over serial (115200) to HOLD a color for a meter reading:
-//   r g b w = red, green, blue, white   o = off   c = back to cycling
-// Each command prints what is now showing.
+// WS2812B bench test for the flame runs, on the XIAO ESP32-S3 (data on D2).
+// Starts in FLAME mode (the idle flicker from the browser preview, run C's 22 LEDs).
+// Serial commands (115200), one character:
+//   f = flame idle   l = launch (5 s burst, then back to idle)
+//   r g b w = hold red, green, blue, white   o = off   c = cycle colors (1 s each)
+//   + / - = brightness cap up / down by 10
 #include <Arduino.h>
 #include <Adafruit_NeoPixel.h>
 
 constexpr uint8_t DATA_PIN = D2;   // flame data pin on the carrier board
-constexpr uint16_t NUM_LEDS = 22;  // run C of the flame; extra count is harmless
-constexpr uint8_t BRIGHTNESS = 40; // of 255
+constexpr uint16_t NUM_LEDS = 22;  // run C
+// Distance of each run C LED below the plate edge, mm (cad/flame/led_map.csv rows 86-107).
+const float Y_MM[NUM_LEDS] = {24, 31, 38, 45, 52, 59, 66, 73, 80, 87, 94,
+                              101, 108, 115, 122, 129, 136, 143, 149, 156, 163, 170};
+constexpr float FLAME_LEN = 220.0f; // plate edge to flame tip
 
 Adafruit_NeoPixel strip(NUM_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);
+
+enum Mode { FLAME, LAUNCH, HOLD, CYCLE };
+Mode mode = FLAME;
+uint8_t cap = 90;                   // brightness cap, of 255 (same default as the preview)
+uint32_t launchStart = 0, lastCycle = 0;
+size_t cycleIdx = 0;
+float ph0[NUM_LEDS], ph1[NUM_LEDS], spd[NUM_LEDS];
 
 struct Step { char key; const char *name; uint8_t r, g, b; };
 const Step steps[] = {
@@ -19,35 +30,82 @@ const Step steps[] = {
 };
 constexpr size_t N_STEPS = sizeof(steps) / sizeof(steps[0]);
 
-bool cycling = true;
-size_t idx = 0;
-uint32_t lastChange = 0;
-
-void show(const Step &s, const char *mode) {
-  strip.fill(strip.Color(s.r, s.g, s.b));
+void fillScaled(uint8_t r, uint8_t g, uint8_t b) {
+  strip.fill(strip.Color(r * cap / 255, g * cap / 255, b * cap / 255));
   strip.show();
-  Serial.printf("%s %s\n", mode, s.name);
+}
+
+// Heat 0..1.2 -> fire color: black, red, orange, yellow, near white.
+void heatColor(float h, float &r, float &g, float &b) {
+  h = constrain(h, 0.0f, 1.2f);
+  if (h < 0.35f)      { r = 255 * h / 0.35f; g = 0; b = 0; }
+  else if (h < 0.75f) { r = 255; g = 150 * (h - 0.35f) / 0.4f; b = 0; }
+  else                { r = 255; g = 150 + 90 * min(1.0f, (h - 0.75f) / 0.45f);
+                        b = 90 * max(0.0f, (h - 0.9f) / 0.3f); }
+}
+
+void drawFlame(float t, float boost) {
+  float reach = 0.8f + 0.45f * boost;
+  float lvl = cap / 255.0f * (0.55f + 0.45f * boost);
+  for (uint16_t i = 0; i < NUM_LEDS; i++) {
+    float d = Y_MM[i] / FLAME_LEN;
+    float lick = 0.5f + 0.5f * sinf(t * (3.1f + boost * 4) * spd[i] + ph0[i] - d * 9) *
+                               sinf(t * 1.7f + ph1[i]);
+    float h = (1.15f - d / reach) * (0.75f + 0.35f * lick) + boost * 0.25f;
+    if (h < 0.05f) h = 0;
+    float r, g, b;
+    heatColor(h, r, g, b);
+    float a = min(1.0f, h * 1.1f) * lvl;
+    strip.setPixelColor(i, strip.Color(r * a, g * a, b * a));
+  }
+  strip.show();
 }
 
 void setup() {
   Serial.begin(115200);
   strip.begin();
-  strip.setBrightness(BRIGHTNESS);
-  show(steps[0], "cycle");
-  lastChange = millis();
+  strip.setBrightness(255);         // scaling is done here, by `cap`
+  randomSeed(esp_random());
+  for (uint16_t i = 0; i < NUM_LEDS; i++) {
+    ph0[i] = random(0, 628) / 100.0f;
+    ph1[i] = random(0, 628) / 100.0f;
+    spd[i] = 0.7f + random(0, 60) / 100.0f;
+  }
 }
 
 void loop() {
   while (Serial.available()) {
     char k = tolower(Serial.read());
-    if (k == 'c') { cycling = true; lastChange = 0; continue; }
-    for (size_t i = 0; i < N_STEPS; i++) {
-      if (steps[i].key == k) { cycling = false; idx = i; show(steps[i], "HOLD"); }
+    if (k == 'f') { mode = FLAME; Serial.println("flame"); }
+    else if (k == 'l') { mode = LAUNCH; launchStart = millis(); Serial.println("launch"); }
+    else if (k == 'c') { mode = CYCLE; lastCycle = 0; Serial.println("cycle"); }
+    else if (k == '+' || k == '-') {
+      cap = constrain(cap + (k == '+' ? 10 : -10), 10, 255);
+      Serial.printf("cap %u\n", cap);
+    } else {
+      for (size_t i = 0; i < N_STEPS; i++)
+        if (steps[i].key == k) {
+          mode = HOLD; fillScaled(steps[i].r, steps[i].g, steps[i].b);
+          Serial.printf("HOLD %s (cap %u)\n", steps[i].name, cap);
+        }
     }
   }
-  if (cycling && millis() - lastChange >= 1000) {
-    idx = (idx + 1) % N_STEPS;
-    show(steps[idx], "cycle");
-    lastChange = millis();
+  uint32_t now = millis();
+  float t = now / 1000.0f;
+  if (mode == FLAME) drawFlame(t, 0);
+  else if (mode == LAUNCH) {
+    float lt = (now - launchStart) / 1000.0f, boost;
+    if (lt < 0.6f) boost = lt / 0.6f;
+    else if (lt < 3.5f) boost = 1;
+    else if (lt < 5.0f) boost = 1 - (lt - 3.5f) / 1.5f;
+    else { boost = 0; mode = FLAME; Serial.println("flame"); }
+    drawFlame(t, boost);
+  } else if (mode == CYCLE && now - lastCycle >= 1000) {
+    const Step &s = steps[cycleIdx];
+    fillScaled(s.r, s.g, s.b);
+    Serial.printf("cycle %s\n", s.name);
+    cycleIdx = (cycleIdx + 1) % N_STEPS;
+    lastCycle = now;
   }
+  delay(16);                        // ~60 fps
 }
