@@ -138,7 +138,15 @@ one stud.
 
 ## Flame (v2, 2026-12-10)
 
-Component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
+**Own doc since 2026-12-12: Fusion `Tonie Rocket Flame`** (urn:adsk.wipprod:dm.lineage:frA5J-9cTjSe2635oywjIQ),
+linked into the main doc v38 as `Tonie Rocket Flame:1` at y −30 (the old Position5 move), so edit the
+Flame doc, save, then update the reference in the main doc (same rule as the Launch Button). Made with
+doc_copy of Flame:1: 22 steps healthy, Body3 81,695 and Body4 264,390 mm³ (identical to the local copy).
+The root sketches WireGroove and Bosses did not come across as sketches: they are folded into **Base
+Feature1** (step 0), so the groove and bosses are geometry now, not editable by sketch. The copy's root
+light bulb came across OFF (exports empty, flame hidden in the main doc) until clicked on in the browser.
+
+Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:
 
 - **Body3, shell (orange).** Extrude3 FlameOutline z +8 → −10 and Extrude5 core z −10 → −18.

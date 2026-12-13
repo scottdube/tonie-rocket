@@ -228,3 +228,18 @@ splines and the A's small counter can't be offset that far. Pockets were left st
 - The warning dialog is a snapshot taken when the doc opens: after the update it stayed up with the
   same text (Scott: "looks the same"). Close and reopen the doc to see the real state; on reopen it
   was gone and the corner ⚠ with it.
+
+## Moving a local component to its own doc (2026-12-12, Flame)
+
+- `doc_update_xref action=replace` refuses a LOCAL occurrence. Route: `doc_copy occurrence=` (copies
+  in the component's local frame, history kept), then `doc_insert_occurrence remove_existing=` at the
+  old occurrence's placement. Check box + body volumes against the local copy.
+- Root sketches drawn on the component's faces (WireGroove, Bosses) get folded into a Base Feature in
+  the copy, and stay behind in the main doc as warnings ("sketch plane is lost"): delete them there.
+- A root cut that listed the component's body among its participants (Extrude5, the fifth-shelf plate
+  holes) goes to warning "Body 1 missing". The tool can't edit participants or extent on a two-sided
+  Through All cut; deleting it and cutting the same profiles again into the plate only worked (plate
+  volume identical).
+- The copy kept the source occurrence's HIDDEN state as its root light bulb: every export was ~1.7 KB
+  (empty) and `view_set show` on the bodies left them invisible. Background clicks on the browser eye
+  did not register either; it needs a real click.
