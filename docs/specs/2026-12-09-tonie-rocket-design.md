@@ -266,7 +266,7 @@ steel deck; since 2026-12-11 it hangs under, so revisit if the nozzle idea goes 
   barrel** (the base's upward plug: 0.090" pin gauge no-go, Scott 2026-12-10; listings had said 2.5). So: one 9 V 3 A barrel supply, its cord runs up the standoff gap to the flame behind the
   fuselage, and one lead goes through the Ø12 hole into the deck box, split there: (1) short barrel jumper to the charger base sitting in the deck pocket,
   (2) 9→5 V buck behind a polyfuse for XIAO/LEDs/amp, so a rocket fault can't stop charging.
-  One cord on the wall. my grandson's original adapter becomes the spare.
+  One cord on the wall. My grandson's original adapter becomes the spare.
   Rejected: Tonies' own USB charging station for v1 (5 V ≥1.5 A) to run all-5 V USB-C:
   costs money and replaces his charger to save a buck converter.
   **Preferred if the charger base is passive:** the Toniebox drops onto an upward barrel
