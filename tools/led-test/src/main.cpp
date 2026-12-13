@@ -138,7 +138,30 @@ void loop() {
   } else if (mode == BREATHE) {
     float w = 0.5f - 0.5f * cosf(2 * PI * t / BREATH_S);   // 0..1, smooth
     float lvl = BREATH_FLOOR + (1 - BREATH_FLOOR) * w * w;  // squared: lingers dim, swells briefly
-    fillScaled((holdColor >> 16) * lvl, ((holdColor >> 8) & 0xFF) * lvl, (holdColor & 0xFF) * lvl);
+    // At this dimness each channel has only ~4-12 steps of 255, which showed as visible jumps.
+    // Dither: carry each LED's rounding error into the next frame (frames run ~400/s here),
+    // and start every LED's error at a different value so their steps fall at different
+    // moments; the diffuser blends them into a smooth fade.
+    static float err[NUM_LEDS][3];
+    static bool seeded = false;
+    if (!seeded) {
+      for (auto &e : err) for (float &c : e) c = random(0, 1000) / 1000.0f - 0.5f;
+      seeded = true;
+    }
+    const float tgt[3] = {(holdColor >> 16) * cap / 255.0f * lvl,
+                          ((holdColor >> 8) & 0xFF) * cap / 255.0f * lvl,
+                          (holdColor & 0xFF) * cap / 255.0f * lvl};
+    for (uint16_t i = 0; i < NUM_LEDS; i++) {
+      uint8_t out[3];
+      for (int c = 0; c < 3; c++) {
+        float v = tgt[c] + err[i][c];
+        int q = constrain((int)lroundf(v), 0, 255);
+        err[i][c] = v - q;
+        out[c] = q;
+      }
+      strip.setPixelColor(i, strip.Color(out[0], out[1], out[2]));
+    }
+    strip.show();
   } else if (mode == CYCLE && now - lastCycle >= 1000) {
     const Step &s = steps[cycleIdx];
     fillScaled(s.r, s.g, s.b);
@@ -150,5 +173,5 @@ void loop() {
   // bench) heals itself instead of staying latched until the next key.
   static uint32_t lastHold = 0;
   if (mode == HOLD && now - lastHold >= 200) { strip.show(); lastHold = now; }
-  delay(16);                        // ~60 fps
+  delay(mode == BREATHE ? 1 : 16);  // ~60 fps; BREATHE runs fast so the dither is invisible
 }
