@@ -179,6 +179,14 @@ left each side so the strip edges still rest on it. All 15 checked clear of the 
 (≥4.8 from centre) and the cord groove. **Lesson:** size the channel mouth to the pads it serves, not to the
 wire bundle.
 
+**Wire sizes (Scott, 2026-12-12), drawn on `strip-layout.pdf`:** the feed from the bell is 3 wires
+(5V, GND, data), **22 AWG** (or a 3-core cable ≤ 4 mm) down the cord slot on the back (8 × 4); it steps down
+to **26 AWG** at three splices staggered ~8 mm in the slot just above the drop hole, heat-shrunk, because the
+front channel from the drop hole to L1 is one of the stretches where 6 wires share a channel. Jumpers 26 AWG,
+≤ 1.2 mm over insulation (3 across 3.6, 2 high in 2.5; typical PVC hookup fits, silicone is tight; check with
+calipers). 26 AWG is electrically enough everywhere (~0.06 V drop on a 40 cm feed at the 0.6 A cap; fine up
+to the ~2 A the 9 V fuse lets through); the 22 AWG feed is for toughness where the cord is handled.
+
 Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:
 

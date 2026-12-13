@@ -155,7 +155,6 @@ def render(segs, path):
         x, y = P(ox, oy)
         if oy == -15:
             w('<circle cx="%.2f" cy="%.2f" r="4" fill="none" stroke="#c00" stroke-width="0.35"/>' % (x, y))
-            w('<text x="%.2f" y="%.2f" font-size="2.4" fill="#c00" text-anchor="middle">wire hole</text>' % (x, y - 5))
         else:
             w('<circle cx="%.2f" cy="%.2f" r="4" fill="#eee" stroke="#000" stroke-width="0.3"/>' % (x, y))
             w('<circle cx="%.2f" cy="%.2f" r="1.7" fill="none" stroke="#000" stroke-width="0.3"/>' % (x, y))
@@ -163,6 +162,27 @@ def render(segs, path):
     for jp in jumper_paths(segs):
         w('<polyline points="%s" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>'
           % ' '.join('%.2f,%.2f' % P(*p) for p in jp))
+    # feed cord on the BACK (hidden): heavy wire from the bell down the cord slot, stepped down to
+    # 26 AWG at three staggered splices just above the wire hole; only 26 AWG goes through to the front
+    FEED = '#7b1fa2'
+    SPL = (9.0, 1.0, -7.0)                       # flame-local y of the three splices (8 mm stagger)
+    x0, ytop = P(0, 13.0)
+    _, ys = P(0, SPL[1])
+    _, yh = P(0, -11.0)                          # top edge of the wire hole
+    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="2.4" stroke-dasharray="2.4 1"/>' % (x0, ytop, x0, ys, FEED))
+    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="0.6" stroke-dasharray="1.2 0.8"/>' % (x0, ys, x0, yh, FEED))
+    w('<path d="M%.2f,%.2f l-1.6,2.6 h3.2 z" fill="%s"/>' % (x0, ytop - 1.2, FEED))
+    for yy in SPL:
+        _, py = P(0, yy)
+        w('<rect x="%.2f" y="%.2f" width="5" height="1.6" fill="#ff9800" stroke="#a05a00" stroke-width="0.2"/>' % (x0 - 2.5, py - 0.8))
+    lx, ly = x0 - 4, P(0, 1.0)[1]
+    lx, ly = x0 + 3, P(0, 9.0)[1]
+    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="0.25"/>' % (lx, ly, 121, 23.6, FEED))
+    for i, t in enumerate(['FEED, on the BACK in the cord slot: 3 x 22 AWG',
+                           '(5V, GND, data) from the bell, or a 3-core cable up to 4 mm.',
+                           'Orange = splice down to 26 AWG, one wire each, ~8 mm apart,',
+                           'heat-shrink each. Only 26 AWG goes through the wire hole (red circle).']):
+        w('<text x="122" y="%.1f" font-size="2.3" fill="%s">%s</text>' % (22.4 + 2.8 * i, FEED, t))
     # strips
     k = 0
     for s in segs:
@@ -205,10 +225,11 @@ def render(segs, path):
     w('<g transform="translate(8,266)"><rect width="50" height="2" fill="#000"/><text x="25" y="5.6" font-size="2.6" text-anchor="middle">50 mm: measure this</text></g>')
     for i, line in enumerate([
             'Red ticks = cut here, across the copper pads. Blue dashes = 3-wire jumpers (5V, GND, data out to data in), laid in the channels.',
-            'Wires come in through the wire hole and go to L1 first. Dashed grey = inside of the shell wall.',
-            'Pale yellow = raised core (the diffuser is 8 mm further away there).',
+            'Jumpers: 26 AWG, at most 1.2 mm thick over the insulation (up to 6 share a channel; PVC hookup fits, silicone is tight).',
+            'Purple = feed cord on the back (thick = 22 AWG, thin = 26 AWG after the splices). Red circle = wire hole; the feed goes to L1 first.',
+            'Dashed grey = inside of the shell wall. Pale yellow = raised core (the diffuser is 8 mm further away there).',
             'Tongue and fin tips are narrower than the strip: lit from behind, not strip-filled.']):
-        w('<text x="66" y="%.1f" font-size="2.4">%s</text>' % (262.8 + 3.6 * i, line))
+        w('<text x="66" y="%.1f" font-size="2.4">%s</text>' % (259.6 + 3.4 * i, line))
     w('</svg>')
     open(path, 'w').write('\n'.join(out))
 

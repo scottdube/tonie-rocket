@@ -13,7 +13,6 @@
 <circle cx="107.95" cy="214.00" r="4" fill="#eee" stroke="#000" stroke-width="0.3"/>
 <circle cx="107.95" cy="214.00" r="1.7" fill="none" stroke="#000" stroke-width="0.3"/>
 <circle cx="107.95" cy="49.00" r="4" fill="none" stroke="#c00" stroke-width="0.35"/>
-<text x="107.95" y="44.00" font-size="2.4" fill="#c00" text-anchor="middle">wire hole</text>
 <polyline points="107.95,49.00 98.95,49.00 98.95,40.50 88.95,40.50 88.95,44.44" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
 <polyline points="88.95,169.44 81.95,168.00 75.95,165.00 69.95,162.50" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
 <polyline points="69.95,44.44 69.95,40.50 60.45,40.50 60.45,82.00 50.95,82.00 50.95,80.00" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
@@ -22,6 +21,17 @@
 <polyline points="145.95,44.44 145.95,40.50 155.45,40.50 155.45,82.00 164.95,82.00 164.95,80.00" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
 <polyline points="164.95,135.56 164.95,135.00 155.45,135.00 155.45,40.50 116.95,40.50 116.95,49.00 107.95,49.00 107.95,55.00" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
 <polyline points="107.95,207.78 107.95,205.00 98.95,205.00 98.95,222.00 107.95,222.00 107.95,220.00" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
+<line x1="107.95" y1="21.00" x2="107.95" y2="33.00" stroke="#7b1fa2" stroke-width="2.4" stroke-dasharray="2.4 1"/>
+<line x1="107.95" y1="33.00" x2="107.95" y2="45.00" stroke="#7b1fa2" stroke-width="0.6" stroke-dasharray="1.2 0.8"/>
+<path d="M107.95,19.80 l-1.6,2.6 h3.2 z" fill="#7b1fa2"/>
+<rect x="105.45" y="24.20" width="5" height="1.6" fill="#ff9800" stroke="#a05a00" stroke-width="0.2"/>
+<rect x="105.45" y="32.20" width="5" height="1.6" fill="#ff9800" stroke="#a05a00" stroke-width="0.2"/>
+<rect x="105.45" y="40.20" width="5" height="1.6" fill="#ff9800" stroke="#a05a00" stroke-width="0.2"/>
+<line x1="110.95" y1="25.00" x2="121.00" y2="23.60" stroke="#7b1fa2" stroke-width="0.25"/>
+<text x="122" y="22.4" font-size="2.3" fill="#7b1fa2">FEED, on the BACK in the cord slot: 3 x 22 AWG</text>
+<text x="122" y="25.2" font-size="2.3" fill="#7b1fa2">(5V, GND, data) from the bell, or a 3-core cable up to 4 mm.</text>
+<text x="122" y="28.0" font-size="2.3" fill="#7b1fa2">Orange = splice down to 26 AWG, one wire each, ~8 mm apart,</text>
+<text x="122" y="30.8" font-size="2.3" fill="#7b1fa2">heat-shrink each. Only 26 AWG goes through the wire hole (red circle).</text>
 <g transform="translate(88.95,44.44) rotate(90.00)">
 <rect x="0" y="-6.00" width="125.00" height="12.00" fill="#fafafa" stroke="#444" stroke-width="0.3"/>
 <rect x="0.97" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
@@ -330,8 +340,9 @@
 <path d="M99.75,226.42 L99.75,234.42 M98.55,232.82 L99.75,234.42 L100.95,232.82" stroke="#1565c0" stroke-width="0.4" fill="none"/>
 <text x="114.45" y="224.00" font-size="2.6" font-weight="bold" fill="#1565c0">T  3</text>
 <g transform="translate(8,266)"><rect width="50" height="2" fill="#000"/><text x="25" y="5.6" font-size="2.6" text-anchor="middle">50 mm: measure this</text></g>
-<text x="66" y="262.8" font-size="2.4">Red ticks = cut here, across the copper pads. Blue dashes = 3-wire jumpers (5V, GND, data out to data in), laid in the channels.</text>
-<text x="66" y="266.4" font-size="2.4">Wires come in through the wire hole and go to L1 first. Dashed grey = inside of the shell wall.</text>
-<text x="66" y="270.0" font-size="2.4">Pale yellow = raised core (the diffuser is 8 mm further away there).</text>
-<text x="66" y="273.6" font-size="2.4">Tongue and fin tips are narrower than the strip: lit from behind, not strip-filled.</text>
+<text x="66" y="259.6" font-size="2.4">Red ticks = cut here, across the copper pads. Blue dashes = 3-wire jumpers (5V, GND, data out to data in), laid in the channels.</text>
+<text x="66" y="263.0" font-size="2.4">Jumpers: 26 AWG, at most 1.2 mm thick over the insulation (up to 6 share a channel; PVC hookup fits, silicone is tight).</text>
+<text x="66" y="266.4" font-size="2.4">Purple = feed cord on the back (thick = 22 AWG, thin = 26 AWG after the splices). Red circle = wire hole; the feed goes to L1 first.</text>
+<text x="66" y="269.8" font-size="2.4">Dashed grey = inside of the shell wall. Pale yellow = raised core (the diffuser is 8 mm further away there).</text>
+<text x="66" y="273.2" font-size="2.4">Tongue and fin tips are narrower than the strip: lit from behind, not strip-filled.</text>
 </svg>
