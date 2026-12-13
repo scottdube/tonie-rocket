@@ -380,5 +380,10 @@ piece then lit only LEDs 1–3: 4.9 V measured at every LED through 8, LED 4 cam
 dark on its own, so LED 4 was flaky (cracked joint or heat-damaged), not a power fault. Later
 the SAME piece (strip not touched) lit all 8, but on a solid-color hold (`a`, one `show()`, no
 refresh) the LEDs were not all the same color: a marginal LED passes corrupted data down the
-chain. Unequal colors on a solid hold are a hardware fault, never the sketch. A splice round a bad
-LED would break the 6.94 mm pitch the diffusion test depends on: cut a fresh piece.
+chain? No: LED 1 was wrong too (purple-white, LED 3 green, where all should be dim orange).
+Shorting the 330 R changed nothing. Strip on a separate supply, XIAO on USB. Scott jiggled every
+wire, a fresh `o` then `a` was sent, and all 8 came up the same orange: **a loose data or ground
+connection**, not the strip and not the 3.3 V data level. Lesson: the strip latches the last
+frame, so after touching any wire RESEND the frame before judging; a solid hold with mixed colors
+is a connection fault first. (The 3.3 V data into a 4.9 V-supplied WS2812B is still under its
+0.7 × VDD threshold on paper; the carrier's AHCT125 covers that.)
