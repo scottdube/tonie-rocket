@@ -205,7 +205,7 @@ the gap between strips, but not over a strip, where it would shadow through the 
   (all strips, the wire hole, the cord slot's end) moves down 8 mm too. The shoulder bosses
   (±62, −40) are above the cut and stay, which also gives L3/R3's top wires 14 mm to the boss
   instead of 6. Flame 220 → 228 mm long. Shell and backer both change (the shell is not printed).
-  **Modeled 2026-12-13 in Fusion `Tonie Rocket Flame` (NOT saved yet):** plane `StretchCut`
+  **Modeled 2026-12-13, saved as Fusion `Tonie Rocket Flame` v8 (Assy reference not updated yet):** plane `StretchCut`
   (XZ −72) → Split1/Split2 → Move1 (lower halves −8) → `StretchBand` sketch of the y −72 faces →
   Extrude20/21 join 8 mm back (cover, base single bodies again). Then `CordDropFill` (old Ø8 hole
   at (0, −15) filled z 8 → 10), `CordDropGroove` (back groove slot extended to y −23, 4 deep) and
