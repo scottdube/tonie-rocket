@@ -139,7 +139,7 @@ one stud.
 ## Flame (v2, 2026-12-10)
 
 **Own doc since 2026-12-12: Fusion `Tonie Rocket Flame`** (urn:adsk.wipprod:dm.lineage:frA5J-9cTjSe2635oywjIQ),
-linked into the main doc v38 as `Tonie Rocket Flame:1` at y −30 (the old Position5 move), so edit the
+linked into the main doc v39 as `Tonie Rocket Flame:1` at y −30 (the old Position5 move), so edit the
 Flame doc, save, then update the reference in the main doc (same rule as the Launch Button). Made with
 doc_copy of Flame:1: 22 steps healthy, Body3 81,695 and Body4 264,390 mm³ (identical to the local copy).
 The root sketches WireGroove and Bosses did not come across as sketches: they are folded into **Base
@@ -147,6 +147,15 @@ Feature1** (step 0), so the groove and bosses are geometry now, not editable by 
 light bulb came across OFF (exports empty, flame hidden in the main doc) until Scott clicked it on in the browser;
 saved as Flame **v2**, main doc **v39** links v2. Print files: `cad/out/flame-shell.3mf` (Body3, clear PETG, 200.4 × 220 × 26)
 and `cad/out/flame-backer.3mf` (Body4, white PETG HF, 200.4 × 298 × 14), exported 2026-12-12 in flame coordinates.
+
+**LED strip layout (2026-12-12):** `cad/flame/strip-layout.pdf` (1:1 US Letter, seen from the front; print at
+100 % and check the 50 mm bar) is the template for sticking the WS2812B 144/m strip to the white backer's
+front face inside the shell. 111 LEDs (771 mm) in 8 vertical runs, chain L1 L2 L3 R1 R2 R3 C T, data in
+from the wire hole; `cad/flame/led_map.csv` gives each LED's position for the firmware. Made by
+`cad/flame/strip_layout.py`, which fits a 10 mm strip + 1 mm clearance into the cavity measured from
+`flame-shell.3mf` and checks no jumper crosses a strip. **Rejected:** strips run out along the tongues and
+fins: below their roots they are under 12 mm wide, so the tips are lit from behind. Strip width 10 mm is
+assumed, not measured: if the reel is 12 mm, change `WIDTH` and rerun.
 
 Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:
