@@ -194,7 +194,7 @@ def render(segs, path):
     w('<path d="M%.2f,%.2f l-1.6,2.6 h3.2 z" fill="%s"/>' % (xc, ytop - 1.2, FEED))
     w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="0.25"/>' % (xc + 2, P(0, 9.0)[1], 121, 23.6, FEED))
     for i, t in enumerate(['FEED, on the BACK in the cord slot: 3 x 22 AWG (5V, GND, data)',
-                           'from the bell. It comes up through the slot below the bus board.',
+                           'from the bell, up the slot below the bus board. Glue back cover last.',
                            'BUS: 3-strip stripboard ~20 x 7.6 mm, copper up, in the pocket:',
                            'top strip 5V, middle strip empty, bottom strip GND. Feed 5V + GND',
                            'solder to it; feed data goes straight on to L1 (green dots).']):

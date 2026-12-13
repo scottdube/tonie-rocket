@@ -35,7 +35,7 @@
 <path d="M107.95,19.80 l-1.6,2.6 h3.2 z" fill="#7b1fa2"/>
 <line x1="109.95" y1="25.00" x2="121.00" y2="23.60" stroke="#7b1fa2" stroke-width="0.25"/>
 <text x="122" y="21.6" font-size="2.3" fill="#7b1fa2">FEED, on the BACK in the cord slot: 3 x 22 AWG (5V, GND, data)</text>
-<text x="122" y="24.4" font-size="2.3" fill="#7b1fa2">from the bell. It comes up through the slot below the bus board.</text>
+<text x="122" y="24.4" font-size="2.3" fill="#7b1fa2">from the bell, up the slot below the bus board. Glue back cover last.</text>
 <text x="122" y="27.1" font-size="2.3" fill="#7b1fa2">BUS: 3-strip stripboard ~20 x 7.6 mm, copper up, in the pocket:</text>
 <text x="122" y="29.9" font-size="2.3" fill="#7b1fa2">top strip 5V, middle strip empty, bottom strip GND. Feed 5V + GND</text>
 <text x="122" y="32.6" font-size="2.3" fill="#7b1fa2">solder to it; feed data goes straight on to L1 (green dots).</text>

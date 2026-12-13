@@ -139,7 +139,7 @@ one stud.
 ## Flame (v2, 2026-12-10)
 
 **Own doc since 2026-12-12: Fusion `Tonie Rocket Flame`** (urn:adsk.wipprod:dm.lineage:frA5J-9cTjSe2635oywjIQ),
-linked into the main doc v42 as `Tonie Rocket Flame:1` at y −30 (the old Position5 move), so edit the
+linked into the main doc v43 as `Tonie Rocket Flame:1` at y −30 (the old Position5 move), so edit the
 Flame doc, save, then update the reference in the main doc (same rule as the Launch Button). Made with
 doc_copy of Flame:1: 22 steps healthy, Body3 81,695 and Body4 264,390 mm³ (identical to the local copy).
 The root sketches WireGroove and Bosses did not come across as sketches: they are folded into **Base
@@ -180,7 +180,7 @@ left each side so the strip edges still rest on it. All 15 checked clear of the 
 wire bundle.
 
 **Wire sizes (Scott, 2026-12-12), drawn on `strip-layout.pdf`:** the feed from the bell is 3 wires
-(5V, GND, data), **22 AWG** (or a 3-core cable ≤ 4 mm) down the cord slot on the back (8 × 4); it steps down
+(5V, GND, data), **22 AWG** (or a 3-core cable ≤ 4 mm) down the cord slot on the back (8 wide, 5.5 deep in the tab under the cover since Flame v6); it steps down
 to **26 AWG** at three splices staggered ~8 mm in the slot just above the drop hole, heat-shrunk, because the
 front channel from the drop hole to L1 is one of the stretches where 6 wires share a channel. Jumpers 26 AWG,
 ≤ 1.2 mm over insulation (3 across 3.6, 2 high in 2.5; typical PVC hookup fits, silicone is tight; check with
@@ -197,6 +197,19 @@ the board. L1, R1 and C take a 26 AWG 5V/GND pair from the bus (power injected a
 chain), so L3→R1 and R3→C shrink to one data wire each and the 6-wire stretches and the in-slot splices of
 the 22→26 plan are gone. `strip-layout.pdf` redrawn: blue = 3-wire jumpers, green dots = data only, purple
 solid = bus leads.
+
+**Cord groove cover (Flame v6, main doc v43, 2026-12-12; Scott: "Id like to avoid the wires being exposed"):**
+the groove on the back (wall side) was open from the tab-top notch to the drop hole. Sketch `CoverLedge` →
+Extrude17, a ledge **12 wide × 1.5 deep** (z 14 → 12.5), x ±6, y −21..68, from the notch down past the drop
+hole and the open-through slot under the bus board. Sketch `GrooveDeepen` → Extrude18 takes the groove floor
+in the tab (y 0..68, x ±4) from z 10 to **8.5**, so there is still **4 mm of wire room under the cover**
+(8.5 mm of tab left; the M4 inserts are at x ±40). It can't go deeper over y −3..0, where the groove crosses
+the 6 mm backer plate (2 mm left there, 2.5 mm room). New body **CordCover**, 11.8 × 88.8 × 1.5 (0.1 clearance
+each side), sits in the ledge: `cad/out/flame-cord-cover.3mf`, print flat in white, fit with a few dabs of CA
+**after** the bus board and feed are soldered, because it also closes the back of the bus pocket and the
+drop hole (after that the bus is reached from the front only, with the shell off). The 10 mm cord notch at
+the tab top stays open; it sits behind the plate against the wall. Removed volume measured: ledge 568 mm³
+(hand figure ~567), deepen 816 (8 × 68 × 1.5). No interference in the Flame doc. `flame-backer.3mf` re-exported.
 
 Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:

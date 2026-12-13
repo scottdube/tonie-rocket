@@ -1,0 +1,38 @@
+# Firmware kickoff (for a fresh session, planned 2026-12-13)
+
+Scott, 2026-12-12: "lets plan on getting the firmware started tommorow in a diff session".
+Nothing in firmware is written yet. Start here, then read the files named below.
+
+## What already exists
+
+- **Plan:** `docs/plans/2026-12-09-tonie-rocket-build.md` Tasks 2–4 (scaffold + host-tested
+  behavior library, WAV parser tested against the real clip, hardware glue). Pin map at line ~671,
+  pin constants at ~700. Written 2026-12-09, **before** the changes listed below: check each task
+  against them before building.
+- **Sound:** `sounds/firmware/launch.wav` (27.0 s, 22.05 kHz mono 16-bit, approved). The flame
+  lights at "lift off", about 4.7–5.6 s in (`sounds/README.md`).
+- **LED map:** `cad/flame/led_map.csv`, 111 WS2812B in chain order L1 L2 L3 R1 R2 R3 C T with
+  each LED's position, made by `cad/flame/strip_layout.py`. The firmware paints the yellow-root →
+  red-tip gradient and the flicker from these positions (white backer, clear shell: the colour
+  comes from the LEDs).
+- **Board:** `kicad/README.md` and `docs/carrier-board.md` (J7 console SW/GND/LED+/LED−, J8 flame
+  +5V/DIN/GND, J9 switch Quiet/GND/Loud). XIAO ESP32-S3 + MAX98357A on sockets.
+
+## Changed since the 12-09 plan (decide or carry forward)
+
+1. **LED count 111, not ~20.** Spec line ~262 still says "~20, under ~1 A". A brightness cap of
+   ~600 mA was proposed on 12-12 and **not decided**. Power is injected at three points (L1, R1, C)
+   from the bus board in the flame.
+2. **OTA via the rocket's own on-demand hotspot** (carrier schematic decision, 12-12). Spec line 14
+   still says "Wi-Fi disabled in firmware". Resolve with Scott: how the hotspot is started (e.g. a
+   long press) and when it shuts off; there is no Wi-Fi at my grandson's house.
+3. **The button is the Fayelume 24 mm 5 V LED button** (bought 12-12), not the 60 mm arcade
+   button. Its LED is PWM-dimmed from D1 through the AO3400: soft glow at idle, full on a press,
+   and it follows Off/Quiet/Loud. The 3 white LAUNCH backlight LEDs are wired across the button's
+   LED, so they do whatever it does.
+4. **Speaker is the Dayton DMA45-4, 4 Ω.** Open: the 9→5 V buck must take ~0.8 A peaks; Quiet/Loud
+   levels are set in firmware.
+
+## Not for this session
+
+PCB order, flame print (2026-12-13 is also flame print day), cover-snap coupon.
