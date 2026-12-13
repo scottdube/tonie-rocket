@@ -21,3 +21,12 @@ box charges at ≤0.5 A at 9 V. **The Toniebox's own charging draw has not been 
 Measure it with an inline USB/barrel meter while it charges from flat. If box + rocket at peak would exceed
 1.5 A, lower `FLAME_MAX_BRIGHTNESS` (or the Loud gain) until it fits. A worn-out adapter
 would otherwise sag during a Loud launch while the box charges.
+
+## Flame run C lit on the bench (2026-12-13)
+
+Run C soldered into the backer (19 of its 22 LEDs; the last 3 not yet wired), driven by
+`tools/led-test` on a XIAO ESP32-S3: D2 → 330–470 Ω → DIN, strip on the bench supply at
+4.6 V / 0.5 A limit, grounds common, XIAO on USB only. **Scott: all colors cycle** (red,
+green, blue, white). 4.6 V because the XIAO's 3.3 V data is marginal against WS2812B
+V_IH = 0.7 × VDD at 5.0 V; the board's AHCT125 buffer removes that. Supply current on
+white not recorded.
