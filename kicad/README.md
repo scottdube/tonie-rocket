@@ -138,3 +138,29 @@ trim them flush. The bell's inner wall is ~11 mm beyond the board rim (Ø118 at 
 - ~11 mm from the terminal wire entries to the bell wall: enough to bend 22 AWG? Try it.
 - Nothing printed or fitted yet: board outline and posts not yet checked against the bell
   model by DXF export.
+
+## One-sided mill version (`carrier-mill/`, 2026-12-13)
+
+Same schematic generator with `--mill` (different pin map, DIP-14 buffer, J7 order: see
+`docs/carrier-board.md`, "Mill version laid out"). The board is `gen_pcb_mill.py`: placement in `PLACE`,
+route order in `ROUTE_PLAN` (the first `PINNED` entries fixed, the rest in `DEFAULT_ORDER`), the
+single-layer router is `gridroute.py` in jumper mode. Links come out of the route, so it is two passes:
+
+```
+cd kicad
+P=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
+K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
+python3 gen_sch.py carrier-mill --mill            # pass 1 schematic (no links)
+(cd carrier-mill && $K sch erc --severity-all -o erc.rpt carrier-mill.kicad_sch \
+  && $K sch export netlist --format kicadsexpr -o carrier-mill.net carrier-mill.kicad_sch)
+python3 check_netlist.py carrier-mill
+$P gen_pcb_mill.py                                 # routes, writes carrier-mill/links.json
+python3 gen_sch.py carrier-mill --mill --links     # pass 2: the links become R11.. "0R link"
+# ERC + netlist + check_netlist again, then:
+$P gen_pcb_mill.py                                 # same route (deterministic), links placed
+(cd carrier-mill && $K pcb drc --schematic-parity --severity-all -o drc.rpt carrier-mill.kicad_pcb)
+```
+
+Search a new order after a placement change: `SEARCH=1 ORDER_SEED=n $P gen_pcb_mill.py /tmp/x.kicad_pcb`
+prints `SCORE unconnected failed hops`. Give a scratch path: every run without `SEARCH` rewrites
+`carrier-mill/links.json`. `NOPOUR=1` skips the pour (faster renders).

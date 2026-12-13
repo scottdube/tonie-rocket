@@ -1,7 +1,12 @@
-"""Compare KiCad's exported netlist (carrier/carrier.net) with gen_sch.py's intent."""
+"""Compare KiCad's exported netlist with gen_sch.py's intent.
+
+    python3 check_netlist.py                 # carrier/carrier.net (V1)
+    python3 check_netlist.py carrier-mill    # carrier-mill/carrier-mill.net
+"""
 import sys
 import sexp
-t = sexp.parse(open('carrier/carrier.net').read())
+D = sys.argv[1] if len(sys.argv) > 1 else 'carrier'
+t = sexp.parse(open(f'{D}/{D}.net').read())
 t = t[0] if t and t[0] != 'export' and isinstance(t[0], list) else t
 nets = {}
 for n in sexp.find(sexp.first(t, 'nets'), 'net'):
@@ -9,7 +14,7 @@ for n in sexp.find(sexp.first(t, 'nets'), 'net'):
     nets[name] = sorted(f"{sexp.first(x,'ref')[1].strip(chr(34))}.{sexp.first(x,'pin')[1].strip(chr(34))}"
                         for x in sexp.find(n, 'node'))
 intent = {}
-for line in open('carrier/netlist-intent.txt'):
+for line in open(f'{D}/netlist-intent.txt'):
     k, v = line.split(':', 1)
     intent[k] = sorted(x for x in v.split() if x != 'PWR_FLAG')
 bad = 0

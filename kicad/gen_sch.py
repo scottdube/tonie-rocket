@@ -2,7 +2,10 @@
 """Generate the tonie-rocket carrier board schematic as a KiCad 10 project.
 
 Usage:
-    python3 gen_sch.py [outdir]        # default: ./carrier
+    python3 gen_sch.py [outdir]              # default: ./carrier       (V1, JLCPCB 2-layer)
+    python3 gen_sch.py carrier-mill --mill   # single-sided milled variant (same circuit:
+                                             # U1 = 74AHCT125N DIP-14, sockets on 1.78 pads,
+                                             # JP1 = a 2-pin header instead of a solder jumper)
 
 Pattern from ~/code/deskhack/kicad/gen_sch.py: symbol definitions are lifted
 from the installed KiCad libraries and embedded in the .kicad_sch, so the file
@@ -20,10 +23,13 @@ import uuid as uuidlib
 
 import sexp
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 LIB = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols"
 NS = uuidlib.UUID("7a1e5c00-0000-4000-8000-746f6e696521")
 SHEET = "7a1e5c00-0000-4000-8000-000000000001"
-PROJECT = "carrier"
+MILL = "--mill" in sys.argv
+PROJECT = "carrier-mill" if MILL else "carrier"
 
 _n = [0]
 
@@ -53,11 +59,14 @@ def libsym(lib, name):
     return _cache[(lib, name)]
 
 
-def pins_of(lib, name):
+def pins_of(lib, name, unit=None):
     """{number: (x, y, angle)} in symbol space. Angle points from the
-    connection point toward the body, as KiCad stores it."""
+    connection point toward the body, as KiCad stores it.  unit: only that unit's
+    pins (sub-symbols are NAME_<unit>_<style>; unit 0 is common to all units)."""
     out = {}
     for sub in sexp.find(libsym(lib, name), "symbol"):
+        if unit is not None and sub[1].strip('"').split("_")[-2] not in ("0", str(unit)):
+            continue
         for p in sexp.find(sub, "pin"):
             at = sexp.first(p, "at")
             num = sexp.first(p, "number")[1].strip('"')
@@ -102,14 +111,14 @@ class Part:
 
 
 def comp(lib, name, ref, value, x, y, rot=0, mirror=None, footprint="",
-         ref_off=(0, -5.08), val_off=(0, 5.08), fields=()):
+         ref_off=(0, -5.08), val_off=(0, 5.08), fields=(), unit=None):
     used[(lib, name)] = True
-    raw = pins_of(lib, name)
+    raw = pins_of(lib, name, unit)
     body = [f'\t(symbol\n\t\t(lib_id "{lib}:{name}")\n\t\t(at {x} {y} {rot})']
     if mirror:
         body.append(f"\t\t(mirror {mirror})")
     body.append(
-        f"\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n"
+        f"\t\t(unit {unit or 1})\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n"
         f"\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \"{uid()}\")"
     )
     props = [
@@ -130,7 +139,7 @@ def comp(lib, name, ref, value, x, y, rot=0, mirror=None, footprint="",
         body.append(f'\t\t(pin "{num}"\n\t\t\t(uuid "{uid()}")\n\t\t)')
     body.append(
         f'\t\t(instances\n\t\t\t(project "{PROJECT}"\n\t\t\t\t(path "/{SHEET}"\n'
-        f'\t\t\t\t\t(reference "{ref}")\n\t\t\t\t\t(unit 1)\n'
+        f'\t\t\t\t\t(reference "{ref}")\n\t\t\t\t\t(unit {unit or 1})\n'
         f"\t\t\t\t)\n\t\t\t)\n\t\t)"
     )
     body.append("\t)")
@@ -207,8 +216,14 @@ def tie(part, pin, net, stub=GRID * 2):
 TB = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-{n}-3.5-H_1x0{n}_P3.50mm_Horizontal"
 R0805 = "Resistor_SMD:R_0805_2012Metric"
 C0805 = "Capacitor_SMD:C_0805_2012Metric"
-SOCK7 = "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical"
-HDR2 = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+if MILL:
+    # milled board: THT from SLN stock (EAONE 1/4 W kit, BOJACK ceramics).  On one copper
+    # layer a 10.16 mm resistor is also a free crossing: copper passes between its pads.
+    R0805 = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+    C0805 = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+SOCK7 = ("carrier:PinSocket_1x07_P2.54mm_Vertical_Pad1.78" if MILL   # milled: 1.78 pads
+         else "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical")
+HDR2 = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"   # mill JP1: unfitted 0R position under the XIAO (a header would hit the module above it)
 
 
 def terminal(ref, value, x, y, n, nets):
@@ -299,6 +314,13 @@ def build():
             "D4": "LOUD_IO", "D5": "AMP_SD_IO", "D6": None,
             "5V": "+5V", "GND": "GND", "3V3": None,
             "D10": "I2S_DIN", "D9": "I2S_LRC", "D8": "I2S_BCLK", "D7": None}
+    if MILL:
+        # milled board: LRC and BCLK swapped (ESP32-S3 routes I2S to any GPIO), so the
+        # three lines reach the amp (LRC, BCLK, DIN top down) without crossing
+        xnet.update({"D9": "I2S_BCLK", "D8": "I2S_LRC"})
+        # and QUIET/LOUD swapped (D3 LOUD, D4 QUIET) so both reach the switch terminal
+        # without crossing: LOUD_IO takes the outer track to the outer terminal pin
+        xnet.update({"D3": "LOUD_IO", "D4": "QUIET_IO"})
     for ref, x, names, mirror in (("J4", 50.8, left, None), ("J5", 101.6, right, "y")):
         j = comp("Connector_Generic", "Conn_01x07", ref,
                  "XIAO left row D0-D6" if ref == "J4" else "XIAO right row 5V..D7",
@@ -330,8 +352,9 @@ def build():
         tie(ja, str(i), anet[silk])
         pt, _ = ja.pins[str(i)]
         note(silk, (round(pt[0] + 1.5, 4), round(pt[1] - 1.9, 4)), size=1.0)
+    # milled: the solder jumper's 0.3 mm gap is under the mill's 0.4 floor -> 2-pin header
     jp = comp("Jumper", "SolderJumper_2_Open", "JP1", "SD to D5 (open)", 205.74, 93.98,
-              footprint="Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",
+              footprint=HDR2 if MILL else "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",
               ref_off=(0, -3.81), val_off=(0, 3.81))
     tie(jp, "1", "AMP_SD_IO")
     tie(jp, "2", "AMP_SD")
@@ -344,7 +367,7 @@ def build():
     note("LAUNCH CONSOLE",
          (190.5, 116.84), size=2.5)
     terminal("J7", "CONSOLE", 205.74, 132.08, 4,
-             ["BTN", "GND", "+5V", "LED_K"])
+             ["BTN", "LED_K", "GND", "+5V"] if MILL else ["BTN", "GND", "+5V", "LED_K"])
     resistor("R1", "1k", 243.84, 129.54, "BTN_IO", "BTN")
     q = comp("Transistor_FET", "Q_NMOS_GSD", "Q1", "AO3400A", 289.56, 147.32,
              footprint="Package_TO_SOT_SMD:SOT-23", ref_off=(7.62, -1.27), val_off=(7.62, 1.27))
@@ -352,7 +375,8 @@ def build():
     tie(q, "2", "GND")
     tie(q, "3", "LED_K")
     resistor("R2", "100R", 243.84, 144.78, "LED_GATE_IO", "LED_GATE")
-    resistor("R3", "100k", 266.7, 162.56, "LED_GATE", "GND", rot=0)
+    resistor("R3", "100k", 266.7, 162.56, "LED_GATE", "GND", rot=0,
+             **({"fp": HDR2} if MILL else {}))      # mill: 7.62 pitch fits above the DIP
     note("R1 in series on the button input (D0 internal pull-up; switch to GND).\n"
          "Q1 low-side switch, PWM from D1 for the breathe; ~60 mA total.\n"
          "Button LED + 3 backlight LEDs in parallel; their 150R stay at the hood.",
@@ -360,21 +384,51 @@ def build():
 
     # ---------------- flame strip
     note("FLAME  WS2812B strip", (304.8, 40.64), size=2.5)
-    u = comp("74xGxx", "74LVC1G125", "U1", "74AHCT1G125", 330.2, 63.5,
-             footprint="Package_TO_SOT_SMD:SOT-23-5", ref_off=(0, -10.16), val_off=(0, 10.16))
-    tie(u, "1", "GND")          # OE#, active low: always enabled
-    tie(u, "2", "FLAME_IO")
-    tie(u, "3", "GND")
-    tie(u, "4", "FLAME_5V")
-    tie(u, "5", "+5V")
+    if MILL:
+        # 74AHCT125N DIP-14 (TI SN74AHCT125N; Bridgold 10-pack on Amazon B08R6BCSYC).
+        # Placed as its parent 74LS125 (74AHCT125 extends it; same pinout).
+        dip = "Package_DIP:DIP-14_W7.62mm"
+        # Gate C does the work (milled layout: its A/Y pins face the XIAO and J8); gates
+        # A, B, D are tied to +5V (OE# high = output Hi-Z, A high), so GND pins are 7, 10.
+        pos = {1: (330.2, 63.5), 2: (391.16, 50.8), 3: (391.16, 71.12), 4: (391.16, 91.44)}
+        for k in (1, 2, 3, 4):
+            x, y = pos[k]
+            ug = comp("74xx", "74LS125", "U1", "74AHCT125N", x, y, footprint=dip,
+                      ref_off=(0, -7.62), val_off=(0, 7.62), unit=k)
+            oe, a, yy = {1: ("1", "2", "3"), 2: ("4", "5", "6"), 3: ("10", "9", "8"),
+                         4: ("13", "12", "11")}[k]
+            if k == 3:
+                tie(ug, oe, "GND")      # OE#: always enabled
+                tie(ug, a, "FLAME_IO")
+                tie(ug, yy, "FLAME_5V")
+            else:
+                tie(ug, oe, "+5V")
+                tie(ug, a, "+5V")
+                tie(ug, yy, None)
+        up = comp("74xx", "74LS125", "U1", "74AHCT125N", 360.68, 30.48, footprint=dip,
+                  ref_off=(5.08, -7.62), val_off=(5.08, 7.62), unit=5)
+        tie(up, "14", "+5V")
+        tie(up, "7", "GND")
+    else:
+        u = comp("74xGxx", "74LVC1G125", "U1", "74AHCT1G125", 330.2, 63.5,
+                 footprint="Package_TO_SOT_SMD:SOT-23-5", ref_off=(0, -10.16), val_off=(0, 10.16))
+        tie(u, "1", "GND")          # OE#, active low: always enabled
+        tie(u, "2", "FLAME_IO")
+        tie(u, "3", "GND")
+        tie(u, "4", "FLAME_5V")
+        tie(u, "5", "+5V")
     cap("C3", "100nF", 360.68, 50.8, "+5V", "GND")
-    resistor("R4", "330R", 363.22, 76.2, "FLAME_5V", "FLAME_DIN", rot=90)
+    resistor("R4", "330R", 363.22, 76.2, "FLAME_5V", "FLAME_DIN", rot=90,
+             **({"fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"}
+                if MILL else {}))                  # mill: standing, fits between J8 and U1
     terminal("J8", "FLAME", 335.28, 101.6, 3,
              ["+5V", "FLAME_DIN", "GND"])
     cap("C4", "1000uF 10V", 360.68, 101.6, "+5V", "GND", polar=True,
         fp="Capacitor_THT:CP_Radial_D10.0mm_P5.00mm")
-    note("74AHCT1G125 is in the LVC1G125 symbol (same pinout: 1 OE#, 2 A, 3 GND, 4 Y, 5 VCC).\n"
-         "C4 at J8. The 74AHCT input reads 3.3 V as high (VIH 2.0 V).",
+    note(("74AHCT125N (DIP-14) is in the 74LS125 symbol (same pinout); gate C used; A, B, D to +5V (Hi-Z).\n"
+          if MILL else
+          "74AHCT1G125 is in the LVC1G125 symbol (same pinout: 1 OE#, 2 A, 3 GND, 4 Y, 5 VCC).\n")
+         + "C4 at J8. The 74AHCT input reads 3.3 V as high (VIH 2.0 V).",
          (304.8, 121.92))
 
     # ---------------- sound switch
@@ -384,6 +438,18 @@ def build():
     resistor("R5", "1k", 355.6, 149.86, "QUIET_IO", "QUIET")
     resistor("R6", "1k", 355.6, 160.02, "LOUD_IO", "LOUD")
     note("D3/D4 internal pull-ups; Off = neither throw connected.", (304.8, 170.18))
+
+    # ---------------- milled board: 0R links (the crossings), from the router's links.json
+    if MILL and "--links" in sys.argv:
+        import json
+        links = json.load(open(os.path.join(HERE, "carrier-mill", "links.json")))
+        note("0R LINKS  crossings on the one-sided board (gen_pcb_mill.py -> links.json);\n"
+             "both pins on one net.  1/4 W axial 0R (EAONE #605), rated ~2 A (unverified).",
+             (127.0, 175.26))
+        for k, d in enumerate(links):
+            net = d["net"].lstrip("/")
+            resistor(d["ref"], "0R link", 132.08 + 15.24 * (k % 8), 190.5 + 12.7 * (k // 8),
+                     net, net, fp=d["footprint"])
 
     # ---------------- mechanical
     note("MECHANICAL", (25.4, 175.26), size=2.5)
@@ -417,8 +483,8 @@ def write(outdir):
         f'\t(uuid "{SHEET}")',
         '\t(paper "A3")',
         "\t(title_block",
-        '\t\t(title "Tonie Rocket carrier board")',
-        '\t\t(rev "0.1")',
+        '\t\t(title "Tonie Rocket carrier board' + (' (single-sided, milled)' if MILL else '') + '")',
+        '\t\t(rev "' + ('0.1-mill' if MILL else '0.1') + '")',
         '\t\t(comment 1 "Generated by kicad/gen_sch.py; edit the script, not the sheet")',
         "\t)",
         "\t(lib_symbols",
@@ -453,4 +519,5 @@ def write(outdir):
 
 
 if __name__ == "__main__":
-    write(sys.argv[1] if len(sys.argv) > 1 else "carrier")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    write(args[0] if args else ("carrier-mill" if MILL else "carrier"))

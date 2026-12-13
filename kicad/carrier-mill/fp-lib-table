@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "carrier") (type "KiCad") (uri "${KIPRJMOD}/carrier.pretty") (options "") (descr "Project footprints (LM2596 module from sln-geo-aux-heat; 1x07 socket on 1.78 pads for milling)"))
+)

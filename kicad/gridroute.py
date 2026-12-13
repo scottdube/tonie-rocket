@@ -14,6 +14,16 @@ import math
 G = 0.25              # grid pitch, mm
 CLR = 0.25            # routing clearance (DRC rule is 0.20: 0.05 covers diagonal corner cuts)
 VIA_COST = 16.0       # in grid steps
+# single-sided (milled) mode: one copper layer, no vias; a connection that cannot get
+# through hops over it with a 0 ohm resistor (1/4 W axial, DIN0207 body 6.3 x 2.5,
+# lying on the component side).  Lengths = the stock KiCad DIN0207 horizontal pitches.
+# The hop lands on grid cells, so its length is the pitch to within half a diagonal
+# step (<= 0.16 mm); the footprint is centred between the lands, so each pad sits up
+# to 0.08 off its land: JP_R carries that on top of the 0.8 pad radius (1.6 pad).
+JP_R = 0.9
+JUMP_LENGTHS = (7.62, 10.16, 15.24)
+JP_BODY = 1.5         # half width of the resistor body + lead bend, for top-side clearance
+JUMP_COST = 120.0     # in grid steps: a detour of up to ~30 mm beats a jumper
 DIRS = [(1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
         (1, 1, 1.4142), (1, -1, 1.4142), (-1, 1, 1.4142), (-1, -1, 1.4142)]
 
@@ -51,8 +61,13 @@ class Shape:
 
 
 class Router:
-    def __init__(self, r_board, edge_clear, keep_circles):
-        """keep_circles: [(x, y, r)] no copper of any net inside r."""
+    def __init__(self, r_board, edge_clear, keep_circles, single=False, jumpers=False):
+        """keep_circles: [(x, y, r)] no copper of any net inside r.
+        single: one copper layer (index 0), no vias.  jumpers: allow wire-jumper hops."""
+        self.single = single
+        self.jumpers = jumpers
+        self.out_jumpers = []     # (net, x1, y1, x2, y2)
+        self.top_rects = []       # component-side courtyards (rect Shapes) a jumper body must clear
         self.R = r_board
         self.N = int(round(2 * r_board / G)) + 1
         self.edge = r_board - edge_clear
@@ -74,6 +89,8 @@ class Router:
         self.shapes.append(s)
 
     def add_pad(self, key, net, x, y, kind, size, layers, shape_args):
+        if self.single:
+            layers = (0,)
         self.pads[key] = (net, x, y, size, layers)
         self.add_shape(Shape(kind, net, layers, *shape_args))
 
@@ -165,7 +182,18 @@ class Router:
         half = width / 2
         maps = self.blocked(net, half)
         vmaps = self.blocked(net, 0.3)       # via land 0.6
+        jmaps = self.blocked(net, JP_R) if self.jumpers else None
         N = self.N
+        hops = []
+        if self.jumpers:
+            for L in JUMP_LENGTHS:
+                for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    n = int(round(L / G))
+                    hops.append((di * n, dj * n, n))
+                for di, dj in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+                    n = int(round(L / (G * math.sqrt(2))))
+                    hops.append((di * n, dj * n, n * math.sqrt(2)))
+        hop_in = set()
         nopad = self._nopad()
 
         def pad_cells(key):
@@ -238,7 +266,27 @@ class Router:
                     best[nc] = ng
                     prev[nc] = c
                     heapq.heappush(openq, (ng + h(ni, nj), ng, nc))
+            # wire jumper: both lands must fit, neither on a pad
+            if hops and not jmaps[L][idx] and not nopad[idx]:
+                for di, dj, steps in hops:
+                    ni, nj = i + di, j + dj
+                    if ni < 0 or nj < 0 or ni >= N or nj >= N:
+                        continue
+                    nidx = nj * N + ni
+                    if jmaps[L][nidx] or nopad[nidx]:
+                        continue
+                    if self._hop_hits_keep(i, j, ni, nj):
+                        continue
+                    nc = (L, nidx)
+                    ng = g + JUMP_COST + steps
+                    if ng < best.get(nc, 1e18):
+                        best[nc] = ng
+                        prev[nc] = c
+                        hop_in.add(nc)
+                        heapq.heappush(openq, (ng + h(ni, nj), ng, nc))
             # via
+            if self.single:
+                continue
             if not vmaps[0][idx] and not vmaps[1][idx] and not nopad[idx]:
                 nc = (1 - L, idx)
                 ng = g + VIA_COST
@@ -254,17 +302,55 @@ class Router:
             path.append(c)
             c = prev[c]
         path.reverse()
-        self._emit(net, width, src_key, path, tgt_keys)
+        # a cell entered by a hop only counts as one if that is how the path got there
+        hopped = {k for k in range(1, len(path)) if path[k] in hop_in and prev.get(path[k]) == path[k - 1]
+                  and abs(path[k][1] % N - path[k - 1][1] % N) + abs(path[k][1] // N - path[k - 1][1] // N) > 2}
+        self._emit(net, width, src_key, path, tgt_keys, hopped)
         return True
 
-    def _emit(self, net, width, src_key, path, tgt_keys):
+    def _topmap(self):
+        """Cells a jumper's centre line may not cross: keep circles (centre cutout, post
+        screw heads), other parts' component-side courtyards inflated by the body half
+        width, and jumpers already laid (marked by _emit).  Built once, on first use."""
+        if getattr(self, "_topcache", None) is not None:
+            return self._topcache
+        m = bytearray(self._base(0.0))     # board edge + keep circles
+        for r in self.top_rects:
+            self._mark(m, r, JP_BODY)
+        self._topcache = m
+        return m
+
+    def _hop_hits_keep(self, i, j, ni, nj):
+        """A jumper may not cross a keep circle, overlap another part's courtyard on the
+        component side, or overlap a jumper already laid."""
+        m = self._topmap()
+        N = self.N
+        n = max(abs(ni - i), abs(nj - j))
+        for t in range(n + 1):
+            ci = i + (ni - i) * t // n
+            cj = j + (nj - j) * t // n
+            if m[cj * N + ci]:
+                return True
+        return False
+
+    def _emit(self, net, width, src_key, path, tgt_keys, hopped=()):
         N = self.N
         half = width / 2
-        # split into runs per layer
+        # split into runs per layer (and at wire jumpers)
         runs = []
         cur = [path[0]]
-        for c in path[1:]:
-            if c[0] != cur[-1][0]:
+        for k, c in enumerate(path[1:], 1):
+            if k in hopped:
+                runs.append(cur)
+                a = self.xy(cur[-1][1] % N, cur[-1][1] // N)
+                b = self.xy(c[1] % N, c[1] // N)
+                self.out_jumpers.append((net, a[0], a[1], b[0], b[1]))
+                self._mark(self._topmap(), Shape("seg", net, (0,), a[0], a[1], b[0], b[1], 0.0),
+                           2 * JP_BODY)
+                for x, y in (a, b):
+                    self.add_shape(Shape("circle", net, (c[0],), x, y, JP_R))
+                cur = [c]
+            elif c[0] != cur[-1][0]:
                 runs.append(cur)
                 x, y = self.xy(c[1] % N, c[1] // N)
                 self.out_vias.append((net, x, y))
@@ -322,6 +408,21 @@ class Router:
                 if math.hypot(i * G - self.R - x, j * G - self.R - y) <= rr:
                     for L in layers:
                         t.add((L, j * N + i))
+
+    def add_fixed(self, net, width, pts, L=0):
+        """Copper laid before routing (a ground rail): an output track, an obstacle to other
+        nets, and part of the net's tree so pads can join it."""
+        self.out_tracks.append((net, width, L, list(pts)))
+        t = self.tree.setdefault(net, set())
+        N = self.N
+        for a, b in zip(pts, pts[1:]):
+            self.add_shape(Shape("seg", net, (L,), a[0], a[1], b[0], b[1], width / 2))
+            n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / (G / 2)))
+            for k in range(n + 1):
+                x = a[0] + (b[0] - a[0]) * k / n
+                y = a[1] + (b[1] - a[1]) * k / n
+                i, j = self.ij(x, y)
+                t.add((L, j * N + i))
 
     def join_pad(self, net, key):
         """After a successful connect the source pad is copper of the tree."""

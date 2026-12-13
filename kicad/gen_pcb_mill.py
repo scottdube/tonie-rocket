@@ -1,0 +1,501 @@
+"""Single-sided, milled variant of the carrier board (carrier-mill/).
+
+Same circuit as V1 (gen_pcb.py), laid out for the SLN Tormach + pcbmill:
+  * every track on B.Cu, no vias; THT parts on the bare F face, SMD (F1, Q1) flipped to B
+  * shop milled rules: 0.5 clearance, 0.6 signal / 1.0 power tracks, 0.5 edge
+  * a crossing the router cannot avoid hops over with a 0 ohm resistor (1/4 W axial,
+    7.62 / 10.16 / 15.24 pitch), placed as a real part R11, R12 ... so F8 keeps it.
+    Copper also passes between the pads of every 10.16 mm THT resistor, so R1-R6 are
+    free crossings too.
+  * GND: routed as a tree last (so it is connected whatever the pour does), then a B.Cu
+    pour at the milled zone settings (0.6 clearance, 0.5 minimum width, thermals).
+
+Two passes, because the 0R links are schematic parts:
+    python3 gen_sch.py carrier-mill --mill          # schematic, no links yet
+    kicad-cli sch export netlist ... carrier-mill.net
+    $KIPY gen_pcb_mill.py                           # routes, writes carrier-mill/links.json
+    python3 gen_sch.py carrier-mill --mill          # now adds R11.. from links.json
+    kicad-cli sch export netlist ...
+    $KIPY gen_pcb_mill.py                           # same route, links placed on their parts
+The route is deterministic, so pass 2 reproduces pass 1 and puts each link footprint on
+its schematic part (checked: same count, same lengths).
+"""
+import json
+import math
+import re
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_argv = sys.argv[:]
+sys.argv = [sys.argv[0]]
+import gen_pcb as g        # noqa: E402  (reuses outline, terminals, helpers)
+sys.argv = _argv
+import pcbnew              # noqa: E402
+import gridroute           # noqa: E402
+
+PROJ = os.path.join(HERE, "carrier-mill")
+g.PROJ = PROJ
+g.NETFILE = os.path.join(PROJ, "carrier-mill.net")
+g.LIBS = {"carrier": os.path.join(PROJ, "carrier.pretty")}
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(PROJ, "carrier-mill.kicad_pcb")
+LINKS = os.path.join(PROJ, "links.json")
+V, unV, mm = g.V, g.unV, g.mm
+
+SIG_W, PWR_W = 0.6, 1.0
+CLEAR = 0.5                    # DRC clearance (deskhack: "what actually gets milled")
+gridroute.CLR = 0.55           # router: +0.05 for diagonal corner cuts
+LINK_FP = {7.62: "R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+           10.16: "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+           15.24: "R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal"}
+LINK_REF0 = 11                 # links are R11, R12, ...
+
+# ref: (x, y, rot)   board mm, origin at the board centre, y down (wall side = -y)
+PLACE = {
+    # unchanged from V1: the module across the front band, XIAO, amp, terminals
+    "J3": (0.0, 30.0, -90.0),
+    "J4": (-12.38, -7.62, -90.0),
+    "J5": (-12.38, 7.62, -90.0),
+    "J6": (11.0, -7.62, 0.0),
+    "J9": g.terminal_place(3, -56.0),
+    "J8": g.terminal_place(3, -33.0),
+    "J7": g.terminal_place(4, -8.0),
+    "J1": g.terminal_place(2, 24.0),
+    "F1": (22.5, -28.5, -90.0),            # SMD, on B
+    # front: bulk + decoupling at the XIAO 5V pin
+    "C2": (-12.38, 11.0, 180.0),           # disc P5: pad 1 (+5V) under J5.1, GND pad left
+    "C1": (-6.5, 14.9, 180.0),             # 220 uF, GND pad left (toward J3.4)
+    # JP1 = unfitted 0R position (V1's open SD jumper) under the XIAO (8.5 mm sockets):
+    # it lies across the I2S bundle, pad 1 above it (D5 comes down to it from the wall
+    # row), pad 2 below it (to J6.5 under the centre hole).  AMP_SD has to cross the
+    # bundle in every topology (SD sits between DIN and GND/VIN on the amp), and on D7
+    # it ran under the J5 row and sealed J5.2/C2.2 off from ground (seed search 12-13).
+    "JP1": (-18.7, -1.6, -45.0),           # inside the XIAO, across the I2S bundle (see below)
+    # switch: R5 QUIET, R6 LOUD stand left of the M3 post (pad 1 at the bottom); the
+    # J4 tracks reach them over the row, LOUD (D3, J4.4) outer, QUIET (D4, J4.5) inner
+    "R5": (-33.4, -5.14, 90.0),            # pad 2 (-33.4, -15.3) -> J9.1 inside J9.2
+    "R6": (-36.6, -5.14, 90.0),            # pad 2 (-36.6, -15.3) -> J9.3
+    # flame: DIP-14 on its side above the XIAO, gate C (A = pin 9 right above J4.3,
+    # Y = pin 8 at the left end); R4 (7.62) points at J8.2
+    "U1": (-6.5, -25.0, -90.0),            # pins 1-7 along y -25 (x -6.5..-21.74), 14-8 at y -17.38
+    "R4": (-25.0, -27.6, 33.0),            # standing, parallel to J8's inner edge; pad 2 (-22.87, -28.98)
+    "C3": (-14.7, -28.5, 180.0),           # pad 1 +5V (U1.5 side), pad 2 GND (U1.7 side)
+    "C4": (9.0, -29.0, 0.0),               # 1000 uF on the wall 5 V rail
+    # console (J7 on this board: BTN, LED-, GND, +5V from the right; GND and LED- swapped
+    # 12-13 because the SOT-23 pin order put Q1 source + R3.2 in a pocket with no ground): R1 BTN, R2 gate,
+    # R3 pull-down (7.62), Q1 (SMD, on B) between R2 and J7.3
+    "R1": (0.5, -25.54, 90.0),             # pad 2 (0.5, -35.7) -> J7.1
+    "R2": (-3.0, -25.54, 90.0),            # pad 2 (-3.0, -35.7) -> Q1 gate
+    "R3": (-7.2, -28.08, 90.0),            # pad 1 gate (bottom), pad 2 GND (-7.2, -35.7)
+    "Q1": (-5.0, -38.4, 90.0),             # drain (3) up to J7.3, gate (1) to R2, source (2) by R3.2
+    # Toniebox out, turned so +9V_IN (pad 1) is on the J1 side
+    "J2": (8.5, -16.5, 180.0),
+}
+SMD_ON_B = ("F1", "Q1")
+
+# (net, width, pads in join order).  Order = priority: the first nets get the straight
+# lines, the later ones go round them or hop.
+DEFAULT_ORDER = "18,13,8,9,17,12,14,10,11,20,19,22,16,21,15"
+PINNED = 8                                     # ORDER_SEED shuffles only after these
+ROUTE_PLAN = [
+    ("/+9V_IN", PWR_W, [("J1", "1"), ("F1", "1"), ("J2", "1")]),
+    ("/+9V", PWR_W, [("F1", "2"), ("J3", "1")]),
+    # pinned order (PINNED): the I2S three INNER first (DIN, BCLK, LRC), each outer one
+    # going round the last, then AMP_SD_IO (D7) outside them, over the top of the amp column.  Outer-first
+    # let LRC hug the J5 row and box DIN in (seed search 2026-12-12).
+    ("/I2S_DIN", SIG_W, [("J5", "4"), ("J6", "3")]),
+    ("/I2S_BCLK", SIG_W, [("J5", "5"), ("J6", "2")]),      # D9 = BCLK
+    ("/I2S_LRC", SIG_W, [("J5", "6"), ("J6", "1")]),       # D8 = LRC on this board
+    ("/AMP_SD_IO", SIG_W, [("J4", "6"), ("JP1", "1")]),    # D5, down into the XIAO
+    ("/AMP_SD", SIG_W, [("JP1", "2"), ("J6", "5")]),       # JP1 hops the bundle
+    ("/+5V", PWR_W, [("J3", "3"), ("C1", "1"), ("C2", "1"), ("J5", "1"), ("J6", "7")]),
+    ("/QUIET_IO", SIG_W, [("J4", "5"), ("R5", "1")]),     # D4
+    ("/QUIET", SIG_W, [("R5", "2"), ("J9", "1")]),
+    ("/LOUD_IO", SIG_W, [("J4", "4"), ("R6", "1")]),      # D3
+    ("/LOUD", SIG_W, [("R6", "2"), ("J9", "3")]),
+    ("/FLAME_IO", SIG_W, [("J4", "3"), ("U1", "9")]),
+    ("/FLAME_5V", SIG_W, [("U1", "8"), ("R4", "1")]),
+    ("/FLAME_DIN", SIG_W, [("R4", "2"), ("J8", "2")]),
+    ("/BTN_IO", SIG_W, [("J4", "1"), ("R1", "1")]),
+    ("/BTN", SIG_W, [("R1", "2"), ("J7", "1")]),
+    ("/LED_GATE_IO", SIG_W, [("J4", "2"), ("R2", "1")]),
+    ("/LED_GATE", SIG_W, [("R2", "2"), ("R3", "1"), ("Q1", "1")]),
+    ("/LED_K", SIG_W, [("Q1", "3"), ("J7", "2")]),
+    ("/+5V", PWR_W, [("J8", "1"), ("C3", "1"), ("U1", "5"), ("J7", "4"), ("C4", "1")]),
+    ("/+5V", SIG_W, [("U1", "5"), ("U1", "4"), ("U1", "2"), ("U1", "1"), ("U1", "14"),
+                     ("U1", "13"), ("U1", "12")]),
+    ("/GND", SIG_W, [("J3", "2"), ("J3", "4"), ("C1", "2"), ("C2", "2"), ("J5", "2"),
+                     ("J6", "6"), ("J1", "2"), ("J2", "2"), ("J7", "3"), ("J8", "3"),
+                     ("J9", "2"), ("Q1", "2"), ("R3", "2"), ("C3", "2"), ("C4", "2"),
+                     ("U1", "7"), ("U1", "10")]),
+]
+RAIL_R, RAIL_A0, RAIL_A1 = 45.6, 154, 386     # degrees, y down: 270 = straight to the wall
+RAIL_TAPS = [("J9", "2"), ("J8", "3"), ("J7", "3"), ("J1", "2")]
+
+
+
+# ------------------------------------------------------------------ board
+def place_parts(board, comps, pads, links):
+    nets = {}
+    for name in sorted(set(pads.values())):
+        ni = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(ni)
+        nets[name] = ni
+    fps = {}
+    for ref in sorted(comps):
+        if ref in links:
+            continue              # placed after routing, on the hop the router chose
+        c = comps[ref]
+        fp = g.load_fp(c["footprint"])
+        fp.SetReference(ref)
+        fp.SetValue(c["value"])
+        fp.SetPath(pcbnew.KIID_PATH("/" + c["uuid"]))
+        fp.SetSheetname("/")
+        fp.SetSheetfile("carrier-mill.kicad_sch")
+        fp.SetField("Datasheet", "~")
+        fp.SetExcludedFromBOM(False)
+        board.Add(fp)
+        if ref.startswith("H"):
+            x, y = g.HOLES[int(ref[1:]) - 1]
+            rot = 0.0
+        else:
+            x, y, rot = PLACE[ref]
+        fp.SetPosition(V(x, y))
+        fp.SetOrientationDegrees(rot)
+        if ref in SMD_ON_B:
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        for p in fp.Pads():
+            key = (ref, p.GetNumber())
+            if key in pads:
+                p.SetNet(nets[pads[key]])
+        fps[ref] = fp
+    return nets, fps
+
+
+def rules(board):
+    ds = board.GetDesignSettings()
+    ds.SetCopperLayerCount(2)          # 2-layer stackup, B.Cu carries everything
+    ds.SetBoardThickness(mm(1.6))
+    ds.m_MinClearance = mm(0.4)
+    ds.m_TrackMinWidth = mm(0.4)
+    ds.m_CopperEdgeClearance = mm(0.5)
+    ds.m_HoleClearance = mm(0.25)
+    ds.m_HoleToHoleMin = mm(0.25)
+    ds.m_MinThroughDrill = mm(0.3)
+    ds.m_MinSilkTextHeight = mm(0.8)
+    ds.m_MinSilkTextThickness = mm(0.15)
+    ds.m_SilkClearance = mm(0.0)
+
+
+def courtyard_rects(fps):
+    rects = []
+    for ref, fp in fps.items():
+        if fp.IsFlipped():
+            continue
+        cy = fp.GetCourtyard(pcbnew.F_CrtYd)
+        if cy.OutlineCount() == 0:
+            continue
+        bb = cy.BBox()
+        x0, y0 = unV(bb.GetOrigin())
+        x1, y1 = unV(bb.GetEnd())
+        rects.append(gridroute.Shape("rect", ref, (0,), x0, y0, x1, y1))
+    return rects
+
+
+def run_router(fps):
+    keep = [(x, y, g.R_HOLE_KEEP) for x, y in g.HOLES] + [(0.0, 0.0, g.R_CENTRE_KEEP)]
+    rt = gridroute.Router(g.R_BOARD, 0.5, keep, single=True, jumpers=True)
+    rt.top_rects = courtyard_rects(fps)
+    for ref, fp in fps.items():
+        for p in fp.Pads():
+            if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH or not p.GetNetname():
+                continue
+            x, y = unV(p.GetPosition())
+            bb = p.GetBoundingBox()
+            x0, y0 = unV(bb.GetOrigin())
+            x1, y1 = unV(bb.GetEnd())
+            w, h = x1 - x0, y1 - y0
+            if abs(w - h) < 0.01 and p.GetShape() in (pcbnew.PAD_SHAPE_CIRCLE, pcbnew.PAD_SHAPE_OVAL):
+                rt.add_pad((ref, p.GetNumber()), p.GetNetname(), x, y, "circle", w / 2, (0,),
+                           (x, y, w / 2))
+            else:
+                rt.add_pad((ref, p.GetNumber()), p.GetNetname(), x, y, "rect", min(w, h) / 2, (0,),
+                           (x0, y0, x1, y1))
+    failed = []
+    for net, width, keys in ROUTE_PLAN:
+        for k in keys:
+            assert rt.pads[k][0] == net, (k, rt.pads[k][0], net)
+    # GND rail round the wall-side rim, behind the terminals (their pads sit at r 42.4,
+    # the rail at r RAIL_R): every terminal's GND pin taps it from outside, so the signals
+    # coming in to the terminals from the board never cross ground.
+    rail = [(RAIL_R * math.cos(math.radians(t)), RAIL_R * math.sin(math.radians(t)))
+            for t in range(RAIL_A0, RAIL_A1 + 1, 4)]
+    rt.add_fixed("/GND", PWR_W, rail)
+    idx = list(range(len(ROUTE_PLAN)))         # entries by their ROUTE_PLAN index
+    seed = os.environ.get("ORDER_SEED")
+    # default tail order = ORDER_SEED 11 of the 12-13 search (39 seeds): every net
+    # routed, 2 links, both GND.  ORDER / ORDER_SEED override it for a new search.
+    order = os.environ.get("ORDER") or (None if seed else DEFAULT_ORDER)
+    if order:                                  # explicit tail order (promotion search)
+        head = [int(t) for t in order.split(",") if t]
+        idx = idx[:PINNED] + head + [i for i in idx[PINNED:] if i not in head]
+    elif seed:                                 # search: shuffle all but the pinned head
+        import random
+        tail = idx[PINNED:]
+        random.Random(int(seed)).shuffle(tail)
+        idx = idx[:PINNED] + tail
+    plan = ([(None, ("/GND", SIG_W, [k])) for k in RAIL_TAPS]
+            + [(i, ROUTE_PLAN[i]) for i in idx])
+    print("ORDERUSED", ",".join(str(i) for i in idx[PINNED:]), file=sys.stderr)
+
+    def on_tree(net, key):
+        x, y = rt.pads[key][1], rt.pads[key][2]
+        i, j = rt.ij(x, y)
+        return (0, j * rt.N + i) in rt.tree.get(net, ())
+
+    # the I2S three go over the centre hole together, so JP1 can hop all three: a
+    # blocker from the hole down to the board edge stands while they route (DIN alone
+    # otherwise goes under the hole and JP1's pad 2 is boxed in: run j0, 2026-12-13).
+    i2s = {i for i, e in enumerate(ROUTE_PLAN) if e[0].startswith("/I2S_")}
+    blocker = gridroute.Shape("seg", "__block__", (0,), 0.0, g.R_CENTRE_KEEP, 0.0, g.R_BOARD, 0.3)
+    for pi, (net, width, keys) in plan:
+        if pi in i2s and blocker not in rt.shapes:
+            rt.add_shape(blocker)
+        elif pi not in i2s and blocker in rt.shapes and pi is not None:
+            rt.shapes.remove(blocker)
+        first = keys[0]
+        if net in rt.tree and not on_tree(net, first):     # join what is already laid
+            ok = any(rt.connect(net, w, first) for w in (width, 0.8, SIG_W) if w <= width)
+            if not ok:
+                failed.append((net, first, "trunk", pi))
+            print("route", net, first, "-> trunk", "ok" if ok else "FAILED", file=sys.stderr)
+        rt.join_pad(net, first)
+        done = {first}
+        todo = list(keys[1:])
+        while todo:
+            def dmin(k):
+                px, py = rt.pads[k][1], rt.pads[k][2]
+                return min(math.hypot(px - rt.pads[d][1], py - rt.pads[d][2]) for d in done)
+            todo.sort(key=dmin)
+            k = todo.pop(0)
+            ok = False
+            for w in (width, 0.8, SIG_W):
+                if w <= width and rt.connect(net, w, k):
+                    ok = True
+                    break
+            if ok:
+                rt.join_pad(net, k)
+                done.add(k)
+            else:
+                failed.append((net, k, "", pi))
+            print("route", net, k, "ok" if ok else "FAILED", file=sys.stderr)
+    return rt, failed
+
+
+def add_tracks(board, nets, rt):
+    for net, width, L, pts in rt.out_tracks:
+        for a, b in zip(pts, pts[1:]):
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(V(*a))
+            t.SetEnd(V(*b))
+            t.SetWidth(mm(width))
+            t.SetLayer(pcbnew.B_Cu)
+            t.SetNet(nets[net])
+            board.Add(t)
+
+
+def link_list(rt):
+    """The router's hops as 0R links: snap each to its pitch, centre it on the hop."""
+    out = []
+    for net, x1, y1, x2, y2 in rt.out_jumpers:
+        L = math.hypot(x2 - x1, y2 - y1)
+        pitch = min(LINK_FP, key=lambda p: abs(p - L))
+        assert abs(pitch - L) < 0.2, (net, L)
+        ang = math.degrees(math.atan2(-(y2 - y1), x2 - x1))     # KiCad: + = CCW on screen
+        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+        ux, uy = (x2 - x1) / L, (y2 - y1) / L
+        px, py = cx - ux * pitch / 2, cy - uy * pitch / 2       # pad 1 (footprint origin)
+        out.append({"net": net, "pitch": pitch, "x": round(px, 4), "y": round(py, 4),
+                    "rot": round(ang, 3), "footprint": "Resistor_THT:" + LINK_FP[pitch]})
+    for k, d in enumerate(out):
+        d["ref"] = "R%d" % (LINK_REF0 + k)
+    return out
+
+
+def place_links(board, nets, comps, links):
+    fps = {}
+    for d in links:
+        c = comps[d["ref"]]
+        assert c["footprint"] == d["footprint"], (d["ref"], c["footprint"], d["footprint"])
+        fp = g.load_fp(c["footprint"])
+        fp.SetReference(d["ref"])
+        fp.SetValue(c["value"])
+        fp.SetPath(pcbnew.KIID_PATH("/" + c["uuid"]))
+        fp.SetSheetname("/")
+        fp.SetSheetfile("carrier-mill.kicad_sch")
+        fp.SetField("Datasheet", "~")
+        fp.SetExcludedFromBOM(False)
+        board.Add(fp)
+        fp.SetPosition(V(d["x"], d["y"]))
+        fp.SetOrientationDegrees(d["rot"])
+        for p in fp.Pads():
+            p.SetNet(nets[d["net"]])
+        fps[d["ref"]] = fp
+    return fps
+
+
+def mark_link_jumpers(path):
+    """KiCad 10 jumper pad groups: a 0R link's two pads are one conductor, so DRC and the
+    ratsnest stop asking for copper between them.  The Python API cannot set the group
+    (the vector is unwrapped), so it is written into the saved file."""
+    t = open(path).read()
+    parts = re.split(r"(?m)^(?=\t\(footprint )", t)
+    for i, p in enumerate(parts):
+        if '"0R link"' in p:
+            q = p.replace("(duplicate_pad_numbers_are_jumpers no)",
+                          '(duplicate_pad_numbers_are_jumpers no)\n\t\t(jumper_pad_groups ("1" "2"))', 1)
+            assert q != p
+            parts[i] = q
+    open(path, "w").write("".join(parts))
+
+
+def add_gnd_pour(board, ni):
+    z = pcbnew.ZONE(board)
+    z.SetLayer(pcbnew.B_Cu)
+    z.SetNet(ni)
+    z.SetLocalClearance(mm(0.6))
+    z.SetMinThickness(mm(0.5))         # >= the isolation width: no slivers the V-bit leaves
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)
+    z.SetThermalReliefGap(mm(0.5))
+    z.SetThermalReliefSpokeWidth(mm(0.5))
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    z.SetZoneName("GND_B")
+    o = z.Outline()
+    o.NewOutline()
+    for x, y in g.circle_poly(0, 0, g.R_BOARD - 0.5, 96):
+        o.Append(V(x, y))
+    board.Add(z)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+
+
+TERM_LABELS = dict(g.TERM_LABELS)
+TERM_LABELS["J7"] = ("CONSOLE", ["BTN", "LED-", "GND", "+5V"])
+
+
+def silk(board, fps):
+    for ref, (title, labels) in TERM_LABELS.items():
+        x0, y0, rot = PLACE[ref]
+        ang = rot + 90.0
+        fps[ref].Reference().SetVisible(False)
+        if ref == "J1":
+            # inward of J1 is C4's outline: pin labels beside the row ends, title beyond
+            for lx, lab in ((-3.4, labels[0]), (6.9, labels[1]), (9.0, ref + " " + title)):
+                bx, by = g.local_to_board(x0, y0, rot, lx, 0.0)
+                g.add_text(board, lab, bx, by, ang, 0.9 if lx < 8 else 0.8, just=-1)
+            continue
+        for k, lab in enumerate(labels):
+            bx, by = g.local_to_board(x0, y0, rot, k * 3.5, -3.8)
+            g.add_text(board, lab, bx, by, ang, 0.9, just=-1)
+        if ref == "J2":
+            g.add_text(board, "J2 " + title, 10.6, -16.5, 0.0, 0.9, just=-1)
+            continue
+        n = len(labels)
+        # J7/J8/J9: title beyond pin 1 (the other end has R4 and R5 standing there)
+        lx = -3.1 if ref in ("J7", "J8", "J9") else (n - 1) * 3.5 + 3.1
+        bx, by = g.local_to_board(x0, y0, rot, lx, -3.8)
+        g.add_text(board, ref + " " + title, bx, by, ang, 0.8, just=-1)
+    for h in ("H1", "H2", "H3", "H4"):
+        fps[h].Reference().SetVisible(False)
+    fps["J6"].Reference().SetVisible(False)           # the MAX98357A text names it
+    fps["R4"].Reference().SetPosition(V(-27.0, -29.6))   # left of its body, clear of J8
+    for ref, fp in fps.items():
+        r = fp.Reference()
+        if r.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+            r.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+            r.SetTextThickness(mm(0.15))
+        pads = list(fp.Pads())
+        if ref[0] in "RCJ" and len(pads) == 2 and not fp.IsFlipped():
+            (ax, ay), (bx, by) = (unV(p.GetPosition()) for p in pads)
+            if math.hypot(bx - ax, by - ay) > 6.0:       # axial body between the pads
+                a = math.degrees(math.atan2(-(by - ay), bx - ax))
+                a = (a + 90.0) % 180.0 - 90.0                # keep it readable
+                r.SetPosition(V((ax + bx) / 2, (ay + by) / 2))
+                r.SetTextAngleDegrees(a)
+                r.SetKeepUpright(False)
+    g.add_text(board, "Tonie Rocket carrier V1-mill 2026-12-13", -40.0, 6.0, 90.0, 1.2)
+    g.add_text(board, "XIAO ESP32-S3  USB-C ->", -20.0, -5.0, 0.0, 0.9)
+    g.add_text(board, "MAX98357A", 15.2, -11.0, 0.0, 0.9)
+
+
+def net_classes(pro):
+    d = json.load(open(pro))
+    ns = d.setdefault("net_settings", {})
+    cls = [c for c in ns.get("classes", []) if c.get("name") not in ("Power",)]
+    for c in cls:
+        if c.get("name") == "Default":
+            c.update({"clearance": CLEAR, "track_width": SIG_W})
+    base = dict(cls[0]) if cls else {"name": "Default"}
+    pw = dict(base)
+    pw.update({"name": "Power", "track_width": PWR_W, "clearance": CLEAR, "priority": 0})
+    ns["classes"] = cls + [pw]
+    ns["netclass_patterns"] = [{"netclass": "Power", "pattern": n} for n in g.POWER_NETS]
+    json.dump(d, open(pro, "w"), indent=2)
+    open(pro, "a").write("\n")
+
+
+def score(board, nets, rt):
+    """Search mode: hops as F.Cu stand-ins, pour, count what the connectivity says is open."""
+    for net, x1, y1, x2, y2 in rt.out_jumpers:
+        t = pcbnew.PCB_TRACK(board)
+        t.SetStart(V(x1, y1))
+        t.SetEnd(V(x2, y2))
+        t.SetWidth(mm(0.6))
+        t.SetLayer(pcbnew.F_Cu)
+        t.SetNet(nets[net])
+        board.Add(t)
+    add_gnd_pour(board, nets["/GND"])
+    board.BuildConnectivity()
+    return board.GetConnectivity().GetUnconnectedCount(False)
+
+
+def main():
+    if os.environ.get("PLACE_JSON"):
+        PLACE.update({k: tuple(v) for k, v in json.loads(os.environ["PLACE_JSON"]).items()})
+    comps, pads = g.read_netlist()
+    link_refs = {r for r, c in comps.items() if c["value"] == "0R link"}
+    board = pcbnew.NewBoard(OUT)
+    rules(board)
+    nets, fps = place_parts(board, comps, pads, link_refs)
+    g.outline(board)
+    rt, failed = run_router(fps)
+    add_tracks(board, nets, rt)
+    if os.environ.get("SEARCH"):
+        u = score(board, nets, rt)
+        print("SCORE %d %d %d" % (u, len(failed), len(rt.out_jumpers)))
+        print("FAILIDX", ",".join(sorted({str(f[3]) for f in failed if f[3] is not None})))
+        return
+    links = link_list(rt)
+    json.dump(links, open(LINKS, "w"), indent=1)
+    if link_refs:
+        if len(link_refs) != len(links):
+            raise SystemExit("schematic has %d links, the route made %d: rerun gen_sch.py"
+                             % (len(link_refs), len(links)))
+        fps.update(place_links(board, nets, comps, links))
+    for f in failed:
+        print("UNROUTED", f)
+    print("links:", len(links), [(d["ref"], d["net"], d["pitch"]) for d in links])
+    if not os.environ.get("NOPOUR"):
+        add_gnd_pour(board, nets["/GND"])
+    silk(board, fps)
+    pcbnew.SaveBoard(OUT, board)
+    mark_link_jumpers(OUT)
+    net_classes(os.path.splitext(OUT)[0] + ".kicad_pro")
+    with open(os.path.splitext(OUT)[0] + ".kicad_dru", "w") as f:
+        # a pad the router already reaches by track may take one pour spoke (J5.2 has a
+        # track to C2.2 and room for one spoke; KiCad's default asks for two)
+        f.write('(version 1)\n(rule "one spoke"\n  (constraint min_resolved_spokes 1))\n')
+    print("wrote", OUT, "(links in schematic: %d)" % len(link_refs))
+
+
+if __name__ == "__main__":
+    main()

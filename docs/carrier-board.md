@@ -202,3 +202,51 @@ instead of ordering V1 from JLCPCB. V1 as laid out is two-layer: 155 F.Cu + 63 B
   layer** (e.g. +5V to the wall loads around the rim, the switch terminal moved, U1/R/Q near the pins they
   serve), plus a few top-side wire jumpers; the space between the XIAO's rows (8.5 mm under the sockets) takes
   a jumper easily. Jumper count after a re-placement is not measured.
+
+## Mill version laid out (2026-12-13): `kicad/carrier-mill/`
+
+Scott: "Yes, lay it out". It's a separate project made by `kicad/gen_pcb_mill.py`, from the same
+`gen_sch.py --mill`. V1 (`kicad/carrier/`, JLCPCB, two layers) is unchanged and stays the fallback.
+
+**Result:** every net routed on B.Cu with a GND pour, no vias, no wire jumpers. There are **2 0R
+links, both GND**: R11 (7.62) and R12 (10.16, a stitch; the pour also reaches both its ends). DRC
+with schematic parity: 0 unconnected, 0 copper or footprint errors, 13 notes (silk only, plus one
+0.25 mm +5V stub). pcbmill consolidation: 83 holes on 0.813/1.181/3.175 bits, every ring ≥ 0.25. ERC
+0, `check_netlist.py carrier-mill` 0 mismatches. Not milled. Render: `kicad/carrier-mill/plots/carrier-mill-bottom.png`.
+
+**Different from V1, and the firmware has to follow it:**
+
+| XIAO pin | V1 | Mill board |
+|---|---|---|
+| D0 | BTN | BTN |
+| D1 | LED gate (PWM) | LED gate (PWM) |
+| D2 | FLAME data | FLAME data (through U1 gate C) |
+| D3 | QUIET | **LOUD** |
+| D4 | LOUD | **QUIET** |
+| D5 | AMP SD (via JP1, open) | AMP SD (via JP1, open) |
+| D8 | I2S BCLK | **I2S LRC** |
+| D9 | I2S LRC | **I2S BCLK** |
+| D10 | I2S DIN | I2S DIN |
+
+- **J7 CONSOLE pin order is BTN, LED−, GND, +5V** (silk says so), not V1's SW, GND, LED+, LED−.
+  GND and LED− were swapped because the SOT-23's pin order left Q1's source and R3's GND end in
+  a pocket with no ground.
+- **U1 = SN74AHCT125N (DIP-14)**: gate C is used (A pin 9 = FLAME_IO, Y pin 8, OE pin 10 to GND).
+  Gates A, B, D have OE and A tied to +5V, outputs not connected. Ordered from Amazon (Bridgold 10 pcs);
+  the order isn't confirmed in InvenTree yet.
+- **JP1 lies under the XIAO**, diagonally across the three I2S lines (an axial 0R position, 7.62).
+  AMP_SD has to cross the I2S bundle in every layout, because the amp has SD between DIN and GND/VIN.
+  JP1 makes that crossing. To fit it, pull the XIAO out of its sockets.
+- R3 and JP1 use 7.62 axial footprints. R4 stands upright (2.54). Q1 and F1 are SMD on the copper side.
+- **0R links are KiCad 10 jumper-pad footprints** (`jumper_pad_groups`, written into the file by the
+  generator), so DRC treats each link as one conductor. Kit #605 (EAONE, SLN Laser Area L2-D4).
+
+**Ruled out on the way** (what killed each is in `docs/TRAPS.md`):
+- Pour-only GND and GND routed last both left islands. The fixed rim rail behind the terminals fixed that.
+- Routing the I2S bundle outermost line first boxed DIN in.
+- AMP SD on D7 (front row) ran under J5 and sealed J5.2/C2.2 off from ground.
+- Random route orders before fixing the pin order: they plateau at 4–6 unconnected whatever the order.
+
+**Still open:** F1 (1.1 A 1812 PTC) is a buy: the only PTC in stock is #870, 500 mA 1206.
+The 0.8 mm blank is thinner than V1's 1.6 (the LM2596 and the terminals hang off it). Silk is
+cosmetic: J9's title clips U1's outline, and a few pin labels touch pads.

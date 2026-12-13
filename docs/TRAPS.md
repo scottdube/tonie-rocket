@@ -263,3 +263,41 @@ there was no way to fan the wires out and solder them (Scott caught it in the mo
 - A HoleFeature's participant bodies can't be edited through fusion-essentials, and in a doc whose
   root came in hidden (doc_copy) a new `model_hole` fails `InternalValidationError: logicalSelection`
   even with the body bulb on. A sketch circle + `model_extrude` cut with `target_bodies` works.
+
+## One-sided carrier routing: what cost a run each (2026-12-12/13, `kicad/gen_pcb_mill.py`)
+- **A 0 Ω resistor is rated by current, not by its wattage size.** I wrote (in chat only) that 0R links
+  had to stay off the power nets "because a ¼ W part isn't rated for the flame's current". Scott caught
+  it: with no resistance the limit is the lead and the film, typically ~2 A for the ¼ W axial size
+  (≤ 50 mΩ). The EAONE kit (#605) has no datasheet, so 2 A is unverified. Power nets may take links.
+- **Greedy grid routing of a bundle that fans between two rows: route the INNER line first.** The
+  three I2S lines run from the XIAO front row (J5) round to the amp column (J6). Routed outermost first
+  (LRC), the first track hugged the J5 row on its shortest path, BCLK had to go under the row and DIN
+  was boxed in. Inner first (DIN, BCLK, LRC), each later track goes round the last: three clean
+  parallel diagonals. The router's order is pinned for those (`PINNED`).
+- **Ground left to the pour alone, or routed last, leaves islands** (18–25 unconnected). A fixed GND
+  rail round the wall-side rim, outside the terminals (pads at r 42.4, rail at r 45.6), lets every
+  terminal's GND pin tap it outward with no signal crossing; routing GND early made it worse (8–11 fails).
+- **On a flipped (B.Cu) footprint the rotation sign runs the other way on screen.** Q1 (SOT-23 on the
+  copper side) at −90° put the drain at the bottom; +90° put it at the top. Print the pads after placing.
+- **Random route orders plateau.** 39 shuffled orders on one placement ranged from 4 to 17 unconnected;
+  the remaining failures were placement (a part's courtyard on a terminal pad, a net whose pins sit in
+  crossing order). Fix the order of the pins first (swap MCU pins: the ESP32-S3 routes I2S and GPIO
+  anywhere; swap a terminal's pins), then search orders.
+- **A line that has to cross a bundle gets a jumper at the crossing, not a new MCP pin.** AMP_SD
+  had to cross the I2S bundle in every layout (on the MAX98357A, SD sits between DIN and
+  GND/VIN). Moving it to D7 on the front row only moved the crossing: the track ran under the J5 row
+  and walled J5.2/C2.2 off from ground. The fix was the board's unfitted 0R position (JP1), placed
+  diagonally across the bundle under the XIAO.
+- **A SOT-23's pin order is fixed; rotating it does not change which side a pin is on.** Q1's
+  source (GND) and R3's GND end ended up in a pocket enclosed by LED_K, +5V and LED_GATE, and no
+  rotation of Q1 helped (a mirror image would, but the part only comes one way). Swapping two pins
+  on the terminal (J7 GND and LED−) fixed it. When a pocket won't route, look at the terminal's pin order.
+- **A greedy router can put a track where a later net needs the only way out.** DIN took the short
+  path under the centre hole and boxed in JP1 pad 2. `run_router` now adds a temporary blocker
+  under the hole while the I2S nets route, then removes it.
+- **KiCad DRC doesn't know a 0R link joins its pads**, so every link showed as unconnected. KiCad 10
+  footprints can say `(jumper_pad_groups ("1" "2"))`. The Python API doesn't wrap that vector, so
+  `gen_pcb_mill.py` writes it into the saved file (`mark_link_jumpers`).
+- **The router's GND tree and the pour don't agree.** R12 joins two points the pour already joins
+  (the DRC run before the jumper groups showed only R11 unconnected). Check which links the pour
+  makes redundant before calling a link necessary.

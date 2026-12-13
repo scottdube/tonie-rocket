@@ -1,0 +1,20 @@
+[
+ {
+  "net": "/GND",
+  "pitch": 7.62,
+  "x": 5.5559,
+  "y": 10.3059,
+  "rot": -45.0,
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+  "ref": "R11"
+ },
+ {
+  "net": "/GND",
+  "pitch": 10.16,
+  "x": -17.045,
+  "y": -13.0,
+  "rot": -180.0,
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "ref": "R12"
+ }
+]
