@@ -139,7 +139,7 @@ one stud.
 ## Flame (v2, 2026-12-10)
 
 **Own doc since 2026-12-12: Fusion `Tonie Rocket Flame`** (urn:adsk.wipprod:dm.lineage:frA5J-9cTjSe2635oywjIQ),
-linked into the main doc v40 as `Tonie Rocket Flame:1` at y −30 (the old Position5 move), so edit the
+linked into the main doc v41 as `Tonie Rocket Flame:1` at y −30 (the old Position5 move), so edit the
 Flame doc, save, then update the reference in the main doc (same rule as the Launch Button). Made with
 doc_copy of Flame:1: 22 steps healthy, Body3 81,695 and Body4 264,390 mm³ (identical to the local copy).
 The root sketches WireGroove and Bosses did not come across as sketches: they are folded into **Base
@@ -170,6 +170,14 @@ channels: the L3→R1 return crossed L3's top pads beside the boss at (62, −40
 the wall is at x 71) and the top crossing ran over the cord groove. Moving L3/R3 down one LED to make room
 was also rejected once the gap-channel route was found, because it cost 2 LEDs. `cad/out/flame-backer.3mf`
 re-exported (bbox unchanged; floors measured at z 9.0, 9.4 and 10.5).
+
+**Solder bays (Flame v4, main doc v41, 2026-12-12):** Scott, looking at v3: a 3.6 mm channel meeting the
+strip end leaves no room to get three wires onto pads that span the strip's width. Sketch `SolderBays` →
+Extrude15: at each of the 15 strip ends a bay **10.6 wide × 2.5 deep** (channel depth), reaching 2 mm under
+the strip end and out to meet its channel, so the wires fan out to all three pads. 1 mm of pocket floor is
+left each side so the strip edges still rest on it. All 15 checked clear of the wall (≥0.8), the bosses
+(≥4.8 from centre) and the cord groove. **Lesson:** size the channel mouth to the pads it serves, not to the
+wire bundle.
 
 Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:

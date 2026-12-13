@@ -243,3 +243,9 @@ splines and the A's small counter can't be offset that far. Pockets were left st
 - The copy kept the source occurrence's HIDDEN state as its root light bulb: every export was ~1.7 KB
   (empty) and `view_set show` on the bodies left them invisible. Background clicks on the browser eye
   did not register either; it needs a real click.
+
+## A wire channel's mouth must be as wide as the pads it feeds (2026-12-12)
+Flame backer v3 had 3.6 mm wire channels running straight into the end of each 12 mm LED strip pocket.
+The channel held the 3-wire bundle fine, but the strip's 5V / DIN / GND pads span its whole width, so
+there was no way to fan the wires out and solder them (Scott caught it in the model). Fixed in v4 with a
+10.6 mm solder bay at every strip end. Check the place a wire lands, not just the run it lies in.
