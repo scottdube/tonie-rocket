@@ -432,6 +432,15 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   strip shows as a lip. Scott's eye verdict still to come. If the halo is real by eye, its likely path: the red face is
   0.8 deep but the skin only 0.6, so 0.2 mm of red pocket wall faces the lit cavity; making the red face 0.6 (= skin)
   puts black on every pocket wall.
+  **Scott by eye (2026-12-12): coupon work done, no more coupons.** The halo is still there but much less, and he likes
+  it ("more of a 60s, 70s space feel"): keep it, so the red face stays 0.8. **Elephant foot was still 0.15 on this
+  print** (he thought the 3MF carried it; a Fusion 3MF carries geometry only), yet the edges look tight, so elephant foot
+  is NOT shown to be the cause of the thin-letter outlines; the black core stopped them. The white blob at the foot of
+  the A is a print defect (Scott puts it down to elephant foot; it shrinks layer 1 and cannot add material, so a
+  filament-change ooze is as likely). **What bothers him: black showing on the side edges and top.** Settled fix: the
+  black core sits inside a red skin all round (red walls, black inside), for the real console. The bottom strip's lip
+  is fine. **Settled recipe for the real LAUNCH wall:** 0.8 mm red face, 0.6 mm white letter skins, black core behind,
+  red skin round the black on every outside face, elephant foot 0 for the multi-colour face, red/black 100 % infill.
   Photo `docs/reference/launch-mockup-hood-one-led.jpg` (same test, front wall off, looking into the hood in its red cap,
   only LED 1 lit): the light stays as a tight bright patch at its own pocket. The neighbouring pockets and most of the
   sloped roof get little light, so expect hot spots in front of each LED and dim letters between them. No red glow shows
