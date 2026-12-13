@@ -6,6 +6,8 @@
 //   a = diffusion coupon: warm orange, every LED   e = warm orange, every other LED
 //       (stands in for 60/m; cad/coupon/README.md)
 //   + / - = brightness cap up / down by 10
+//   m = toggle SQUEEZE: the whole flame, root to tip, on the first SQ_LEDS LEDs (the 8-LED
+//       coupon piece), instead of run C's real spacing (which shows only the root on 8)
 #include <Arduino.h>
 #include <Adafruit_NeoPixel.h>
 
@@ -15,6 +17,8 @@ constexpr uint16_t NUM_LEDS = 22;  // run C
 const float Y_MM[NUM_LEDS] = {24, 31, 38, 45, 52, 59, 66, 73, 80, 87, 94,
                               101, 108, 115, 122, 129, 136, 143, 149, 156, 163, 170};
 constexpr float FLAME_LEN = 220.0f; // plate edge to flame tip
+constexpr uint16_t SQ_LEDS = 8;     // LEDs on the coupon piece
+bool squeeze = false;
 
 Adafruit_NeoPixel strip(NUM_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);
 
@@ -50,7 +54,9 @@ void drawFlame(float t, float boost) {
   float reach = 0.8f + 0.45f * boost;
   float lvl = cap / 255.0f * (0.55f + 0.45f * boost);
   for (uint16_t i = 0; i < NUM_LEDS; i++) {
-    float d = Y_MM[i] / FLAME_LEN;
+    if (squeeze && i >= SQ_LEDS) { strip.setPixelColor(i, 0); continue; }
+    // Squeezed: LED 0 at run C's first position, the last one at 200 mm (near the tip).
+    float d = (squeeze ? Y_MM[0] + i * (200.0f - Y_MM[0]) / (SQ_LEDS - 1) : Y_MM[i]) / FLAME_LEN;
     float lick = 0.5f + 0.5f * sinf(t * (3.1f + boost * 4) * spd[i] + ph0[i] - d * 9) *
                                sinf(t * 1.7f + ph1[i]);
     float h = (1.15f - d / reach) * (0.75f + 0.35f * lick) + boost * 0.25f;
@@ -80,6 +86,7 @@ void loop() {
     char k = tolower(Serial.read());
     if (k == 'f') { mode = FLAME; Serial.println("flame"); }
     else if (k == 'l') { mode = LAUNCH; launchStart = millis(); Serial.println("launch"); }
+    else if (k == 'm') { squeeze = !squeeze; Serial.printf("squeeze %s\n", squeeze ? "on" : "off"); }
     else if (k == 'c') { mode = CYCLE; lastCycle = 0; Serial.println("cycle"); }
     else if (k == 'a' || k == 'e') {   // coupon test: fixed warm orange, all or every other
       mode = HOLD;
