@@ -164,3 +164,12 @@ $P gen_pcb_mill.py                                 # same route (deterministic),
 Search a new order after a placement change: `SEARCH=1 ORDER_SEED=n $P gen_pcb_mill.py /tmp/x.kicad_pcb`
 prints `SCORE unconnected failed hops`. Give a scratch path: every run without `SEARCH` rewrites
 `carrier-mill/links.json`. `NOPOUR=1` skips the pour (faster renders).
+
+STEP for Fusion: `carrier-mill/carrier-mill.step` (2026-12-13), origin = board centre (`--user-origin 150x100mm`),
+1.5 mm board, tracks and pour included. KiCad's +Z is the component side, so flip it in Fusion: the
+board hangs component side down. Missing from the STEP: the LM2596 module, the XIAO and the MAX98357A
+(their footprints/sockets are there, not the modules), and F1 (KiCad 10 doesn't ship its 1812 model).
+```
+$K pcb export step --subst-models --include-tracks --include-zones --no-dnp --force \
+  --user-origin 150x100mm -o carrier-mill/carrier-mill.step carrier-mill/carrier-mill.kicad_pcb
+```

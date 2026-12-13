@@ -175,7 +175,7 @@ def place_parts(board, comps, pads, links):
 def rules(board):
     ds = board.GetDesignSettings()
     ds.SetCopperLayerCount(2)          # 2-layer stackup, B.Cu carries everything
-    ds.SetBoardThickness(mm(1.6))
+    ds.SetBoardThickness(mm(1.5))   # the 1.5 mm single-sided blanks ordered 12-13
     ds.m_MinClearance = mm(0.4)
     ds.m_TrackMinWidth = mm(0.4)
     ds.m_CopperEdgeClearance = mm(0.5)
