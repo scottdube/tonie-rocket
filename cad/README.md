@@ -426,6 +426,12 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   splines; taper 30° and 0.5 mm failed too), so the pockets stay straight. `cad/out/launch-coupon-black-core.3mf`,
   10 objects: red 1 (face+border) and 3 (A island face), black 7 (core) and 9 (island core), white 5/11/13/15/17/19.
   Print face down, three colours, elephant foot 0, red and black at 100 % infill.
+  **Printed and lit 2026-12-12** (photos `docs/reference/launch-coupon-black-core-{unlit,lit}-*.jpg`). In the photos:
+  unlit, the letter edges look tight, with no visible gap (elephant foot 0); lit, the red face stays dark and the
+  letters are white with a red halo hugging each letter. A small white blob at the foot of the A. The 1.4 mm bottom
+  strip shows as a lip. Scott's eye verdict still to come. If the halo is real by eye, its likely path: the red face is
+  0.8 deep but the skin only 0.6, so 0.2 mm of red pocket wall faces the lit cavity; making the red face 0.6 (= skin)
+  puts black on every pocket wall.
   Photo `docs/reference/launch-mockup-hood-one-led.jpg` (same test, front wall off, looking into the hood in its red cap,
   only LED 1 lit): the light stays as a tight bright patch at its own pocket. The neighbouring pockets and most of the
   sloped roof get little light, so expect hot spots in front of each LED and dim letters between them. No red glow shows
