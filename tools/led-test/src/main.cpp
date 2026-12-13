@@ -6,6 +6,7 @@
 //   a = diffusion coupon: warm orange, every LED   e = warm orange, every other LED
 //       (stands in for 60/m; cad/coupon/README.md)
 //   + / - = brightness cap up / down by 10
+//   #RRGGBB = hold any color (hex, scaled by cap), e.g. #87CEEB sky blue
 //   m = toggle SQUEEZE: the whole flame, root to tip, on the first SQ_LEDS LEDs (the 8-LED
 //       coupon piece), instead of run C's real spacing (which shows only the root on 8)
 #include <Arduino.h>
@@ -86,6 +87,14 @@ void loop() {
     char k = tolower(Serial.read());
     if (k == 'f') { mode = FLAME; Serial.println("flame"); }
     else if (k == 'l') { mode = LAUNCH; launchStart = millis(); Serial.println("launch"); }
+    else if (k == '#') {               // hold an arbitrary color: '#' + 6 hex digits
+      char hex[7] = {0};
+      if (Serial.readBytes(hex, 6) == 6) {
+        uint32_t c = strtoul(hex, nullptr, 16);
+        mode = HOLD; fillScaled(c >> 16, (c >> 8) & 0xFF, c & 0xFF);
+        Serial.printf("HOLD #%s (cap %u)\n", hex, cap);
+      }
+    }
     else if (k == 'm') { squeeze = !squeeze; Serial.printf("squeeze %s\n", squeeze ? "on" : "off"); }
     else if (k == 'c') { mode = CYCLE; lastCycle = 0; Serial.println("cycle"); }
     else if (k == 'a' || k == 'e') {   // coupon test: fixed warm orange, all or every other
