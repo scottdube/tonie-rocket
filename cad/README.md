@@ -212,6 +212,7 @@ the tab top stays open; it sits behind the plate against the wall. Removed volum
 (hand figure ~567), deepen 816 (8 × 68 × 1.5). No interference in the Flame doc. `flame-backer.3mf` re-exported.
 
 **Print check (2026-12-13):** `flame-backer.3mf` is one watertight solid (0 non-manifold edges), 200.4 × 298 × 14, exported after the v6 changes. The large flat face (31,255 mm², the wall side) is at the TOP of the file (z 14): flip it face-down in the slicer, so the pockets, bays and channels print open-face up. 298 mm long: H2D only (the X1C bed is 256).
+Printed 2026-12-13 on the H2D: **4 walls, 15 % grid, ~4 h** (white PETG HF). Gyroid at 15 % with 4 walls sliced to 5 h; gyroid, not the walls, was the time.
 
 Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:
