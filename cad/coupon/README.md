@@ -47,3 +47,4 @@ of the day.
 | 4 (5 mm, gyroid 15%) | 18 | all 8 | Even glow over the whole tile, no band, no dots, about as even as tile 3. The coarser 15% infill diamonds show through more than tile 3's. Notched edge printed ragged (hard to count; Scott identified it). |
 | 4 (5 mm, gyroid 15%) | 26 (spacer) | all 8 | Even, a soft brighter patch in the middle, no band, no dots. Slightly soft focus. More even than at 18, as expected. |
 | 3 (4 mm, gyroid 30%) | 26 (spacer) | all 8 | The most even yet: uniform over the whole tile, a barely brighter middle, fine crosshatch texture, no dots. |
+| 2 (4 mm, gyroid 15%) | 26 (spacer) | all 8 | Out of focus (bokeh circles), so dots can't be judged. Shows a brighter patch through the middle, less even than tile 3 at 26; coarse texture. |
