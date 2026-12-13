@@ -5,7 +5,7 @@
 #include <Adafruit_NeoPixel.h>
 
 constexpr uint8_t DATA_PIN = D2;   // flame data pin on the carrier board
-constexpr uint16_t NUM_LEDS = 8;   // more than one cut LED is harmless
+constexpr uint16_t NUM_LEDS = 22;  // run C of the flame; extra count is harmless
 constexpr uint8_t BRIGHTNESS = 40; // of 255: plenty to see, ~10 mA a color per LED
 
 Adafruit_NeoPixel strip(NUM_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);
