@@ -205,6 +205,16 @@ the gap between strips, but not over a strip, where it would shadow through the 
   (all strips, the wire hole, the cord slot's end) moves down 8 mm too. The shoulder bosses
   (±62, −40) are above the cut and stay, which also gives L3/R3's top wires 14 mm to the boss
   instead of 6. Flame 220 → 228 mm long. Shell and backer both change (the shell is not printed).
+  **Modeled 2026-12-13 in Fusion `Tonie Rocket Flame` (NOT saved yet):** plane `StretchCut`
+  (XZ −72) → Split1/Split2 → Move1 (lower halves −8) → `StretchBand` sketch of the y −72 faces →
+  Extrude20/21 join 8 mm back (cover, base single bodies again). Then `CordDropFill` (old Ø8 hole
+  at (0, −15) filled z 8 → 10), `CordDropGroove` (back groove slot extended to y −23, 4 deep) and
+  `CordDropHole` (Ø8 through at (0, −23)), all placed before `BackerFace`. Front-face sketches
+  (StripPockets, WireChannels, DataArrows, SolderBays, BusPocket) moved −8 by sketch move; CoverLedge
+  and CordCover bottoms moved −8 (ledge ends −29). 52 features, all healthy. Checks: bbox y −228.42 →
+  78 (was −220.42); cover 81,695 → 84,958 mm³ (section 409 × 8 predicts 84,968); base 248,640 →
+  255,971 (954 × 8 plus the hole/groove/ledge changes predicts ≈ 255,972); CordCover 1,571.76 →
+  1,713.36 (11.8 × 8 × 1.5 exact). Old channels/bays/bus pocket still in; they go with the board.
 - **Tip:** drop the dogleg channel into T. The screw at (0, −180) gets a plain round boss with
   its hole, and the C → T wires run round either side of it.
 - **Top:** the bus board takes the whole top (it replaces the top channel, the bus pocket and the
