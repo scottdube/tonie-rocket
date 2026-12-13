@@ -288,6 +288,12 @@ steel deck; since 2026-12-11 it hangs under, so revisit if the nozzle idea goes 
 ## Behavior
 
 - **Idle:** button LED breathes slowly; flame off.
+  **Idle look tried on the bench 2026-12-13 (through coupon tile 2):** Scott wants off the red at
+  idle, toward a dim white or light blue. Tried sky/azure/royal blue (royal "too blue") and dim
+  white, ice white, pale sky blue, warm white; **he liked pale sky blue #22343B (#87CEEB at ~25%,
+  cap 90) breathing** (5 s, floor 35%, squared swell), once dithered: undithered, the dim end
+  stepped visibly ("mechanical"). Not yet decided whether this replaces "flame off" at idle.
+  Bench keys in `tools/led-test` (`#RRGGBB`, `p`).
 - **Press:** 5 s countdown (button blinks, small flicker, "3… 2… 1…" voice) → ~15 s full
   roaring flame + rumble ("liftoff!") → ~5 s taper → off. Presses during a launch are ignored.
 - **Hold 2 s:** dim steady amber nightlight, silent, auto-off after 30 min; a press ends it early.

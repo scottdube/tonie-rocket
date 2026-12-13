@@ -17,6 +17,9 @@ Nothing in firmware is written yet. Start here, then read the files named below.
   90/255) with the WAV played on the laptop; **Scott: "It's going to be very cool… some tuning to
   do… fantastic."** Tuning not done yet (ignite point, burst brightness, fade). Port the model,
   don't restart it; the browser preview used the same math. Measured currents in `docs/measurements.md`.
+- **Idle glow candidate (2026-12-13):** pale sky blue #22343B breathing, dithered (spec Behavior
+  section; the BREATHE branch of `tools/led-test/src/main.cpp`). At low levels WS2812B 8-bit steps show:
+  keep the per-LED error-diffusion dither and a fast frame rate for any dim fade.
 - **LED map:** `cad/flame/led_map.csv`, 111 WS2812B in chain order L1 L2 L3 R1 R2 R3 C T with
   each LED's position, made by `cad/flame/strip_layout.py`. The firmware paints the yellow-root →
   red-tip gradient and the flicker from these positions (white backer, clear shell: the colour
