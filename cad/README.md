@@ -187,6 +187,15 @@ front channel from the drop hole to L1 is one of the stretches where 6 wires sha
 calipers). 26 AWG is electrically enough everywhere (~0.06 V drop on a 40 cm feed at the 0.6 A cap; fine up
 to the ~2 A the 9 V fuse lets through); the 22 AWG feed is for toughness where the cord is handled.
 
+**Found wiring the printed backer (Scott, 2026-12-13): the wire channels are too tight at the turns.** A
+wire leaving a strip pad does not turn at once; it runs straight for a few mm before it will bend, so it
+will not drop into a channel that turns right at the bay. The v4–v6 bays and channels were sized to the
+wire's cross-section (≤ 1.2 mm per wire) and never to its bend. Fix for any reprint (not done): radius
+every channel-to-bay and channel-to-channel corner (≥ 4–5 mm on the centreline) and give each bay a
+straight run-out before its channel turns. On the printed backer the channels only have to keep wires
+out of the light: the shell's cavity leaves ~16 mm over the backer face, so a wire may stand proud in
+the gap between strips, but not over a strip, where it would shadow through the shell.
+
 **Bus pocket (Flame v5, main doc v42, 2026-12-12; Scott's idea, stripboard):** sketch `BusPocket` → Extrude16,
 x ±10.8, y −15..−3, 2.5 deep, merging the island and channels round the wire hole (≥1.1 to the cavity wall,
 1.9 to the L1/R1 pockets). It opens through to the cord slot behind over x ±4 (the slot leaves only 2 mm of
