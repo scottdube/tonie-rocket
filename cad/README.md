@@ -662,5 +662,5 @@ Body4) is left as it was.
   `top 1` = lower-left corner on top of the sheet.
 - Ops: `Holes x12` (profile2d, inside loops, 0.07 in lead-in, as Setup1's Profile1), then
   `Outsides x4` (outside loops, 5 mm lead-in, as Profile2). Holes first so no part drops before its holes.
-- Still open: the tool is the doc's only plasma tool, **"Mild Steel - 16 GA"**, but the shelves are 20 ga;
-  no machine assigned (same as Setup1).
+- Tool: the doc's only plasma tool, "Mild Steel - 16 GA", on 20 ga shelves. Fine (Scott, 2026-12-13): the
+  tool only carries the speeds, and they suit this cut. No machine assigned (same as Setup1).
