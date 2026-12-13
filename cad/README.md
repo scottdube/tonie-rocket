@@ -215,6 +215,22 @@ the gap between strips, but not over a strip, where it would shadow through the 
   78 (was −220.42); cover 81,695 → 84,958 mm³ (section 409 × 8 predicts 84,968); base 248,640 →
   255,971 (954 × 8 plus the hole/groove/ledge changes predicts ≈ 255,972); CordCover 1,571.76 →
   1,713.36 (11.8 × 8 × 1.5 exact). Old channels/bays/bus pocket still in; they go with the board.
+- **Front-face rework, modeled 2026-12-13 after v8 (NOT saved yet; would be v9):** strip pockets
+  d3 1.0 → **1.4** (Extrude12); data arrows d7 1.4 → **1.8** so they still show below the deeper
+  floors (at 1.4 they went flush and Extrude14 warned). **Under the board:** sketch `BoardSeatFill`
+  (x ±45.7, y −3..−17.1) joined back into the base, Extrude25 z 8 → 10.5 outside x ±4 and Extrude26
+  z 8 → 10 over x ±4, so the back cord groove (floor z 10) stays open. That fills the top channel,
+  the L1/L2/R1/R2 top bays and the bus pocket under the board, and stops short of the x ±47.5
+  verticals, which still reach under the board ends. Filled instead of deleting the old features
+  because each is one multi-profile extrude and the rest of it still carries wires. **Kept** (they
+  still carry wires): the x ±47.5 verticals down past L3/R3, the bottom U-turns, the channels and
+  the bus-pocket remnant round the drop hole below y −17.1. **Tip:** `TipFill` (Extrude27) fills
+  the old dogleg outside the new field (x 6.3–10.85 above y −182.28 and below −193.5); `TipField`
+  (Extrude28) cuts x ±10.8, y −182.28..−193.5, 2.5 deep, leaving a **Ø9 boss** round the M3 hole
+  at (0, −188) (counterbore Ø6.5 stops at z 10.5, the field floor, so the boss is a 1.25 mm ring).
+  C's bottom and T's top open straight into the field; section at y −188 shows the field inside
+  the shell cavity. 59 features, 0 errors, 0 warnings; base 252,219.7 → 253,021.4 mm³, bbox
+  unchanged. Picture: `kicad/flame-bus/plots/backer-v9-front.png`. **Outboard fields not done.**
 - **Tip:** drop the dogleg channel into T. The screw at (0, −180) gets a plain round boss with
   its hole, and the C → T wires run round either side of it.
 - **Top:** the bus board takes the whole top (it replaces the top channel, the bus pocket and the
