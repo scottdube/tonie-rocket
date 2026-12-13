@@ -343,3 +343,11 @@ there was no way to fan the wires out and solder them (Scott caught it in the mo
   connector's wire path, insertion and screwdriver in 3D before calling a layout done.
 - The rim terminals face out with about 12 mm from the fronts to the bell wall. I flagged that as
   probably impossible to wire; **Scott judged 11 mm "probably doable"**, so they stay. Not tried.
+
+## The fuse spec forked and was "fixed" toward the wrong branch (2026-12-13)
+
+The BOM and order list said a 2 A fuse; `carrier-board.md` said a 1.1 A PTC on the 9 V side
+and listed the conflict as open. Scott bought from the order list (uxcell T2A slow-blow square
+fuse, 12-12). On 12-13 Claude rewrote the order list to 1.1 A without asking whether it had
+been bought. **When two docs disagree on a part, ask whether it is already bought before
+editing either; the purchase settles it.**

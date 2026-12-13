@@ -13,7 +13,7 @@ built-in browser and Claude in Chrome (2026-12-10). No prices verified. Nothing 
 4. ~~60 mm arcade button~~ **BOUGHT 2026-12-12 (Scott):** Fayelume 24 mm 5 V LED illuminated push button, 5 pcs, $10.59
 5. Mini toggle ON-OFF-ON, SPDT, center off, 6 mm (1/4") bushing
 6. 9 V 3 A wall supply, 5.5 × 2.1 barrel, center positive, UL listed
-7. Resettable PTC fuse **1.1 A hold**, radial (THT), 16 V or more: RXEF110 / MF-R110 class, a small kit is fine (Amazon: "RXEF110 PTC resettable fuse radial"). It sits on the 9 V side ahead of the buck (`docs/carrier-board.md`); the 2 A / 5 V-side line here was stale. Radial replaces the 1812 SMD F1 on the mill board: lay out its footprint from the part in hand (lead spacing, body), not a guess.
+7. ~~Fuse~~ **BOUGHT 2026-12-12 (Scott):** uxcell 10 pc square micro fuse, **T2A 250 V slow-blow**, radial leads (392/TR5-style, same family as stock #494). This is F1, on the 9 V side ahead of the buck. Not resettable: a blown one is desoldered and replaced. (A 1.1 A PTC was in the carrier doc; no radial PTC arrives in time, and 2 A slow-blow is what was ordered.)
    Was 1.5 A; raised 2026-12-12 (Scott) because the launch peak on 5 V is ~1.9 A with the Dayton.
 8. ~~MAX98357A I2S amp breakout~~ **not needed (2026-12-12):** Scott has one at SLN from the voice-assistant build
 9. ~~Speaker 3 W 8 Ω ~40 mm~~ **not needed (2026-12-12):** using Scott's Dayton DMA45-4

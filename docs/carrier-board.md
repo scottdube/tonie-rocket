@@ -34,7 +34,7 @@ The 3 × 150 Ω backlight resistors stay at the hood, so the console run stays 4
 | Controller | Seeed XIAO ESP32-S3 | stays a module (USB-C for flashing) |
 | Audio | MAX98357A | module (#22) or the chip on a custom board; GAIN floating (9 dB); SD to spare D5 if idle hiss |
 | 9 → 5 V | buck, ≥2 A | LM2596 module (#28) is 43 × 21 × 14, the biggest thing on the board; a chip-down buck on a custom board is ~10 × 10 |
-| Fuse | PTC resettable, ~2 A hold | **open:** BOM puts it on the 5 V side at 2 A; the wiring draft puts 1.1 A on the 9 V side ahead of the buck. Pick one |
+| Fuse | T2A 250 V slow-blow square micro fuse, radial (bought 12-12) | **settled 2026-12-13:** 9 V side ahead of the buck, 2 A slow-blow (the fuse Scott bought; the 1.1 A PTC line below was never reconciled with the order list) |
 | Button LED driver | AO3400A + 100 Ω gate + 100 k gate→GND | drives button LED + backlight together |
 | Flame data | 330 Ω series + 74AHCT1G125 (3.3 → 5 V) | the plan made the buffer conditional ("if LED 1 flickers"); on a custom board just fit it |
 | Flame bulk cap | 1000 µF on 5 V at the flame terminal | |
@@ -58,7 +58,7 @@ The footprint waits for calipers.
 - **Board is ordered from JLCPCB** (2-layer), not milled.
 - **Buck = LM2596 module #28 on pin headers**, swappable like the XIAO and amp. A chip-down buck
   was rejected: nothing to swap if it dies, and it needs SMD assembly. The module sets Ø96.
-- **Fuse = PTC 1.1 A hold on the 9 V side**, ahead of the buck, so a failed buck trips it too.
+- **Fuse on the 9 V side**, ahead of the buck, so a failed buck blows it too. Was "PTC 1.1 A hold"; since 2026-12-13 it is the **T2A slow-blow square fuse Scott bought 12-12** (9 V peak at launch ~1.25 A, wall wart 1.5 A, so 2 A slow-blow is the short-circuit backstop, not a load limit).
   The Toniebox leg branches off before the fuse and is never fused. Rejected: 2 A on 5 V (doesn't
   protect against the buck failing).
 - **Connectors = 3.5 mm screw terminals** (KF350 2-pos, DB301V 3-pos, on hand). JST XH rejected:
@@ -247,7 +247,7 @@ with schematic parity: 0 unconnected, 0 copper or footprint errors, 13 notes (si
 - AMP SD on D7 (front row) ran under J5 and sealed J5.2/C2.2 off from ground.
 - Random route orders before fixing the pin order: they plateau at 4–6 unconnected whatever the order.
 
-**Still open:** F1 (1.1 A 1812 PTC) is a buy: the only PTC in stock is #870, 500 mA 1206.
+**F1 (2026-12-13):** the board still has the 1812 SMD PTC footprint; the part bought is a T2A square micro fuse with radial leads (392/TR5-style), so F1 needs a THT footprint before milling.
 Blank: **Scott ordered 1.5 mm single-sided blanks 2026-12-13** (100 × 150; vendor not recorded), because the 0.8 mm PATIKIL stock flexes about 8× more and the LM2596 and terminals load it. The Ø96 board fits the 100 side with 2 mm a side, the same fit as the 0.8 PATIKIL 150 × 100. Silk is
 cosmetic: J9's title clips U1's outline, and a few pin labels touch pads.
 
