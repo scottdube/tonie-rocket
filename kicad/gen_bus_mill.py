@@ -22,9 +22,9 @@ Coordinates: x = Fusion flame-local x (+x = viewer's LEFT from the front), v = h
 the board's bottom edge. KiCad top view looks at the bare face from BEHIND the flame, where
 Fusion +x is on the right, so KiCad x = x, KiCad y = -v (page offset CX, CY).
 
-Strip pad positions across a 12 mm strip are ESTIMATED from Scott's photo (2026-12-13): with
+Strip pad positions across a 12 mm strip, measured by Scott with calipers 2026-12-13: with
 the + side on the left, + 3.3 / D 6.3 / G 9.3 mm from that edge. A 'down' strip has its +
-edge at +x. MEASURE with calipers before cutting; only row C pad x depends on it.
+edge at +x.
 
 Run: P=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
      $P gen_bus_mill.py      -> flame-bus/flame-bus.kicad_pcb

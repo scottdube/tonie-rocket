@@ -224,8 +224,8 @@ the gap between strips, but not over a strip, where it would shadow through the 
   returns L3→R1 and R3→C in copper. No 0R links. Picture: `kicad/flame-bus/plots/bus-in-place.png`.
   It sits on the backer face with no pocket; **deepen the strip pockets 1.0 → 1.4** so the strip
   pads (2.2 thick strip) are level with the board's copper (0.8). Held by a drop of glue (no
-  holes). **Strip pad x across the strip is estimated from a photo (+ 3.3 / D 6.3 / G 9.3 mm from
-  the + edge): measure before milling**; only the data-pad x positions depend on it.
+  holes). Strip pad x across the strip, from the + edge: **+ 3.3 / D 6.3 / G 9.3 mm, measured by
+  Scott 2026-12-13** (matches the photo estimate, so the board needs no change).
 
 **Bus pocket (Flame v5, main doc v42, 2026-12-12; Scott's idea, stripboard):** sketch `BusPocket` → Extrude16,
 x ±10.8, y −15..−3, 2.5 deep, merging the island and channels round the wire hole (≥1.1 to the cavity wall,
