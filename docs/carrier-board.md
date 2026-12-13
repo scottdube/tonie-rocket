@@ -164,3 +164,41 @@ Images: `cad/out/carrier-board-scratch-bottom.png` (underside), `-iso.png` (insi
   on paper), routing area, and heat from the buck.
 - The other interference, inside Bell (ref) itself, is the simplified plate disc overlapping the
   revolve's top lip. It has no effect on the board.
+
+## Single-sided, milled at SLN: feasibility (2026-12-12)
+
+Scott wants to keep the board **one-sided if possible, so he can mill it at SLN** (Tormach + pcbmill)
+instead of ordering V1 from JLCPCB. V1 as laid out is two-layer: 155 F.Cu + 63 B.Cu segments, 138 vias
+(127 of them GND stitching), 0.25 mm signals at 0.2 clearance. Checked the same day:
+
+**Fits the shop:**
+- Blank: **PATIKIL single-sided 150 × 100 × 0.8 mm, 5 at SLN RB-06** (InvenTree #1082). The Ø96 board
+  fits the 100 side with 2 mm a side: enough against the work stop or probe edge-find (0.5 / 0.15),
+  not the 3.0 eyeballed margin. The 7 × 10 cm blanks are too narrow, and the 1.5 mm double-sided 100 × 75 are too short.
+  0.8 mm is thinner than V1's 1.6; the LM2596 and terminals hang off it (flag, not measured).
+- Drills (snap to nearest of 0.813 / 1.181 / 1.588 / 3.175, annulus gate 0.25): LM2596 2.0/1.0 → 1.181,
+  0.41 ✓; terminals 2.4/1.2 → 1.181, 0.61 ✓; CP 1.6/0.8 → 0.813, 0.39 ✓; **sockets 1.70/1.0 → 1.181,
+  0.26 (passes by 9.5 µm): go to 1.78 pads**. M3 holes 3.2 → 3.175.
+- Ø12 centre cutout: pcbmill's outline pass cuts inner cutouts (CW climb, `outline.py`).
+
+**Doesn't fit as is:**
+- **U1 74AHCT1G125 SOT-23-5**: 0.95 pitch, 0.6 pads = **0.35 mm gap**, under the 0.4 floor, and pin 2
+  (data in) sits between the two GND pins 1 and 3. The V-bit (0.0073 in effective) can cut it, but there's no margin.
+  Options: drop the buffer (the plan had it conditional), a through-hole 74AHCT125 (DIP-14), or mill it and see.
+- **V1's placement doesn't route on one layer.** `kicad/trial_single_sided.py` re-routes V1's placement
+  with mill rules (one copper layer, no vias, 0.45 router clearance, 0.6 signals, SMD treated as on
+  the copper side; it writes to /tmp, not the project):
+
+| Trial | Unrouted |
+|---|---|
+| V1 order, GND as tracks | 12 |
+| V1 order, GND left to a pour | 8 |
+| signals before power, GND to a pour | 8 (5 signals + 3 on +5V) |
+| signals before power, GND as tracks | 17 |
+
+  The knot: the XIAO's wall-side row (J4) fans out to the wall terminals (J7 BTN, J9 QUIET/LOUD, U1→J8),
+  while +5V and GND have to reach both the XIAO's front row (J5 5V) and the same wall terminals (J7 +5V/GND,
+  J8 +5V, C4). Changing the route order only moves the failures around. Single-sided needs a **re-placement made for one
+  layer** (e.g. +5V to the wall loads around the rim, the switch terminal moved, U1/R/Q near the pins they
+  serve), plus a few top-side wire jumpers; the space between the XIAO's rows (8.5 mm under the sockets) takes
+  a jumper easily. Jumper count after a re-placement is not measured.
