@@ -1,8 +1,10 @@
 # Videos
 
 Build videos go on Scott's personal channel (@Scottforyoutube, channel UC9NjHefIKSo_yxgezOZqkaw),
-not the HOT club channel: this is a family build, not a club build. A project playlist is planned
-(Scott, 2026-12-13); not made yet.
+not the HOT club channel: this is a family build, not a club build. **Project playlist** (made 2026-12-13, Public, MANUAL order so
+videos go in build order, not upload order): "Toniebox Rocket Shelf Build: Plasma-Cut Steel, 3D
+Printing, LED Flame", https://www.youtube.com/playlist?list=PLR6bbfWg4JCA. When the plasma clips go
+up, drag them ABOVE the nozzle timelapse (the plate was cut 12-11, the bell printed 12-12).
 
 **Public descriptions name no one and no place:** "my grandson", never his name, his house or the
 town. No house video.
