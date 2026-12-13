@@ -248,5 +248,5 @@ with schematic parity: 0 unconnected, 0 copper or footprint errors, 13 notes (si
 - Random route orders before fixing the pin order: they plateau at 4–6 unconnected whatever the order.
 
 **Still open:** F1 (1.1 A 1812 PTC) is a buy: the only PTC in stock is #870, 500 mA 1206.
-Blank: **Scott ordered 1.5 mm single-sided blanks 2026-12-13** (size and vendor not recorded yet), because the 0.8 mm PATIKIL stock flexes about 8× more and the LM2596 and terminals load it. The Ø96 board needs at least ~100 × 100 with edge-find margin. Silk is
+Blank: **Scott ordered 1.5 mm single-sided blanks 2026-12-13** (100 × 150; vendor not recorded), because the 0.8 mm PATIKIL stock flexes about 8× more and the LM2596 and terminals load it. The Ø96 board fits the 100 side with 2 mm a side, the same fit as the 0.8 PATIKIL 150 × 100. Silk is
 cosmetic: J9's title clips U1's outline, and a few pin labels touch pads.
