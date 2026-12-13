@@ -139,7 +139,7 @@ one stud.
 ## Flame (v2, 2026-12-10)
 
 **Own doc since 2026-12-12: Fusion `Tonie Rocket Flame`** (urn:adsk.wipprod:dm.lineage:frA5J-9cTjSe2635oywjIQ),
-linked into the main doc v39 as `Tonie Rocket Flame:1` at y −30 (the old Position5 move), so edit the
+linked into the main doc v40 as `Tonie Rocket Flame:1` at y −30 (the old Position5 move), so edit the
 Flame doc, save, then update the reference in the main doc (same rule as the Launch Button). Made with
 doc_copy of Flame:1: 22 steps healthy, Body3 81,695 and Body4 264,390 mm³ (identical to the local copy).
 The root sketches WireGroove and Bosses did not come across as sketches: they are folded into **Base
@@ -156,6 +156,20 @@ from the wire hole; `cad/flame/led_map.csv` gives each LED's position for the fi
 `flame-shell.3mf` and checks no jumper crosses a strip. **Rejected:** strips run out along the tongues and
 fins: below their roots they are under 12 mm wide, so the tips are lit from behind. At 10 mm the runs were
 1.5–2.5 mm longer but held the same whole LEDs, so 12 mm still gives 111.
+
+**Pockets and wire channels in the backer (Flame v3, main doc v40, 2026-12-12; Scott: strip 2.2 mm thick,
+no silicone):** on construction plane `BackerFace` (z 8, the face toward the shell): sketch `StripPockets` →
+Extrude12, 8 pockets 12.6 wide, strip length + 0.5 at each end, **1.0 deep** (LEDs stand 1.2 proud so light
+still spreads across the white face); `WireChannels` → Extrude13, slots **3.6 wide × 2.5 deep** (3.5 mm left
+under them; 6 wires of ≤1.1 mm fit two high); `DataArrows` → Extrude14, a 6 × 7 triangle 0.4 below each
+pocket floor pointing the data way. Each strip's out-wire leaves at its end and runs up the 6.4 mm gap
+between the middle and outer columns (channel at x ±47.5), across the top at y −6.5, and crosses the
+centre through the drop hole at y −15, never over the cord groove on the back (x ±4, y −15..68, only 2 mm
+of plate there). **Rejected:** the first jumper routes, checked only as thin lines, failed as 3.6 mm
+channels: the L3→R1 return crossed L3's top pads beside the boss at (62, −40) (no room outside the boss:
+the wall is at x 71) and the top crossing ran over the cord groove. Moving L3/R3 down one LED to make room
+was also rejected once the gap-channel route was found, because it cost 2 LEDs. `cad/out/flame-backer.3mf`
+re-exported (bbox unchanged; floors measured at z 9.0, 9.4 and 10.5).
 
 Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:

@@ -71,15 +71,20 @@ PLAN = [
 HOLE = (0, -15)
 CH = -6.5   # wiring channel along the top
 # Waypoints of the jumper INTO each segment (from the wire hole, then from the previous end).
+G = 47.5    # wire channel down the gap between the middle and outer columns
+# Waypoints of the jumper INTO each segment (from the wire hole, then from the previous end).
+# These are the centre lines of the wire channels cut into the backer (Flame doc v3, sketch
+# WireChannels, 3.6 wide x 2.5 deep); each strip's out-wire leaves at its end and runs in a channel,
+# so no wire ever lies under a strip, a shell boss, or over the cord groove on the back.
 JUMPS = {
-    'L1': [(5, CH), (19, CH)],
-    'L2': [(28.5, -133.5)],
-    'L3': [(47, CH + 1), (47, -46)],
-    'R1': [(67, -95), (66, -50), (49, -43), (49, -12), (46, CH), (-19, CH)],
-    'R2': [(-28.5, -133.5)],
-    'R3': [(-47, CH + 1), (-47, -46)],
-    'C':  [(-67, -95), (-66, -50), (-49, -43), (-49, -12), (-46, CH), (-8, CH), (-8, -21)],
-    'T':  [(8, -176), (8, -184)],
+    'L1': [(9, -15), (9, CH), (19, CH)],
+    'L2': [(26, -134), (32, -131)],
+    'L3': [(38, CH), (G, CH), (G, -48), (57, -48)],
+    'R1': [(57, -101), (G, -101), (G, CH), (9, CH), (9, -15), (-9, -15), (-9, CH), (-19, CH)],
+    'R2': [(-26, -134), (-32, -131)],
+    'R3': [(-38, CH), (-G, CH), (-G, -48), (-57, -48)],
+    'C':  [(-57, -101), (-G, -101), (-G, CH), (-9, CH), (-9, -15), (0, -15)],
+    'T':  [(0, -171), (9, -171), (9, -188), (0, -188)],
 }
 
 def build():
@@ -135,8 +140,8 @@ def render(segs, path):
       'font-family="Helvetica, Arial, sans-serif">' % (PAGE_W, PAGE_H, PAGE_W, PAGE_H))
     w('<rect width="100%" height="100%" fill="white"/>')
     w('<text x="8" y="9" font-size="4.2" font-weight="bold">Tonie Rocket flame: LED strip layout on the backer, 1:1</text>')
-    w('<text x="8" y="14" font-size="2.8">Seen from the FRONT, the face the strips stick to. Print at 100 % / Actual size, '
-      'check the 50 mm bar, cut out, line up on the 3 boss holes and the wire hole.</text>')
+    w('<text x="8" y="14" font-size="2.8">Seen from the FRONT. The backer has a 1 mm pocket for each strip and 2.5 mm channels '
+      'for the wires (the blue dashes). Wiring guide, drawn 1:1.</text>')
     w('<text x="8" y="18.2" font-size="2.8">%d LEDs on %.0f mm strip (144/m, %.0f mm wide). '
       'Numbers = chain order; arrows = data direction (match the arrows printed on the strip).</text>'
       % (sum(s['n'] for s in segs), sum(s['n'] for s in segs) * PITCH, WIDTH))
@@ -199,7 +204,7 @@ def render(segs, path):
     # scale bar + legend
     w('<g transform="translate(8,266)"><rect width="50" height="2" fill="#000"/><text x="25" y="5.6" font-size="2.6" text-anchor="middle">50 mm: measure this</text></g>')
     for i, line in enumerate([
-            'Red ticks = cut here, across the copper pads. Blue dashes = 3-wire jumpers (5V, GND, data out to data in).',
+            'Red ticks = cut here, across the copper pads. Blue dashes = 3-wire jumpers (5V, GND, data out to data in), laid in the channels.',
             'Wires come in through the wire hole and go to L1 first. Dashed grey = inside of the shell wall.',
             'Pale yellow = raised core (the diffuser is 8 mm further away there).',
             'Tongue and fin tips are narrower than the strip: lit from behind, not strip-filled.']):
