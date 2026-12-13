@@ -196,6 +196,17 @@ straight run-out before its channel turns. On the printed backer the channels on
 out of the light: the shell's cavity leaves ~16 mm over the backer face, so a wire may stand proud in
 the gap between strips, but not over a strip, where it would shadow through the shell.
 
+**Backer reprint plan (Scott, 2026-12-13, after wiring run C; not modeled yet):**
+- Shorten **L1, L2, R1, R2** (the two long runs each side of centre) at the bottom to open the
+  bottom U-turns. C, L3, R3 and T stay as they are. (How many LEDs each: to be worked out, ~1.)
+- **Tip:** drop the dogleg channel into T. The screw at (0, −180) gets a plain round boss with
+  its hole, and the C → T wires run round either side of it.
+- **Top:** remove the top 3–4 mm of the walls between the channels, so the top is one open area
+  where wires can turn. (Correction: the run tops are ~8 mm below the cavity's top wall, y −10.4
+  vs −2, not against it; the top channel and the bus pocket use that space.)
+- **Bus:** a proper connection point at the top for 5V/GND (and the feed), not loose wires;
+  possibly sunk deeper than the 2.5 mm pocket. Form still open.
+
 **Bus pocket (Flame v5, main doc v42, 2026-12-12; Scott's idea, stripboard):** sketch `BusPocket` → Extrude16,
 x ±10.8, y −15..−3, 2.5 deep, merging the island and channels round the wire hole (≥1.1 to the cavity wall,
 1.9 to the L1/R1 pockets). It opens through to the cord slot behind over x ±4 (the slot leaves only 2 mm of
