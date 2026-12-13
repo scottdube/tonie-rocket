@@ -646,3 +646,21 @@ side) and linked into the Assy as `Tonie Rocket Carrier Board:1` at (0, 55, −7
 - On a STEP change: re-export, open the Carrier Board doc, replace the import, save, update the
   reference in the Assy.
 
+
+## Shelf nest CAM (2026-12-13)
+
+Fusion doc `Tonie Rocket Shelf` v2, Manufacture: setup **`Shelves x4 (nest)`** cuts four shelves from
+the Nesting Study sheet (`Manufacturing Models › Nesting Study.1 › Nest.1 › Sheet.1`). Setup1 (one shelf,
+Body4) is left as it was.
+
+- How it was built: New Setup with **Manufacturing Model = Nesting Study.1-Nest.1-Sheet.1** (the dropdown
+  under Model; the dialog picked it by default here), Operation type Cutting, the 4 shelf bodies picked in
+  the canvas (clicking them in the browser does not select them).
+- Stock: Fusion carried over the nest's default sheet, **1000 × 500 mm fixed box**. The parts span
+  X 10–261.8, Y 10–457.8 mm (251.8 × 447.8 = 9.9 × 17.6 in, 10 mm frame from the nest), so the stock was
+  set to **11 × 18.5 in × 0.0359 in** (20 ga), grounded at the model origin. WCS origin = stock box
+  `top 1` = lower-left corner on top of the sheet.
+- Ops: `Holes x12` (profile2d, inside loops, 0.07 in lead-in, as Setup1's Profile1), then
+  `Outsides x4` (outside loops, 5 mm lead-in, as Profile2). Holes first so no part drops before its holes.
+- Still open: the tool is the doc's only plasma tool, **"Mild Steel - 16 GA"**, but the shelves are 20 ga;
+  no machine assigned (same as Setup1).
