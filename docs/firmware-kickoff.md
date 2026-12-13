@@ -11,6 +11,12 @@ Nothing in firmware is written yet. Start here, then read the files named below.
   against them before building.
 - **Sound:** `sounds/firmware/launch.wav` (27.0 s, 22.05 kHz mono 16-bit, approved). The flame
   lights at "lift off", about 4.7–5.6 s in (`sounds/README.md`).
+- **Flame effect, bench-proven 2026-12-13:** `tools/led-test/src/main.cpp` holds a heat model
+  (yellow root → red tips, per-LED sine "licks") and a launch timeline synced to `launch.wav`:
+  idle to 5.0 s, ignite over 1 s, full to 23 s, fade to idle by 27 s. Run on run C (22 LEDs, cap
+  90/255) with the WAV played on the laptop; **Scott: "It's going to be very cool… some tuning to
+  do… fantastic."** Tuning not done yet (ignite point, burst brightness, fade). Port the model,
+  don't restart it; the browser preview used the same math. Measured currents in `docs/measurements.md`.
 - **LED map:** `cad/flame/led_map.csv`, 111 WS2812B in chain order L1 L2 L3 R1 R2 R3 C T with
   each LED's position, made by `cad/flame/strip_layout.py`. The firmware paints the yellow-root →
   red-tip gradient and the flicker from these positions (white backer, clear shell: the colour
