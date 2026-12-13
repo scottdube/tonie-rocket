@@ -301,3 +301,12 @@ there was no way to fan the wires out and solder them (Scott caught it in the mo
 - **The router's GND tree and the pour don't agree.** R12 joins two points the pour already joins
   (the DRC run before the jumper groups showed only R11 unconnected). Check which links the pour
   makes redundant before calling a link necessary.
+
+## YouTube Studio editing (2026-12-13)
+
+- **Hashtag autocomplete rewrites the last hashtag.** Typing `#BambuLab` then anything into the
+  description accepted Studio's suggestion and saved `#bambulabx1c` (wrong printer). Press Escape
+  after the last hashtag and read the box back before saving.
+- **`scroll_to` + click on the off-screen Tags field left focus in the description**, so the tag list
+  was typed onto the end of the description. Focus the Tags input by JS
+  (`input[aria-label="Tags"]`.focus()) and check `document.activeElement` before typing.

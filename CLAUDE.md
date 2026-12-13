@@ -19,4 +19,5 @@ my grandson's house: **must be self-sufficient, no Wi-Fi/HA.** Opened 2026-12-09
 - **Firmware not started; planned for a fresh session 2026-12-13: start from `docs/firmware-kickoff.md`.**
 - InvenTree: project part #1555, build BO-0024 (`shop-inventory/scripts/tonie_rocket_project.py`). XIAO claimed from SLN B3-R3C4; amp + speaker only at LRD; shopping list in the part note.
 - Sound: `sounds/firmware/launch.wav` APPROVED by Scott 2026-12-09 ("goosebumps"); flame cue ~5 s. See `sounds/README.md`.
+- **Videos:** `docs/videos.md` (personal channel, playlist planned). Nozzle bell timelapse public since 2026-12-13, description + tags done; plasma clips not uploaded.
 - Local repo only.
