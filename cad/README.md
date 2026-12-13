@@ -213,6 +213,7 @@ the tab top stays open; it sits behind the plate against the wall. Removed volum
 
 **Print check (2026-12-13):** `flame-backer.3mf` is one watertight solid (0 non-manifold edges), 200.4 × 298 × 14, exported after the v6 changes. The large flat face (31,255 mm², the wall side) is at the TOP of the file (z 14): flip it face-down in the slicer, so the pockets, bays and channels print open-face up. 298 mm long: H2D only (the X1C bed is 256).
 Printed 2026-12-13 on the H2D: **4 walls, 15 % grid, ~4 h** (white PETG HF). Gyroid at 15 % with 4 walls sliced to 5 h; gyroid, not the walls, was the time.
+**Shell as one piece has no clean orientation (measured from `flame-shell.3mf`, 2026-12-13):** its front is two flat faces 8 mm apart, the core face (z −18, 7,453 mm², core ±60 × 132) and the outer face (z −10, 13,014 mm²). Face down, only the core touches the bed and the outer face is a 13,000 mm² overhang needing support on the visible front. Back down, both 2 mm roofs (inner ceilings at z −8 and −16) bridge the whole cavity and need support inside a clear part, where every scar shows. Proposed (not done): split at z −10, the core/outer step, so both pieces print face down on textured PEI with no support; all three M3 bosses fall in the outer piece (they sit outside the core outline).
 
 Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:
