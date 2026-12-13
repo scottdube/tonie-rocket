@@ -158,8 +158,12 @@ $P gen_pcb_mill.py                                 # routes, writes carrier-mill
 python3 gen_sch.py carrier-mill --mill --links     # pass 2: the links become R11.. "0R link"
 # ERC + netlist + check_netlist again, then:
 $P gen_pcb_mill.py                                 # same route (deterministic), links placed
-(cd carrier-mill && $K pcb drc --schematic-parity --severity-all -o drc.rpt carrier-mill.kicad_pcb)
+(cd carrier-mill && $K pcb drc --schematic-parity --severity-all --refill-zones --save-board \
+  -o drc.rpt carrier-mill.kicad_pcb)                # refill with the project's rules and save
 ```
+
+If `kicad-cli` hangs (even `$K version`), prefix it with `KICAD10_3RD_PARTY=<empty folder>`: an
+iCloud-evicted plugin icon in `~/Documents/KiCad/10.0/3rdparty` blocks its start-up (TRAPS.md).
 
 Search a new order after a placement change: `SEARCH=1 ORDER_SEED=n $P gen_pcb_mill.py /tmp/x.kicad_pcb`
 prints `SCORE unconnected failed hops`. Give a scratch path: every run without `SEARCH` rewrites
@@ -167,8 +171,13 @@ prints `SCORE unconnected failed hops`. Give a scratch path: every run without `
 
 STEP for Fusion: `carrier-mill/carrier-mill.step` (2026-12-13), origin = board centre (`--user-origin 150x100mm`),
 1.5 mm board, tracks and pour included. KiCad's +Z is the component side, so flip it in Fusion: the
-board hangs component side down. Missing from the STEP: the LM2596 module, the XIAO and the MAX98357A
-(their footprints/sockets are there, not the modules), and F1 (KiCad 10 doesn't ship its 1812 model).
+board hangs component side down. **The modules are in it** (since 2026-12-13): the MAX98357A, XIAO
+ESP32S3 PLUS and LM2596 models exported from Scott's Fusion docs into `carrier-mill/3d/` (sources and
+offsets in `MODELS` in `gen_pcb_mill.py`), each on its socket/header height, checked against the model
+silk in `plots/carrier-mill-3d-top.png` / `-iso.png`. F1 uses KiCad's R_1812 body (no fuse model in
+KiCad 10). Known model quirks: the LM2596 model's pads are 39.9 × 16.9 vs the proven footprint's
+40.5 × 17.75 (model centred); the XIAO model (from the Info Orbs doc) has a solid hanging 7.5 mm under
+its USB-C end that a bare XIAO doesn't have, clear of every carrier part.
 ```
 $K pcb export step --subst-models --include-tracks --include-zones --no-dnp --force \
   --user-origin 150x100mm -o carrier-mill/carrier-mill.step carrier-mill/carrier-mill.kicad_pcb

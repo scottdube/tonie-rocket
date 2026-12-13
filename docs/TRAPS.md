@@ -310,3 +310,27 @@ there was no way to fan the wires out and solder them (Scott caught it in the mo
 - **`scroll_to` + click on the off-screen Tags field left focus in the description**, so the tag list
   was typed onto the end of the description. Focus the Tags input by JS
   (`input[aria-label="Tags"]`.focus()) and check `document.activeElement` before typing.
+
+## Module 3D models into KiCad and the STEP (2026-12-13, `kicad/gen_pcb_mill.py`)
+
+- **kicad-cli hung forever, even `kicad-cli version`.** At start-up it reads every API plugin's
+  icon; `~/Documents/KiCad/10.0/3rdparty/plugins/com_github_Steffen-W_impartGUI/icon.png` is an
+  iCloud-evicted (dataless) file, the disk was 98 % full and iCloud never delivered it (`brctl
+  download` returned 0, file stayed dataless). Found with `sample` (main thread in
+  `API_PLUGIN_MANAGER::ReloadPlugins` → `fread`) and `lsof`. Workaround: run the CLI with
+  `KICAD10_3RD_PARTY=<an empty folder>`. KiCad GUI may hang the same way at launch.
+- **Read which end of a vendor model is which off a part you can identify, not off a box.** I took
+  the XIAO's USB-C to be at model −X from one 4 × 3.5 × 11 solid; the receptacle is solid 588
+  (8.94 wide, 7.3 deep, overhanging the PCB edge 1.5) at +X. The first export put the USB-C on the
+  outside. A `kicad-cli pcb render` top view showed it at once; the models carry their silk
+  (amp pin names, LM2596 IN±/OUT±), which is the real check of pin 1 and polarity.
+- **KiCad applies 3D model angles negated, and offsets are in the footprint's 3D frame (Y up,
+  before the footprint's own rotation).** `rotate (xyz -90 0 90)` = model +Y up, model +X → −Y.
+  Worked out on the amp by exporting it alone and reading the hole positions back.
+- **`fp.Models()` items are views into the list.** Setting `m_Filename` on one did nothing; holding
+  them across `fp.Models().clear()` crashed the generator (wx assert, a 2 KB board left behind).
+  Copy the fields into new `FP_3DMODEL`s.
+- **The generator's pour fill is not KiCad's.** `ZONE_FILLER` in a bare `BOARD` never sees the
+  project's `.kicad_dru` (one-spoke rule), so it removed islands KiCad keeps: 6 pieces vs 9 from a
+  KiCad refill (the committed board had 7, from some earlier run). Same tracks, same DRC result.
+  The flow now ends with `pcb drc --refill-zones --save-board`, so the saved pour is KiCad's.

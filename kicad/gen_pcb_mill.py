@@ -135,6 +135,40 @@ RAIL_TAPS = [("J9", "2"), ("J8", "3"), ("J7", "3"), ("J1", "2")]
 
 
 # ------------------------------------------------------------------ board
+# Module 3D models, exported from Scott's Fusion docs 2026-12-13 into carrier-mill/3d/:
+#   max98357a.step  Home Automation > ESP 32 enclosures/Components "MAX98357A_3W_I2S_AMP" v27
+#   xiao.step       HOT Projects "hot_info_orbs_xiao", component XIAO ESP32S3 PLUS (same outline as S3)
+#   lm2596.step     Electronic Parts "LM2596"
+# Offsets measured from the STEP files (stepgeo.py in the session scratchpad), checked by
+# exporting each one alone and reading the hole positions back.  KiCad applies the angles
+# negated (rotate x -90 = model +Y up), offsets are in the footprint's 3D frame (Y up).
+# Heights: 8.5 mm sockets on the 1.5 board; a male header's plastic is 2.5 under each module.
+#   amp:  header plastic y -4.08..-1.58 in the model, so model y=0 sits 8.5 + 4.08 = 12.58 up;
+#         model pin row x -7.62..7.62 at z 7.0 (pin 1 LRC at -7.62, Adafruit order, by silk
+#         order not verified), terminal toward +x.
+#   XIAO: PCB y -0.61..0.99, header plastic under it: 8.5 + 2.5 + 0.61 = 11.61; pin rows at
+#         model z 1.491 / -13.76, pins x -5.997..9.271; USB-C receptacle (solid 8.94 x 7.3,
+#         overhangs the edge 1.5) at model +x, so model +x -> board +x, toward the centre.
+#   LM2596: PCB z 0..1.25, pads 39.9 x 16.9 in the model vs 40.5 x 17.75 on the proven
+#         footprint (the model is approximate; holes centred); sits on 2.5 header plastic.
+#         IN vs OUT end NOT verified: both ends of the model look alike (an 8 mm cap at each).
+MODELS = {
+    "J6": ("max98357a.step", (7.0, -7.62, 12.58), (-90, 0, 90)),
+    "J4": ("xiao.step", (13.75, -9.257, 11.61), (-90, 0, -90)),
+    "J3": ("lm2596.step", (-10.0, 21.5, 2.5), (0, 0, 90)),
+}
+
+
+def add_module_model(fp, ref):
+    f, off, rot = MODELS[ref]
+    m = pcbnew.FP_3DMODEL()
+    m.m_Filename = "${KIPRJMOD}/3d/" + f
+    m.m_Offset = pcbnew.VECTOR3D(*off)
+    m.m_Rotation = pcbnew.VECTOR3D(*rot)
+    m.m_Scale = pcbnew.VECTOR3D(1, 1, 1)
+    fp.Add3DModel(m)
+
+
 def place_parts(board, comps, pads, links):
     nets = {}
     for name in sorted(set(pads.values())):
@@ -164,6 +198,20 @@ def place_parts(board, comps, pads, links):
         fp.SetOrientationDegrees(rot)
         if ref in SMD_ON_B:
             fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        if ref in MODELS:
+            add_module_model(fp, ref)
+        if ref == "F1":
+            # KiCad 10 ships no Fuse_1812 model; the 1812 resistor body is the same 4.5 x 3.2.
+            # fp.Models() items are views into the list: copy the fields before clearing it.
+            old = [(m.m_Offset, m.m_Rotation, m.m_Scale) for m in fp.Models()]
+            old = [(pcbnew.VECTOR3D(o.x, o.y, o.z), pcbnew.VECTOR3D(r.x, r.y, r.z),
+                    pcbnew.VECTOR3D(c.x, c.y, c.z)) for o, r, c in old]
+            fp.Models().clear()
+            for o, r, c in old:
+                m = pcbnew.FP_3DMODEL()
+                m.m_Filename = "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1812_4532Metric.step"
+                m.m_Offset, m.m_Rotation, m.m_Scale = o, r, c
+                fp.Add3DModel(m)
         for p in fp.Pads():
             key = (ref, p.GetNumber())
             if key in pads:
