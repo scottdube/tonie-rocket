@@ -204,6 +204,12 @@ the gap between strips, but not over a strip, where it would shadow through the 
 - **Top:** remove the top 3–4 mm of the walls between the channels, so the top is one open area
   where wires can turn. (Correction: the run tops are ~8 mm below the cavity's top wall, y −10.4
   vs −2, not against it; the top channel and the bus pocket use that space.)
+- **Outboard fields (Scott's marker lines on the backer, 2026-12-13):** lower the land outboard of
+  L3 / R3 to channel depth, from the shell boss at (±62, −40) down past the strip to the bottom bay of
+  L1/L2 (R1/R2), following the cavity wall: an open field for the L2→L3 and L3→R1 (R3→C) wires. It
+  lies inside the shell cavity (L3 outer edge x 63; cavity wall at the backer face x 71–78 from y −40
+  to −100, measured from `flame-shell.3mf`), so the shell's seat is untouched; keep a ring round the
+  boss hole.
 - **Bus:** a proper connection point at the top for 5V/GND (and the feed), not loose wires;
   possibly sunk deeper than the 2.5 mm pocket. Form still open.
 
