@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/scottdube/code/tonie-rocket/kicad/carrier-mill/carrier-mill.kicad_sch")
-		(date "2026-12-13T09:40:07")
+		(date "2026-12-13T10:07:47")
 		(tool "Eeschema 10.0.3")
 		(sheet
 			(number "1")
@@ -272,12 +272,12 @@
 		)
 		(comp
 			(ref "F1")
-			(value "1.1A hold PTC 1812")
-			(footprint "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder")
+			(value "T2A slow-blow TE5")
+			(footprint "Fuse:Fuse_Littelfuse_395Series")
 			(datasheet "~")
 			(fields
 				(field
-					(name "Footprint") "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder")
+					(name "Footprint") "Fuse:Fuse_Littelfuse_395Series")
 				(field
 					(name "Datasheet") "~")
 				(field
@@ -286,8 +286,8 @@
 			)
 			(libsource
 				(lib "Device")
-				(part "Polyfuse")
-				(description "Resettable fuse, polymeric positive temperature coefficient")
+				(part "Fuse")
+				(description "Fuse")
 			)
 			(property
 				(name "Sheetname")
@@ -299,11 +299,11 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "resettable fuse PTC PPTC polyfuse polyswitch")
+				(value "fuse")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "*polyfuse* *PTC*")
+				(value "*Fuse*")
 			)
 			(sheetpath
 				(names "/")
@@ -2057,17 +2057,16 @@
 		)
 		(libpart
 			(lib "Device")
-			(part "Polyfuse")
-			(description "Resettable fuse, polymeric positive temperature coefficient")
+			(part "Fuse")
+			(description "Fuse")
 			(footprints
-				(fp "*polyfuse*")
-				(fp "*PTC*")
+				(fp "*Fuse*")
 			)
 			(fields
 				(field
 					(name "Reference") "F")
 				(field
-					(name "Value") "Polyfuse")
+					(name "Value") "Fuse")
 				(field
 					(name "Footprint")
 				)
@@ -2075,7 +2074,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Resettable fuse, polymeric positive temperature coefficient")
+					(name "Description") "Fuse")
 			)
 			(pins
 				(pin

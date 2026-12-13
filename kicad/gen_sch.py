@@ -283,8 +283,12 @@ def build():
              ["GND", "+9V_IN"] if MILL else ["+9V_IN", "GND"])   # mill: entry turned to the hole
     note("J2 is upstream of F1 on purpose: a rocket fault must not stop charging.",
          (25.4, 86.36))
-    f1 = comp("Device", "Polyfuse", "F1", "1.1A hold PTC 1812", 76.2, 55.88,
-              rot=90, footprint="Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder",
+    # mill: the fuse Scott bought 12-12 (uxcell T2A slow-blow, square TE5 body, radial 5.08),
+    # through-hole on the component face; V1 (JLCPCB) keeps the 1812 PTC.
+    f1 = comp("Device", "Fuse" if MILL else "Polyfuse", "F1",
+              "T2A slow-blow TE5" if MILL else "1.1A hold PTC 1812", 76.2, 55.88,
+              rot=90, footprint=("Fuse:Fuse_Littelfuse_395Series" if MILL
+                                 else "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder"),
               ref_off=(0, -3.81), val_off=(0, 3.81))
     tie(f1, "1", "+9V_IN")
     tie(f1, "2", "+9V")

@@ -1,7 +1,7 @@
 """Single-sided, milled variant of the carrier board (carrier-mill/).
 
 Same circuit as V1 (gen_pcb.py), laid out for the SLN Tormach + pcbmill:
-  * every track on B.Cu, no vias; THT parts on the bare F face, SMD (F1, Q1) flipped to B
+  * every track on B.Cu, no vias; THT parts on the bare F face, SMD (Q1) flipped to B
   * shop milled rules: 0.5 clearance, 0.6 signal / 1.0 power tracks, 0.5 edge
   * a crossing the router cannot avoid hops over with a 0 ohm resistor (1/4 W axial,
     7.62 / 10.16 / 15.24 pitch), placed as a real part R11, R12 ... so F8 keeps it.
@@ -61,7 +61,9 @@ PLACE = {
     "J8": g.terminal_place(3, -33.0),
     "J7": g.terminal_place(4, -8.0),
     "J1": g.terminal_place(2, 24.0),
-    "F1": (22.5, -28.5, -90.0),            # SMD, on B
+    # T2A square fuse (TE5, bought 12-12), THT on F; origin = pad 1 (+9V_IN, toward J1), pad 2
+    # 5.08 below.  Was the 1812 SMD PTC on B until 2026-12-13.  Body clears C4 and H2's keepout.
+    "F1": (22.5, -31.4, -90.0),
     # front: bulk + decoupling at the XIAO 5V pin
     "C2": (-12.38, 11.0, 180.0),           # disc P5: pad 1 (+5V) under J5.1, GND pad left
     "C1": (-6.5, 14.9, 180.0),             # 220 uF, GND pad left (toward J3.4)
@@ -93,7 +95,9 @@ PLACE = {
     # in the mill schematic (1 GND, 2 +9V_IN) so both pads keep their holes and nets.
     "J2": (5.0, -16.5, 0.0),
 }
-SMD_ON_B = ("F1", "Q1")
+SMD_ON_B = ("Q1",)
+import math
+F1_MODEL_ROT = -math.degrees(math.atan2(1.6, 5.1))   # negative: checked in the render 12-13
 
 # (net, width, pads in join order).  Order = priority: the first nets get the straight
 # lines, the later ones go round them or hop.
@@ -203,17 +207,14 @@ def place_parts(board, comps, pads, links):
         if ref in MODELS:
             add_module_model(fp, ref)
         if ref == "F1":
-            # KiCad 10 ships no Fuse_1812 model; the 1812 resistor body is the same 4.5 x 3.2.
-            # fp.Models() items are views into the list: copy the fields before clearing it.
-            old = [(m.m_Offset, m.m_Rotation, m.m_Scale) for m in fp.Models()]
-            old = [(pcbnew.VECTOR3D(o.x, o.y, o.z), pcbnew.VECTOR3D(r.x, r.y, r.z),
-                    pcbnew.VECTOR3D(c.x, c.y, c.z)) for o, r, c in old]
+            # KiCad ships no model for the 395 (TE5) footprint.  Stand-in: the BelFuse 0ZRE radial
+            # PTC body (8.3 x 3.8, close to TE5's 8.5 x 4), whose own footprint has pad 2 at
+            # (5.1, 1.6): turned by that angle so its leads land on these two pads.
             fp.Models().clear()
-            for o, r, c in old:
-                m = pcbnew.FP_3DMODEL()
-                m.m_Filename = "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1812_4532Metric.step"
-                m.m_Offset, m.m_Rotation, m.m_Scale = o, r, c
-                fp.Add3DModel(m)
+            m = pcbnew.FP_3DMODEL()
+            m.m_Filename = "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_BelFuse_0ZRE_0ZRE0005FF_L8.3mm_W3.8mm.step"
+            m.m_Rotation = pcbnew.VECTOR3D(0, 0, F1_MODEL_ROT)
+            fp.Add3DModel(m)
         for p in fp.Pads():
             key = (ref, p.GetNumber())
             if key in pads:

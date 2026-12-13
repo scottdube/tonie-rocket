@@ -237,7 +237,7 @@ with schematic parity: 0 unconnected, 0 copper or footprint errors, 13 notes (si
 - **JP1 lies under the XIAO**, diagonally across the three I2S lines (an axial 0R position, 7.62).
   AMP_SD has to cross the I2S bundle in every layout, because the amp has SD between DIN and GND/VIN.
   JP1 makes that crossing. To fit it, pull the XIAO out of its sockets.
-- R3 and JP1 use 7.62 axial footprints. R4 stands upright (2.54). Q1 and F1 are SMD on the copper side.
+- R3 and JP1 use 7.62 axial footprints. R4 stands upright (2.54). Q1 is SMD on the copper side. F1 was too until 2026-12-13 (now THT, below).
 - **0R links are KiCad 10 jumper-pad footprints** (`jumper_pad_groups`, written into the file by the
   generator), so DRC treats each link as one conductor. Kit #605 (EAONE, SLN Laser Area L2-D4).
 
@@ -247,7 +247,7 @@ with schematic parity: 0 unconnected, 0 copper or footprint errors, 13 notes (si
 - AMP SD on D7 (front row) ran under J5 and sealed J5.2/C2.2 off from ground.
 - Random route orders before fixing the pin order: they plateau at 4–6 unconnected whatever the order.
 
-**F1 (2026-12-13):** the board still has the 1812 SMD PTC footprint; the part bought is a T2A square micro fuse with radial leads (392/TR5-style), so F1 needs a THT footprint before milling.
+**F1 (2026-12-13):** now the T2A square fuse Scott bought, through-hole on the component face: KiCad `Fuse:Fuse_Littelfuse_395Series` (TE5 body 8.5 × 4, pads 2.0 on 1.0 drill at 5.08, snaps to the 1.181 bit, ring 0.41) at (22.5, −31.4), pad 1 (+9V_IN) toward J1, pad 2 (+9V) below. Same spot the 1812 had; router re-ran, DRC unchanged (11 cosmetic, 0 unconnected, parity 0), still 2 GND links. **Check the lead spacing on the real fuse (or a #494 from A3-R7C3) before milling.** V1 (JLCPCB) keeps the 1812 PTC.
 Blank: **Scott ordered 1.5 mm single-sided blanks 2026-12-13** (100 × 150; vendor not recorded), because the 0.8 mm PATIKIL stock flexes about 8× more and the LM2596 and terminals load it. The Ø96 board fits the 100 side with 2 mm a side, the same fit as the 0.8 PATIKIL 150 × 100. Silk is
 cosmetic: J9's title clips U1's outline, and a few pin labels touch pads.
 

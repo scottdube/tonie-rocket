@@ -174,8 +174,8 @@ STEP for Fusion: `carrier-mill/carrier-mill.step` (2026-12-13), origin = board c
 board hangs component side down. **The modules are in it** (since 2026-12-13): the MAX98357A, XIAO
 ESP32S3 PLUS and LM2596 models exported from Scott's Fusion docs into `carrier-mill/3d/` (sources and
 offsets in `MODELS` in `gen_pcb_mill.py`), each on its socket/header height, checked against the model
-silk in `plots/carrier-mill-3d-top.png` / `-iso.png`. F1 uses KiCad's R_1812 body (no fuse model in
-KiCad 10). Known model quirks: the LM2596 model's pads are 39.9 × 16.9 vs the proven footprint's
+silk in `plots/carrier-mill-3d-top.png` / `-iso.png`. F1 (TE5 square fuse, `Fuse_Littelfuse_395Series`, since 12-13) has no KiCad model;
+it borrows the BelFuse 0ZRE radial PTC body, turned onto its pads (`F1_MODEL_ROT`). Known model quirks: the LM2596 model's pads are 39.9 × 16.9 vs the proven footprint's
 40.5 × 17.75 (model centred); the XIAO model (from the Info Orbs doc) has a solid hanging 7.5 mm under
 its USB-C end that a bare XIAO doesn't have, clear of every carrier part.
 ```
