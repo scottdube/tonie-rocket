@@ -121,5 +121,9 @@ void loop() {
     cycleIdx = (cycleIdx + 1) % N_STEPS;
     lastCycle = now;
   }
+  // Resend a held frame every 200 ms, so a dropped or garbled frame (loose ground on the
+  // bench) heals itself instead of staying latched until the next key.
+  static uint32_t lastHold = 0;
+  if (mode == HOLD && now - lastHold >= 200) { strip.show(); lastHold = now; }
   delay(16);                        // ~60 fps
 }
