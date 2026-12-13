@@ -435,9 +435,10 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   **Scott by eye (2026-12-12): coupon work done, no more coupons.** The halo is still there but much less, and he likes
   it ("more of a 60s, 70s space feel"): keep it, so the red face stays 0.8. **Elephant foot was still 0.15 on this
   print** (he thought the 3MF carried it; a Fusion 3MF carries geometry only), yet the edges look tight, so elephant foot
-  is NOT shown to be the cause of the thin-letter outlines; the black core stopped them. The white blob at the foot of
-  the A is a print defect (Scott puts it down to elephant foot; it shrinks layer 1 and cannot add material, so a
-  filament-change ooze is as likely). **What bothers him: black showing on the side edges and top.** Settled fix: the
+  is NOT shown to be the cause of the thin-letter outlines; the black core stopped them. The white spot at the foot of
+  the A is an OPENING (Scott, 2026-12-12): LED light straight through, underfill or under-extrusion. Candidates:
+  elephant foot 0.15 opening layer 1 at that seam (the white skin above it passes light, so a layer-1 gap shows as a
+  bright spot), or plain under-extrusion at a narrow spot; not settled. **What bothers him: black showing on the side edges and top.** Settled fix: the
   black core sits inside a red skin all round (red walls, black inside), for the real console. The bottom strip's lip
   is fine. **Settled recipe for the real LAUNCH wall:** 0.8 mm red face, 0.6 mm white letter skins, black core behind,
   red skin round the black on every outside face, elephant foot 0 for the multi-colour face, red/black 100 % infill.

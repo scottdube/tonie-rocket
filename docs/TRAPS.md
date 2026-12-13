@@ -198,7 +198,8 @@ white letter both pull back from their shared edge: light shone straight through
 Set it to 0 for inlaid multi-colour faces.
 **Correction 2026-12-12:** the black-core coupon printed at 0.15 and its edges looked tight, so the outlines on the
 thin-letter coupon were light through the red near the pockets, not (or not only) elephant foot. Cause of the gap
-unestablished; 0 is still the safer setting. A Fusion 3MF carries no slicer settings: set it in Bambu Studio.
+unestablished; 0 is still the safer setting. The same print had one opening at the foot of the A (light straight
+through, Scott): elephant foot at that seam or under-extrusion, not settled. A Fusion 3MF carries no slicer settings: set it in Bambu Studio.
 
 ## Fusion tapered extrude fails on font outlines (2026-12-12)
 A 45° outward taper cut from projected letter outlines (to chamfer pocket mouths) built on L but failed on U, C and A
