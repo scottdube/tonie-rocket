@@ -370,3 +370,13 @@ What works: route on stock pads, then `grow_pads()` grows each plated pad into t
 their corners). The tracks stay byte-identical to the stock-pad route.
 Also tried: reserving 2.2–2.8 ovals on only the 2.54 rows (J4, J5, J6, U1) before routing, then a
 48-seed order search: every seed left 9–13 nets unrouted. Those rows keep their 1.78 pads.
+
+## WS2812B: the factory plug on a cut piece can be the OUTPUT end (2026-12-13)
+
+The 8-LED diffusion-coupon piece came off the reel with the factory JST plug still on, and Scott
+wired the XIAO to it: nothing lit, because that plug was the reel's tail, i.e. DOUT. Check the
+printed arrows point AWAY from the end you wire, whatever connector is there. The re-soldered
+piece then lit only LEDs 1–3: 4.9 V measured at every LED through 8, LED 4 came on once and went
+dark on its own, so LED 4 was flaky (cracked joint or heat-damaged), not a power fault. A splice
+round it would break the 6.94 mm pitch the diffusion test depends on, so a fresh 8 was cut and
+all 8 lit.
