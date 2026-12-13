@@ -197,21 +197,35 @@ out of the light: the shell's cavity leaves ~16 mm over the backer face, so a wi
 the gap between strips, but not over a strip, where it would shadow through the shell.
 
 **Backer reprint plan (Scott, 2026-12-13, after wiring run C; not modeled yet):**
-- Shorten **L1, L2, R1, R2** (the two long runs each side of centre) at the bottom to open the
-  bottom U-turns. C, L3, R3 and T stay as they are. (How many LEDs each: to be worked out, ~1.)
+- ~~Shorten L1, L2, R1, R2 at the bottom~~ **superseded the same day (Scott): leave every strip as
+  cut and lengthen the flame instead.** With the bus board below, the bottom U-turns L1→L2 and
+  R1→R2 carry data only (one wire each), because every run ending at the top is powered from it.
+- **Stretch: +8 mm.** Cut the outline at y −72, where it runs nearly straight (cavity x 77.5 → 78.5
+  from −72 to −80, measured), and move everything below down 8 mm; everything inside the cavity
+  (all strips, the wire hole, the cord slot's end) moves down 8 mm too. The shoulder bosses
+  (±62, −40) are above the cut and stay, which also gives L3/R3's top wires 14 mm to the boss
+  instead of 6. Flame 220 → 228 mm long. Shell and backer both change (the shell is not printed).
 - **Tip:** drop the dogleg channel into T. The screw at (0, −180) gets a plain round boss with
   its hole, and the C → T wires run round either side of it.
-- **Top:** remove the top 3–4 mm of the walls between the channels, so the top is one open area
-  where wires can turn. (Correction: the run tops are ~8 mm below the cavity's top wall, y −10.4
-  vs −2, not against it; the top channel and the bus pocket use that space.)
+- **Top:** the bus board takes the whole top (it replaces the top channel, the bus pocket and the
+  "cut the top 3–4 mm off the channel walls" idea). (Correction: the run tops are ~8 mm below the
+  cavity's top wall, y −10.4 vs −2, not against it.)
 - **Outboard fields (Scott's marker lines on the backer, 2026-12-13):** lower the land outboard of
   L3 / R3 to channel depth, from the shell boss at (±62, −40) down past the strip to the bottom bay of
   L1/L2 (R1/R2), following the cavity wall: an open field for the L2→L3 and L3→R1 (R3→C) wires. It
   lies inside the shell cavity (L3 outer edge x 63; cavity wall at the backer face x 71–78 from y −40
   to −100, measured from `flame-shell.3mf`), so the shell's seat is untouched; keep a ring round the
   boss hole.
-- **Bus:** a proper connection point at the top for 5V/GND (and the feed), not loose wires;
-  possibly sunk deeper than the 2.5 mm pocket. Form still open.
+- **Bus board** (`kicad/gen_bus_mill.py` → `kicad/flame-bus/`, DRC 0, laid out 2026-12-13, not
+  milled): single-sided on Scott's **0.8 mm** stock, 100 × 14.1 mm, top edge 1 mm under the cavity's
+  flat top (y −3; the cavity top is flat at −2 out to x ±48), bottom edge 1.34 mm above the run tops
+  (now y −18.44). Rows from the strips up: GND rail (each strip's G half-pad bridges to it with bare
+  tinned wire), 5V rail (+ wires hop over GND), data pads, then two top lanes carrying the long
+  returns L3→R1 and R3→C in copper. No 0R links. Picture: `kicad/flame-bus/plots/bus-in-place.png`.
+  It sits on the backer face with no pocket; **deepen the strip pockets 1.0 → 1.4** so the strip
+  pads (2.2 thick strip) are level with the board's copper (0.8). Held by a drop of glue (no
+  holes). **Strip pad x across the strip is estimated from a photo (+ 3.3 / D 6.3 / G 9.3 mm from
+  the + edge): measure before milling**; only the data-pad x positions depend on it.
 
 **Bus pocket (Flame v5, main doc v42, 2026-12-12; Scott's idea, stripboard):** sketch `BusPocket` → Extrude16,
 x ±10.8, y −15..−3, 2.5 deep, merging the island and channels round the wire hole (≥1.1 to the cavity wall,
