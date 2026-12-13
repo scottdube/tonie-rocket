@@ -351,3 +351,22 @@ and listed the conflict as open. Scott bought from the order list (uxcell T2A sl
 fuse, 12-12). On 12-13 Claude rewrote the order list to 1.1 A without asking whether it had
 been bought. **When two docs disagree on a part, ask whether it is already bought before
 editing either; the purchase settles it.**
+
+## A STEP without `--include-pads` shows tracks ending at bare holes (2026-12-13)
+
+`kicad-cli pcb export step --include-tracks --include-zones` exports copper tracks and the pour
+but **not the pads**; that takes `--include-pads`. In Fusion every track then stops short at a
+bare drill hole, which reads as "the pads don't exist". The board file had them all along.
+
+## Grow pads after routing, not before (2026-12-13)
+
+Scott: larger-than-stock pads for shop-milled boards. Making the pads bigger *before* the grid
+router ran (2.6 round, 2.6–3.0 ovals across the 2.54 rows) left five wall-side nets
+(QUIET, LOUD, BTN, FLAME, LED_GATE) unrouted: an early pinned net took a path over the J4 row
+and sealed it off, and leaving any single part (J4, the four resistors, U1) at stock size did
+not fix it. Even 2.2 ovals on just the 2.54 rows failed with the tuned net order.
+What works: route on stock pads, then `grow_pads()` grows each plated pad into the room it has
+(PAD_GAP 1.0 to other pads, clearance + 0.05 to other nets' tracks, square pin-1 pads checked by
+their corners). The tracks stay byte-identical to the stock-pad route.
+Also tried: reserving 2.2–2.8 ovals on only the 2.54 rows (J4, J5, J6, U1) before routing, then a
+48-seed order search: every seed left 9–13 nets unrouted. Those rows keep their 1.78 pads.

@@ -96,7 +96,6 @@ PLACE = {
     "J2": (5.0, -16.5, 0.0),
 }
 SMD_ON_B = ("Q1",)
-import math
 F1_MODEL_ROT = -math.degrees(math.atan2(1.6, 5.1))   # negative: checked in the render 12-13
 
 # (net, width, pads in join order).  Order = priority: the first nets get the straight
@@ -221,6 +220,99 @@ def place_parts(board, comps, pads, links):
                 p.SetNet(nets[pads[key]])
         fps[ref] = fp
     return nets, fps
+
+
+# ---- shop-milled pads (Scott, 2026-12-13): "larger than std pads are helpful on these shop
+# made boards".  The router runs on the stock pad sizes (growing them first sealed the J4 row:
+# an early net went round over it), then every pad grows into the room it has: round to
+# PAD_ROUND (or drill + 1.6), or, where a neighbour pad is too close, an oval up to PAD_LONG
+# long across that neighbour.  It keeps PAD_GAP to other pads and CLEAR + 0.05 to other nets'
+# tracks; the GND pour is refilled round it afterwards.  Q1's SOT-23 pads grow outward.
+PAD_ROUND, PAD_LONG, PAD_GAP = 2.6, 3.0, 1.0
+TRACK_KEEP = CLEAR + 0.05
+
+
+def _dseg(px, py, a, b):
+    (ax, ay), (bx, by) = a, b
+    L2 = (bx - ax) ** 2 + (by - ay) ** 2 or 1e-12
+    t = max(0.0, min(1.0, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / L2))
+    return math.hypot(px - ax - t * (bx - ax), py - ay - t * (by - ay))
+
+
+def grow_pads(board, fps):
+    segs = [(t.GetNetname(), unV(t.GetStart()), unV(t.GetEnd()), t.GetWidth() / 2e6)
+            for t in board.GetTracks()]
+    pads = [(ref, p) for ref, fp in fps.items() for p in fp.Pads()
+            if p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH]
+    xy = {id(p): unV(p.GetPosition()) for _, p in pads}
+
+    def fits(p, x, y, vx, vy, half_len, r):
+        """capsule along (vx, vy), +-half_len, radius r: clear of other nets' tracks?"""
+        n = max(2, int(half_len / 0.1) + 1)
+        for k in range(-n, n + 1):
+            cx, cy = x + vx * half_len * k / n, y + vy * half_len * k / n
+            for net, a, b, hw in segs:
+                if net != p.GetNetname() and _dseg(cx, cy, a, b) - hw < r + TRACK_KEEP:
+                    return False
+        return True
+
+    plan = []
+    for ref, p in pads:
+        if p.GetAttribute() != pcbnew.PAD_ATTRIB_PTH:
+            continue
+        x, y = xy[id(p)]
+        near = sorted((math.hypot(x2 - x, y2 - y), x2 - x, y2 - y)
+                      for _, q in pads if q is not p for x2, y2 in [xy[id(q)]])
+        d, ux, uy = near[0]
+        sz = p.GetSize(pcbnew.F_Cu)
+        w0 = max(sz.x, sz.y) / 1e6
+        target = max(PAD_ROUND, p.GetDrillSize().x / 1e6 + 1.6)
+        # a square pin-1 pad reaches its corners: check it as a circle through them
+        k = math.sqrt(2) if p.GetShape() in (pcbnew.PAD_SHAPE_RECT, pcbnew.PAD_SHAPE_ROUNDRECT) else 1.0
+        dia = min(target, d - PAD_GAP)
+        while dia > w0 and not fits(p, x, y, 1, 0, 0.0, k * dia / 2):
+            dia -= 0.05
+        best = ("circle", dia, dia, 0.0) if dia > w0 + 0.01 else None
+        if dia < target - 0.01:
+            # oval across the nearest neighbour, as wide as the room toward it allows
+            wide = max(min(d - PAD_GAP, target), min(sz.x, sz.y) / 1e6)
+            ang = math.degrees(math.atan2(uy, ux)) + 90.0
+            vx, vy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+            side = [dd for dd, ax, ay in near if abs(ax * vx + ay * vy) > 0.7 * dd]
+            L = PAD_LONG if not side else min(PAD_LONG, side[0] - PAD_GAP)
+            while wide > 0.5 and not fits(p, x, y, vx, vy, 0.0, k * wide / 2):
+                wide -= 0.05
+            while L > wide and not fits(p, x, y, vx, vy, (L - wide) / 2, k * wide / 2):
+                L -= 0.05
+            if L > wide and wide * L > (best[1] ** 2 if best else w0 * w0) * 1.05:
+                best = ("oval", wide, L, ang)
+        if best:
+            plan.append((p, best))
+    for p, (kind, a, b, ang) in plan:
+        square = p.GetShape() in (pcbnew.PAD_SHAPE_RECT, pcbnew.PAD_SHAPE_ROUNDRECT)  # pin-1 marks stay square
+        if kind == "circle":
+            p.SetShape(pcbnew.PAD_SHAPE_RECT if square else pcbnew.PAD_SHAPE_CIRCLE)
+            p.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(a), mm(a)))
+        else:
+            p.SetShape(pcbnew.PAD_SHAPE_RECT if square else pcbnew.PAD_SHAPE_OVAL)
+            p.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(b), mm(a)))   # x = long
+            p.SetOrientationDegrees(-ang)   # KiCad angles are CCW on screen, ang is y-down math
+    q1 = fps.get("Q1")
+    if q1:
+        for p in q1.Pads():
+            sz = p.GetSize(pcbnew.F_Cu)
+            off = p.GetFPRelativePosition()
+            sgn = 1 if off.x > 0 else -1
+            for ext in (0.8, 0.6, 0.4, 0.2, 0.0):          # longer outward, as far as tracks allow
+                p.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(sz.x + mm(ext), sz.y))
+                p.SetFPRelativePosition(pcbnew.VECTOR2I(off.x + sgn * mm(ext / 2), off.y))
+                x, y = unV(p.GetPosition())
+                th = math.radians(-p.GetOrientationDegrees())
+                if fits(p, x, y, math.cos(th), math.sin(th), (sz.x / 1e6 + ext) / 2,
+                        sz.y / 2e6 + 0.05):
+                    break
+    return plan
+
 
 
 def rules(board):
@@ -493,6 +585,9 @@ def net_classes(pro):
     pw.update({"name": "Power", "track_width": PWR_W, "clearance": CLEAR, "priority": 0})
     ns["classes"] = cls + [pw]
     ns["netclass_patterns"] = [{"netclass": "Power", "pattern": n} for n in g.POWER_NETS]
+    # grow_pads changes every footprint's pads on purpose: not a library drift
+    d.setdefault("board", {}).setdefault("design_settings", {}).setdefault(
+        "rule_severities", {})["lib_footprint_mismatch"] = "ignore"
     json.dump(d, open(pro, "w"), indent=2)
     open(pro, "a").write("\n")
 
@@ -538,6 +633,7 @@ def main():
     for f in failed:
         print("UNROUTED", f)
     print("links:", len(links), [(d["ref"], d["net"], d["pitch"]) for d in links])
+    grow_pads(board, fps)
     if not os.environ.get("NOPOUR"):
         add_gnd_pour(board, nets["/GND"])
     silk(board, fps)

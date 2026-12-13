@@ -170,7 +170,7 @@ prints `SCORE unconnected failed hops`. Give a scratch path: every run without `
 `carrier-mill/links.json`. `NOPOUR=1` skips the pour (faster renders).
 
 STEP for Fusion: `carrier-mill/carrier-mill.step` (2026-12-13), origin = board centre (`--user-origin 150x100mm`),
-1.5 mm board, tracks, pour and silk included (silk since 2026-12-13: without `--include-silkscreen` the STEP has none). KiCad's +Z is the component side, so flip it in Fusion: the
+1.5 mm board, tracks, pour and silk included (silk since 2026-12-13: without `--include-silkscreen` the STEP has none; pads since the same day: without `--include-pads` every track ends at a bare hole, which Scott read as missing pads). KiCad's +Z is the component side, so flip it in Fusion: the
 board hangs component side down. **The modules are in it** (since 2026-12-13): the MAX98357A, XIAO
 ESP32S3 PLUS and LM2596 models exported from Scott's Fusion docs into `carrier-mill/3d/` (sources and
 offsets in `MODELS` in `gen_pcb_mill.py`), each on its socket/header height, checked against the model
@@ -179,6 +179,6 @@ it borrows the BelFuse 0ZRE radial PTC body, turned onto its pads (`F1_MODEL_ROT
 40.5 × 17.75 (model centred); the XIAO model (from the Info Orbs doc) has a solid hanging 7.5 mm under
 its USB-C end that a bare XIAO doesn't have, clear of every carrier part.
 ```
-$K pcb export step --subst-models --include-tracks --include-zones --include-silkscreen --no-dnp --force \
+$K pcb export step --subst-models --include-tracks --include-pads --include-zones --include-silkscreen --no-dnp --force \
   --user-origin 150x100mm -o carrier-mill/carrier-mill.step carrier-mill/carrier-mill.kicad_pcb
 ```

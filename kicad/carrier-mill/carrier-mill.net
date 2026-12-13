@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/scottdube/code/tonie-rocket/kicad/carrier-mill/carrier-mill.kicad_sch")
-		(date "2026-12-13T10:07:47")
+		(date "2026-12-13T10:39:51")
 		(tool "Eeschema 10.0.3")
 		(sheet
 			(number "1")

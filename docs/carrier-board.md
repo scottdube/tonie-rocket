@@ -257,3 +257,15 @@ down; **mill J2 pin order is 1 GND, 2 +9V_IN** (V1 unchanged), so both pads kept
 The router re-ran 17 segments near J2/U1 (J2's body moved); DRC 12 cosmetic, 0 unconnected, 0
 parity, netlist 0 mismatches. The rim terminals keep facing out: about 12 mm to the bell wall, which
 Scott judged "probably doable" (not tried).
+
+**Bigger pads (2026-12-13, Scott: "larger than std pads are helpful on these shop made boards"):**
+`grow_pads()` runs after routing, so the tracks are identical to the stock-pad route (283 of 283).
+Each plated pad grows into the room it has: round up to 2.6 (or drill + 1.6); where a neighbour is
+closer, an oval up to 3.0 long across the row. It keeps 1.0 to other pads and 0.55 to other nets'
+tracks, and square pin-1 pads are checked by their corners. Result: 26 of 105 pads stay under 2.3,
+mostly the J4/J5/J6 socket rows and U1 ends, where tracks run close; elsewhere the pads are 2.5–2.6
+round or 1.6–2.5 × 3.0 ovals. Q1's SOT-23 pads stay stock (tracks too close to lengthen them).
+DRC: 0 clearance, 0 unconnected, parity 0, 119 cosmetic silk notes (silk clipped by the larger pads),
+`lib_footprint_mismatch` set to ignore (the pads differ from the library on purpose). Growing the
+pads before routing failed: TRAPS.md.
+The STEP had no pads at all until this day (`--include-pads` was missing): tracks ended at bare holes.
