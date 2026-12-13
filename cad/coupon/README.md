@@ -43,3 +43,4 @@ of the day.
 | Tile | Gap | LEDs | What the photo shows |
 |---|---|---|---|
 | 1 (2 mm solid, top face up) | 18 | all 8 | No separate dots: one soft band along the strip, mild blotches along it, one brighter spot at the wire end. The diagonal print lines of the top face show plainly. (A first shot was overexposed, band center white: re-shot with exposure locked low.) |
+| 3 (4 mm, gyroid 30%) | 18 | all 8 | Even glow over nearly the whole tile, only a faint wider band down the strip; no dots, no hot spot. Crosshatch of the top skin visible. (Phone exposure/white balance not the same as tile 1's shot: compare shape, not brightness. A first shot was out of focus.) |
