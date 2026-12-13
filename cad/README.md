@@ -537,3 +537,37 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   sloped roof get little light, so expect hot spots in front of each LED and dim letters between them. No red glow shows
   from inside the cap in this view.
 
+
+## Every part in its own doc (2026-12-12, Assy v44–v46)
+
+Main doc renamed **`Tonie Rocket Assy`** (Scott; same URN). It now holds only the plate (root Body1) and
+its CAM; every other part is a linked doc in Shop / Tonie Rocket, made by `doc_copy` of the local
+component (history kept) and inserted back at the old pose:
+
+| Doc | In the Assy | Pose |
+|---|---|---|
+| `Tonie Rocket Shelf` (one doc) | Shelf:1–5 at y 315 / 410 / 505 / 695 / 600, z −1.9 | rotate_x −90 + rotate_z 180, captured |
+| `Tonie Rocket Deck` | Deck:1 at y 80, z −1.9 | same rotation, captured |
+| `Tonie Rocket Top Bracket` | origin | identity |
+| `Tonie Rocket Bell` (v2) | z −76 | identity |
+| `Tonie Rocket Charger Boss` | z −76 | identity |
+| `Tonie Rocket Bell Floor` | z −76 | identity |
+| `Tonie Rocket Speaker DMA45` | origin | identity |
+| `Tonie Rocket Toniebox Placeholder` | (0, 0.4, −2.6), hidden | identity |
+| `Tonie Rocket Flame` (v6), `Tonie Rocket Launch Button` (v10) | as before | |
+
+- **Check:** every body volume in v46 equals the v44 baseline to the 6th decimal (plate 451,998.455;
+  deck 83,099.096; bell 211,392.303; shelf 21,097.491 each; …), boxes identical, assembly healthy.
+- **Bell:** its umbilical join/cut used the Launch Button tool bodies. The Bell doc now links the
+  Launch Button at z +76 (where it sits relative to the bell in the Assy), moved ahead of the cuts in
+  the timeline, and the cuts are redone as **Combine3 (join, keep tools) / Combine4 (cut, keep tools)**.
+  So: edit the Launch Button, save, update its reference in the Bell doc, save, then in the Assy.
+  The nested Launch Button copy is hidden in both docs and lies exactly on the Assy's own one;
+  whole-design mass in the Assy counts the Launch Button twice.
+- **Deck doc:** Hole1/2/4 carry warnings ("Body 1 missing"): in the main doc they also cut a body
+  that isn't in the Deck doc. The Deck geometry is correct (cached, volume identical); clear the
+  warnings (edit participants or redo the holes) before the next Deck edit.
+- **CAM Setup2 (2D Profile3–5) lost its model.** Before the swap it selected a "Body4" whose owner
+  was never established; after the swap it selects nothing and reads out of date. Setup1 (the
+  plate) still reads valid. Setup2 is Scott's; not regenerated or re-pointed.
+- Edit a part in its own doc, save, then update its reference in the Assy.
