@@ -144,7 +144,9 @@ Flame doc, save, then update the reference in the main doc (same rule as the Lau
 doc_copy of Flame:1: 22 steps healthy, Body3 81,695 and Body4 264,390 mm³ (identical to the local copy).
 The root sketches WireGroove and Bosses did not come across as sketches: they are folded into **Base
 Feature1** (step 0), so the groove and bosses are geometry now, not editable by sketch. The copy's root
-light bulb came across OFF (exports empty, flame hidden in the main doc) until clicked on in the browser.
+light bulb came across OFF (exports empty, flame hidden in the main doc) until Scott clicked it on in the browser;
+saved as Flame **v2**, main doc **v39** links v2. Print files: `cad/out/flame-shell.3mf` (Body3, clear PETG, 200.4 × 220 × 26)
+and `cad/out/flame-backer.3mf` (Body4, white PETG HF, 200.4 × 298 × 14), exported 2026-12-12 in flame coordinates.
 
 Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:
