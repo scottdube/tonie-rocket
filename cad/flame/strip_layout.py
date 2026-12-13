@@ -76,16 +76,23 @@ G = 47.5    # wire channel down the gap between the middle and outer columns
 # These are the centre lines of the wire channels cut into the backer (Flame doc v3, sketch
 # WireChannels, 3.6 wide x 2.5 deep); each strip's out-wire leaves at its end and runs in a channel,
 # so no wire ever lies under a strip, a shell boss, or over the cord groove on the back.
+FEED_PT = (0, -13)  # feed comes up from the cord slot behind, through the open slot below the bus board
+DATA_ONLY = ('L1', 'R1', 'C')   # these strips get 5V/GND from the bus; their in-jumper is data only
 JUMPS = {
-    'L1': [(9, -15), (9, CH), (19, CH)],
+    'L1': [(0, -8), (6, CH), (19, CH)],                       # feed data -> L1 DIN
     'L2': [(26, -134), (32, -131)],
     'L3': [(38, CH), (G, CH), (G, -48), (57, -48)],
-    'R1': [(57, -101), (G, -101), (G, CH), (9, CH), (9, -15), (-9, -15), (-9, CH), (-19, CH)],
+    'R1': [(57, -101), (G, -101), (G, CH), (-19, CH)],          # L3 DOUT -> R1 DIN, straight over the bus
     'R2': [(-26, -134), (-32, -131)],
     'R3': [(-38, CH), (-G, CH), (-G, -48), (-57, -48)],
-    'C':  [(-57, -101), (-G, -101), (-G, CH), (-9, CH), (-9, -15), (0, -15)],
+    'C':  [(-57, -101), (-G, -101), (-G, CH), (-3, CH), (-3, -17)],   # R3 DOUT -> C DIN
     'T':  [(0, -171), (9, -171), (9, -188), (0, -188)],
 }
+BUS = (-10.0, 10.0, -11.42, -3.8)            # 3-strip stripboard, copper up: 5V / empty / GND
+POCKET = (-10.8, 10.8, -15.0, -3.0)          # Flame v5 sketch BusPocket, 2.5 deep, open to the cord slot
+BUS_LEADS = [[(9, -5.1), (19 + 1.2, -5.1), (19 + 1.2, -10.4)],     # 5V+GND to L1 top
+             [(-9, -5.1), (-19 - 1.2, -5.1), (-19 - 1.2, -10.4)],  # to R1 top
+             [(2, -10.5), (2, -21)]]                             # to C top
 
 def build():
     segs = []
@@ -99,7 +106,7 @@ def build():
     return segs
 
 def jumper_paths(segs):
-    paths, prev = [], HOLE
+    paths, prev = [], FEED_PT
     for s in segs:
         paths.append([prev] + JUMPS.get(s['key'], []) + [s['start']])
         prev = s['end']
@@ -159,30 +166,39 @@ def render(segs, path):
             w('<circle cx="%.2f" cy="%.2f" r="4" fill="#eee" stroke="#000" stroke-width="0.3"/>' % (x, y))
             w('<circle cx="%.2f" cy="%.2f" r="1.7" fill="none" stroke="#000" stroke-width="0.3"/>' % (x, y))
     # jumpers (start of chain from the wire hole, then end -> next start)
-    for jp in jumper_paths(segs):
-        w('<polyline points="%s" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>'
-          % ' '.join('%.2f,%.2f' % P(*p) for p in jp))
-    # feed cord on the BACK (hidden): heavy wire from the bell down the cord slot, stepped down to
-    # 26 AWG at three staggered splices just above the wire hole; only 26 AWG goes through to the front
+    for s_, jp in zip(segs, jumper_paths(segs)):
+        if s_['key'] in DATA_ONLY:
+            w('<polyline points="%s" fill="none" stroke="#2e7d32" stroke-width="0.4" stroke-dasharray="0.5 0.7" stroke-linejoin="round"/>'
+              % ' '.join('%.2f,%.2f' % P(*p) for p in jp))
+        else:
+            w('<polyline points="%s" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>'
+              % ' '.join('%.2f,%.2f' % P(*p) for p in jp))
+    for lead in BUS_LEADS:
+        w('<polyline points="%s" fill="none" stroke="#7b1fa2" stroke-width="0.5" stroke-linejoin="round"/>'
+          % ' '.join('%.2f,%.2f' % P(*p) for p in lead))
+    # bus pocket + stripboard, and the feed cord on the BACK coming up through the slot under the board
     FEED = '#7b1fa2'
-    SPL = (9.0, 1.0, -7.0)                       # flame-local y of the three splices (8 mm stagger)
-    x0, ytop = P(0, 13.0)
-    _, ys = P(0, SPL[1])
-    _, yh = P(0, -11.0)                          # top edge of the wire hole
-    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="2.4" stroke-dasharray="2.4 1"/>' % (x0, ytop, x0, ys, FEED))
-    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="0.6" stroke-dasharray="1.2 0.8"/>' % (x0, ys, x0, yh, FEED))
-    w('<path d="M%.2f,%.2f l-1.6,2.6 h3.2 z" fill="%s"/>' % (x0, ytop - 1.2, FEED))
-    for yy in SPL:
-        _, py = P(0, yy)
-        w('<rect x="%.2f" y="%.2f" width="5" height="1.6" fill="#ff9800" stroke="#a05a00" stroke-width="0.2"/>' % (x0 - 2.5, py - 0.8))
-    lx, ly = x0 - 4, P(0, 1.0)[1]
-    lx, ly = x0 + 3, P(0, 9.0)[1]
-    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="0.25"/>' % (lx, ly, 121, 23.6, FEED))
-    for i, t in enumerate(['FEED, on the BACK in the cord slot: 3 x 22 AWG',
-                           '(5V, GND, data) from the bell, or a 3-core cable up to 4 mm.',
-                           'Orange = splice down to 26 AWG, one wire each, ~8 mm apart,',
-                           'heat-shrink each. Only 26 AWG goes through the wire hole (red circle).']):
-        w('<text x="122" y="%.1f" font-size="2.3" fill="%s">%s</text>' % (22.4 + 2.8 * i, FEED, t))
+    xc, ytop = P(0, 13.0)
+    _, yf = P(*FEED_PT)
+    x0, y0 = P(POCKET[1], POCKET[3]); x1, y1 = P(POCKET[0], POCKET[2])
+    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="2.4" stroke-dasharray="2.4 1" opacity="0.8"/>' % (xc, ytop, xc, y0, FEED))
+    w('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="0.3"/>' % (x0, y0, x1 - x0, y1 - y0))
+    bx0, by0 = P(BUS[1], BUS[3]); bx1, by1 = P(BUS[0], BUS[2])
+    w('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#c8e6c9" stroke="#2e7d32" stroke-width="0.25"/>' % (bx0, by0, bx1 - bx0, by1 - by0))
+    for i, (lab, col) in enumerate((('5V', '#e53935'), ('', None), ('GND', '#333'))):
+        if col:
+            yy = by0 + 2.54 * i
+            w('<rect x="%.2f" y="%.2f" width="%.2f" height="2.0" fill="%s" opacity="0.75"/>' % (bx0 + 0.3, yy + 0.27, bx1 - bx0 - 0.6, col))
+            w('<text x="%.2f" y="%.2f" font-size="1.6" fill="white" text-anchor="middle" font-weight="bold">%s</text>' % ((bx0 + bx1) / 2, yy + 1.85, lab))
+    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="2.4" opacity="0.5"/>' % (xc, by1 + 0.2, xc, yf, FEED))
+    w('<path d="M%.2f,%.2f l-1.6,2.6 h3.2 z" fill="%s"/>' % (xc, ytop - 1.2, FEED))
+    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="0.25"/>' % (xc + 2, P(0, 9.0)[1], 121, 23.6, FEED))
+    for i, t in enumerate(['FEED, on the BACK in the cord slot: 3 x 22 AWG (5V, GND, data)',
+                           'from the bell. It comes up through the slot below the bus board.',
+                           'BUS: 3-strip stripboard ~20 x 7.6 mm, copper up, in the pocket:',
+                           'top strip 5V, middle strip empty, bottom strip GND. Feed 5V + GND',
+                           'solder to it; feed data goes straight on to L1 (green dots).']):
+        w('<text x="122" y="%.1f" font-size="2.3" fill="%s">%s</text>' % (21.6 + 2.75 * i, FEED, t))
     # strips
     k = 0
     for s in segs:
@@ -224,9 +240,9 @@ def render(segs, path):
     # scale bar + legend
     w('<g transform="translate(8,266)"><rect width="50" height="2" fill="#000"/><text x="25" y="5.6" font-size="2.6" text-anchor="middle">50 mm: measure this</text></g>')
     for i, line in enumerate([
-            'Red ticks = cut here, across the copper pads. Blue dashes = 3-wire jumpers (5V, GND, data out to data in), laid in the channels.',
-            'Jumpers: 26 AWG, at most 1.2 mm thick over the insulation (up to 6 share a channel; PVC hookup fits, silicone is tight).',
-            'Purple = feed cord on the back (thick = 22 AWG, thin = 26 AWG after the splices). Red circle = wire hole; the feed goes to L1 first.',
+            'Red ticks = cut here, across the copper pads. Blue dashes = 3-wire jumpers (5V, GND, data out to data in), 26 AWG.',
+            'Green dots = data-only wires. Purple solid = 5V + GND pair from the bus to the tops of L1, R1 and C (26 AWG).',
+            'Wire up to 1.2 mm over insulation (PVC hookup fits). Purple dashed = feed on the back. Red circle = wire hole.',
             'Dashed grey = inside of the shell wall. Pale yellow = raised core (the diffuser is 8 mm further away there).',
             'Tongue and fin tips are narrower than the strip: lit from behind, not strip-filled.']):
         w('<text x="66" y="%.1f" font-size="2.4">%s</text>' % (259.6 + 3.4 * i, line))

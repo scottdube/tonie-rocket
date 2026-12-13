@@ -13,25 +13,32 @@
 <circle cx="107.95" cy="214.00" r="4" fill="#eee" stroke="#000" stroke-width="0.3"/>
 <circle cx="107.95" cy="214.00" r="1.7" fill="none" stroke="#000" stroke-width="0.3"/>
 <circle cx="107.95" cy="49.00" r="4" fill="none" stroke="#c00" stroke-width="0.35"/>
-<polyline points="107.95,49.00 98.95,49.00 98.95,40.50 88.95,40.50 88.95,44.44" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
+<polyline points="107.95,47.00 107.95,42.00 101.95,40.50 88.95,40.50 88.95,44.44" fill="none" stroke="#2e7d32" stroke-width="0.4" stroke-dasharray="0.5 0.7" stroke-linejoin="round"/>
 <polyline points="88.95,169.44 81.95,168.00 75.95,165.00 69.95,162.50" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
 <polyline points="69.95,44.44 69.95,40.50 60.45,40.50 60.45,82.00 50.95,82.00 50.95,80.00" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
-<polyline points="50.95,135.56 50.95,135.00 60.45,135.00 60.45,40.50 98.95,40.50 98.95,49.00 116.95,49.00 116.95,40.50 126.95,40.50 126.95,44.44" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
+<polyline points="50.95,135.56 50.95,135.00 60.45,135.00 60.45,40.50 126.95,40.50 126.95,44.44" fill="none" stroke="#2e7d32" stroke-width="0.4" stroke-dasharray="0.5 0.7" stroke-linejoin="round"/>
 <polyline points="126.95,169.44 133.95,168.00 139.95,165.00 145.95,162.50" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
 <polyline points="145.95,44.44 145.95,40.50 155.45,40.50 155.45,82.00 164.95,82.00 164.95,80.00" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
-<polyline points="164.95,135.56 164.95,135.00 155.45,135.00 155.45,40.50 116.95,40.50 116.95,49.00 107.95,49.00 107.95,55.00" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
+<polyline points="164.95,135.56 164.95,135.00 155.45,135.00 155.45,40.50 110.95,40.50 110.95,51.00 107.95,55.00" fill="none" stroke="#2e7d32" stroke-width="0.4" stroke-dasharray="0.5 0.7" stroke-linejoin="round"/>
 <polyline points="107.95,207.78 107.95,205.00 98.95,205.00 98.95,222.00 107.95,222.00 107.95,220.00" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>
-<line x1="107.95" y1="21.00" x2="107.95" y2="33.00" stroke="#7b1fa2" stroke-width="2.4" stroke-dasharray="2.4 1"/>
-<line x1="107.95" y1="33.00" x2="107.95" y2="45.00" stroke="#7b1fa2" stroke-width="0.6" stroke-dasharray="1.2 0.8"/>
+<polyline points="98.95,39.10 87.75,39.10 87.75,44.40" fill="none" stroke="#7b1fa2" stroke-width="0.5" stroke-linejoin="round"/>
+<polyline points="116.95,39.10 128.15,39.10 128.15,44.40" fill="none" stroke="#7b1fa2" stroke-width="0.5" stroke-linejoin="round"/>
+<polyline points="105.95,44.50 105.95,55.00" fill="none" stroke="#7b1fa2" stroke-width="0.5" stroke-linejoin="round"/>
+<line x1="107.95" y1="21.00" x2="107.95" y2="37.00" stroke="#7b1fa2" stroke-width="2.4" stroke-dasharray="2.4 1" opacity="0.8"/>
+<rect x="97.15" y="37.00" width="21.60" height="12.00" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="0.3"/>
+<rect x="97.95" y="37.80" width="20.00" height="7.62" fill="#c8e6c9" stroke="#2e7d32" stroke-width="0.25"/>
+<rect x="98.25" y="38.07" width="19.40" height="2.0" fill="#e53935" opacity="0.75"/>
+<text x="107.95" y="39.65" font-size="1.6" fill="white" text-anchor="middle" font-weight="bold">5V</text>
+<rect x="98.25" y="43.15" width="19.40" height="2.0" fill="#333" opacity="0.75"/>
+<text x="107.95" y="44.73" font-size="1.6" fill="white" text-anchor="middle" font-weight="bold">GND</text>
+<line x1="107.95" y1="45.62" x2="107.95" y2="47.00" stroke="#7b1fa2" stroke-width="2.4" opacity="0.5"/>
 <path d="M107.95,19.80 l-1.6,2.6 h3.2 z" fill="#7b1fa2"/>
-<rect x="105.45" y="24.20" width="5" height="1.6" fill="#ff9800" stroke="#a05a00" stroke-width="0.2"/>
-<rect x="105.45" y="32.20" width="5" height="1.6" fill="#ff9800" stroke="#a05a00" stroke-width="0.2"/>
-<rect x="105.45" y="40.20" width="5" height="1.6" fill="#ff9800" stroke="#a05a00" stroke-width="0.2"/>
-<line x1="110.95" y1="25.00" x2="121.00" y2="23.60" stroke="#7b1fa2" stroke-width="0.25"/>
-<text x="122" y="22.4" font-size="2.3" fill="#7b1fa2">FEED, on the BACK in the cord slot: 3 x 22 AWG</text>
-<text x="122" y="25.2" font-size="2.3" fill="#7b1fa2">(5V, GND, data) from the bell, or a 3-core cable up to 4 mm.</text>
-<text x="122" y="28.0" font-size="2.3" fill="#7b1fa2">Orange = splice down to 26 AWG, one wire each, ~8 mm apart,</text>
-<text x="122" y="30.8" font-size="2.3" fill="#7b1fa2">heat-shrink each. Only 26 AWG goes through the wire hole (red circle).</text>
+<line x1="109.95" y1="25.00" x2="121.00" y2="23.60" stroke="#7b1fa2" stroke-width="0.25"/>
+<text x="122" y="21.6" font-size="2.3" fill="#7b1fa2">FEED, on the BACK in the cord slot: 3 x 22 AWG (5V, GND, data)</text>
+<text x="122" y="24.4" font-size="2.3" fill="#7b1fa2">from the bell. It comes up through the slot below the bus board.</text>
+<text x="122" y="27.1" font-size="2.3" fill="#7b1fa2">BUS: 3-strip stripboard ~20 x 7.6 mm, copper up, in the pocket:</text>
+<text x="122" y="29.9" font-size="2.3" fill="#7b1fa2">top strip 5V, middle strip empty, bottom strip GND. Feed 5V + GND</text>
+<text x="122" y="32.6" font-size="2.3" fill="#7b1fa2">solder to it; feed data goes straight on to L1 (green dots).</text>
 <g transform="translate(88.95,44.44) rotate(90.00)">
 <rect x="0" y="-6.00" width="125.00" height="12.00" fill="#fafafa" stroke="#444" stroke-width="0.3"/>
 <rect x="0.97" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
@@ -340,9 +347,9 @@
 <path d="M99.75,226.42 L99.75,234.42 M98.55,232.82 L99.75,234.42 L100.95,232.82" stroke="#1565c0" stroke-width="0.4" fill="none"/>
 <text x="114.45" y="224.00" font-size="2.6" font-weight="bold" fill="#1565c0">T  3</text>
 <g transform="translate(8,266)"><rect width="50" height="2" fill="#000"/><text x="25" y="5.6" font-size="2.6" text-anchor="middle">50 mm: measure this</text></g>
-<text x="66" y="259.6" font-size="2.4">Red ticks = cut here, across the copper pads. Blue dashes = 3-wire jumpers (5V, GND, data out to data in), laid in the channels.</text>
-<text x="66" y="263.0" font-size="2.4">Jumpers: 26 AWG, at most 1.2 mm thick over the insulation (up to 6 share a channel; PVC hookup fits, silicone is tight).</text>
-<text x="66" y="266.4" font-size="2.4">Purple = feed cord on the back (thick = 22 AWG, thin = 26 AWG after the splices). Red circle = wire hole; the feed goes to L1 first.</text>
+<text x="66" y="259.6" font-size="2.4">Red ticks = cut here, across the copper pads. Blue dashes = 3-wire jumpers (5V, GND, data out to data in), 26 AWG.</text>
+<text x="66" y="263.0" font-size="2.4">Green dots = data-only wires. Purple solid = 5V + GND pair from the bus to the tops of L1, R1 and C (26 AWG).</text>
+<text x="66" y="266.4" font-size="2.4">Wire up to 1.2 mm over insulation (PVC hookup fits). Purple dashed = feed on the back. Red circle = wire hole.</text>
 <text x="66" y="269.8" font-size="2.4">Dashed grey = inside of the shell wall. Pale yellow = raised core (the diffuser is 8 mm further away there).</text>
 <text x="66" y="273.2" font-size="2.4">Tongue and fin tips are narrower than the strip: lit from behind, not strip-filled.</text>
 </svg>

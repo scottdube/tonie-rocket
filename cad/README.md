@@ -139,7 +139,7 @@ one stud.
 ## Flame (v2, 2026-12-10)
 
 **Own doc since 2026-12-12: Fusion `Tonie Rocket Flame`** (urn:adsk.wipprod:dm.lineage:frA5J-9cTjSe2635oywjIQ),
-linked into the main doc v41 as `Tonie Rocket Flame:1` at y −30 (the old Position5 move), so edit the
+linked into the main doc v42 as `Tonie Rocket Flame:1` at y −30 (the old Position5 move), so edit the
 Flame doc, save, then update the reference in the main doc (same rule as the Launch Button). Made with
 doc_copy of Flame:1: 22 steps healthy, Body3 81,695 and Body4 264,390 mm³ (identical to the local copy).
 The root sketches WireGroove and Bosses did not come across as sketches: they are folded into **Base
@@ -186,6 +186,17 @@ front channel from the drop hole to L1 is one of the stretches where 6 wires sha
 ≤ 1.2 mm over insulation (3 across 3.6, 2 high in 2.5; typical PVC hookup fits, silicone is tight; check with
 calipers). 26 AWG is electrically enough everywhere (~0.06 V drop on a 40 cm feed at the 0.6 A cap; fine up
 to the ~2 A the 9 V fuse lets through); the 22 AWG feed is for toughness where the cord is handled.
+
+**Bus pocket (Flame v5, main doc v42, 2026-12-12; Scott's idea, stripboard):** sketch `BusPocket` → Extrude16,
+x ±10.8, y −15..−3, 2.5 deep, merging the island and channels round the wire hole (≥1.1 to the cavity wall,
+1.9 to the L1/R1 pockets). It opens through to the cord slot behind over x ±4 (the slot leaves only 2 mm of
+plate), so the feed comes straight up under the board; the board spans the slot on two 6.8 mm ledges.
+Stripboard ~20 × 7.6 (3 strips), copper up: 5V, empty, GND. **The board carries power only:** a strip is one
+net, and the data line is three separate hops (feed→L1, L3→R1, R3→C), so data stays as single wires over
+the board. L1, R1 and C take a 26 AWG 5V/GND pair from the bus (power injected at 3 points instead of one
+chain), so L3→R1 and R3→C shrink to one data wire each and the 6-wire stretches and the in-slot splices of
+the 22→26 plan are gone. `strip-layout.pdf` redrawn: blue = 3-wire jumpers, green dots = data only, purple
+solid = bus leads.
 
 Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:
