@@ -1,6 +1,6 @@
 # Tonie Rocket Shelf — design spec
 
-2026-12-09. Built at SLN, given to my grandson (grandson, 3½) for his Tonies and his room.
+2026-12-09. Built at SLN, given to my grandson (3½) for his Tonies and his room.
 Style reference: `docs/reference/grok-render-v2-flat.webp` (Grok render from Scott's
 prompt). Proportions from Etsy listing 4331083636 (TwohysWorkshop, plywood, 41"×15"×6").
 `grok-render-v1-3d-rejected.png` is kept only to show what it is NOT.

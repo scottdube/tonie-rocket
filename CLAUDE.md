@@ -1,6 +1,6 @@
 # tonie-rocket
 
-Flat steel rocket-silhouette wall shelf for my grandson's (grandson, 3½) Toniebox and ~20 Tonies,
+Flat steel rocket-silhouette wall shelf for my grandson's (3½) Toniebox and ~20 Tonies,
 with a 3D-printed launch deck and a lit, sounding printed flame. Built at SLN, lives at
 my grandson's house: **must be self-sufficient, no Wi-Fi/HA.** Opened 2026-12-09.
 
@@ -20,4 +20,7 @@ my grandson's house: **must be self-sufficient, no Wi-Fi/HA.** Opened 2026-12-09
 - InvenTree: project part #1555, build BO-0024 (`shop-inventory/scripts/tonie_rocket_project.py`). XIAO claimed from SLN B3-R3C4; amp + speaker only at LRD; shopping list in the part note.
 - Sound: `sounds/firmware/launch.wav` APPROVED by Scott 2026-12-09 ("goosebumps"); flame cue ~5 s. See `sounds/README.md`.
 - **Videos:** `docs/videos.md` (personal channel; playlist PLR6bbfWg4JCA, manual order). Nozzle bell timelapse public since 2026-12-13, description + tags done; plasma clips not uploaded.
-- Local repo only.
+- **PUBLIC repo `github.com/scottdube/tonie-rocket` since 2026-12-13.** History was scrubbed of the
+  grandson's first name before the first push (pre-scrub history: `~/code/tonie-rocket-prescrub.bundle`,
+  never push it). **Never write his name in this repo** (docs, code, commit messages, silk): "my
+  grandson". Shop codes SLN/LRD are fine; no IPs, addresses or emails.
