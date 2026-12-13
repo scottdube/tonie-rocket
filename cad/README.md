@@ -569,7 +569,7 @@ component (history kept) and inserted back at the old pose:
   failed `logicalSelection`), so they are replaced by sketch cuts scoped to the deck body:
   `DeckFloorHoles` / Extrude5 (Ø53 wire hole at (0, 74.1), 4 × Ø3.4 bell screws at (±68, 49.1 / 99.1),
   cut −1.9 through the floor) and `DeckStudHole` / Extrude6 (Ø5 at x 0, z 11 through the back flange).
-  Volume 83,099.096415 unchanged, timeline healthy; Assy v47 links Deck v2. Sketch7/8/10 are left over.
+  Volume 83,099.096415 unchanged, timeline healthy. Deck v3 deleted the unused Sketch7/8/9/10.
 - **CAM Setup2 (2D Profile3–5) lost its model.** Before the swap it selected a "Body4" whose owner
   was never established; after the swap it selects nothing and reads out of date. Setup1 (the
   plate) still reads valid. Setup2 is Scott's; not regenerated or re-pointed.
