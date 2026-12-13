@@ -223,6 +223,9 @@ Open: (1) clear PETG at 2 mm diffuses weakly and the LEDs sit only 18 mm (outer 
 tips dark; (2) unlit, which is most of the time, it reads as a frosted-white flame, not orange.
 Settle both with a coupon (2 mm clear flat over a lit strip at 18 and 26 mm) before printing
 the shell. Original: ~20 WS2812B LEDs on a spine inside.
+**Coupon result (Scott, 2026-12-13):** tile 2 (4 mm clear PETG, gyroid 15%) at 18 mm looked best:
+no dots with the 144/m strip. The shell goes to 4 mm on that recipe (`cad/coupon/README.md`,
+where the 2 → 4 mm geometry question is open).
 
 **Mount (Scott, 2026-12-10):** the flame assembly sits on the **back** of the rocket, in the
 standoff gap: its printed mounting tab lies against the back of the plate's bottom edge, and

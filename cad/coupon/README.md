@@ -49,3 +49,12 @@ of the day.
 | 3 (4 mm, gyroid 30%) | 26 (spacer) | all 8 | The most even yet: uniform over the whole tile, a barely brighter middle, fine crosshatch texture, no dots. |
 | 2 (4 mm, gyroid 15%) | 26 (spacer) | all 8 | Out of focus (bokeh circles), so dots can't be judged. Shows a brighter patch through the middle, less even than tile 3 at 26; coarse texture. |
 | 1 (2 mm solid) | 26 (spacer) | all 8 | Sharp. Fairly even, a soft brighter band along the strip, no dots. Much better than at 18. The diagonal print lines dominate the look. |
+
+**Decision (Scott, 2026-12-13, by eye at the bench): tile 2 at 18 mm looked best**, i.e. the shell
+gets the tile 2 recipe: **4 mm, 2 walls, top + bottom shell 4 layers (0.8 mm), gyroid 15%**, clear
+PETG. The every-other-LED round (60/m stand-in) was not run: the 144/m strip is already bought and
+the backer is laid out for it (111 LEDs), so the density question no longer decides anything.
+Not done: the unlit room-light look, the textured-plate face of tile 1.
+**Consequence for the shell (open):** it is hollowed 2 mm today. Going to 4 mm either moves the
+inner faces 2 mm closer to the LEDs (keeps the outside, loses diffusion distance) or moves the
+outer faces 2 mm out (keeps the tested gap, flame 10 / 20 mm proud instead of 8 / 18).
