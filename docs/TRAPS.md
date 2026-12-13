@@ -217,3 +217,11 @@ splines and the A's small counter can't be offset that far. Pockets were left st
   worked: close the edited copy (edits lost), `doc_open` the lineage URN with force_api_open, redo
   the edits, save (v9 test, v10 real). So open a linked doc top-level BEFORE editing it. The stale
   "modified" v5 copy was only the old link, with v5's exact timeline.
+
+## "Removed components are out of date" warning vs the API update (2026-12-12)
+
+- Opening the main doc after Launch Button v10, Fusion warned: roll the marker before the earliest
+  Remove feature (step 18, `RemoveInstance-Shelf:1`, an old shelf) and click Get All Latest. Through
+  the API it was the other way round: with the marker rolled back before step 18, `doc_update_xref`
+  failed (`InternalValidationError : res`), because the linked occurrence (step 133) wasn't computed.
+  With the marker at the END it refreshed v8 → v10 cleanly, 143/143 healthy, Bell volume unchanged.

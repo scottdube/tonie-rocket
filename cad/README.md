@@ -389,7 +389,7 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   **A island** split at 0.8: Body13 red face, **IslandCore** black behind. `cad/out/launch-console.3mf`
   re-exported as 10 objects (Body1 red, Body2–7 white, Body13 red, BlackCore + IslandCore black).
   In Bambu Studio: assign colours per object, elephant foot 0, red + black at 100 % infill.
-  **The main doc still links v8**: update the reference when Tonie Rocket is next open.
+  Main doc **v37** links v10 (143/143 healthy, Bell 211395 mm³ unchanged).
 - **LAUNCH backlight mockup (2026-12-12, Fusion doc `Tonie Rocket LAU Mockup` v3, project Shop /
   Tonie Rocket; the doc name is left over from the first, LAU-only version):** cut from a local
   copy of the Launch Button v8 (break_link of an inserted Launch Button), so it has the real letters,
