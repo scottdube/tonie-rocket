@@ -9,12 +9,12 @@ town. No house video.
 
 | Date | Video | Visibility | State |
 |---|---|---|---|
-| 2026-12-13 | Nozzle bell print timelapse, 0:31, https://youtu.be/o7HtxY5kfT0 (file `video_2026-12-13_09-34-21_4.mp4`) | Public | Description + 24 tags written 2026-12-13 (Claude, Scott's ask), saved and read back after a reload. Title still the filename ("Nozzle Extension video 2026 12 13 09 34 21 4"). |
+| 2026-12-13 | Nozzle bell print timelapse, 0:31, https://youtu.be/o7HtxY5kfT0 (file `video_2026-12-13_09-34-21_4.mp4`) | Public | Description + 24 tags written 2026-12-13 (Claude, Scott's ask), saved and read back after a reload. Title set the same day (Scott's yes): "8-Hour 3D Print in 30 Seconds: Rocket Nozzle for a Toniebox Shelf (Bambu H2D Timelapse)" (was the filename). |
 | — | Plasma cutting the fuselage plate (1–2 clips) | — | Not uploaded; needs a light edit first (Scott). |
 
 ## Nozzle timelapse: what was written
 
-- Description (1,182 chars): the 7.3 h print in 30 s on the Bambu Lab H2D; what the nozzle is for
+- Description (1,181 chars): the 8 h print in 30 s (Scott: "8 hours some"; the slicer's 7.3 h estimate was short) on the Bambu Lab H2D; what the nozzle is for
   (houses XIAO ESP32-S3, I2S amp, speaker; LAUNCH button lights the flame and plays the sound,
   phrased as "the plan" because firmware is not written); bell dims, 11 M3 inserts; rest of the build
   (14 ga plasma-cut plate, 20 ga bolted shelves, clear PETG flame with 111 WS2812B); a pointer to the
