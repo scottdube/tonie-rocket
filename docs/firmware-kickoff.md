@@ -17,6 +17,11 @@ Nothing in firmware is written yet. Start here, then read the files named below.
   comes from the LEDs).
 - **Board:** `kicad/README.md` and `docs/carrier-board.md` (J7 console SW/GND/LED+/LED−, J8 flame
   +5V/DIN/GND, J9 switch Quiet/GND/Loud). XIAO ESP32-S3 + MAX98357A on sockets.
+- **Two boards, two pin maps (2026-12-13).** The one-sided MILL board (`kicad/carrier-mill/`, likely
+  the one built, cut at SLN) has D3 = LOUD, D4 = QUIET, D8 = I2S LRC, D9 = I2S BCLK, and J7 wired as
+  BTN, LED−, GND, +5V. V1 (JLCPCB) keeps D3 QUIET, D4 LOUD, D8 BCLK, D9 LRC. Unchanged on both: D0 BTN,
+  D1 LED gate, D2 flame data, D5 AMP SD, D10 DIN. Make the pins a per-board config (table in
+  `docs/carrier-board.md`, "Mill version laid out"), not constants.
 
 ## Changed since the 12-09 plan (decide or carry forward)
 
