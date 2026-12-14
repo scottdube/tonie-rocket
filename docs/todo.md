@@ -93,8 +93,10 @@ Boards
       3. Run **isolation (T600, V-bit, electrical touch-off) and outline (T615, 0.0945 fishtail)**.
          **Skip the drill program:** its 2 holes (H1, H2) exist only so pcbmill's mirror and frame checks have
          something to prove (`kicad/gen_bus_mill.py`, HOLES).
-      4. Verify left 4 floating-copper islands as WARN (row C gaps and below the T2 lane, the big one 33 mm
-         wide between C.D and R2.D). They touch no net; look them over before soldering.
+      4. **Floating copper: verify reports 4 islands (104 mm²) but there are 8 (346 mm²)**: the sliver check
+         misses fields that reach the copper's outer edge (pcbmill `docs/issues/008`; picture
+         `kicad/flame-bus/plots/islands-iso030.png`). They touch no net. Clearing them is being looked at
+         (2026-12-14 evening); until then, look them over before soldering.
 - [ ] Mill the carrier (`kicad/carrier-mill/`) when the blanks arrive
 
 ## 4. Test and fit
