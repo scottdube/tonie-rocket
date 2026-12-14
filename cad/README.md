@@ -302,6 +302,12 @@ the gap between strips, but not over a strip, where it would shadow through the 
   0.8 × 36.1 strip already in the channel). Healthy, 71 features, 0 errors. Saved v11;
   `flame-backer.3mf` re-exported, mesh 248,531 vs model 248,530.1 mm³. The wiring guide is unchanged
   (the cut only removes walls; no pad or wire moved).
+  **Bus board fit checked 2026-12-13** (`kicad/flame-bus/flame-bus.step` imported into the Flame doc,
+  moved (0, −17.1, 9.19), then deleted again; v11 unchanged): no interference with the backer or the
+  shell; it sits flat on the 1.9 pocket floor. Gaps 0.3 to the bottom wall and to each side wall,
+  0.26 at the start of the chamfer, 0.2 at the top edge; the shell is 1.2 from the board's top corner.
+  Handedness matches the front view (T1 runs from the L3 top corner to R1, L3out–L2 on the viewer's left).
+  The real board is 0.8, not the STEP's 0.75, so its copper face sits at z 9.1, 1.1 below the backer face.
 
 **Bus pocket (Flame v5, main doc v42, 2026-12-12; Scott's idea, stripboard):** sketch `BusPocket` → Extrude16,
 x ±10.8, y −15..−3, 2.5 deep, merging the island and channels round the wire hole (≥1.1 to the cavity wall,
