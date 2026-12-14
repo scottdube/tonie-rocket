@@ -277,8 +277,8 @@ the gap between strips, but not over a strip, where it would shadow through the 
   now lives in one place, `traces()` in the generator, which both drawings import. STEP
   re-exported and imported into the Fusion `Tonie Rocket Flame Bus Board` doc, **v2** (same
   origin and outline as v1; the 2 check-hole pads show 0.04 of top copper the real board lacks).
-  The Assy's reference is NOT updated: the Assy had unsaved edits open (Scott's), so it was left
-  alone. Picture: `kicad/flame-bus/plots/fusion-bus-copper.png` (copper side).
+  **Assy v55 links it** (Scott saved v54 first; v55 also carries the Charger Boss reference on v4).
+  Picture: `kicad/flame-bus/plots/fusion-bus-copper.png` (copper side).
   Mill job `~/PCBMill/flamebus`; steps in `docs/todo.md`, Boards.
   ~~It sits on the backer face with no pocket; deepen the strip pockets 1.0 → 1.4 so the strip
   pads (2.2 thick strip) are level with the board's copper (0.8).~~ **WRONG (Scott, 2026-12-13):**
