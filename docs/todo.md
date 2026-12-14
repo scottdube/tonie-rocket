@@ -43,7 +43,8 @@ Steel
 - [ ] Top bracket (16 ga hat channel): cut, bend, plug-weld to the plate
 - [ ] Drill S4's 3 holes at y 589 in the cut plate
 - [ ] Drill the deck's 4 bell-screw holes through the printed jig
-- [ ] Bend shelves and deck (bend allowance is Fusion's default, untested) *(check: deck bent?)*
+- [x] Gantry deck bent
+- [ ] Bend the shelves (bend allowance is Fusion's default, untested)
 
 Paint (parts painted apart, bolted on after)
 - [ ] Prime; 2K white; mask; red nose and fins; silver porthole ring
