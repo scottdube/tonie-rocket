@@ -181,10 +181,11 @@ void rocketColor(float u, float &r, float &g, float &b) {
   r = g = b = 0;
 }
 
-void drawLook(float t) {
-  if (look == L_CLASSIC) { drawFlame(t, 0); return; }
+// boost 0 = idle, 1 = full launch roar (same scale drawFlame uses).
+void drawLook(float t, float boost = 0) {
+  if (look == L_CLASSIC) { drawFlame(t, boost); return; }
   strip.clear();
-  float lvl = cap / 255.0f * 0.55f;
+  float lvl = cap / 255.0f * (0.55f + 0.45f * boost);
   uint32_t now = millis();
   if (look == L_LICKS && now >= nextBlob) {         // spawn a tongue at the root
     for (Blob &bl : blobs) if (!bl.on) { bl = {Y_MM[0], 90 + 70 * frand(), 0.5f + 0.4f * frand(), true}; break; }
@@ -199,12 +200,14 @@ void drawLook(float t) {
     if (squeeze && i >= SQ_LEDS) continue;
     float d = ledD(i), r, g, b, a;
     if (look == L_ROCKET) {
-      float u = d / (0.82f + jitter) + 0.05f * sinf(t * 31 * spd[i] + ph0[i]);
+      // Launch: the white-hot core stretches down the flame and the shimmer speeds up.
+      float u = d / (0.82f + 0.4f * boost + jitter * (1 + boost)) +
+                0.05f * sinf(t * (31 + 30 * boost) * spd[i] + ph0[i]);
       rocketColor(u, r, g, b);
-      a = lvl * (0.85f + 0.15f * sinf(t * 17 * spd[i] + ph1[i]));
+      a = lvl * (0.85f + 0.15f * sinf(t * (17 + 20 * boost) * spd[i] + ph1[i]));
     } else {
-      float sp = look == L_EMBER ? 0.45f : look == L_CRACKLE ? 1.4f : 1.0f;
-      float reach = look == L_BREATHE ? 0.55f + 0.45f * breath : look == L_EMBER ? 0.72f : 0.8f;
+      float sp = (look == L_EMBER ? 0.45f : look == L_CRACKLE ? 1.4f : 1.0f) * (1 + 1.3f * boost);
+      float reach = (look == L_BREATHE ? 0.55f + 0.45f * breath : look == L_EMBER ? 0.72f : 0.8f) + 0.45f * boost;
       float lick = 0.5f + 0.5f * sinf(t * 3.1f * sp * spd[i] + ph0[i] - d * 9) * sinf(t * 1.7f * sp + ph1[i]);
       float flick = look == L_EMBER ? 0.15f : look == L_LICKS ? 0.12f : 0.35f;
       float h = (1.15f - d / reach) * (0.75f + flick * lick);
@@ -217,6 +220,7 @@ void drawLook(float t) {
         }
       }
       if (look == L_CRACKLE) { h += 0.7f * spark[i]; spark[i] *= 0.82f; }
+      h += boost * 0.25f;
       if (h < 0.05f) h = 0;
       heatColor(h, r, g, b);
       a = min(1.0f, h * 1.1f) * lvl;
@@ -305,7 +309,7 @@ void loop() {
     else if (lt < FADE_START) boost = 1;
     else if (lt < END) boost = 1 - (lt - FADE_START) / (END - FADE_START);
     else { boost = 0; mode = FLAME; Serial.println("flame"); }
-    drawFlame(t, boost);
+    drawLook(t, boost);         // the selected idle look, roaring
   } else if (mode == COUNTRUN) {
     // 3, 2, 1 on 1 s beats: a digit / band frame shows for 0.8 s with 0.2 s dark between, so
     // each change reads as new; a pulse flashes and decays. Then the launch from ignition.
