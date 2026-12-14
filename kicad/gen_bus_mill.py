@@ -113,6 +113,34 @@ def pad_fp(board, name, x, v, w, h, net):
     return fp
 
 
+# Two NPTH holes, for the mill and nothing else (Scott, 2026-12-14): pcbmill takes its mirror
+# proof (verify check 2) and its frame proof (check 12) from the drill program, and a board
+# with no holes gets no drill program, so regen stops. Off-centre on purpose: a symmetric pair
+# could not tell mirrored from not. 0.8128 = the 0.032 in bit, so consolidation moves nothing.
+# Rejected: teaching pcbmill a no-drill path (new code in its safety checks the night before
+# the cut). Places: top band right of R1_D_TOP's pad (T1 ends at x -20.6), and the row C gap
+# between C_D and FEED_D.
+HOLE_D = 0.8128
+HOLES = [(-30.0, None), (3.85, None)]       # v filled in main(): T1_V, row C centre
+
+
+def npth(board, name, x, v, d):
+    fp = pcbnew.FOOTPRINT(board)
+    fp.SetReference(name); fp.Reference().SetVisible(False); fp.Value().SetVisible(False)
+    fp.SetPosition(V(x, v))
+    p = pcbnew.PAD(fp)
+    p.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
+    p.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
+    p.SetSize(pcbnew.VECTOR2I(mm(d), mm(d)))
+    p.SetDrillSize(pcbnew.VECTOR2I(mm(d), mm(d)))
+    p.SetNumber("")
+    p.SetLayerSet(pcbnew.PAD.UnplatedHoleMask())
+    p.SetPosition(V(x, v))
+    fp.Add(p)
+    board.Add(fp)
+    return fp
+
+
 def text(board, s, x, v, size=1.0):
     t = pcbnew.PCB_TEXT(board)
     t.SetText(s); t.SetLayer(pcbnew.B_SilkS); t.SetMirrored(True)
@@ -151,6 +179,9 @@ def main():
     for name, x in TOPPADS:
         pad_fp(board, name, x, TOP0 + TOP_H / 2, 2.5, TOP_H, nets[NETOF[name]])
         pos[name] = (x, TOP0 + TOP_H / 2)
+
+    npth(board, "H1", HOLES[0][0], T1_V, HOLE_D)
+    npth(board, "H2", HOLES[1][0], cv, HOLE_D)
 
     B = pcbnew.B_Cu
     for a, b in (('L3OUT_D', 'L2_D'), ('L1_D', 'FEED_D'), ('R2_D', 'R3OUT_D')):

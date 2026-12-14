@@ -261,6 +261,11 @@ the gap between strips, but not over a strip, where it would shadow through the 
   (now y −18.44). Rows from the strips up: GND rail (each strip's G half-pad bridges to it with bare
   tinned wire), 5V rail (+ wires hop over GND), data pads, then two top lanes carrying the long
   returns L3→R1 and R3→C in copper. No 0R links. Picture: `kicad/flame-bus/plots/bus-in-place.png`.
+  **2026-12-14: two Ø0.81 NPTH holes added (H1 top band x −30, H2 row C gap x 3.85), never drilled**
+  (Scott: "they're a software ck"): pcbmill takes its mirror and frame proofs from the drill program,
+  and a board with no holes gets none, so regen stopped. STEP re-exported; the Fusion
+  `Tonie Rocket Flame Bus Board` doc still has the hole-less STEP (cosmetic, no fit change).
+  Mill job `~/PCBMill/flamebus`; steps in `docs/todo.md`, Boards.
   ~~It sits on the backer face with no pocket; deepen the strip pockets 1.0 → 1.4 so the strip
   pads (2.2 thick strip) are level with the board's copper (0.8).~~ **WRONG (Scott, 2026-12-13):**
   2.2 is the height at the LEDs; the pads are on the flex (flex + tape, a few tenths), so in a 1.4

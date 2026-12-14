@@ -82,7 +82,19 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [ ] **14 mm stud spacer** behind the plate at the deck screw (Ø14 × 14, Ø5 bore): no print file yet
 
 Boards
-- [ ] Mill the flame bus board (`kicad/flame-bus/`)
+- [ ] **Mill the flame bus board TOMORROW 2026-12-15 at SLN** (Scott: the flames wait on it). pcbmill job
+      `~/PCBMill/flamebus` is built and passes everything that can run before probing; the probe program
+      `flamebus_probe.ngc` is already on the Tormach share. At the mill:
+      1. Blank: a 0.8 mm PATIKIL 150 × 100 (SLN RB-06), **150 side along X**, waxed. **Caliper its thickness**;
+         the job assumes 0.0315 in and profiles to −0.050 (re-set `blank.thickness_in` and `cam.zcut_outline`
+         if it is over ~0.035). G54 X0 Y0 = the blank's **lower-left corner**. The job uses only the bottom
+         115 × 24 mm band, so the rest of the blank stays whole.
+      2. Probe (T99), `pcbmill probe-import --from-mill`, `touchoff`, `regen`, `verify`, `deploy`.
+      3. Run **isolation (T600, V-bit, electrical touch-off) and outline (T615, 0.0945 fishtail)**.
+         **Skip the drill program:** its 2 holes (H1, H2) exist only so pcbmill's mirror and frame checks have
+         something to prove (`kicad/gen_bus_mill.py`, HOLES).
+      4. Verify left 4 floating-copper islands as WARN (row C gaps and below the T2 lane, the big one 33 mm
+         wide between C.D and R2.D). They touch no net; look them over before soldering.
 - [ ] Mill the carrier (`kicad/carrier-mill/`) when the blanks arrive
 
 ## 4. Test and fit
