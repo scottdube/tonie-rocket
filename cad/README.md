@@ -148,6 +148,14 @@ light bulb came across OFF (exports empty, flame hidden in the main doc) until S
 saved as Flame **v2**, main doc **v39** links v2. Print files: `cad/out/flame-shell.3mf` (Body3, clear PETG, 200.4 × 220 × 26)
 and `cad/out/flame-backer.3mf` (Body4, white PETG HF, 200.4 × 298 × 14), exported 2026-12-12 in flame coordinates.
 
+**Wiring guide redrawn 2026-12-13 for backer v10 + the milled bus board:** `cad/flame/strip-layout.pdf`
+is now 2 pages: p1 the whole flame at 1:1 (US Letter portrait, strips as cut, shifted for the +8 mm
+stretch), p2 the board end at 2:1 (landscape) with all 31 wires numbered and listed. Routes: L1/L2/R1/R2
+tops straight up onto the board (G bare to the GND rail, + to 5V, D to its pad); L3/R3 get 3 wires down
+the x ±47.5 channels and send one data wire back up; L1→L2 and R1→R2 bottom U-turns are data only;
+C's 3 wires go up past the cord hole; C→T 3 wires round the Ø9 boss. `led_map.csv` regenerated with the
+−8 mm shift (it was pre-stretch). Text below this paragraph describes the earlier stripboard guide.
+
 **LED strip layout (2026-12-12):** `cad/flame/strip-layout.pdf` (1:1 US Letter, seen from the front; print at
 100 % and check the 50 mm bar) is the template for sticking the WS2812B 144/m strip to the white backer's
 front face inside the shell. 111 LEDs (771 mm) in 8 vertical runs, chain L1 L2 L3 R1 R2 R3 C T, data in

@@ -1,10 +1,12 @@
 """WS2812B strip layout on the flame backer (flame-local mm, Fusion doc `Tonie Rocket Flame`).
 
-Reads the cavity from cad/out/flame-shell.3mf, fits each strip segment (a straight run from a start
-point toward an aim point) as far as a WIDTH strip fits with CLEAR to the wall and the bosses/drop
-hole, and writes:
-  strip-layout.svg   1:1 template, seen from the FRONT (the side the strips go on); print at 100 %
-  led_map.csv        chain index -> x, y (flame-local mm, x as Fusion has it) for the firmware
+Reads the cavity from cad/out/flame-shell.3mf (exported BEFORE the +8 mm stretch), fits each strip
+segment there (the strips are cut to those lengths), then applies the stretch: everything below
+y -72 and every strip moves down DY. Writes:
+  strip-layout.svg        page 1: 1:1 wiring guide, seen from the FRONT; print at 100 %
+  strip-layout-board.svg  page 2: the bus board end at 2:1 with every wire named
+  strip-layout.pdf        both pages (needs the cairosvg CLI and macOS's PDF join tool)
+  led_map.csv             chain index -> x, y (flame-local mm, x as Fusion has it) for the firmware
 Run: python3 strip_layout.py
 """
 import math, csv
@@ -68,184 +70,285 @@ PLAN = [
     ('C',  'centre',       (0, -21),   'down'),
     ('T',  'centre tip',   (0, -186),  'down'),
 ]
-HOLE = (0, -15)
-CH = -6.5   # wiring channel along the top
-# Waypoints of the jumper INTO each segment (from the wire hole, then from the previous end).
-G = 47.5    # wire channel down the gap between the middle and outer columns
-# Waypoints of the jumper INTO each segment (from the wire hole, then from the previous end).
-# These are the centre lines of the wire channels cut into the backer (Flame doc v3, sketch
-# WireChannels, 3.6 wide x 2.5 deep); each strip's out-wire leaves at its end and runs in a channel,
-# so no wire ever lies under a strip, a shell boss, or over the cord groove on the back.
-FEED_PT = (0, -13)  # feed comes up from the cord slot behind, through the open slot below the bus board
-DATA_ONLY = ('L1', 'R1', 'C')   # these strips get 5V/GND from the bus; their in-jumper is data only
-JUMPS = {
-    'L1': [(0, -8), (6, CH), (19, CH)],                       # feed data -> L1 DIN
-    'L2': [(26, -134), (32, -131)],
-    'L3': [(38, CH), (G, CH), (G, -48), (57, -48)],
-    'R1': [(57, -101), (G, -101), (G, CH), (-19, CH)],          # L3 DOUT -> R1 DIN, straight over the bus
-    'R2': [(-26, -134), (-32, -131)],
-    'R3': [(-38, CH), (-G, CH), (-G, -48), (-57, -48)],
-    'C':  [(-57, -101), (-G, -101), (-G, CH), (-3, CH), (-3, -17)],   # R3 DOUT -> C DIN
-    'T':  [(0, -171), (9, -171), (9, -188), (0, -188)],
-}
-BUS = (-10.0, 10.0, -11.42, -3.8)            # 3-strip stripboard, copper up: 5V / empty / GND
-POCKET = (-10.8, 10.8, -15.0, -3.0)          # Flame v5 sketch BusPocket, 2.5 deep, open to the cord slot
-BUS_LEADS = [[(9, -5.1), (19 + 1.2, -5.1), (19 + 1.2, -10.4)],     # 5V+GND to L1 top
-             [(-9, -5.1), (-19 - 1.2, -5.1), (-19 - 1.2, -10.4)],  # to R1 top
-             [(2, -10.5), (2, -21)]]                             # to C top
+import os, sys, subprocess
+from html import escape as esc
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kicad'))
+import gen_bus_mill as B   # noqa: E402  (board geometry; runs without pcbnew)
+
+# ---- the +8 mm stretch (Flame v8) and what moved with it ------------------------------------
+DY, CUT_Y = 8.0, -72.0
+def stretch(loop):
+    return [(x, y - DY if y < CUT_Y else y) for x, y in loop]
+
+HOLE = (0, -15 - DY)                       # Ø8 cord hole, feed comes up from the groove behind
+BOSSES = [(62, -40), (-62, -40), (0, -180 - DY)]   # shell screw bosses (shoulders stay above the cut)
+G = 47.5                                   # wire channel down the gap between the middle and outer columns
+
+# ---- bus board (kicad/gen_bus_mill.py), copper OUT, in the backer pocket ---------------------
+STRIP_TOP = TOP - DY                       # top edge of L1, L2, R1, R2 (-18.44)
+BOARD_V0 = STRIP_TOP + 1.34                # board bottom edge (-17.10); 1.34 gap for the G bridges
+def bv(x, v):
+    """board coordinates (x, height above the bottom edge) -> flame-local."""
+    return (x, BOARD_V0 + v)
+ROWA, ROWB = B.A0 + B.ROW / 2, B.B0 + B.ROW / 2          # GND rail, 5V rail centre lines
+ROWC = B.C0 + B.ROW / 2
+TOPV = B.TOP0 + B.TOP_H / 2
+PAD = {n: bv(x, ROWC) for n, x in B.ROWC}
+PAD.update({n: bv(x, TOPV) for n, x in B.TOPPADS})
+LABEL = {'L3OUT_D': '>L3', 'L2_D': 'L2', 'L1_D': 'L1', 'FEED_D': 'F', 'C_D': 'C',
+         'R2_D': 'R2', 'R3OUT_D': '>R3', 'L3RET': 'L3<', 'R1_D_TOP': 'R1', 'R3RET': 'R3<'}
+TRACES = [('L3OUT_D', 'L2_D'), ('L1_D', 'FEED_D'), ('R2_D', 'R3OUT_D'), ('L3RET', 'R1_D_TOP')]
+
+def pad_x(xc, direction, sig):
+    return B.strip_pad_x(xc, direction, sig)
 
 def build():
     segs = []
     for key, name, top, d in PLAN:
-        seg = segment(top, (top[0], -400))
+        seg = segment(top, (top[0], -400))          # fitted in the un-stretched cavity (as cut)
         if d == 'up':
             seg['start'], seg['end'] = seg['end'], seg['start']
             seg['u'] = (0.0, 1.0); seg['leds'] = list(reversed(seg['leds']))
-        seg['key'], seg['name'] = key, name
+        sh = lambda p: (p[0], p[1] - DY)
+        seg['start'], seg['end'] = sh(seg['start']), sh(seg['end'])
+        seg['leds'] = [sh(p) for p in seg['leds']]
+        seg['key'], seg['name'], seg['dir'] = key, name, d
         segs.append(seg)
     return segs
 
-def jumper_paths(segs):
-    paths, prev = [], FEED_PT
-    for s in segs:
-        paths.append([prev] + JUMPS.get(s['key'], []) + [s['start']])
-        prev = s['end']
-    return paths
+def wires(segs):
+    """Every wire: (path in flame-local mm, kind 'G'/'+'/'D', number, from, to)."""
+    S = {s['key']: s for s in segs}
+    top = lambda k: max(S[k]['start'][1], S[k]['end'][1])
+    bot = lambda k: min(S[k]['start'][1], S[k]['end'][1])
+    pe = lambda k, y: y - 1.0 if y == top(k) else y + 1.0     # pad row, 1 mm in from the cut
+    W = []
+    def add(path, kind, frm, to):
+        W.append(dict(path=path, kind=kind, n=len(W) + 1, frm=frm, to=to))
+    a, b_, c = ROWA, ROWB, ROWC
+    hx, hy = HOLE
+    # feed from the bell, up out of the cord hole
+    add([(hx - 1.5, hy), bv(-8, a)], 'G', 'feed GND (from the hole)', 'GND rail')
+    add([(hx - 0.5, hy + 1.5), bv(-12, b_)], '+', 'feed 5V', '5V rail')
+    add([(hx + 1.5, hy + 1), PAD['FEED_D']], 'D', 'feed DATA', 'pad F')
+    # top ends of the four inner runs: power + data straight up onto the board
+    for k, xc in (('L1', 19), ('L2', 38), ('R1', -19), ('R2', -38)):
+        d = S[k]['dir']; y = pe(k, top(k))
+        end = 'DIN' if d == 'down' else 'DOUT'
+        tgt = {'L1': 'L1_D', 'L2': 'L2_D', 'R1': 'R1_D_TOP', 'R2': 'R2_D'}[k]
+        add([(pad_x(xc, d, 'G'), y), bv(pad_x(xc, d, 'G'), a)], 'G', k + ' top GND', 'GND rail (bare bridge)')
+        add([(pad_x(xc, d, '+'), y), bv(pad_x(xc, d, '+'), b_)], '+', k + ' top 5V', '5V rail')
+        add([(pad_x(xc, d, 'D'), y), PAD[tgt]], 'D', '%s top %s' % (k, end), 'pad ' + LABEL[tgt])
+    # bottom U-turns: data only (both runs are powered at the top)
+    for k1, k2, sgn in (('L1', 'L2', 1), ('R1', 'R2', -1)):
+        y1, y2 = pe(k1, bot(k1)), pe(k2, bot(k2))
+        x1 = pad_x(S[k1]['start'][0], 'down', 'D'); x2 = pad_x(S[k2]['start'][0], 'up', 'D')
+        add([(x1, y1), (26 * sgn, y1 + 1.5), (32 * sgn, y2 - 2.5), (x2, y2)], 'D',
+            '%s bottom DOUT' % k1, '%s bottom DIN' % k2)
+    # outer runs L3 / R3: 3 wires down the x ±47.5 channel, one data wire back up it
+    for k, sgn, out, ret in (('L3', 1, 'L3OUT_D', 'L3RET'), ('R3', -1, 'R3OUT_D', 'R3RET')):
+        xc = 57 * sgn; yt = pe(k, top(k)); yb = pe(k, bot(k)); ybay = yt - 2
+        for sig, off, src in (('G', -0.9, bv(49.0 * sgn, a)), ('+', 0.0, bv(49.0 * sgn, b_)),
+                              ('D', 0.9, PAD[out])):
+            gx = G * sgn + off * sgn
+            add([src, (gx, BOARD_V0 - 1.2), (gx, ybay + off), (pad_x(xc, 'down', sig), ybay + off),
+                 (pad_x(xc, 'down', sig), yt)], sig, k + ' top ' + {'G': 'GND', '+': '5V', 'D': 'DIN'}[sig],
+                {'G': 'GND rail end', '+': '5V rail end', 'D': 'pad ' + LABEL[out]}[sig])
+        gx = (G - 1.4) * sgn
+        add([(pad_x(xc, 'down', 'D'), yb), (pad_x(xc, 'down', 'D'), yb - 1.5), (gx, yb - 1.5),
+             (gx, BOARD_V0 - 1.2), PAD[ret]], 'D', k + ' bottom DOUT (up the channel)', 'pad ' + LABEL[ret])
+    # centre run C: straight up past the hole onto the board
+    yt = pe('C', top('C'))
+    add([(pad_x(0, 'down', 'G'), yt), bv(pad_x(0, 'down', 'G') - 1.2, a)], 'G', 'C top GND', 'GND rail')
+    add([(pad_x(0, 'down', '+'), yt), bv(pad_x(0, 'down', '+') + 1.5, b_)], '+', 'C top 5V', '5V rail')
+    add([(pad_x(0, 'down', 'D'), yt), PAD['C_D']], 'D', 'C top DIN', 'pad C')
+    # C -> T round the boss at (0, -188), in the tip field
+    yb, yt2 = pe('C', bot('C')), pe('T', top('T'))
+    bx, by = BOSSES[2]
+    for sig, side in (('G', -1), ('D', -1), ('+', 1)):
+        x = pad_x(0, 'down', sig)
+        xr = side * (7.0 if sig != 'D' else 5.5)
+        add([(x, yb), (xr, yb - 2.5), (xr, yt2 + 2.5), (x, yt2)], sig,
+            'C bottom ' + {'G': 'GND', '+': '5V', 'D': 'DOUT'}[sig], 'T top ' + {'G': 'GND', '+': '5V', 'D': 'DIN'}[sig])
+    return W
 
-def check_jumpers(segs):
-    """Every jumper waypoint inside the cavity, and no jumper leg crossing a strip's LEDs."""
-    bad = []
-    for path in jumper_paths(segs):
-        for p in path[1:-1]:
-            if not inside(p, CAV):
-                bad.append(('outside', p))
-        for (x0, y0), (x1, y1) in zip(path, path[1:]):
-            for t in [i / 40 for i in range(1, 40)]:
-                q = (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)
-                for s in segs:
-                    for lx, ly in s['leds'][1:-1]:          # end pads may be crossed
-                        if abs(q[0] - lx) < WIDTH / 2 and abs(q[1] - ly) < PITCH / 2:
-                            bad.append((s['key'], tuple(round(c, 1) for c in q)))
-    return bad
+COL = {'G': '#333333', '+': '#d32f2f', 'D': '#1565c0'}
 
-PAGE_W, PAGE_H = 215.9, 279.4          # US Letter, mm
-OX, OY = PAGE_W / 2, 34.0               # page position of flame-local (0, 0)
+def svg_head(w, h):
+    return ['<svg xmlns="http://www.w3.org/2000/svg" width="%.1fmm" height="%.1fmm" viewBox="0 0 %.1f %.1f" '
+            'font-family="Helvetica, Arial, sans-serif">' % (w, h, w, h), '<rect width="100%" height="100%" fill="white"/>']
 
-def P(x, y):
-    """flame-local -> page mm, seen from the FRONT (Fusion +x is the viewer's left)."""
-    return OX - x, OY - y
+def pts(P, path):
+    return ' '.join('%.2f,%.2f' % P(*p) for p in path)
 
-def poly(loop, **kw):
-    d = 'M' + ' L'.join('%.2f,%.2f' % P(x, y) for x, y in loop) + 'Z'
-    a = ' '.join('%s="%s"' % (k.replace('_', '-'), v) for k, v in kw.items())
-    return '<path d="%s" %s/>' % (d, a)
-
-def render(segs, path):
-    out = []
-    w = out.append
-    w('<svg xmlns="http://www.w3.org/2000/svg" width="%.1fmm" height="%.1fmm" viewBox="0 0 %.1f %.1f" '
-      'font-family="Helvetica, Arial, sans-serif">' % (PAGE_W, PAGE_H, PAGE_W, PAGE_H))
-    w('<rect width="100%" height="100%" fill="white"/>')
-    w('<text x="8" y="9" font-size="4.2" font-weight="bold">Tonie Rocket flame: LED strip layout on the backer, 1:1</text>')
-    w('<text x="8" y="14" font-size="2.8">Seen from the FRONT. The backer has a 1 mm pocket for each strip and 2.5 mm channels '
-      'for the wires (the blue dashes). Wiring guide, drawn 1:1.</text>')
-    w('<text x="8" y="18.2" font-size="2.8">%d LEDs on %.0f mm strip (144/m, %.0f mm wide). '
-      'Numbers = chain order; arrows = data direction (match the arrows printed on the strip).</text>'
-      % (sum(s['n'] for s in segs), sum(s['n'] for s in segs) * PITCH, WIDTH))
-    # outlines
-    outer = [l for l in loops_at(V, T, 8.0) if abs(area(l)) > 22500][0]
-    w(poly(outer, fill='none', stroke='#000', stroke_width='0.35'))
-    w(poly(CAV, fill='none', stroke='#666', stroke_width='0.25', stroke_dasharray='1.5 1'))
-    w(poly(CORE, fill='#fff3d6', stroke='#d9a441', stroke_width='0.25'))
-    # bosses + drop hole
-    for ox, oy, r in OBST:
-        x, y = P(ox, oy)
-        if oy == -15:
-            w('<circle cx="%.2f" cy="%.2f" r="4" fill="none" stroke="#c00" stroke-width="0.35"/>' % (x, y))
-        else:
-            w('<circle cx="%.2f" cy="%.2f" r="4" fill="#eee" stroke="#000" stroke-width="0.3"/>' % (x, y))
-            w('<circle cx="%.2f" cy="%.2f" r="1.7" fill="none" stroke="#000" stroke-width="0.3"/>' % (x, y))
-    # jumpers (start of chain from the wire hole, then end -> next start)
-    for s_, jp in zip(segs, jumper_paths(segs)):
-        if s_['key'] in DATA_ONLY:
-            w('<polyline points="%s" fill="none" stroke="#2e7d32" stroke-width="0.4" stroke-dasharray="0.5 0.7" stroke-linejoin="round"/>'
-              % ' '.join('%.2f,%.2f' % P(*p) for p in jp))
-        else:
-            w('<polyline points="%s" fill="none" stroke="#1565c0" stroke-width="0.45" stroke-dasharray="1.2 0.8" stroke-linejoin="round"/>'
-              % ' '.join('%.2f,%.2f' % P(*p) for p in jp))
-    for lead in BUS_LEADS:
-        w('<polyline points="%s" fill="none" stroke="#7b1fa2" stroke-width="0.5" stroke-linejoin="round"/>'
-          % ' '.join('%.2f,%.2f' % P(*p) for p in lead))
-    # bus pocket + stripboard, and the feed cord on the BACK coming up through the slot under the board
-    FEED = '#7b1fa2'
-    xc, ytop = P(0, 13.0)
-    _, yf = P(*FEED_PT)
-    x0, y0 = P(POCKET[1], POCKET[3]); x1, y1 = P(POCKET[0], POCKET[2])
-    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="2.4" stroke-dasharray="2.4 1" opacity="0.8"/>' % (xc, ytop, xc, y0, FEED))
-    w('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="0.3"/>' % (x0, y0, x1 - x0, y1 - y0))
-    bx0, by0 = P(BUS[1], BUS[3]); bx1, by1 = P(BUS[0], BUS[2])
-    w('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#c8e6c9" stroke="#2e7d32" stroke-width="0.25"/>' % (bx0, by0, bx1 - bx0, by1 - by0))
-    for i, (lab, col) in enumerate((('5V', '#e53935'), ('', None), ('GND', '#333'))):
-        if col:
-            yy = by0 + 2.54 * i
-            w('<rect x="%.2f" y="%.2f" width="%.2f" height="2.0" fill="%s" opacity="0.75"/>' % (bx0 + 0.3, yy + 0.27, bx1 - bx0 - 0.6, col))
-            w('<text x="%.2f" y="%.2f" font-size="1.6" fill="white" text-anchor="middle" font-weight="bold">%s</text>' % ((bx0 + bx1) / 2, yy + 1.85, lab))
-    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="2.4" opacity="0.5"/>' % (xc, by1 + 0.2, xc, yf, FEED))
-    w('<path d="M%.2f,%.2f l-1.6,2.6 h3.2 z" fill="%s"/>' % (xc, ytop - 1.2, FEED))
-    w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="0.25"/>' % (xc + 2, P(0, 9.0)[1], 121, 23.6, FEED))
-    for i, t in enumerate(['FEED, on the BACK in the cord slot: 3 x 22 AWG (5V, GND, data)',
-                           'from the bell, up the slot below the bus board. Glue back cover last.',
-                           'BUS: 3-strip stripboard ~20 x 7.6 mm, copper up, in the pocket:',
-                           'top strip 5V, middle strip empty, bottom strip GND. Feed 5V + GND',
-                           'solder to it; feed data goes straight on to L1 (green dots).']):
-        w('<text x="122" y="%.1f" font-size="2.3" fill="%s">%s</text>' % (21.6 + 2.75 * i, FEED, t))
-    # strips
+def draw_strips(w, P, segs, k_scale=1.0, numbers=True):
     k = 0
     for s in segs:
         (sx, sy), (ex, ey) = P(*s['start']), P(*s['end'])
         ang = math.degrees(math.atan2(ey - sy, ex - sx))
-        L = s['n'] * PITCH
-        w('<g transform="translate(%.2f,%.2f) rotate(%.2f)">' % (sx, sy, ang))
-        w('<rect x="0" y="%.2f" width="%.2f" height="%.2f" fill="#fafafa" stroke="#444" stroke-width="0.3"/>' % (-WIDTH / 2, L, WIDTH))
+        L = math.hypot(ex - sx, ey - sy); sc = L / (s['n'] * PITCH)
+        w('<g transform="translate(%.2f,%.2f) rotate(%.2f) scale(%.4f)">' % (sx, sy, ang, sc))
+        w('<rect x="0" y="%.2f" width="%.2f" height="%.2f" fill="#fafafa" stroke="#444" stroke-width="%.2f"/>'
+          % (-WIDTH / 2, s['n'] * PITCH, WIDTH, 0.3 / sc))
         for i in range(s['n']):
             c = (i + 0.5) * PITCH
             w('<rect x="%.2f" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>' % (c - 2.5))
-            if i < s['n'] - 1:
-                w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="#bbb" stroke-width="0.15"/>' % ((i + 1) * PITCH, -WIDTH / 2, (i + 1) * PITCH, WIDTH / 2))
-        for c in (0, L):   # cut lines
-            w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="#c00" stroke-width="0.4"/>' % (c, -WIDTH / 2 - 1.5, c, WIDTH / 2 + 1.5))
+        for c in (0, s['n'] * PITCH):
+            w('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="#c00" stroke-width="%.2f"/>'
+              % (c, -WIDTH / 2 - 1.5, c, WIDTH / 2 + 1.5, 0.4 / sc))
         w('</g>')
-        for i, (lx, ly) in enumerate(s['leds']):
-            x, y = P(lx, ly)
-            if i == 0 or (k + i) % 5 == 4 or i == s['n'] - 1:
-                w('<text x="%.2f" y="%.2f" font-size="2.3" text-anchor="middle" dominant-baseline="central">%d</text>' % (x, y, k + i))
-        # arrow beside the strip, mid-length
-        mx, my = P(*s['leds'][s['n'] // 2])
-        ux, uy = (ex - sx) / L, (ey - sy) / L
-        nx, ny = -uy, ux
-        ax, ay = mx + nx * (WIDTH / 2 + 2.2), my + ny * (WIDTH / 2 + 2.2)
-        w('<path d="M%.2f,%.2f L%.2f,%.2f M%.2f,%.2f L%.2f,%.2f L%.2f,%.2f" stroke="#1565c0" stroke-width="0.4" fill="none"/>' % (
-            ax - ux * 4, ay - uy * 4, ax + ux * 4, ay + uy * 4,
-            ax + ux * 4 - ux * 1.6 + nx * 1.2, ay + uy * 4 - uy * 1.6 + ny * 1.2, ax + ux * 4, ay + uy * 4,
-            ax + ux * 4 - ux * 1.6 - nx * 1.2, ay + uy * 4 - uy * 1.6 - ny * 1.2))
+        if numbers:
+            for i, (lx, ly) in enumerate(s['leds']):
+                x, y = P(lx, ly)
+                if i == 0 or (k + i) % 5 == 4 or i == s['n'] - 1:
+                    w('<text x="%.2f" y="%.2f" font-size="%.2f" text-anchor="middle" dominant-baseline="central">%d</text>'
+                      % (x, y, 2.3 * k_scale, k + i))
+        k += s['n']
+
+def draw_board(w, P, sc, labels):
+    outline = [(B.HALF_LOW, 0), (B.HALF_LOW, B.CHAMFER_V), (B.HALF_TOP, B.H), (-B.HALF_TOP, B.H),
+               (-B.HALF_LOW, B.CHAMFER_V), (-B.HALF_LOW, 0)]
+    w('<polygon points="%s" fill="#d7ecd7" stroke="#2e7d32" stroke-width="%.2f"/>' % (pts(P, [bv(*q) for q in outline]), 0.3 * sc))
+    CU = '#d08a3a'
+    def rect(x0, v0, x1, v1, fill):
+        (a, b), (c, d) = P(*bv(x0, v1)), P(*bv(x1, v0))
+        w('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="%s"/>' % (min(a, c), min(b, d), abs(c - a), abs(d - b), fill))
+    rect(B.RAIL_HALF, B.A0, -B.RAIL_HALF, B.A0 + B.ROW, CU)
+    rect(B.RAIL_HALF, B.B0, -B.RAIL_HALF, B.B0 + B.ROW, CU)
+    for n, x in B.ROWC:
+        rect(x + 1.25, B.C0, x - 1.25, B.C0 + B.ROW, CU)
+    for n, x in B.TOPPADS:
+        rect(x + 1.25, B.TOP0, x - 1.25, B.TOP0 + B.TOP_H, CU)
+    tw = B.SIG_W * sc
+    for a_, b_ in TRACES:
+        w('<polyline points="%s" fill="none" stroke="%s" stroke-width="%.2f"/>' % (pts(P, [PAD[a_], PAD[b_]]), CU, tw))
+    r3, cd = PAD['R3RET'], PAD['C_D']
+    lane = BOARD_V0 + B.T2_V
+    w('<polyline points="%s" fill="none" stroke="%s" stroke-width="%.2f"/>' % (pts(P, [r3, (r3[0], lane), (cd[0], lane), cd]), CU, tw))
+    if labels:
+        fs = 1.0 * sc
+        for v, t in ((ROWA, 'GND rail'), (ROWB, '5V rail')):
+            for xx in (30, -28):
+                x, y = P(*bv(xx, v))
+                w('<text x="%.2f" y="%.2f" font-size="%.2f" fill="white" font-weight="bold" text-anchor="middle" dominant-baseline="central">%s</text>' % (x, y, fs * 1.3, t))
+        for n, (x0, y0) in PAD.items():
+            x, y = P(x0 - 3.3, y0)          # tag on the viewer's right of the pad
+            tw = 0.62 * fs * len(LABEL[n]) + 0.8
+            w('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="0.4" fill="white" stroke="#000" stroke-width="0.2"/>'
+              % (x - tw / 2, y - 0.75 * fs, tw, 1.5 * fs))
+            w('<text x="%.2f" y="%.2f" font-size="%.2f" fill="#000" font-weight="bold" text-anchor="middle" dominant-baseline="central">%s</text>' % (x, y, fs, esc(LABEL[n])))
+
+def draw_outline(w, P, sw=1.0):
+    outer = stretch([l for l in loops_at(V, T, 8.0) if abs(area(l)) > 22500][0])
+    w('<path d="M%s Z" fill="none" stroke="#000" stroke-width="%.2f"/>' % (' L'.join('%.2f,%.2f' % P(*p) for p in outer), 0.35 * sw))
+    w('<path d="M%s Z" fill="none" stroke="#777" stroke-width="%.2f" stroke-dasharray="%.1f %.1f"/>'
+      % (' L'.join('%.2f,%.2f' % P(*p) for p in stretch(CAV)), 0.25 * sw, 1.5 * sw, 1 * sw))
+
+def draw_holes(w, P, sc):
+    x, y = P(*HOLE)
+    w('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="#fde0e0" stroke="#c00" stroke-width="%.2f"/>' % (x, y, 4 * sc, 0.35 * sc))
+    for bx, by in BOSSES:
+        x, y = P(bx, by)
+        w('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="#eee" stroke="#000" stroke-width="%.2f"/>' % (x, y, 4 * sc, 0.3 * sc))
+        w('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="none" stroke="#000" stroke-width="%.2f"/>' % (x, y, 1.7 * sc, 0.3 * sc))
+
+def draw_wires(w, P, W, sc, numbers):
+    for wi in W:
+        dash = ' stroke-dasharray="%.2f %.2f"' % (0.8 * sc, 0.5 * sc) if wi['kind'] == 'G' and 'bare' in wi['to'] else ''
+        w('<polyline points="%s" fill="none" stroke="%s" stroke-width="%.2f" stroke-linejoin="round" stroke-linecap="round"%s/>'
+          % (pts(P, wi['path']), COL[wi['kind']], 0.45 * sc, dash))
+        w('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="%s"/>' % (*P(*wi['path'][0]), 0.5 * sc, COL[wi['kind']]))
+        w('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="%s"/>' % (*P(*wi['path'][-1]), 0.5 * sc, COL[wi['kind']]))
+
+PAGE_W, PAGE_H = 215.9, 279.4          # US Letter, mm
+OX, OY = PAGE_W / 2, 27.0               # page position of flame-local (0, 0)
+
+def render(segs, W, path):
+    P = lambda x, y: (OX - x, OY - y)
+    out = svg_head(PAGE_W, PAGE_H); w = out.append
+    n = sum(s['n'] for s in segs)
+    w('<text x="8" y="8.5" font-size="4.2" font-weight="bold">Tonie Rocket flame: wiring guide, 1:1 (backer v10, bus board)</text>')
+    w('<text x="8" y="13.2" font-size="2.7">Seen from the FRONT. %d LEDs, strips as cut; the flame is 8 mm longer than the first guide. '
+      'Numbers = chain order.</text>' % n)
+    w('<text x="8" y="17.2" font-size="2.7">Page 2 has the board end at 2:1 with every wire listed. Black = GND, red = 5V, blue = data. '
+      'Dashed black = bare bridge.</text>')
+    draw_outline(w, P)
+    core = stretch(CORE)
+    w('<path d="M%s Z" fill="#fff3d6" stroke="#d9a441" stroke-width="0.25"/>' % ' L'.join('%.2f,%.2f' % P(*p) for p in core))
+    draw_holes(w, P, 1.0)
+    draw_strips(w, P, segs)
+    draw_board(w, P, 1.0, False)
+    draw_wires(w, P, W, 1.0, False)
+    for s in segs:
         lab = '%s  %d' % (s['key'], s['n'])
         if s['key'] in ('C', 'T'):
             bx, by = P(*s['start'])
-            w('<text x="%.2f" y="%.2f" font-size="2.6" font-weight="bold" fill="#1565c0">%s</text>' % (bx + 6.5, by + 4, lab))
+            w('<text x="%.2f" y="%.2f" font-size="2.6" font-weight="bold" fill="#1565c0">%s</text>' % (bx + 7.5, by + 6, lab))
         else:
-            bot = min((s['start'], s['end']), key=lambda p: p[1])
-            bx, by = P(*bot)
+            botp = min((s['start'], s['end']), key=lambda p: p[1])
+            bx, by = P(*botp)
             w('<text x="%.2f" y="%.2f" font-size="2.6" font-weight="bold" fill="#1565c0" text-anchor="middle">%s</text>' % (bx, by + 4.6, lab))
-        k += s['n']
-    # scale bar + legend
-    w('<g transform="translate(8,266)"><rect width="50" height="2" fill="#000"/><text x="25" y="5.6" font-size="2.6" text-anchor="middle">50 mm: measure this</text></g>')
-    for i, line in enumerate([
-            'Red ticks = cut here, across the copper pads. Blue dashes = 3-wire jumpers (5V, GND, data out to data in), 26 AWG.',
-            'Green dots = data-only wires. Purple solid = 5V + GND pair from the bus to the tops of L1, R1 and C (26 AWG).',
-            'Wire up to 1.2 mm over insulation (PVC hookup fits). Purple dashed = feed on the back. Red circle = wire hole.',
-            'Dashed grey = inside of the shell wall. Pale yellow = raised core (the diffuser is 8 mm further away there).',
-            'Tongue and fin tips are narrower than the strip: lit from behind, not strip-filled.']):
-        w('<text x="66" y="%.1f" font-size="2.4">%s</text>' % (259.6 + 3.4 * i, line))
+        # data-direction arrow beside the strip
+        mx, my = P(*s['leds'][s['n'] // 2]); (sx, sy), (ex, ey) = P(*s['start']), P(*s['end'])
+        L = math.hypot(ex - sx, ey - sy); ux, uy = (ex - sx) / L, (ey - sy) / L; nx, ny = -uy, ux
+        ax, ay = mx + nx * (WIDTH / 2 + 2.2), my + ny * (WIDTH / 2 + 2.2)
+        w('<path d="M%.2f,%.2f L%.2f,%.2f M%.2f,%.2f L%.2f,%.2f L%.2f,%.2f" stroke="#1565c0" stroke-width="0.4" fill="none"/>' % (
+            ax - ux * 4, ay - uy * 4, ax + ux * 4, ay + uy * 4,
+            ax + ux * 2.4 + nx * 1.2, ay + uy * 2.4 + ny * 1.2, ax + ux * 4, ay + uy * 4,
+            ax + ux * 2.4 - nx * 1.2, ay + uy * 2.4 - ny * 1.2))
+    w('<g transform="translate(8,262)"><rect width="50" height="2" fill="#000"/>'
+      '<text x="25" y="5.6" font-size="2.6" text-anchor="middle">50 mm: measure this</text></g>')
+    for i, t in enumerate(['Red ticks = strip cut lines. Grey dashes = shell wall.',
+                           'Pale yellow = raised core. Red circle = cord hole.',
+                           'L1>L2 and R1>R2 at the bottom: one data wire.']):
+        w('<text x="8" y="%.1f" font-size="2.3">%s</text>' % (247.5 + 3.3 * i, t))
+    for i, t in enumerate(['Wires to L3 / R3 run in the x 47.5 channels,',
+                           '3 down and 1 back up. C to T: 3 wires round',
+                           'the boss, in the tip field. 26 AWG jumpers.']):
+        w('<text x="140" y="%.1f" font-size="2.3">%s</text>' % (247.5 + 3.3 * i, t))
+    w('</svg>')
+    open(path, 'w').write('\n'.join(out))
+
+LW, LH = 279.4, 215.9                  # landscape letter
+def render_board(segs, W, path):
+    sc = 2.0
+    X1, Y0 = 68.0, 2.0
+    P = lambda x, y: (6 + (X1 - x) * sc, 20 + (Y0 - y) * sc)
+    out = svg_head(LW, LH); w = out.append
+    w('<text x="6" y="8.5" font-size="4.2" font-weight="bold">Flame wiring, page 2: the bus board end at 2:1, front view</text>')
+    w('<text x="6" y="13.5" font-size="2.8">Board 100 x 14.1 x 0.8, copper OUT, pressed into its 1.9 mm pocket over hot glue in the 4 wells. '
+      'Traces on the board: F-L1, L2-&gt;L3, R2-&gt;R3, L3&lt;-R1, R3&lt;-C.</text>')
+    w('<text x="6" y="17.6" font-size="2.8">Pads: F = feed data in. &gt;L3 / &gt;R3 = data out to L3 / R3. '
+      'L3&lt; / R3&lt; = data back up from their bottoms. L1, L2, R1, R2, C = those runs\' top data pads.</text>')
+    w('<clipPath id="win"><rect x="6" y="20" width="%.1f" height="%.1f"/></clipPath>' % (2 * X1 * sc, 64 * sc))
+    w('<g clip-path="url(#win)">')
+    draw_outline(w, P, sc)
+    draw_holes(w, P, sc)
+    draw_strips(w, P, segs, k_scale=1.4)
+    draw_board(w, P, sc, True)
+    draw_wires(w, P, W, sc, True)
+    near = [wi for wi in W if max(p[1] for p in wi['path']) > -62]
+    for wi in near:     # number tag at the strip end of each wire
+        x0, y0 = wi['path'][0]
+        if y0 < -62:
+            continue
+        x, y = P(x0, y0)
+        w('<circle cx="%.2f" cy="%.2f" r="2.1" fill="white" stroke="%s" stroke-width="0.35"/>' % (x, y + 4.2, COL[wi['kind']]))
+        w('<text x="%.2f" y="%.2f" font-size="2.3" text-anchor="middle" dominant-baseline="central" fill="%s">%d</text>'
+          % (x, y + 4.2, COL[wi['kind']], wi['n']))
+    w('</g>')
+    w('<rect x="6" y="20" width="%.1f" height="%.1f" fill="none" stroke="#999" stroke-width="0.3"/>' % (2 * X1 * sc, 64 * sc))
+    # wire table
+    y0 = 20 + 64 * sc + 7
+    w('<text x="6" y="%.1f" font-size="3" font-weight="bold">Every wire (number = tag at its strip end; G/+/D = the strip pad)</text>' % (y0 - 1))
+    rows = W
+    per = (len(rows) + 2) // 3
+    for i, wi in enumerate(rows):
+        col, r = divmod(i, per)
+        x, y = 6 + col * 91, y0 + 4.5 + r * 3.55
+        w('<circle cx="%.2f" cy="%.2f" r="1.4" fill="%s"/>' % (x + 1.4, y - 0.9, COL[wi['kind']]))
+        w('<text x="%.2f" y="%.2f" font-size="2.45"><tspan font-weight="bold">%d</tspan>  %s  &#8594;  %s</text>'
+          % (x + 4, y, wi['n'], esc(wi['frm']), esc(wi['to'])))
     w('</svg>')
     open(path, 'w').write('\n'.join(out))
 
@@ -259,12 +362,28 @@ def write_map(segs, path):
                 c.writerow([k, s['key'], round(lx, 2), round(ly, 2), round(ly - 30, 2)])
                 k += 1
 
+def make_pdf():
+    """Both SVGs into one PDF at true size through headless Chrome (cairo is not installed)."""
+    html = ('<html><head><style>@page p1 {size: 215.9mm 279.4mm; margin: 0} '
+            '@page p2 {size: 279.4mm 215.9mm; margin: 0} body {margin: 0} '
+            '.a {page: p1; break-after: page} .b {page: p2} .a svg, .b svg {display: block}</style></head><body>'
+            '<div class="a">%s</div><div class="b">%s</div></body></html>'
+            % (open('strip-layout.svg').read(), open('strip-layout-board.svg').read()))
+    open('_guide.html', 'w').write(html)
+    chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+    subprocess.run([chrome, '--headless', '--disable-gpu', '--no-pdf-header-footer',
+                    '--print-to-pdf=' + os.path.abspath('strip-layout.pdf'),
+                    'file://' + os.path.abspath('_guide.html')], check=True, capture_output=True)
+    os.remove('_guide.html')
+
 if __name__ == '__main__':
     segs = build()
     for s in segs:
         print(f"{s['key']:3s}{s['name']:14s} {s['n']:2d} LEDs  {tuple(round(c,1) for c in s['start'])} -> {tuple(round(c,1) for c in s['end'])}")
     print('total', sum(s['n'] for s in segs))
-    bad = check_jumpers(segs)
-    print('jumper problems:', bad[:10] if bad else 'none')
-    render(segs, 'strip-layout.svg')
+    W = wires(segs)
+    print(len(W), 'wires')
+    render(segs, W, 'strip-layout.svg')
+    render_board(segs, W, 'strip-layout-board.svg')
     write_map(segs, 'led_map.csv')
+    make_pdf()
