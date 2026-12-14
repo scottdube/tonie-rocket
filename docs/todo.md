@@ -16,6 +16,10 @@ Started 2026-12-13 from the open items scattered through the spec, `cad/README.m
 - [ ] **Which carrier board:** the one-sided mill version cut at SLN (blanks ordered 12-13) or the JLCPCB V1?
       The docs read as "mill", but V1 was never formally dropped.
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
+- [ ] **Charger post: how the barrel plug is held** (2026-12-13, open). Today the CAD only says "glued".
+      Which plug (the #1201 pigtail on hand, or a long-barrel plug to buy: `bom.md` lists both), its barrel
+      length out of the molding (photo read ~11.5 ±1, needs calipers; 10.55 must stand above the boss), and
+      how it is captured with a little float like the Toniebox base. Options in the session notes of 12-13.
 - [ ] **Edge trim:** length (perimeter not measured) and color (dark grey in the BOM).
 
 ## 2. Buy
@@ -25,7 +29,7 @@ On the way: SN74AHCT125N buffer (12-14), 1.5 mm single-sided blanks (ordered 12-
 
 - [ ] Mini toggle ON-OFF-ON (SPDT, center off, 6 mm bushing): the Off / Quiet / Loud switch
 - [ ] 9 V 3 A wall supply, 5.5 × 2.1 barrel, center positive, UL listed
-- [ ] 5.5 × 2.1 male barrel plug, **long barrel**, for the charger boss (measure before printing the boss)
+- [ ] 5.5 × 2.1 male barrel plug, **long barrel**, for the charger boss: only if the #1201 pigtail on hand is too short (see the charger-post decision)
 - [ ] Self-etching primer ×2; SprayMax 2K gloss white ×2, red ×1, **black ×1–2** (5 shelves + deck); silver paint pen
 - [ ] Rubber U-channel edge trim for 1.5–2 mm sheet, ~3 m
 - [ ] M4 nylock ×17 (25 pack)
