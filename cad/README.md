@@ -215,7 +215,7 @@ the gap between strips, but not over a strip, where it would shadow through the 
   78 (was −220.42); cover 81,695 → 84,958 mm³ (section 409 × 8 predicts 84,968); base 248,640 →
   255,971 (954 × 8 plus the hole/groove/ledge changes predicts ≈ 255,972); CordCover 1,571.76 →
   1,713.36 (11.8 × 8 × 1.5 exact). Old channels/bays/bus pocket still in; they go with the board.
-- **Front-face rework, modeled 2026-12-13 after v8 (NOT saved yet; would be v9):** strip pockets
+- **Front-face rework, saved as Flame v9 2026-12-13 (3MF not re-exported yet: Scott reviews the backer first):** strip pockets
   d3 1.0 → **1.4** (Extrude12); data arrows d7 1.4 → **1.8** so they still show below the deeper
   floors (at 1.4 they went flush and Extrude14 warned). **Under the board:** sketch `BoardSeatFill`
   (x ±45.7, y −3..−17.1) joined back into the base, Extrude25 z 8 → 10.5 outside x ±4 and Extrude26
