@@ -28,6 +28,11 @@ edge at +x.
 
 Run: P=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
      $P gen_bus_mill.py      -> flame-bus/flame-bus.kicad_pcb
+STEP (bare board + copper, origin = centre of the bottom edge, so STEP x = Fusion x, y = v):
+     kicad-cli pcb export step --board-only --include-tracks --include-pads --include-zones \
+       --user-origin 100x80mm --force -o flame-bus/flame-bus.step flame-bus/flame-bus.kicad_pcb
+     In the Flame doc: copper is -z (toward the shell), move (0, -17.1, 9.19) to sit on the 1.9 pocket floor.
+     KiCad makes the body 0.71 thick (0.8 minus its copper/mask allowance), copper 0.035 under it.
 """
 import os
 try:
