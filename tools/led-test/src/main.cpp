@@ -2,6 +2,8 @@
 // Starts in FLAME mode (the idle flicker from the browser preview, run C's 22 LEDs).
 // Serial commands (115200), one character:
 //   f = flame idle   l = launch, synced to launch.wav (27 s; ignites at 5 s)
+//   v = next idle look (6: classic, ember, crackle, licks, rocket, breathing)
+//   d = demo: every idle look for 10 s in turn (any f / v stops it)
 //   r g b w = hold red, green, blue, white   o = off   c = cycle colors (1 s each)
 //   a = diffusion coupon: warm orange, every LED   e = warm orange, every other LED
 //       (stands in for 60/m; cad/coupon/README.md)
@@ -139,6 +141,86 @@ void drawFlame(float t, float boost) {
   strip.show();
 }
 
+// ---- Idle look variants (key v = next, d = demo: each look 10 s in turn) --------------
+enum Look { L_CLASSIC, L_EMBER, L_CRACKLE, L_LICKS, L_ROCKET, L_BREATHE, N_LOOKS };
+const char *LOOK_NAME[N_LOOKS] = {
+  "1 classic (today's flicker)", "2 ember (slow, deep orange, calm)",
+  "3 crackle (classic + yellow sparks popping)", "4 licks (bright tongues running up to the tip)",
+  "5 rocket (blue-white root, yellow, orange tip, fast shimmer)", "6 breathing (flame grows and shrinks, 6 s)"};
+Look look = L_CLASSIC;
+bool demo = false;
+uint32_t demoSince = 0;
+constexpr uint32_t DEMO_MS = 10000;
+float spark[NUM_LEDS];
+struct Blob { float y, v, s; bool on; } blobs[4];
+uint32_t nextBlob = 0;
+float frand() { return random(0, 10000) / 10000.0f; }
+
+float ledD(uint16_t i) {            // 0 at the plate edge .. 1 at the flame tip
+  return (squeeze ? Y_MM[0] + i * (200.0f - Y_MM[0]) / (SQ_LEDS - 1) : Y_MM[i]) / FLAME_LEN;
+}
+
+// Piecewise-linear palette for the rocket look: root blue-white -> white -> yellow -> orange -> red.
+void rocketColor(float u, float &r, float &g, float &b) {
+  const float st[][4] = {{0.00f, 140, 170, 255}, {0.18f, 255, 250, 235}, {0.38f, 255, 210, 90},
+                         {0.62f, 255, 120, 15},  {0.85f, 190, 25, 0},    {1.00f, 0, 0, 0}};
+  u = constrain(u, 0.0f, 1.0f);
+  for (int k = 0; k < 5; k++)
+    if (u <= st[k + 1][0]) {
+      float f = (u - st[k][0]) / (st[k + 1][0] - st[k][0]);
+      r = st[k][1] + f * (st[k + 1][1] - st[k][1]);
+      g = st[k][2] + f * (st[k + 1][2] - st[k][2]);
+      b = st[k][3] + f * (st[k + 1][3] - st[k][3]);
+      return;
+    }
+  r = g = b = 0;
+}
+
+void drawLook(float t) {
+  if (look == L_CLASSIC) { drawFlame(t, 0); return; }
+  strip.clear();
+  float lvl = cap / 255.0f * 0.55f;
+  uint32_t now = millis();
+  if (look == L_LICKS && now >= nextBlob) {         // spawn a tongue at the root
+    for (Blob &bl : blobs) if (!bl.on) { bl = {Y_MM[0], 90 + 70 * frand(), 0.5f + 0.4f * frand(), true}; break; }
+    nextBlob = now + 250 + random(0, 550);
+  }
+  if (look == L_LICKS)
+    for (Blob &bl : blobs) if (bl.on) { bl.y += bl.v * 0.016f; if (bl.y > FLAME_LEN) bl.on = false; }
+  if (look == L_CRACKLE && frand() < 0.12f) spark[random(0, squeeze ? SQ_LEDS : NUM_LEDS * 2 / 3)] = 1;
+  float breath = 0.5f - 0.5f * cosf(2 * PI * t / 6.0f);           // 0..1 over 6 s
+  float jitter = 0.06f * sinf(t * 23) * sinf(t * 7.3f);            // rocket length shimmer
+  for (uint16_t i = 0; i < NUM_LEDS; i++) {
+    if (squeeze && i >= SQ_LEDS) continue;
+    float d = ledD(i), r, g, b, a;
+    if (look == L_ROCKET) {
+      float u = d / (0.82f + jitter) + 0.05f * sinf(t * 31 * spd[i] + ph0[i]);
+      rocketColor(u, r, g, b);
+      a = lvl * (0.85f + 0.15f * sinf(t * 17 * spd[i] + ph1[i]));
+    } else {
+      float sp = look == L_EMBER ? 0.45f : look == L_CRACKLE ? 1.4f : 1.0f;
+      float reach = look == L_BREATHE ? 0.55f + 0.45f * breath : look == L_EMBER ? 0.72f : 0.8f;
+      float lick = 0.5f + 0.5f * sinf(t * 3.1f * sp * spd[i] + ph0[i] - d * 9) * sinf(t * 1.7f * sp + ph1[i]);
+      float flick = look == L_EMBER ? 0.15f : look == L_LICKS ? 0.12f : 0.35f;
+      float h = (1.15f - d / reach) * (0.75f + flick * lick);
+      if (look == L_EMBER) h *= 0.8f;                    // never reaches yellow-white
+      if (look == L_LICKS) {
+        h *= 0.75f;
+        for (Blob &bl : blobs) if (bl.on) {
+          float z = (Y_MM[i] - bl.y) / 14.0f;
+          h += bl.s * (1 - bl.y / FLAME_LEN * 0.8f) * expf(-z * z);
+        }
+      }
+      if (look == L_CRACKLE) { h += 0.7f * spark[i]; spark[i] *= 0.82f; }
+      if (h < 0.05f) h = 0;
+      heatColor(h, r, g, b);
+      a = min(1.0f, h * 1.1f) * lvl;
+    }
+    strip.setPixelColor(i, strip.Color(r * a, g * a, b * a));
+  }
+  strip.show();
+}
+
 void setup() {
   Serial.begin(115200);
   strip.begin();
@@ -154,7 +236,9 @@ void setup() {
 void loop() {
   while (Serial.available()) {
     char k = tolower(Serial.read());
-    if (k == 'f') { mode = FLAME; Serial.println("flame"); }
+    if (k == 'f') { mode = FLAME; demo = false; Serial.printf("flame, look %s\n", LOOK_NAME[look]); }
+    else if (k == 'v') { look = Look((look + 1) % N_LOOKS); mode = FLAME; demo = false; Serial.printf("look %s\n", LOOK_NAME[look]); }
+    else if (k == 'd') { demo = true; demoSince = millis(); look = L_CLASSIC; mode = FLAME; Serial.printf("demo: look %s\n", LOOK_NAME[look]); }
     else if (k == 'l') { mode = LAUNCH; launchStart = millis(); Serial.println("launch"); }
     else if (k == '#') {               // hold an arbitrary color: '#' + 6 hex digits
       char hex[7] = {0};
@@ -199,7 +283,13 @@ void loop() {
   }
   uint32_t now = millis();
   float t = now / 1000.0f;
-  if (mode == FLAME) drawFlame(t, 0);
+  if (mode == FLAME) {
+    if (demo && now - demoSince >= DEMO_MS) {
+      look = Look((look + 1) % N_LOOKS); demoSince = now;
+      Serial.printf("demo: look %s\n", LOOK_NAME[look]);
+    }
+    drawLook(t);
+  }
   else if (mode == LAUNCH) {
     // Synced to sounds/firmware/launch.wav (27.0 s): countdown, "lift off" at ~4.7-5.6 s,
     // roar from 8 s, 4 s fade-out ending at 27 s (sounds/README.md).
