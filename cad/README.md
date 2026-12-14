@@ -291,6 +291,17 @@ the gap between strips, but not over a strip, where it would shadow through the 
   **Saved as Flame v10 and `cad/out/flame-backer.3mf` re-exported 2026-12-13** (body Flame Base):
   mesh volume 249,843 mm³ vs the model's 249,841.5 (0.001 %), 200.4 × 306 × 14 mm. The shell
   3MF is still the pre-stretch export; the Assy reference to the Flame doc is out of date.
+  **Outboard fields opened, Flame v11 (2026-12-13, Scott before the print: the tight bends between
+  the bus board and the L3/R3 bays were hard for no reason):** sketch `OutboardFields` on BackerFace →
+  Extrude34, 2.5 deep (floor z 10.5, same as the channels). Each side a quad (±48.5,−17.4) →
+  (±50.3,−17.4) → (±63.3,−53.5) → (±48.5,−53.5): from the bus pocket's lower outer corner along Scott's
+  diagonal to the bay's outer top corner, merging the x ±47.5 channel and the bay into one open field.
+  An r5 circle round each shoulder boss (±62,−40) is left out of the cut, because Scott's straight line
+  passed 3.9 from the boss centre, inside the shell boss's r4 bearing; the r5 notch keeps the bearing
+  and the Ø6.5 counterbore's wall. Volume −1311.4 = hand sum exactly (2 × 291.16 × 2.5 minus the
+  0.8 × 36.1 strip already in the channel). Healthy, 71 features, 0 errors. Saved v11;
+  `flame-backer.3mf` re-exported, mesh 248,531 vs model 248,530.1 mm³. The wiring guide is unchanged
+  (the cut only removes walls; no pad or wire moved).
 
 **Bus pocket (Flame v5, main doc v42, 2026-12-12; Scott's idea, stripboard):** sketch `BusPocket` → Extrude16,
 x ±10.8, y −15..−3, 2.5 deep, merging the island and channels round the wire hole (≥1.1 to the cavity wall,
