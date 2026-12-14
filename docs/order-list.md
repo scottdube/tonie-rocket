@@ -18,7 +18,7 @@ built-in browser and Claude in Chrome (2026-12-10). No prices verified. Nothing 
 8. ~~MAX98357A I2S amp breakout~~ **not needed (2026-12-12):** Scott has one at SLN from the voice-assistant build
 9. ~~Speaker 3 W 8 Ω ~40 mm~~ **not needed (2026-12-12):** using Scott's Dayton DMA45-4
 10. Self-etching primer aerosol, ×2
-11. SprayMax 2K gloss, white ×2, red ×1 (2K colors may only come from SprayMax dealers)
+11. SprayMax 2K gloss, white ×2, red ×1, black ×1–2 (shelves + deck black, Scott 2026-12-13) (2K colors may only come from SprayMax dealers)
 12. Silver oil-based paint pen (porthole ring)
 13. Rubber U-channel edge trim for 1.5–2 mm sheet, ~3 m, black/dark grey
 

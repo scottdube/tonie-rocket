@@ -81,7 +81,7 @@ Paint, not powder coat (powder coat is expensive locally, more so multi-color).
 Degrease, scuff (plate probably too big for the Eastwood cabinet), self-etching primer,
 2K urethane aerosol (e.g. SprayMax 2K; isocyanate, wear a respirator). White overall, nose
 and fins masked and shot red; the edge trim hides the color break. Silver porthole ring,
-yellow button.
+yellow button. **Shelves and gantry deck black** (Scott, 2026-12-13), painted apart from the plate.
 
 ## Launch deck (printed housing)
 

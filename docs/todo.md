@@ -15,7 +15,7 @@ Started 2026-12-13 from the open items scattered through the spec, `cad/README.m
 - [ ] **Quiet / Loud volume levels:** set by ear once it plays through the Dayton.
 - [ ] **Which carrier board:** the one-sided mill version cut at SLN (blanks ordered 12-13) or the JLCPCB V1?
       The docs read as "mill", but V1 was never formally dropped.
-- [ ] **Shelf and deck color:** the spec says "white overall" and red only on the nose and fins, so white unless you say otherwise.
+- [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
 - [ ] **Edge trim:** length (perimeter not measured) and color (dark grey in the BOM).
 
 ## 2. Buy
@@ -26,7 +26,7 @@ On the way: SN74AHCT125N buffer (12-14), 1.5 mm single-sided blanks (ordered 12-
 - [ ] Mini toggle ON-OFF-ON (SPDT, center off, 6 mm bushing): the Off / Quiet / Loud switch
 - [ ] 9 V 3 A wall supply, 5.5 × 2.1 barrel, center positive, UL listed
 - [ ] 5.5 × 2.1 male barrel plug, **long barrel**, for the charger boss (measure before printing the boss)
-- [ ] Self-etching primer ×2; SprayMax 2K gloss white ×2, red ×1; silver paint pen
+- [ ] Self-etching primer ×2; SprayMax 2K gloss white ×2, red ×1, **black ×1–2** (5 shelves + deck); silver paint pen
 - [ ] Rubber U-channel edge trim for 1.5–2 mm sheet, ~3 m
 - [ ] M4 nylock ×17 (25 pack)
 - [ ] M3 × 8 pan/socket ×3 (backer to cover); M3 × 12 button ×2 + M3 nylock ×2 (console)
@@ -50,16 +50,27 @@ Steel
 
 Paint (parts painted apart, bolted on after; needs the primer and 2K from the buy list; respirator for 2K)
 - [ ] **Before painting the fuselage:** drill S4's holes and plug-weld the top bracket (it is painted with the plate)
+- [ ] **Before painting the deck:** drill its 4 bell-screw holes (deck drill jig) and the 2 console holes in the gantry flange (launch drill jig)
 - [ ] Fuselage: degrease, self-etching primer, 2K white; mask, red nose and fins; silver porthole ring
-- [ ] Gantry deck: primer + 2K
-- [ ] Shelves ×5: primer + 2K (after deburr, blast, bend)
+- [ ] Gantry deck: primer + 2K **black**
+- [ ] Shelves ×5: primer + 2K **black** (after deburr, blast, bend)
 
-Prints
-- [ ] Flame backer (white) + cord cover *(check: printed on flame print day 12-13?)*
-- [ ] Flame cover Outer + Core (clear). **Fuzzy skin on the side walls** (Bambu: Contour, outer walls only)
-- [ ] Bell, bell floor, charger boss
-- [ ] Launch console, bottom cover, backlight hood, raceway covers
-- [ ] Deck drill jig *(check: printing 12-11)*
+Prints (files in `cad/out/`, PETG on the H2D)
+- [x] Flame diffusion coupon (12-13), LAUNCH mockup and letter coupons (12-12)
+- [x] Flame backer, white PETG HF (12-13, 4 walls, 15 % grid, ~4 h)
+- [ ] Flame cover Outer `flame-cover-outer.3mf` + Core `flame-cover-core.3mf`, clear, face down.
+      **Fuzzy skin on the side walls** (Bambu: Contour, outer walls only)
+- [ ] Flame cord cover `flame-cord-cover.3mf` (CA'd on after the soldering)
+- [ ] Bell `bell.3mf` (lid down, no support)
+- [ ] Bell floor `bell-floor.3mf` (speaker pocket, switch)
+- [ ] Charger boss `charger-boss.3mf`: **wait for the long-barrel plug** and check its height first
+- [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins)
+- [ ] Launch console bottom cover `launch-bottom-cover.3mf`
+- [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
+- [ ] Raceway `launch-raceway.3mf` + snap covers `launch-cover-deck.3mf`, `launch-cover-gantry.3mf`
+- [ ] Deck drill jig `deck-drill-jig.3mf` *(check: was printing 12-11)*
+- [ ] Launch drill jig `launch-drill-jig.3mf` (the gantry flange's 2 × Ø3.4)
+- [ ] **14 mm stud spacer** behind the plate at the deck screw (Ø14 × 14, Ø5 bore): no print file yet
 
 Boards
 - [ ] Mill the flame bus board (`kicad/flame-bus/`)

@@ -22,6 +22,7 @@ clear-flame choice. No prices: none verified yet.
 | Self-etching primer, aerosol | 1–2 | Buy |
 | 2K urethane aerosol, white (e.g. SprayMax 2K) | 2 | Buy |
 | 2K urethane aerosol, red (nose, fins) | 1 | Buy |
+| 2K urethane aerosol, black (5 shelves + gantry deck, Scott 2026-12-13) | 1–2 | Buy |
 | Silver for the porthole ring | 1 | Buy (or paint pen) |
 | Rubber U-channel edge trim for 1.9 mm, dark grey | ~3 m (perimeter not measured) | Buy |
 
