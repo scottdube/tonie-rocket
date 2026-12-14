@@ -457,7 +457,7 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   Extrude9, WireChannel Extrude10 (Ø10 at y 46, z −26 → −3), Chamfer1 (2.5 on the umbilical's
   top-back edge, clears the deck bend), Extrude11 = DeckScrewPocket Ø16 × 8 at (0, 69).
 - **ChargerBoss** (`out/charger-boss.3mf`): one revolve of a closed profile in sketch BossProfile.
-  Flange Ø64 × 3 (y 77–80), boss Ø52 to y 98.1 (16.2 over the deck top at 81.9).
+  Flange Ø64 × 3 (y 77–80), boss Ø52 to y 98.1 (16.2 over the deck top at 81.9) through v3; **95.1 (13.2) since v4**, below.
   **v2 (2026-12-13), for the #1201 plug pigtail:** its barrel is the same length as the OEM pin
   (Scott), so the molding's top sits FLUSH with the boss top. Bore Ø12 from the top down to y 84.05
   (0.95 a side round the Ø10.1 molding), a 45° cone seat Ø12 → Ø9 at y 84.05 → 82.55, then Ø9 to the
@@ -471,9 +471,11 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   **v3 (2026-12-14), after the first print:** Scott measured the molding at just over Ø9 at the top (not
   the listing's Ø10.1) and found the plug sitting 2 mm low. Bore Ø12 → **Ø10** (top down to y 85.05), seat
   raised 2 mm: 45° Ø10 → Ø9 at y 85.05 → 84.55, Ø9 below. The plug was resting on the Ø9 throat, so the
-  throat is kept at Ø9 and moved up 2 mm, which lifts the plug by exactly that. Boss height NOT changed yet:
-  Scott says it stands ~3 mm too high less the deck thickness (1.9), his call before the reprint.
-  Volume 46,468.9 mm³. Fusion doc `Tonie Rocket Charger Boss` v3 (v2 was the first print); body ChargerBoss, feature
+  throat is kept at Ø9 and moved up 2 mm, which lifts the plug by exactly that (Fusion v3).
+  **v4 (2026-12-14): 3 mm shorter above the flange** (Scott measured the print: flange top to boss top was
+  3 mm too much). Top y 98.1 → **95.1** (15.1 above the flange, was 18.1; 13.2 over the deck top), chamfer
+  and seat moved down with it so the plug still sits flush: Ø10 to y 82.05, 45° to Ø9 at 81.55, Ø9 below.
+  Flange unchanged. Volume 40,288.6 mm³. Fusion doc `Tonie Rocket Charger Boss` v4 (v2 was the first print); body ChargerBoss, feature
   BossRevolve (v1's Revolve1 and sketch were deleted and redrawn). Outer envelope unchanged, so the
   fit to bell, deck and Toniebox is as before (interference re-run 12-13 on Assy v53: none).
 - **BellFloor** (`out/bell-floor.3mf`): disc r 66.9, y −27..−24; speaker pocket at world

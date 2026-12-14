@@ -72,7 +72,7 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [ ] Flame cord cover `flame-cord-cover.3mf` (CA'd on after the soldering)
 - [ ] Bell `bell.3mf` (lid down, no support)
 - [ ] Bell floor `bell-floor.3mf` (speaker pocket, switch)
-- [ ] Charger boss `charger-boss.3mf`: v2 printed 12-14 (bore too loose, plug 2 mm low); **v3** = Ø10 bore, seat up 2 mm. **Height change (~3 mm less the deck's 1.9) waits on Scott before the reprint**
+- [ ] Charger boss `charger-boss.3mf`: v2 printed 12-14 (bore too loose, plug 2 mm low); **v4** = Ø10 bore, seat up 2 mm, 3 mm shorter above the flange. Reprint and check the plug is flush
 - [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins)
 - [ ] Launch console bottom cover `launch-bottom-cover.3mf`
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)

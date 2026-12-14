@@ -187,8 +187,9 @@ hole and the recess wall is a 64.6 mm bridge over the open recess. See `cad/out/
   - **Boss recess** Ø64.6 × 3 in the top plate, centered on the axis, for the charger-boss flange.
 - **Charger boss** (`cad/out/charger-boss.3mf`), separate so the plug height can be reprinted
   without the bell. Flange Ø64 × 3 sits in the bell's recess and is clamped between bell and
-  deck; the Ø52 boss comes up through a **Ø53 hole in the deck** and stands **16.2 above the
-  deck top** (my grandson's base, measured), 1 mm chamfer. The barrel tip must stand 10.55 above
+  deck; the Ø52 boss comes up through a **Ø53 hole in the deck** and stands **13.2 above the
+  deck top** since v4 (was 16.2 from my grandson's base; Scott measured the v2 print 3 mm too tall from
+  the flange up, 2026-12-14), 1 mm chamfer. The barrel tip must stand 10.55 above
   the boss top; the #1201 pigtail's barrel matches the OEM pin (Scott, 2026-12-13), so its molding
   sits flush with the top in a Ø10 bore (v3; the molding measured just over Ø9), resting on a cone seat lower down; a zip tie on the
   leads under the bell plate holds it down. No glue (v2, `cad/README.md` ChargerBoss).
