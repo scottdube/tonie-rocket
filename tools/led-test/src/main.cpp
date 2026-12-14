@@ -243,6 +243,33 @@ float smooth01(float e0, float e1, float x) {
   return u * u * (3 - 2 * u);
 }
 
+// The roar, 10-23 s (Scott: more color, "more exciting", flame up to the rocket): the whole
+// flame lit root to tip, pale yellow at the root through yellow and orange to red, fast
+// shimmer, bright tongues running down it. Later, with the outer runs wired, white goes on
+// the outer edges (not done: the bench chain is run C only).
+void roarColor(uint16_t i, float d, float t, float &r, float &g, float &b) {
+  const float st[][4] = {{0.00f, 255, 235, 150}, {0.22f, 255, 200, 40}, {0.48f, 255, 115, 0},
+                         {0.75f, 230, 35, 0},    {1.00f, 140, 5, 0}};
+  float tongue = 0;                               // two tongues racing down, 0.9 s apart
+  for (int n = 0; n < 2; n++) {
+    float pos = fmodf(t * 1.1f + n * 0.5f, 1.0f) * 1.2f - 0.1f;
+    float z = (d / 0.9f - pos) / 0.08f;
+    tongue += expf(-z * z);
+  }
+  float u = d / 0.9f + 0.07f * sinf(t * 29 * spd[i] + ph0[i]) - 0.18f * tongue;
+  u = constrain(u, 0.0f, 1.0f);
+  for (int k = 0; k < 4; k++)
+    if (u <= st[k + 1][0]) {
+      float f = (u - st[k][0]) / (st[k + 1][0] - st[k][0]);
+      r = st[k][1] + f * (st[k + 1][1] - st[k][1]);
+      g = st[k][2] + f * (st[k + 1][2] - st[k][2]);
+      b = st[k][3] + f * (st[k + 1][3] - st[k][3]);
+      break;
+    }
+  float a = 0.80f + 0.12f * sinf(t * 21 * spd[i] + ph1[i]) + 0.15f * tongue;
+  r *= a; g *= a; b *= a;
+}
+
 void drawLaunch(float t, float lt) {
   uint8_t idle[NUM_LEDS][3];
   noShow = true; drawLook(t, 0); noShow = false;          // idle look into the buffer
@@ -264,6 +291,7 @@ void drawLaunch(float t, float lt) {
   float grow = 0.6f * smooth01(C1, LIFT, lt) + 0.4f * smooth01(LIFT, LIFT + 1.8f, lt);
   float idleGain = 1 - smooth01(0, 0.4f, lt);                      // idle gone in 0.4 s
   float fade = smooth01(23.0f, 27.0f, lt);                          // back to idle
+  float roar = smooth01(10.0f, 11.5f, lt);                          // first 10 s untouched
   for (uint16_t i = 0; i < NUM_LEDS; i++) {
     if (squeeze && i >= SQ_LEDS) { strip.setPixelColor(i, 0); continue; }
     float d = ledD(i), out[3];
@@ -284,9 +312,17 @@ void drawLaunch(float t, float lt) {
     const float W[3] = {235, 240, 255}, F[3] = {fr * fa, fg * fa, fb * fa};  // cool steam white
     for (int c = 0; c < 3; c++) {
       float v = F[c] * (1 - w * 0.6f) + W[c] * k * w + idle[i][c] * idleGain;
-      v = v * (1 - fade) + idle[i][c] * fade;
-      out[c] = constrain(v, 0.0f, 255.0f);
+      out[c] = v;
     }
+    if (roar > 0) {
+      float rr, rg, rb;
+      roarColor(i, d, t, rr, rg, rb);
+      out[0] = out[0] * (1 - roar) + rr * k * roar;
+      out[1] = out[1] * (1 - roar) + rg * k * roar;
+      out[2] = out[2] * (1 - roar) + rb * k * roar;
+    }
+    for (int c = 0; c < 3; c++)
+      out[c] = constrain(out[c] * (1 - fade) + idle[i][c] * fade, 0.0f, 255.0f);
     strip.setPixelColor(i, strip.Color(out[0], out[1], out[2]));
   }
   strip.show();
