@@ -279,6 +279,15 @@ the gap between strips, but not over a strip, where it would shadow through the 
   64 features, 0 errors. Section at y −10 checked. Picture `kicad/flame-bus/plots/backer-v10-front.png`. Held by a drop of glue (no
   holes). Strip pad x across the strip, from the + edge: **+ 3.3 / D 6.3 / G 9.3 mm, measured by
   Scott 2026-12-13** (matches the photo estimate, so the board needs no change).
+  **Gaps between rows 0.8 → 1.2 (Scott, 2026-12-13: more bare board between GND and 5V, to stay
+  clear of a solder short).** Both gaps (A–B and B–C) widened, so the board is 100 × **14.9**, top
+  edge y −2.2, chamfer starting at y −6.6; rows A v 0.6–3.1, B 4.3–6.8, C 8.0–10.5, T2 lane 11.3,
+  top pads 12.1–14.3. It grew upward only: the bottom edge stays 1.34 over the run tops so the
+  G bridges stay short. Pocket points moved up 0.8 (±47.8 at **y −2.0**, ±50.3 to −6.6): the pocket's
+  top edge is now flush with the cavity's flat top (was a 0.8 web), so the shell wall still lands
+  on solid backer but with no margin. Volume −153.6 (hand sum −156.8; the 3.2 is the centre strip
+  over the cord groove). Wiring guide regenerated. The KiCad board is NOT regenerated yet: pcbnew had
+  the project open.
 
 **Bus pocket (Flame v5, main doc v42, 2026-12-12; Scott's idea, stripboard):** sketch `BusPocket` → Extrude16,
 x ±10.8, y −15..−3, 2.5 deep, merging the island and channels round the wire hole (≥1.1 to the cavity wall,

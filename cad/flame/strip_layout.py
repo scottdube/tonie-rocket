@@ -316,8 +316,10 @@ def render_board(segs, W, path):
     P = lambda x, y: (6 + (X1 - x) * sc, 20 + (Y0 - y) * sc)
     out = svg_head(LW, LH); w = out.append
     w('<text x="6" y="8.5" font-size="4.2" font-weight="bold">Flame wiring, page 2: the bus board end at 2:1, front view</text>')
-    w('<text x="6" y="13.5" font-size="2.8">Board 100 x 14.1 x 0.8, copper OUT, pressed into its 1.9 mm pocket over hot glue in the 4 wells. '
-      'Traces on the board: F-L1, L2-&gt;L3, R2-&gt;R3, L3&lt;-R1, R3&lt;-C.</text>')
+    w('<text x="6" y="13.5" font-size="2.8">Board %.0f x %.1f x %.1f, rails %.1f wide with %.1f bare between, copper OUT, '
+      'in its 1.9 mm pocket over hot glue in the 4 wells. '
+      'Traces: F-L1, L2-&gt;L3, R2-&gt;R3, L3&lt;-R1, R3&lt;-C.</text>'
+      % (2 * B.HALF_LOW, B.H, B.THICK, B.ROW, B.GAP))
     w('<text x="6" y="17.6" font-size="2.8">Pads: F = feed data in. &gt;L3 / &gt;R3 = data out to L3 / R3. '
       'L3&lt; / R3&lt; = data back up from their bottoms. L1, L2, R1, R2, C = those runs\' top data pads.</text>')
     w('<clipPath id="win"><rect x="6" y="20" width="%.1f" height="%.1f"/></clipPath>' % (2 * X1 * sc, 64 * sc))
