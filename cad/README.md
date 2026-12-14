@@ -315,8 +315,8 @@ the gap between strips, but not over a strip, where it would shadow through the 
   Holes would have given strain relief, but needed pad F moved from x 8 to ~2.8 (over that opening),
   a board/guide/STEP regen, and the wires threaded before glue-down.
   **Flame v12 (Scott, 2026-12-13, edited in place from the Assy, saved as Assy v51):** 14 features after
-  Extrude34: DeleteFace1–6, OffsetFaces1, Fillet3–9 (his clean-up of the backer before the print; what
-  each one does is not recorded here). Healthy, 85 features. Flame Base 248,530.1 → 248,500.0 mm³, box
+  Extrude34: DeleteFace1–6, OffsetFaces1, Fillet3–9 (Scott: "mostly clean ups to speed up printing";
+  each one's detail is not recorded here). Healthy, 85 features. Flame Base 248,530.1 → 248,500.0 mm³, box
   unchanged (200.4 × 306 × 14). **`flame-backer.3mf` re-exported from v12:** one solid, 0 open edges,
   mesh 248,499.1 mm³. A session copy of v11 with stray edits was closed unsaved first, so v12 was not
   overwritten.
