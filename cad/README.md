@@ -236,6 +236,11 @@ the gap between strips, but not over a strip, where it would shadow through the 
   the old dogleg outside the new field (x 6.3–10.85 above y −182.28 and below −193.5); `TipField`
   (Extrude28) cuts x ±10.8, y −182.28..−193.5, 2.5 deep, leaving a **Ø9 boss** round the M3 hole
   at (0, −188) (counterbore Ø6.5 stops at z 10.5, the field floor, so the boss is a 1.25 mm ring).
+  **Boss cut to Ø6 (pending v10, 2026-12-13, Scott: the Ø9 crowded the C→T connectors):**
+  Extrude32 adds a 1 mm floor (Ø3.4–Ø6.5, z 10.5→11.5) in the counterbore so it no longer breaks
+  into the field, then Extrude33 cuts the boss from Ø9 to Ø6 (z 8→10.5). The screw seat is now at
+  z 11.5, 1 mm further from the shell, so the tip screw needs 1 mm more reach. Volume −64.3 mm³,
+  exactly the hand sum (+24.1 floor, −88.4 ring). Picture `kicad/flame-bus/plots/tip-boss-d6.png`.
   C's bottom and T's top open straight into the field; section at y −188 shows the field inside
   the shell cavity. 59 features, 0 errors, 0 warnings; base 252,219.7 → 253,021.4 mm³, bbox
   unchanged. Picture: `kicad/flame-bus/plots/backer-v9-front.png`. **Outboard fields not done.**
