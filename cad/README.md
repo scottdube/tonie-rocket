@@ -58,8 +58,8 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
   deck screw at (0, 69) stops it lifting off.
 - Interference check over the whole design: none.
 - `out/top-bracket-flat.dxf` (mm, bend lines on layer BEND): blank **177.6 × 115**, 4 bends,
-  4 plug holes + 2 keyholes. The circles are written with extrusion −Z, so a raw read of
-  their group-10 x looks negative and off the blank; CAD reads them right (x 8.5 and 169.1).
+  4 plug holes + 2 keyholes. Rewritten to +Z extrusion 2026-12-11 by `fix_dxf_ocs.py` (TRAPS: flat
+  DXFs had mirrored holes), so the holes read right in any importer (x 8.5 and 169.1).
   `out/top-bracket.png` is the iso view.
 - Material is not assigned (mass reads as aluminum); colour not set.
 

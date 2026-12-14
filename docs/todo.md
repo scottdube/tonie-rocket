@@ -42,7 +42,11 @@ Steel
 - [x] Gantry deck cut
 - [x] Fuselage plate and gantry deck deburred and bead blasted (by 12-13)
 - [ ] Shelves (all five): deburr (round the arc edges, kid height) and bead blast
-- [ ] Top bracket (16 ga hat channel): cut, bend, plug-weld to the plate
+- [ ] Top bracket (16 ga hat channel, `cad/out/top-bracket-flat.dxf`, blank 177.6 × 115, 4 bends,
+      4 × ¼" plug holes + 2 keyholes): **cut**
+- [ ] Top bracket: deburr and bead blast
+- [ ] Top bracket: **bend** (hat channel 157 × 115 × 14 deep; flanges fold outward flat on the plate back)
+- [ ] Top bracket: plug-weld to the plate back through the 4 holes, then clean the welds for paint
 - [ ] Drill S4's 3 holes at y 589 in the cut plate
 - [ ] Drill the deck's 4 bell-screw holes through the printed jig
 - [x] Gantry deck bent
