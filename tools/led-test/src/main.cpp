@@ -126,6 +126,7 @@ void heatColor(float h, float &r, float &g, float &b) {
                         b = 90 * max(0.0f, (h - 0.9f) / 0.3f); }
 }
 
+bool noShow = false;                // true: draw into the strip buffer without sending it
 void drawFlame(float t, float boost) {
   strip.clear();                    // the countdown may have lit LEDs past run C
   float reach = 0.8f + 0.45f * boost;
@@ -143,7 +144,7 @@ void drawFlame(float t, float boost) {
     float a = min(1.0f, h * 1.1f) * lvl;
     strip.setPixelColor(i, strip.Color(r * a, g * a, b * a));
   }
-  strip.show();
+  if (!noShow) strip.show();
 }
 
 // ---- Idle look variants (key v = next, d = demo: each look 10 s in turn) --------------
@@ -227,6 +228,58 @@ void drawLook(float t, float boost = 0) {
     }
     strip.setPixelColor(i, strip.Color(r * a, g * a, b * a));
   }
+  if (!noShow) strip.show();
+}
+
+// ---- Launch sequence (Scott 2026-12-14): white burst at ignition, THEN the orange flame ----
+// Real launches: at ignition propellant, coolant and steam come off the bottom as a white
+// cloud; it clears and the orange flame grows longer and stronger. (The first version did
+// the reverse, whiter with more thrust, which read backwards.) Times from launch.wav:
+//   0-5 s     countdown: the selected idle look, dimmed to half over the first second
+//   5.0 s     ignition: white fills the flame root to tip in 0.4 s, billowing
+//   5.8-7.3   the white clears back up to a small core at the root
+//   6.0-10    orange flame grows out of the root until it reaches the tip
+//   10-23     the roar: full flame to the tip, fast flicker, white core at the root
+//   23-27     crossfade back to the idle look
+float smooth01(float e0, float e1, float x) {
+  float u = constrain((x - e0) / (e1 - e0), 0.0f, 1.0f);
+  return u * u * (3 - 2 * u);
+}
+
+void drawLaunch(float t, float lt) {
+  uint8_t idle[NUM_LEDS][3];
+  noShow = true; drawLook(t, 0); noShow = false;          // idle look into the buffer
+  for (uint16_t i = 0; i < NUM_LEDS; i++) {
+    uint32_t c = strip.getPixelColor(i);
+    idle[i][0] = c >> 16; idle[i][1] = c >> 8; idle[i][2] = c;
+  }
+  const float IG = LAUNCH_IGNITE_S, dEnd = ledD(NUM_LEDS - 1) * 1.05f, k = cap / 255.0f;
+  float bgGain = lt < IG ? 1 - 0.5f * smooth01(0, 1, lt) : 0.5f * (1 - smooth01(IG, IG + 0.5f, lt));
+  float front = dEnd * constrain((lt - IG) / 0.4f, 0.0f, 1.0f);      // burst running down
+  float extent = 0.10f + (dEnd - 0.10f) * (1 - smooth01(IG + 0.8f, IG + 2.3f, lt));
+  float grow = smooth01(IG + 1.0f, IG + 5.0f, lt);                    // orange flame length
+  float fade = smooth01(23.0f, 27.0f, lt);                            // back to idle
+  for (uint16_t i = 0; i < NUM_LEDS; i++) {
+    if (squeeze && i >= SQ_LEDS) { strip.setPixelColor(i, 0); continue; }
+    float d = ledD(i), out[3];
+    float w = lt < IG ? 0 : constrain((min(front, extent) - d) / 0.06f, 0.0f, 1.0f);
+    w *= 0.75f + 0.25f * sinf(t * 5 * spd[i] + ph0[i] + d * 12);       // steam billows
+    float reach = 0.12f + 1.0f * grow;
+    float lick = 0.5f + 0.5f * sinf(t * 7.1f * spd[i] + ph0[i] - d * 9) * sinf(t * 2.3f + ph1[i]);
+    float h = grow > 0 ? (1.15f - d / reach) * (0.75f + 0.35f * lick) + 0.25f * grow : 0;
+    if (h < 0.05f) h = 0;
+    float fr, fg, fb;
+    heatColor(h, fr, fg, fb);
+    float fa = min(1.0f, h * 1.1f) * k * (0.55f + 0.45f * grow);
+    const float W[3] = {255, 248, 235}, F[3] = {fr * fa, fg * fa, fb * fa};
+    for (int c = 0; c < 3; c++) {
+      float launch = F[c] * (1 - w) + W[c] * k * w;
+      float v = lt < IG ? idle[i][c] * bgGain : launch + idle[i][c] * bgGain;
+      v = v * (1 - fade) + idle[i][c] * fade;
+      out[c] = constrain(v, 0.0f, 255.0f);
+    }
+    strip.setPixelColor(i, strip.Color(out[0], out[1], out[2]));
+  }
   strip.show();
 }
 
@@ -302,14 +355,9 @@ void loop() {
   else if (mode == LAUNCH) {
     // Synced to sounds/firmware/launch.wav (27.0 s): countdown, "lift off" at ~4.7-5.6 s,
     // roar from 8 s, 4 s fade-out ending at 27 s (sounds/README.md).
-    constexpr float IGNITE = LAUNCH_IGNITE_S, RAMP = 1.0f, FADE_START = 23.0f, END = 27.0f;
-    float lt = (now - launchStart) / 1000.0f, boost;
-    if (lt < IGNITE) boost = 0;
-    else if (lt < IGNITE + RAMP) boost = (lt - IGNITE) / RAMP;
-    else if (lt < FADE_START) boost = 1;
-    else if (lt < END) boost = 1 - (lt - FADE_START) / (END - FADE_START);
-    else { boost = 0; mode = FLAME; Serial.println("flame"); }
-    drawLook(t, boost);         // the selected idle look, roaring
+    float lt = (now - launchStart) / 1000.0f;
+    if (lt >= 27.0f) { mode = FLAME; Serial.println("flame"); drawLook(t); }
+    else drawLaunch(t, lt);     // white burst at ignition, then the orange flame grows
   } else if (mode == COUNTRUN) {
     // 3, 2, 1 on 1 s beats: a digit / band frame shows for 0.8 s with 0.2 s dark between, so
     // each change reads as new; a pulse flashes and decays. Then the launch from ignition.
