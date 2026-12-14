@@ -290,7 +290,7 @@ the gap between strips, but not over a strip, where it would shadow through the 
   board corners 0.76 from the cavity line at y −2.2 (was 1.8 at −3).
   **Saved as Flame v10 and `cad/out/flame-backer.3mf` re-exported 2026-12-13** (body Flame Base):
   mesh volume 249,843 mm³ vs the model's 249,841.5 (0.001 %), 200.4 × 306 × 14 mm. The shell
-  3MF is still the pre-stretch export; the Assy reference to the Flame doc is out of date.
+  3MF is still the pre-stretch export; the Assy reference to the Flame doc is on v11 since Assy v50 (2026-12-13).
   **Outboard fields opened, Flame v11 (2026-12-13, Scott before the print: the tight bends between
   the bus board and the L3/R3 bays were hard for no reason):** sketch `OutboardFields` on BackerFace →
   Extrude34, 2.5 deep (floor z 10.5, same as the channels). Each side a quad (±48.5,−17.4) →
@@ -682,6 +682,7 @@ component (history kept) and inserted back at the old pose:
 | `Tonie Rocket Toniebox Placeholder` | (0, 0.4, −2.6), hidden | identity |
 | `Tonie Rocket Flame` (v6), `Tonie Rocket Launch Button` (v10) | as before | |
 | `Tonie Rocket Carrier Board` (v1, 2026-12-13) | (0, 55, −76) | rotate_x +90 |
+| `Tonie Rocket Flame Bus Board` (v1, 2026-12-13) | (0, −47.1, 9.19) | identity |
 
 - **Check:** every body volume in v46 equals the v44 baseline to the 6th decimal (plate 451,998.455;
   deck 83,099.096; bell 211,392.303; shelf 21,097.491 each; …), boxes identical, assembly healthy.
@@ -717,6 +718,20 @@ side) and linked into the Assy as `Tonie Rocket Carrier Board:1` at (0, 55, −7
   body touching the PCB), both harmless.
 - On a STEP change: re-export, open the Carrier Board doc, replace the import, save, update the
   reference in the Assy.
+
+
+## Flame bus board in the Assy (2026-12-13)
+
+`kicad/flame-bus/flame-bus.step` imported into its own doc **`Tonie Rocket Flame Bus Board`**
+(Shop / Tonie Rocket, v1; origin = centre of the board's bottom edge, copper −Z toward the shell) and
+linked into the Assy (v50) as `Tonie Rocket Flame Bus Board:1` at (0, −47.1, 9.19): the Flame doc pose
+(0, −17.1, 9.19) plus the Flame's own −30 in y in the Assy. Opening the Assy also brought the Flame
+reference to v11 (it had been on v6).
+
+- **Interference** (board leaf parts vs Flame, Deck, Bell): none; the only hit is copper vs pad inside
+  the board model. Gaps and shell clearance as in the Flame doc check (section above).
+- On a STEP change: re-export, open the Bus Board doc, replace the import, save, update the reference
+  in the Assy.
 
 
 ## Shelf nest CAM (2026-12-13)
