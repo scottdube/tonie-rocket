@@ -308,6 +308,12 @@ the gap between strips, but not over a strip, where it would shadow through the 
   0.26 at the start of the chamfer, 0.2 at the top edge; the shell is 1.2 from the board's top corner.
   Handedness matches the front view (T1 runs from the L3 top corner to R1, L3out–L2 on the viewer's left).
   The real board is 0.8, not the STEP's 0.75, so its copper face sits at z 9.1, 1.1 below the backer face.
+  **Feed holes in the board: considered and rejected (Scott, 2026-12-13, "Keep as drawn").** The feed
+  (GND, 5V, data) comes up the back groove and out the front through the Ø8 cord hole at (0, −23), whose
+  top is ~2 mm below the board's bottom edge, and lies on the copper face like every other wire. The
+  x ±4 opening behind the board's centre is a leftover from the stripboard plan, not a feed route.
+  Holes would have given strain relief, but needed pad F moved from x 8 to ~2.8 (over that opening),
+  a board/guide/STEP regen, and the wires threaded before glue-down.
 
 **Bus pocket (Flame v5, main doc v42, 2026-12-12; Scott's idea, stripboard):** sketch `BusPocket` → Extrude16,
 x ±10.8, y −15..−3, 2.5 deep, merging the island and channels round the wire hole (≥1.1 to the cavity wall,
