@@ -457,7 +457,9 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   top-back edge, clears the deck bend), Extrude11 = DeckScrewPocket Ø16 × 8 at (0, 69).
 - **ChargerBoss** (`out/charger-boss.3mf`): one revolve of a closed profile in sketch BossProfile.
   Flange Ø64 × 3 (y 77–80), boss Ø52 to y 98.1 (16.2 over the deck top at 81.9), Ø12 bore,
-  Ø6 collar at the top.
+  Ø6 collar at the top. **Wrong for the #1201 plug (found 2026-12-13):** its barrel is the same length
+  as the OEM pin (Scott), so the molding must sit flush with the boss top; the collar would sink the
+  tip by its own thickness. Redesign pending (`docs/todo.md`, charger post).
 - **BellFloor** (`out/bell-floor.3mf`): disc r 66.9, y −27..−24; speaker pocket at world
   z −84 (v34: 46.6 square, 1.5 deep, Extrude4 from sketch SpeakerPocket; was Ø40.6 round, Extrude2
   deleted because removing its circle broke it) + Hole2 4 × Ø3.4 through at (±17.75, z −84 ± 17.75)

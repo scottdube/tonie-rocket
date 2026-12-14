@@ -76,7 +76,7 @@ clear-flame choice. No prices: none verified yet.
 | M3 × 12 button head, raceway + gantry + console pad (head inside the raceway, driver through the Ø6.4 access holes) | 2 | Buy or check stock |
 | M3 nylon-insert lock nut, captured in the console pad's hex pockets | 2 | Buy or check stock |
 | Perfboard 40 × 60 | 1 | Check stock |
-| 5.5 × 2.1 male barrel plug, **long barrel** (tip 10.55 above the boss top), glued in the charger boss | 1 | Buy; measure before printing the boss |
+| ~~5.5 × 2.1 male barrel plug, long barrel~~ | 0 | **Not needed** (Scott, 2026-12-13): the #1201 pigtail's barrel is the same length as the OEM base's pin, so its molding sits flush with the boss top |
 | Wall screws for the top bracket (into the stud) | 2 | Keyhole heads Ø10, slots 5 wide: a #10 / M5 pan or washer head under 10 mm, shank under 5 mm |
 | Deck screw through the deck flange into the stud | 1 | Length set by the standoff + stud |
 | SnapToggle BB (#1050), only if the studs don't line up | 2–3 | **Have**, 17 at SLN/Triage, not claimed |
