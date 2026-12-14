@@ -286,8 +286,8 @@ the gap between strips, but not over a strip, where it would shadow through the 
   G bridges stay short. Pocket points moved up 0.8 (±47.8 at **y −2.0**, ±50.3 to −6.6): the pocket's
   top edge is now flush with the cavity's flat top (was a 0.8 web), so the shell wall still lands
   on solid backer but with no margin. Volume −153.6 (hand sum −156.8; the 3.2 is the centre strip
-  over the cord groove). Wiring guide regenerated. The KiCad board is NOT regenerated yet: pcbnew had
-  the project open.
+  over the cord groove). Wiring guide and `flame-bus.kicad_pcb` regenerated (DRC 0 violations, 0 unconnected);
+  board corners 0.76 from the cavity line at y −2.2 (was 1.8 at −3).
 
 **Bus pocket (Flame v5, main doc v42, 2026-12-12; Scott's idea, stripboard):** sketch `BusPocket` → Extrude16,
 x ±10.8, y −15..−3, 2.5 deep, merging the island and channels round the wire hole (≥1.1 to the cavity wall,
