@@ -190,7 +190,7 @@ hole and the recess wall is a 64.6 mm bridge over the open recess. See `cad/out/
   deck; the Ø52 boss comes up through a **Ø53 hole in the deck** and stands **16.2 above the
   deck top** (my grandson's base, measured), 1 mm chamfer. The barrel tip must stand 10.55 above
   the boss top; the #1201 pigtail's barrel matches the OEM pin (Scott, 2026-12-13), so its molding
-  sits flush with the top in a loose Ø12 bore, resting on a cone seat lower down; a zip tie on the
+  sits flush with the top in a Ø10 bore (v3; the molding measured just over Ø9), resting on a cone seat lower down; a zip tie on the
   leads under the bell plate holds it down. No glue (v2, `cad/README.md` ChargerBoss).
 - **Floor / service hatch** (`cad/out/bell-floor.3mf`), a 3 mm disc Ø133.8 in the exit (y −27..−24), 3
   countersunk M3 screws from below into the floor bosses. 46.6 square pocket 1.5 deep for the

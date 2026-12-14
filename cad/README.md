@@ -467,7 +467,13 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   no glue, so the plug can be swapped. v1 had a Ø6 collar over the molding, which would have sunk
   the tip by the collar's thickness. **If the molding sits proud or low, move the seat** (sketch
   BossProfile, the two points at y 84.05 and 82.55, same amount) and reprint; the boss is its own
-  print for exactly this. Fusion doc `Tonie Rocket Charger Boss` v2; body ChargerBoss, feature
+  print for exactly this.
+  **v3 (2026-12-14), after the first print:** Scott measured the molding at just over Ø9 at the top (not
+  the listing's Ø10.1) and found the plug sitting 2 mm low. Bore Ø12 → **Ø10** (top down to y 85.05), seat
+  raised 2 mm: 45° Ø10 → Ø9 at y 85.05 → 84.55, Ø9 below. The plug was resting on the Ø9 throat, so the
+  throat is kept at Ø9 and moved up 2 mm, which lifts the plug by exactly that. Boss height NOT changed yet:
+  Scott says it stands ~3 mm too high less the deck thickness (1.9), his call before the reprint.
+  Volume 46,468.9 mm³. Fusion doc `Tonie Rocket Charger Boss` v3 (v2 was the first print); body ChargerBoss, feature
   BossRevolve (v1's Revolve1 and sketch were deleted and redrawn). Outer envelope unchanged, so the
   fit to bell, deck and Toniebox is as before (interference re-run 12-13 on Assy v53: none).
 - **BellFloor** (`out/bell-floor.3mf`): disc r 66.9, y −27..−24; speaker pocket at world

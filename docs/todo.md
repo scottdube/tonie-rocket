@@ -18,7 +18,7 @@ Started 2026-12-13 from the open items scattered through the spec, `cad/README.m
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
 - [x] **Charger post: how the barrel plug is held** (Scott approved, modeled 2026-12-13, Charger Boss v2).
       The #1201 pigtail's barrel matches the OEM pin, so the molding sits FLUSH with the post top in a
-      loose Ø12 bore; a cone seat lower down catches the molding's taper (no push-down, sets the height);
+      Ø10 bore (v3: molding just over Ø9); a cone seat lower down catches the molding's taper (no push-down, sets the height);
       a zip tie on the leads under the bell plate stops pull-up. No glue. Detail: `cad/README.md`, ChargerBoss.
       Seat height is from the photo (±1 mm): test-fit the printed boss, move the seat if needed.
 - [ ] **Edge trim:** length (perimeter not measured) and color (dark grey in the BOM).
@@ -72,7 +72,7 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [ ] Flame cord cover `flame-cord-cover.3mf` (CA'd on after the soldering)
 - [ ] Bell `bell.3mf` (lid down, no support)
 - [ ] Bell floor `bell-floor.3mf` (speaker pocket, switch)
-- [ ] Charger boss `charger-boss.3mf` (v2): drop a #1201 plug in; the molding top should be flush (±0.5)
+- [ ] Charger boss `charger-boss.3mf`: v2 printed 12-14 (bore too loose, plug 2 mm low); **v3** = Ø10 bore, seat up 2 mm. **Height change (~3 mm less the deck's 1.9) waits on Scott before the reprint**
 - [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins)
 - [ ] Launch console bottom cover `launch-bottom-cover.3mf`
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
