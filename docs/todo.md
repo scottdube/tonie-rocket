@@ -16,13 +16,11 @@ Started 2026-12-13 from the open items scattered through the spec, `cad/README.m
 - [ ] **Which carrier board:** the one-sided mill version cut at SLN (blanks ordered 12-13) or the JLCPCB V1?
       The docs read as "mill", but V1 was never formally dropped.
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
-- [ ] **Charger post: how the barrel plug is held** (2026-12-13, open). Today the CAD only says "glued".
-      **The #1201 pigtail's barrel is the same length as the OEM base's pin (Scott, 2026-12-13)**, so the
-      molding's top sits FLUSH with the post top and no long-barrel plug is needed. The current boss has a
-      Ø6 collar over the molding, which would sink the tip by the collar's thickness: the boss must change.
-      Proposed: Ø12 bore (float round the Ø10.1 molding), a cone seat lower down that the molding's taper
-      rests on (stops it pushing down, sets the height), and a zip tie on the leads under the bell plate
-      (stops it pulling up). Not approved.
+- [x] **Charger post: how the barrel plug is held** (Scott approved, modeled 2026-12-13, Charger Boss v2).
+      The #1201 pigtail's barrel matches the OEM pin, so the molding sits FLUSH with the post top in a
+      loose Ø12 bore; a cone seat lower down catches the molding's taper (no push-down, sets the height);
+      a zip tie on the leads under the bell plate stops pull-up. No glue. Detail: `cad/README.md`, ChargerBoss.
+      Seat height is from the photo (±1 mm): test-fit the printed boss, move the seat if needed.
 - [ ] **Edge trim:** length (perimeter not measured) and color (dark grey in the BOM).
 
 ## 2. Buy
@@ -74,7 +72,7 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [ ] Flame cord cover `flame-cord-cover.3mf` (CA'd on after the soldering)
 - [ ] Bell `bell.3mf` (lid down, no support)
 - [ ] Bell floor `bell-floor.3mf` (speaker pocket, switch)
-- [ ] Charger boss `charger-boss.3mf`: **wait for the long-barrel plug** and check its height first
+- [ ] Charger boss `charger-boss.3mf` (v2): drop a #1201 plug in; the molding top should be flush (±0.5)
 - [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins)
 - [ ] Launch console bottom cover `launch-bottom-cover.3mf`
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
@@ -112,6 +110,7 @@ Boards
 - [ ] Carrier: sockets (probe adjacent pins before inserting modules), XIAO, amp, buck set to 5 V
 - [ ] Harness and umbilical: flame, button, switch, speaker, 9 V in
 - [ ] Bolt shelves and deck to the plate (M4 button heads + nylocks); bell to the deck
+- [ ] Charger plug: leads down through the boss until the molding seats; zip tie on the leads under the bell plate
 - [ ] Flame onto the back of the plate; cord cover glued (CA) after soldering
 - [ ] Full test on the bench before it leaves SLN
 

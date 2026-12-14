@@ -456,10 +456,19 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   Extrude9, WireChannel Extrude10 (Ø10 at y 46, z −26 → −3), Chamfer1 (2.5 on the umbilical's
   top-back edge, clears the deck bend), Extrude11 = DeckScrewPocket Ø16 × 8 at (0, 69).
 - **ChargerBoss** (`out/charger-boss.3mf`): one revolve of a closed profile in sketch BossProfile.
-  Flange Ø64 × 3 (y 77–80), boss Ø52 to y 98.1 (16.2 over the deck top at 81.9), Ø12 bore,
-  Ø6 collar at the top. **Wrong for the #1201 plug (found 2026-12-13):** its barrel is the same length
-  as the OEM pin (Scott), so the molding must sit flush with the boss top; the collar would sink the
-  tip by its own thickness. Redesign pending (`docs/todo.md`, charger post).
+  Flange Ø64 × 3 (y 77–80), boss Ø52 to y 98.1 (16.2 over the deck top at 81.9).
+  **v2 (2026-12-13), for the #1201 plug pigtail:** its barrel is the same length as the OEM pin
+  (Scott), so the molding's top sits FLUSH with the boss top. Bore Ø12 from the top down to y 84.05
+  (0.95 a side round the Ø10.1 molding), a 45° cone seat Ø12 → Ø9 at y 84.05 → 82.55, then Ø9 to the
+  bottom (strain relief ~Ø7.5 and leads pass). The seat catches the molding where its taper starts,
+  taken as 15 mm below the molding top from the photo (±1 mm, not measured): it stops the plug
+  pushing down and sets its height. A zip tie on the leads under the bell plate stops it pulling up;
+  no glue, so the plug can be swapped. v1 had a Ø6 collar over the molding, which would have sunk
+  the tip by the collar's thickness. **If the molding sits proud or low, move the seat** (sketch
+  BossProfile, the two points at y 84.05 and 82.55, same amount) and reprint; the boss is its own
+  print for exactly this. Fusion doc `Tonie Rocket Charger Boss` v2; body ChargerBoss, feature
+  BossRevolve (v1's Revolve1 and sketch were deleted and redrawn). Outer envelope unchanged, so the
+  fit to bell, deck and Toniebox is as before (interference re-run 12-13 on Assy v53: none).
 - **BellFloor** (`out/bell-floor.3mf`): disc r 66.9, y −27..−24; speaker pocket at world
   z −84 (v34: 46.6 square, 1.5 deep, Extrude4 from sketch SpeakerPocket; was Ø40.6 round, Extrude2
   deleted because removing its circle broke it) + Hole2 4 × Ø3.4 through at (±17.75, z −84 ± 17.75)

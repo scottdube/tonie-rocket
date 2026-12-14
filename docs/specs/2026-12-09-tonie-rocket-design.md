@@ -188,9 +188,10 @@ hole and the recess wall is a 64.6 mm bridge over the open recess. See `cad/out/
 - **Charger boss** (`cad/out/charger-boss.3mf`), separate so the plug height can be reprinted
   without the bell. Flange Ø64 × 3 sits in the bell's recess and is clamped between bell and
   deck; the Ø52 boss comes up through a **Ø53 hole in the deck** and stands **16.2 above the
-  deck top** (my grandson's base, measured), 1 mm chamfer. Ø12 bore up the middle for the plug body,
-  Ø6 at the top for the 5.5 × 2.1 barrel; the barrel tip must stand 10.55 above the boss top
-  (a long-barrel plug, glued; check against the real plug before printing).
+  deck top** (my grandson's base, measured), 1 mm chamfer. The barrel tip must stand 10.55 above
+  the boss top; the #1201 pigtail's barrel matches the OEM pin (Scott, 2026-12-13), so its molding
+  sits flush with the top in a loose Ø12 bore, resting on a cone seat lower down; a zip tie on the
+  leads under the bell plate holds it down. No glue (v2, `cad/README.md` ChargerBoss).
 - **Floor / service hatch** (`cad/out/bell-floor.3mf`), a 3 mm disc Ø133.8 in the exit (y −27..−24), 3
   countersunk M3 screws from below into the floor bosses. 46.6 square pocket 1.5 deep for the
   **Dayton DMA45-4** speaker (Scott 2026-12-12; 46 × 46 frame, 4 × Ø3.4 on a Ø50.2 circle, M3
