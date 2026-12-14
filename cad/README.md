@@ -248,8 +248,13 @@ the gap between strips, but not over a strip, where it would shadow through the 
   (now y −18.44). Rows from the strips up: GND rail (each strip's G half-pad bridges to it with bare
   tinned wire), 5V rail (+ wires hop over GND), data pads, then two top lanes carrying the long
   returns L3→R1 and R3→C in copper. No 0R links. Picture: `kicad/flame-bus/plots/bus-in-place.png`.
-  It sits on the backer face with no pocket; **deepen the strip pockets 1.0 → 1.4** so the strip
-  pads (2.2 thick strip) are level with the board's copper (0.8). Held by a drop of glue (no
+  ~~It sits on the backer face with no pocket; deepen the strip pockets 1.0 → 1.4 so the strip
+  pads (2.2 thick strip) are level with the board's copper (0.8).~~ **WRONG (Scott, 2026-12-13):**
+  2.2 is the height at the LEDs; the pads are on the flex (flex + tape, a few tenths), so in a 1.4
+  pocket they sit ~1 mm below the face while a board on the face has copper 0.8 above it. **The
+  board needs a pocket:** depth = 1.4 + 0.8 − t (t = strip thickness at a pad, flex + tape;
+  waiting on Scott's caliper reading), ~100.4 × 14.5, open through over the cord groove at x ±4
+  (groove floor z 10 would leave a 0.2 skin). Flame v9 does not have it. Held by a drop of glue (no
   holes). Strip pad x across the strip, from the + edge: **+ 3.3 / D 6.3 / G 9.3 mm, measured by
   Scott 2026-12-13** (matches the photo estimate, so the board needs no change).
 

@@ -387,3 +387,11 @@ connection**, not the strip and not the 3.3 V data level. Lesson: the strip latc
 frame, so after touching any wire RESEND the frame before judging; a solid hold with mixed colors
 is a connection fault first. (The 3.3 V data into a 4.9 V-supplied WS2812B is still under its
 0.7 × VDD threshold on paper; the carrier's AHCT125 covers that.)
+
+## A strip's "thickness" is at the LEDs; its pads are on the bare flex (2026-12-13)
+
+The WS2812B strip measured 12 × 2.2 mm, and the bus-board height was set from that 2.2: strip
+pockets 1.4 so "the pads" stood 0.8 proud, level with a 0.8 board lying on the face. Scott caught
+it: the solder pads are on the flex (+ tape), a few tenths thick, so they sat ~1.8 mm below the
+board's copper. **Height-match to the pad surface, measured on a pad**, never to the strip's
+overall thickness.
