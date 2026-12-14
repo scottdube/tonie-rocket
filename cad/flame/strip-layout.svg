@@ -204,21 +204,21 @@
 <polygon points="57.95,44.10 57.95,33.60 60.45,29.20 155.45,29.20 157.95,33.60 157.95,44.10" fill="#d7ecd7" stroke="#2e7d32" stroke-width="0.30"/>
 <rect x="58.55" y="41.00" width="98.80" height="2.50" fill="#d08a3a"/>
 <rect x="58.55" y="37.30" width="98.80" height="2.50" fill="#d08a3a"/>
-<rect x="59.70" y="33.60" width="2.50" height="2.50" fill="#d08a3a"/>
+<rect x="58.55" y="33.60" width="3.65" height="2.50" fill="#d08a3a"/>
 <rect x="68.40" y="33.60" width="2.50" height="2.50" fill="#d08a3a"/>
 <rect x="88.00" y="33.60" width="2.50" height="2.50" fill="#d08a3a"/>
 <rect x="98.70" y="33.60" width="2.50" height="2.50" fill="#d08a3a"/>
 <rect x="107.00" y="33.60" width="2.50" height="2.50" fill="#d08a3a"/>
 <rect x="144.40" y="33.60" width="2.50" height="2.50" fill="#d08a3a"/>
-<rect x="153.70" y="33.60" width="2.50" height="2.50" fill="#d08a3a"/>
+<rect x="153.70" y="33.60" width="3.65" height="2.50" fill="#d08a3a"/>
 <rect x="61.20" y="29.80" width="2.50" height="2.20" fill="#d08a3a"/>
 <rect x="126.00" y="29.80" width="2.50" height="2.20" fill="#d08a3a"/>
 <rect x="152.20" y="29.80" width="2.50" height="2.20" fill="#d08a3a"/>
-<polyline points="60.95,34.85 69.65,34.85" fill="none" stroke="#d08a3a" stroke-width="0.60"/>
-<polyline points="89.25,34.85 99.95,34.85" fill="none" stroke="#d08a3a" stroke-width="0.60"/>
-<polyline points="145.65,34.85 154.95,34.85" fill="none" stroke="#d08a3a" stroke-width="0.60"/>
-<polyline points="62.45,30.90 127.25,30.90" fill="none" stroke="#d08a3a" stroke-width="0.60"/>
-<polyline points="153.45,30.90 153.45,32.80 108.25,32.80 108.25,34.85" fill="none" stroke="#d08a3a" stroke-width="0.60"/>
+<polyline points="60.95,34.85 69.65,34.85" fill="none" stroke="#d08a3a" stroke-width="2.50" stroke-linejoin="round"/>
+<polyline points="89.25,34.85 99.95,34.85" fill="none" stroke="#d08a3a" stroke-width="2.50" stroke-linejoin="round"/>
+<polyline points="145.65,34.85 154.95,34.85" fill="none" stroke="#d08a3a" stroke-width="2.50" stroke-linejoin="round"/>
+<polyline points="153.45,30.90 154.40,30.90 154.40,32.80 108.25,32.80 108.25,34.85" fill="none" stroke="#d08a3a" stroke-width="0.60" stroke-linejoin="round"/>
+<polyline points="62.45,30.90 61.50,30.90 61.50,32.80 106.75,32.80 106.75,31.70 127.25,31.70" fill="none" stroke="#d08a3a" stroke-width="0.60" stroke-linejoin="round"/>
 <polyline points="109.45,50.00 115.95,42.25" fill="none" stroke="#333333" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="109.45" cy="50.00" r="0.50" fill="#333333"/>
 <circle cx="115.95" cy="42.25" r="0.50" fill="#333333"/>

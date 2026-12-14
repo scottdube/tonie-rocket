@@ -70,17 +70,14 @@ for v0 in (b.A0, b.B0):
 cv = b.C0 + b.ROW / 2
 pos = {}
 for name, x in b.ROWC:
-    d.rectangle([board(x + 1.25, b.C0 + b.ROW), board(x - 1.25, b.C0)], fill=CU)
+    x0, x1 = b.rowc_span(name, x)
+    d.rectangle([board(x1, b.C0 + b.ROW), board(x0, b.C0)], fill=CU)
     pos[name] = (x, cv)
 for name, x in b.TOPPADS:
     d.rectangle([board(x + 1.25, b.TOP0 + b.TOP_H), board(x - 1.25, b.TOP0)], fill=CU)
     pos[name] = (x, b.TOP0 + b.TOP_H / 2)
-w = int(b.SIG_W * S)
-for a, c in (("L3OUT_D", "L2_D"), ("L1_D", "FEED_D"), ("R2_D", "R3OUT_D")):
-    d.line([board(*pos[a]), board(*pos[c])], fill=CU, width=w)
-r3, cd = pos["R3RET"], pos["C_D"]
-d.line([board(*r3), board(r3[0], b.T2_V), board(cd[0], b.T2_V), board(*cd)], fill=CU, width=w)
-d.line([board(*pos["L3RET"]), board(*pos["R1_D_TOP"])], fill=CU, width=w)
+for _, tpts, tw in b.traces():
+    d.line([board(*q) for q in tpts], fill=CU, width=int(tw * S), joint="curve")
 d.text(board(b.RAIL_HALF - 1, b.A0 + 2.2), "GND", fill="white", font=FS)
 d.text(board(b.RAIL_HALF - 1, b.B0 + 2.2), "5V", fill="white", font=FS)
 

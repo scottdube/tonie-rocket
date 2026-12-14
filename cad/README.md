@@ -261,10 +261,22 @@ the gap between strips, but not over a strip, where it would shadow through the 
   (now y −18.44). Rows from the strips up: GND rail (each strip's G half-pad bridges to it with bare
   tinned wire), 5V rail (+ wires hop over GND), data pads, then two top lanes carrying the long
   returns L3→R1 and R3→C in copper. No 0R links. Picture: `kicad/flame-bus/plots/bus-in-place.png`.
-  **2026-12-14: two Ø0.81 NPTH holes added (H1 top band x −30, H2 row C gap x 3.85), never drilled**
-  (Scott: "they're a software ck"): pcbmill takes its mirror and frame proofs from the drill program,
-  and a board with no holes gets none, so regen stopped. STEP re-exported; the Fusion
-  `Tonie Rocket Flame Bus Board` doc still has the hole-less STEP (cosmetic, no fit change).
+  **2026-12-14: two Ø0.81 check holes, never drilled** (Scott: "they're a software ck"): pcbmill takes
+  its mirror and frame proofs from the drill program, and a board with no holes gets none, so regen
+  stopped. First drawn as NPTH in open copper; since the evening they are 2.0 pads on the rails (H1 GND
+  x −30, H2 5V x 3.85), because a hole inside a clearing area makes `pcbmill clear` refuse the area.
+  **Floating copper cleared, 2026-12-14 evening:** the isolation pass left 8 fields of loose copper
+  (346 mm²) inside the outline; pcbmill's sliver check saw only 4 (its issue 008). Now (a) the row C
+  links are full-height bars and the outboard data pads run out to the rails' ends; (b) T1 runs low
+  on the left (v 11.3), jogs at x 1.2 and runs 0.5 above T2 on the right, and both lanes drop at
+  x ±46.45 on the outboard side of L3RET/R3RET; (c) pads are square (roundrect corners left specks);
+  (d) 10 B.Cu rule areas (`CLEAR` in the generator, 0.25 off copper, the top ones run 1.6 mm past the
+  edge into waste so the 1/8 end mill fits) are raster-cleared by `pcbmill clear` with T610.
+  `kicad/check_bus_islands.py` = 0 islands, end mill ≥ 0.23 from copper. Rejected: a wider
+  isolation pass (needs iso ≥ 0.084 in, and the 0.6 lanes would not survive it). Track geometry
+  now lives in one place, `traces()` in the generator, which both drawings import. STEP
+  re-exported; the Fusion `Tonie Rocket Flame Bus Board` doc still has the older STEP (cosmetic:
+  same outline and thickness).
   Mill job `~/PCBMill/flamebus`; steps in `docs/todo.md`, Boards.
   ~~It sits on the backer face with no pocket; deepen the strip pockets 1.0 → 1.4 so the strip
   pads (2.2 thick strip) are level with the board's copper (0.8).~~ **WRONG (Scott, 2026-12-13):**

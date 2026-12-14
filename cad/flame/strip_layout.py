@@ -97,7 +97,6 @@ PAD = {n: bv(x, ROWC) for n, x in B.ROWC}
 PAD.update({n: bv(x, TOPV) for n, x in B.TOPPADS})
 LABEL = {'L3OUT_D': '>L3', 'L2_D': 'L2', 'L1_D': 'L1', 'FEED_D': 'F', 'C_D': 'C',
          'R2_D': 'R2', 'R3OUT_D': '>R3', 'L3RET': 'L3<', 'R1_D_TOP': 'R1', 'R3RET': 'R3<'}
-TRACES = [('L3OUT_D', 'L2_D'), ('L1_D', 'FEED_D'), ('R2_D', 'R3OUT_D'), ('L3RET', 'R1_D_TOP')]
 
 def pad_x(xc, direction, sig):
     return B.strip_pad_x(xc, direction, sig)
@@ -216,15 +215,13 @@ def draw_board(w, P, sc, labels):
     rect(B.RAIL_HALF, B.A0, -B.RAIL_HALF, B.A0 + B.ROW, CU)
     rect(B.RAIL_HALF, B.B0, -B.RAIL_HALF, B.B0 + B.ROW, CU)
     for n, x in B.ROWC:
-        rect(x + 1.25, B.C0, x - 1.25, B.C0 + B.ROW, CU)
+        x0, x1 = B.rowc_span(n, x)
+        rect(x1, B.C0, x0, B.C0 + B.ROW, CU)
     for n, x in B.TOPPADS:
         rect(x + 1.25, B.TOP0, x - 1.25, B.TOP0 + B.TOP_H, CU)
-    tw = B.SIG_W * sc
-    for a_, b_ in TRACES:
-        w('<polyline points="%s" fill="none" stroke="%s" stroke-width="%.2f"/>' % (pts(P, [PAD[a_], PAD[b_]]), CU, tw))
-    r3, cd = PAD['R3RET'], PAD['C_D']
-    lane = BOARD_V0 + B.T2_V
-    w('<polyline points="%s" fill="none" stroke="%s" stroke-width="%.2f"/>' % (pts(P, [r3, (r3[0], lane), (cd[0], lane), cd]), CU, tw))
+    for _, tpts, twd in B.traces():     # one source: kicad/gen_bus_mill.py traces()
+        w('<polyline points="%s" fill="none" stroke="%s" stroke-width="%.2f" stroke-linejoin="round"/>'
+          % (pts(P, [bv(*q) for q in tpts]), CU, twd * sc))
     if labels:
         fs = 1.0 * sc
         for v, t in ((ROWA, 'GND rail'), (ROWB, '5V rail')):
