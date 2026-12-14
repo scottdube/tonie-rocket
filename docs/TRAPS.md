@@ -395,3 +395,12 @@ pockets 1.4 so "the pads" stood 0.8 proud, level with a 0.8 board lying on the f
 it: the solder pads are on the flex (+ tape), a few tenths thick, so they sat ~1.8 mm below the
 board's copper. **Height-match to the pad surface, measured on a pad**, never to the strip's
 overall thickness.
+
+## Fusion: two coincident bodies make face handles ambiguous (2026-12-13)
+
+Building the flame cover's registration lip, two plug bodies were extruded from the same sketch
+profiles, one after the other, and the first was then shelled. `model_shell` refused: the face
+handle matched "2 of them at the recorded position". Fusion resolves a face by where it sits, and
+two bodies with identical faces in the same place cannot be told apart. **Make a body, shell or cut
+it, then make the next coincident one.** Also: a thin-wall extrude pushed outward from a loop with
+small jogs (the stretch band) failed with ASM_REM_NO_SOLUTION; a solid plug shelled inward works.

@@ -347,18 +347,45 @@ the tab top stays open; it sits behind the plate against the wall. Removed volum
 
 **Print check (2026-12-13):** `flame-backer.3mf` is one watertight solid (0 non-manifold edges), 200.4 × 298 × 14, exported after the v6 changes. The large flat face (31,255 mm², the wall side) is at the TOP of the file (z 14): flip it face-down in the slicer, so the pockets, bays and channels print open-face up. 298 mm long: H2D only (the X1C bed is 256).
 Printed 2026-12-13 on the H2D: **4 walls, 15 % grid, ~4 h** (white PETG HF). Gyroid at 15 % with 4 walls sliced to 5 h; gyroid, not the walls, was the time.
-**Shell as one piece has no clean orientation (measured from `flame-shell.3mf`, 2026-12-13):** its front is two flat faces 8 mm apart, the core face (z −18, 7,453 mm², core ±60 × 132) and the outer face (z −10, 13,014 mm²). Face down, only the core touches the bed and the outer face is a 13,000 mm² overhang needing support on the visible front. Back down, both 2 mm roofs (inner ceilings at z −8 and −16) bridge the whole cavity and need support inside a clear part, where every scar shows. Proposed (not done): split at z −10, the core/outer step, so both pieces print face down on textured PEI with no support; all three M3 bosses fall in the outer piece (they sit outside the core outline).
+**Shell as one piece has no clean orientation (measured from `flame-shell.3mf`, 2026-12-13):** its front is two flat faces 8 mm apart, the core face (z −18, 7,453 mm², core ±60 × 132) and the outer face (z −10, 13,014 mm²). Face down, only the core touches the bed and the outer face is a 13,000 mm² overhang needing support on the visible front. Back down, both 2 mm roofs (inner ceilings at z −8 and −16) bridge the whole cavity and need support inside a clear part, where every scar shows. Done in Flame v13 (below): split at the core/outer step, so both pieces print face down on textured PEI with no support; all three M3 bosses fall in the outer piece (they sit outside the core outline).
 
-**Flame cover: what Scott chose 2026-12-13 (not modeled yet):** front faces only go 2 → 4 mm, pushed
+**Flame cover: what Scott chose 2026-12-13, modeled in Flame v13 (Assy v52 links it):** front faces only go 2 → 4 mm, pushed
 **outward** (keeps the 18 mm LED gap the coupon was judged at; flame stands 10 / 20 proud instead of
 8 / 18); the side walls stay 2 mm. The cover is **split** at the step between the outer face and the
 core so both pieces print face down without support, with **registration features** on the split faces.
+
+- **OffsetFaces2** pushes the outer front face and the core front face 2 mm out (outer face now z −12,
+  core face z −20). **Split3** at z −12 gives two bodies:
+  - **Flame Cover Outer**: 200.4 × 228 × 20 (z −12 … +8), 93,800 mm³, holds the 4 mm front plate, the
+    side walls and all three M3 bosses. `cad/out/flame-cover-outer.3mf`.
+  - **Flame Cover Core**: 120.2 × 140 × 9.5 (z −20 … −10.5 with the lip), 40,101 mm³, the forward cup.
+    `cad/out/flame-cover-core.3mf`.
+  - Both files come out of Fusion **already face down** (the front face is the lowest z): print as
+    exported, no support, textured PEI. Both fit the X1C as well as the H2D.
+- **Registration = lip and groove on the 2 mm mating ring** (the core's side wall cut at z −12, ~524 mm
+  round). **Lip on the Core**: 0.8 wide × 1.5 tall, 0.3–1.1 mm in from the core's outer wall (2 perimeters,
+  prints on top of the Core). **Groove in the Outer**: 1.0 wide × 1.7 deep, 0.2–1.2 mm in from the same wall,
+  so 0.1 mm clearance each side and 0.2 at the bottom. The groove opens on the Outer's bed face; its 1 mm
+  roof is a short bridge. The seam stays in the concave corner where the core meets the front plate.
+  Measured: Core +628.5 mm³, Outer −891.6 mm³ (ratio 0.705, 0.706 expected); no interference between the
+  two, with the backer, or with the bus board (Assy v52). Section at y −40 shows the lip clear in the groove
+  on both sides.
+  - **Rejected:** a centred tongue and groove (it leaves 0.45 mm walls, one perimeter, in a 2 mm ring);
+    an inner rabbet (the step would sit where the light passes and show through clear PETG). Next to the
+    outer plate, the groove's thin outer strip is backed by the solid 4 mm plate, not free-standing.
+  - Built as plug + shell-inside bodies, then cut / joined: a thin-wall extrude outward failed at the
+    stretch-band jogs (ASM_REM_NO_SOLUTION), and two coincident plug bodies made Shell's face handles
+    ambiguous, so each plug is shelled before the next is made (TRAPS).
+  - **Not proven:** 0.1 mm a side is a guess for clear PETG on the H2D. Glue the two halves (CA or clear
+    epoxy at the lip), or print a short ring coupon first if the fit matters.
+- `flame-shell.3mf` (one piece, pre-stretch, 2 mm front) was removed 2026-12-13; the mentions of it above
+  are history.
 
 > **PRINT-TIME REMINDER (Scott asked to be reminded, 2026-12-13): turn on FUZZY SKIN for the cover's
 > side walls** (Bambu Studio: Quality → Fuzzy skin, *Contour* / outer walls only). It stands in for the
 > 4 mm the sides did not get; leave the front faces smooth. Rest of the recipe = coupon tile 2: 2 walls,
 > top + bottom shell 4 layers (0.8 mm), gyroid 15 %, clear PETG. Any session that slices or exports
-> `flame-shell*.3mf` says this to Scott before he prints.
+> `flame-cover-*.3mf` says this to Scott before he prints.
 
 Was: component **Flame** (occurrence Flame:1, at the origin). The full description is in the spec's
 Flame section. Two bodies:
