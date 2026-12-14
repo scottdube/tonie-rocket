@@ -1,5 +1,5 @@
 // WS2812B bench test for the flame runs, on the XIAO ESP32-S3 (data on D2).
-// Starts in FLAME mode (the idle flicker from the browser preview, run C's 22 LEDs).
+// Starts in FLAME mode (the idle flicker from the browser preview, run C's 22 LEDs + the 3 tip LEDs).
 // Serial commands (115200), one character:
 //   f = flame idle   l = launch, synced to launch.wav (27 s; ignites at 5 s)
 //   v = next idle look (6: classic, ember, crackle, licks, rocket, breathing)
@@ -18,17 +18,22 @@
 //       dark columns between strokes), steps (3 / 2 / 1 bands of the flame), pulses (whole flame)
 //   j = play 3, 2, 1 one second apart in the current style, then the launch from ignition
 //   '#' also sets the countdown color (default amber #FFA030)
-// The flame modes above still drive only the first 22 LEDs (run C on the bench chain).
+// The flame modes above still drive only the first 25 LEDs (run C + tip on the bench chain).
 #include <Arduino.h>
 #include <Adafruit_NeoPixel.h>
 #include "led_map.h"
 
 constexpr uint8_t DATA_PIN = D2;   // flame data pin on the carrier board
-constexpr uint16_t NUM_LEDS = 22;  // run C
-// Distance of each run C LED below the plate edge, mm (cad/flame/led_map.csv rows 86-107).
-const float Y_MM[NUM_LEDS] = {24, 31, 38, 45, 52, 59, 66, 73, 80, 87, 94,
-                              101, 108, 115, 122, 129, 136, 143, 149, 156, 163, 170};
-constexpr float FLAME_LEN = 220.0f; // plate edge to flame tip
+constexpr uint16_t NUM_LEDS = 25;  // run C (22) + the 3 tip LEDs T, chained on its DOUT
+// Distance of each LED below the plate edge, mm (cad/flame/led_map.csv rows 86-110, flame v8+).
+const float Y_MM[NUM_LEDS] = {32.47, 39.42, 46.36, 53.31, 60.25, 67.19, 74.14, 81.08, 88.03,
+                              94.97, 101.92, 108.86, 115.81, 122.75, 129.69, 136.64, 143.58,
+                              150.53, 157.47, 164.42, 171.36, 178.31,   // C
+                              197.47, 204.42, 211.36};                  // T (tip)
+// Length the looks are scaled to. Not the real tip (~228): chosen so the last tip LED sits at
+// the same fraction (0.773) the last LED of the old 22-LED map did, so every look keeps the
+// shape Scott saw on 12-13/14 and the tip LEDs show its dim red end instead of staying dark.
+constexpr float FLAME_LEN = 273.5f;
 constexpr float LAUNCH_IGNITE_S = 5.0f; // "lift off" in launch.wav
 constexpr uint16_t SQ_LEDS = 8;     // LEDs on the coupon piece
 bool squeeze = false;
