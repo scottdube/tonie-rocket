@@ -20,7 +20,7 @@ W, Hh = int((X1 - X0) * S), int((Y0 - Y1) * S)
 STRIP_TOP = -10.44 - DY
 BOARD_V0 = STRIP_TOP + 1.34               # board bottom edge (gap for the G bridges)
 
-# cavity at the backer face (measured from flame-shell.3mf; above the cut, so unchanged)
+# cavity at the backer face (measured from cad/flame/flame-shell-prestretch.3mf; above the cut, so unchanged)
 CAV = [(0, -2.0), (48, -2.0), (52, -5.1), (56, -10.0), (60, -15.5), (62.8, -20), (67.8, -30),
        (71.1, -40), (73.5, -50), (75.6, -60), (76.3, -64)]
 

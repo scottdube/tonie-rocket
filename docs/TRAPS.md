@@ -404,3 +404,9 @@ handle matched "2 of them at the recorded position". Fusion resolves a face by w
 two bodies with identical faces in the same place cannot be told apart. **Make a body, shell or cut
 it, then make the next coincident one.** Also: a thin-wall extrude pushed outward from a loop with
 small jogs (the stretch band) failed with ASM_REM_NO_SOLUTION; a solid plug shelled inward works.
+
+## A print file can also be a script's input (2026-12-13)
+
+`flame-shell.3mf` was removed from `cad/out/` as a stale print file, and that broke
+`cad/flame/strip_layout.py`, which measures the cavity from it. Caught the same day; restored as
+`cad/flame/flame-shell-prestretch.3mf`. **Before deleting an export, grep the repo for its name.**

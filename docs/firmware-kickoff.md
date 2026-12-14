@@ -22,7 +22,12 @@ Nothing in firmware is written yet. Start here, then read the files named below.
   built to blur (18 mm gap + 4 mm gyroid), so digits will likely smear; Scott: "with the diff it
   might not matter". A step-down (3 → 2 → 1 bands) or three pulses on the voice cues needs no
   legibility. Untested either way; judge by eye once the flame is lit. Cue times for "3, 2, 1" in
-  `launch.wav` not measured yet.
+  `launch.wav` not measured yet. **Bench test built 2026-12-13** (`tools/led-test`, needs all 111 LEDs
+  wired): keys `3` `2` `1` hold a count, `k` steps through digits narrow (R1/C/L1) / digits wide
+  (R2/C/L2, dark columns between strokes) / steps / pulses, `j` plays 3-2-1 on 1 s beats then the
+  launch from ignition. Positions come from `src/led_map.h`, generated from `cad/flame/led_map.csv` by
+  `gen_led_map.py` (re-run it if the map changes). Digits checked off-board in the front view (not
+  mirrored); not yet seen lit.
 - **Idle glow candidate (2026-12-13):** pale sky blue #22343B breathing, dithered (spec Behavior
   section; the BREATHE branch of `tools/led-test/src/main.cpp`). At low levels WS2812B 8-bit steps show:
   keep the per-LED error-diffusion dither and a fast frame rate for any dim fade.

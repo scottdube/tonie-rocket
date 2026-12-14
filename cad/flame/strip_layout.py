@@ -1,6 +1,6 @@
 """WS2812B strip layout on the flame backer (flame-local mm, Fusion doc `Tonie Rocket Flame`).
 
-Reads the cavity from cad/out/flame-shell.3mf (exported BEFORE the +8 mm stretch), fits each strip
+Reads the cavity from cad/flame/flame-shell-prestretch.3mf (the one-piece shell exported BEFORE the +8 mm stretch; kept here as this script's input, not a print file), fits each strip
 segment there (the strips are cut to those lengths), then applies the stretch: everything below
 y -72 and every strip moves down DY. Writes:
   strip-layout.svg        page 1: 1:1 wiring guide, seen from the FRONT; print at 100 %
@@ -16,7 +16,7 @@ WIDTH = 12.0          # strip width, mm (MEASURE the strip; 144/m strips come 10
 PITCH = 1000 / 144    # 6.944 mm per LED
 CLEAR = 1.0           # strip edge to shell wall / obstacle
 OBST = [(62, -40, 4.0), (-62, -40, 4.0), (0, -180, 4.0), (0, -15, 4.0)]  # bosses + drop hole radii
-SHELL = '../out/flame-shell.3mf'
+SHELL = 'flame-shell-prestretch.3mf'
 
 V, T = load(SHELL)
 CAV = [l for l in loops_at(V, T, 8.0) if 20000 < abs(area(l)) < 22000][0]   # inner wall at the backer face

@@ -378,8 +378,9 @@ core so both pieces print face down without support, with **registration feature
     ambiguous, so each plug is shelled before the next is made (TRAPS).
   - **Not proven:** 0.1 mm a side is a guess for clear PETG on the H2D. Glue the two halves (CA or clear
     epoxy at the lip), or print a short ring coupon first if the fit matters.
-- `flame-shell.3mf` (one piece, pre-stretch, 2 mm front) was removed 2026-12-13; the mentions of it above
-  are history.
+- `flame-shell.3mf` (one piece, pre-stretch, 2 mm front) left `cad/out/` 2026-12-13: it is not a print
+  file any more. It lives on as `cad/flame/flame-shell-prestretch.3mf`, the input `strip_layout.py`
+  measures the cavity from (the map regenerates byte for byte from it).
 
 > **PRINT-TIME REMINDER (Scott asked to be reminded, 2026-12-13): turn on FUZZY SKIN for the cover's
 > side walls** (Bambu Studio: Quality → Fuzzy skin, *Contour* / outer walls only). It stands in for the
