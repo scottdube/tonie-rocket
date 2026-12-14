@@ -254,7 +254,16 @@ the gap between strips, but not over a strip, where it would shadow through the 
   pocket they sit ~1 mm below the face while a board on the face has copper 0.8 above it. **The
   board needs a pocket:** depth = 1.4 + 0.8 − t (t = strip thickness at a pad, flex + tape;
   waiting on Scott's caliper reading), ~100.4 × 14.5, open through over the cord groove at x ±4
-  (groove floor z 10 would leave a 0.2 skin). Flame v9 does not have it. Held by a drop of glue (no
+  (groove floor z 10 would leave a 0.2 skin). Flame v9 does not have it.
+  **Modeled after v9 (unsaved, would be v10), t = 0.3 measured by Scott:** sketch `BusBoardPocket`
+  on BackerFace = the board outline + 0.3 (±50.3 from y −17.4 to −7.4, tapering to ±47.8 at −2.8;
+  0.8 web to the cavity top, 1.04 to the strip tops); Extrude29 cuts the outer parts **1.9** deep
+  (z 8 → 9.9: copper top z 9.1 = strip pad top 8 + 1.4 − 0.3), Extrude30 cuts x ±4 2.5 deep, open
+  into the cord groove. Scott: hot glue goes under the board, so **`BusGlueWells`** / Extrude31: four
+  10 × 7 wells 1.0 below the pocket floor at x ±12–22 and ±33–43, y −13.5..−6.5 (3.1 left under
+  them); the glue sits in the wells and the board presses down onto the floor, so its height does
+  not depend on the glue. Volumes 253,021.4 → 250,339.3 (pocket) → 250,059.3 (wells: 280 exact).
+  64 features, 0 errors. Section at y −10 checked. Picture `kicad/flame-bus/plots/backer-v10-front.png`. Held by a drop of glue (no
   holes). Strip pad x across the strip, from the + edge: **+ 3.3 / D 6.3 / G 9.3 mm, measured by
   Scott 2026-12-13** (matches the photo estimate, so the board needs no change).
 
