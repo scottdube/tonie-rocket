@@ -37,12 +37,13 @@ On the way: SN74AHCT125N buffer (12-14), 1.5 mm single-sided blanks (ordered 12-
 Steel
 - [x] Fuselage plate cut (12-11)
 - [x] Five shelves plasma cut (12-13)
-- [ ] Gantry coupon, then the deck *(check: deck cut?)*
+- [x] Gantry deck cut
+- [x] Fuselage plate and gantry deck deburred and bead blasted (by 12-13)
+- [ ] Shelves: deburr (round the arc edges, kid height) and bead blast
 - [ ] Top bracket (16 ga hat channel): cut, bend, plug-weld to the plate
 - [ ] Drill S4's 3 holes at y 589 in the cut plate
 - [ ] Drill the deck's 4 bell-screw holes through the printed jig
-- [ ] Bend shelves and deck (bend allowance is Fusion's default, untested)
-- [ ] Deburr and round the shelf arc edges (kid height)
+- [ ] Bend shelves and deck (bend allowance is Fusion's default, untested) *(check: deck bent?)*
 
 Paint (parts painted apart, bolted on after)
 - [ ] Prime; 2K white; mask; red nose and fins; silver porthole ring
