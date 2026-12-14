@@ -787,7 +787,8 @@ reference to v11 (it had been on v6).
 
 ## Shelf nest CAM (2026-12-13)
 
-**All shelves plasma cut 2026-12-13 (Scott).**
+**Four shelves plasma cut 2026-12-13 (Scott): one short.** The nest holds four and the design has five
+(S4 was added 12-12). Cut the fifth with Setup1 (one shelf, Body4) or the flat `out/shelf-flat-20ga-halfmoon.dxf`.
 
 Fusion doc `Tonie Rocket Shelf` v2, Manufacture: setup **`Shelves x4 (nest)`** cuts four shelves from
 the Nesting Study sheet (`Manufacturing Models › Nesting Study.1 › Nest.1 › Sheet.1`). Setup1 (one shelf,
