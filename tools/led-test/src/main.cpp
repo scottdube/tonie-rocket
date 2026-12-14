@@ -231,16 +231,13 @@ void drawLook(float t, float boost = 0) {
   if (!noShow) strip.show();
 }
 
-// ---- Launch sequence (Scott 2026-12-14): white burst at ignition, THEN the orange flame ----
-// Real launches: at ignition propellant, coolant and steam come off the bottom as a white
-// cloud; it clears and the orange flame grows longer and stronger. (The first version did
-// the reverse, whiter with more thrust, which read backwards.) Times from launch.wav:
-//   0-5 s     countdown: the selected idle look, dimmed to half over the first second
-//   5.0 s     ignition: white fills the flame root to tip in 0.4 s, billowing
-//   5.8-7.3   the white clears back up to a small core at the root
-//   6.0-10    orange flame grows out of the root until it reaches the tip
-//   10-23     the roar: full flame to the tip, fast flicker, white core at the root
-//   23-27     crossfade back to the idle look
+// ---- Launch sequence (Scott 2026-12-14, second pass) ------------------------------------
+// No flame before "one". From the start the whole flame is white venting (coolant and
+// propellant) that billows, flashes a little on each spoken count and gets heavier count by
+// count. At "one" the orange flame lights at the root and grows; through "zero" and lift-off
+// it intensifies and fills the flame, the white thinning to streaks. Count times are the
+// spoken words in launch.wav (sounds/README.md): three 0.22, two 1.50, one 2.64, zero 3.34,
+// lift-off ~4.7-5.6. Roar to 23 s, crossfade back to the idle look by 27 s.
 float smooth01(float e0, float e1, float x) {
   float u = constrain((x - e0) / (e1 - e0), 0.0f, 1.0f);
   return u * u * (3 - 2 * u);
@@ -253,28 +250,40 @@ void drawLaunch(float t, float lt) {
     uint32_t c = strip.getPixelColor(i);
     idle[i][0] = c >> 16; idle[i][1] = c >> 8; idle[i][2] = c;
   }
-  const float IG = LAUNCH_IGNITE_S, dEnd = ledD(NUM_LEDS - 1) * 1.05f, k = cap / 255.0f;
-  float bgGain = lt < IG ? 1 - 0.5f * smooth01(0, 1, lt) : 0.5f * (1 - smooth01(IG, IG + 0.5f, lt));
-  float front = dEnd * constrain((lt - IG) / 0.4f, 0.0f, 1.0f);      // burst running down
-  float extent = 0.10f + (dEnd - 0.10f) * (1 - smooth01(IG + 0.8f, IG + 2.3f, lt));
-  float grow = smooth01(IG + 1.0f, IG + 5.0f, lt);                    // orange flame length
-  float fade = smooth01(23.0f, 27.0f, lt);                            // back to idle
+  const float C3 = 0.22f, C2 = 1.50f, C1 = 2.64f, C0 = 3.34f, LIFT = 4.7f;
+  const float k = cap / 255.0f;
+  // Venting level: steps up at each count; after "zero" the flame takes over and it thins.
+  float vent = 0.30f + 0.15f * smooth01(C3, C3 + 0.3f, lt) + 0.20f * smooth01(C2, C2 + 0.3f, lt) +
+               0.20f * smooth01(C1, C1 + 0.3f, lt);
+  vent *= 1 - 0.80f * smooth01(C0, LIFT + 2.5f, lt);              // white -> streaks by ~7 s
+  // A short flash on each spoken count, heavier each time.
+  float flash = 0;
+  const float cue[3] = {C3, C2, C1}, amt[3] = {0.25f, 0.35f, 0.45f};
+  for (int n = 0; n < 3; n++) if (lt >= cue[n]) flash += amt[n] * expf(-(lt - cue[n]) / 0.25f);
+  // Flame: lights at "one", grows to the tip by ~6.5 s; lift-off adds the last push.
+  float grow = 0.6f * smooth01(C1, LIFT, lt) + 0.4f * smooth01(LIFT, LIFT + 1.8f, lt);
+  float idleGain = 1 - smooth01(0, 0.4f, lt);                      // idle gone in 0.4 s
+  float fade = smooth01(23.0f, 27.0f, lt);                          // back to idle
   for (uint16_t i = 0; i < NUM_LEDS; i++) {
     if (squeeze && i >= SQ_LEDS) { strip.setPixelColor(i, 0); continue; }
     float d = ledD(i), out[3];
-    float w = lt < IG ? 0 : constrain((min(front, extent) - d) / 0.06f, 0.0f, 1.0f);
-    w *= 0.75f + 0.25f * sinf(t * 5 * spd[i] + ph0[i] + d * 12);       // steam billows
-    float reach = 0.12f + 1.0f * grow;
-    float lick = 0.5f + 0.5f * sinf(t * 7.1f * spd[i] + ph0[i] - d * 9) * sinf(t * 2.3f + ph1[i]);
-    float h = grow > 0 ? (1.15f - d / reach) * (0.75f + 0.35f * lick) + 0.25f * grow : 0;
-    if (h < 0.05f) h = 0;
+    // Billowing cloud rolling down the flame, plus a faster small flicker.
+    float bil = 0.70f + 0.20f * sinf(t * 3.0f * spd[i] + ph0[i] - d * 10) +
+                0.10f * sinf(t * 13.0f * spd[i] + ph1[i]);
+    float w = constrain(vent * bil + flash, 0.0f, 1.0f);
+    float h = 0;
+    if (grow > 0) {
+      float reach = 0.05f + 1.05f * grow;
+      float lick = 0.5f + 0.5f * sinf(t * (4 + 5 * grow) * spd[i] + ph0[i] - d * 9) * sinf(t * 2.3f + ph1[i]);
+      h = (1.15f - d / reach) * (0.75f + 0.35f * lick) + 0.25f * grow;
+      if (h < 0.05f) h = 0;
+    }
     float fr, fg, fb;
     heatColor(h, fr, fg, fb);
-    float fa = min(1.0f, h * 1.1f) * k * (0.55f + 0.45f * grow);
-    const float W[3] = {255, 248, 235}, F[3] = {fr * fa, fg * fa, fb * fa};
+    float fa = min(1.0f, h * 1.1f) * k * (0.6f + 0.4f * grow);
+    const float W[3] = {235, 240, 255}, F[3] = {fr * fa, fg * fa, fb * fa};  // cool steam white
     for (int c = 0; c < 3; c++) {
-      float launch = F[c] * (1 - w) + W[c] * k * w;
-      float v = lt < IG ? idle[i][c] * bgGain : launch + idle[i][c] * bgGain;
+      float v = F[c] * (1 - w * 0.6f) + W[c] * k * w + idle[i][c] * idleGain;
       v = v * (1 - fade) + idle[i][c] * fade;
       out[c] = constrain(v, 0.0f, 255.0f);
     }
