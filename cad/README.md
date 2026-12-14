@@ -236,7 +236,7 @@ the gap between strips, but not over a strip, where it would shadow through the 
   the old dogleg outside the new field (x 6.3–10.85 above y −182.28 and below −193.5); `TipField`
   (Extrude28) cuts x ±10.8, y −182.28..−193.5, 2.5 deep, leaving a **Ø9 boss** round the M3 hole
   at (0, −188) (counterbore Ø6.5 stops at z 10.5, the field floor, so the boss is a 1.25 mm ring).
-  **Boss cut to Ø6 (pending v10, 2026-12-13, Scott: the Ø9 crowded the C→T connectors):**
+  **Boss cut to Ø6 (Flame v10, 2026-12-13, Scott: the Ø9 crowded the C→T connectors):**
   Extrude32 adds a 1 mm floor (Ø3.4–Ø6.5, z 10.5→11.5) in the counterbore so it no longer breaks
   into the field, then Extrude33 cuts the boss from Ø9 to Ø6 (z 8→10.5). The screw seat is now at
   z 11.5, 1 mm further from the shell, so the tip screw needs 1 mm more reach. Volume −64.3 mm³,
@@ -268,7 +268,7 @@ the gap between strips, but not over a strip, where it would shadow through the 
   board needs a pocket:** depth = 1.4 + 0.8 − t (t = strip thickness at a pad, flex + tape;
   waiting on Scott's caliper reading), ~100.4 × 14.5, open through over the cord groove at x ±4
   (groove floor z 10 would leave a 0.2 skin). Flame v9 does not have it.
-  **Modeled after v9 (unsaved, would be v10), t = 0.3 measured by Scott:** sketch `BusBoardPocket`
+  **Flame v10 (saved 2026-12-13), t = 0.3 measured by Scott:** sketch `BusBoardPocket`
   on BackerFace = the board outline + 0.3 (±50.3 from y −17.4 to −7.4, tapering to ±47.8 at −2.8;
   0.8 web to the cavity top, 1.04 to the strip tops); Extrude29 cuts the outer parts **1.9** deep
   (z 8 → 9.9: copper top z 9.1 = strip pad top 8 + 1.4 − 0.3), Extrude30 cuts x ±4 2.5 deep, open
@@ -288,6 +288,9 @@ the gap between strips, but not over a strip, where it would shadow through the 
   on solid backer but with no margin. Volume −153.6 (hand sum −156.8; the 3.2 is the centre strip
   over the cord groove). Wiring guide and `flame-bus.kicad_pcb` regenerated (DRC 0 violations, 0 unconnected);
   board corners 0.76 from the cavity line at y −2.2 (was 1.8 at −3).
+  **Saved as Flame v10 and `cad/out/flame-backer.3mf` re-exported 2026-12-13** (body Flame Base):
+  mesh volume 249,843 mm³ vs the model's 249,841.5 (0.001 %), 200.4 × 306 × 14 mm. The shell
+  3MF is still the pre-stretch export; the Assy reference to the Flame doc is out of date.
 
 **Bus pocket (Flame v5, main doc v42, 2026-12-12; Scott's idea, stripboard):** sketch `BusPocket` → Extrude16,
 x ±10.8, y −15..−3, 2.5 deep, merging the island and channels round the wire hole (≥1.1 to the cavity wall,
