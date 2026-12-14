@@ -15,6 +15,7 @@ Started 2026-12-13 from the open items scattered through the spec, `cad/README.m
 - [ ] **Quiet / Loud volume levels:** set by ear once it plays through the Dayton.
 - [ ] **Which carrier board:** the one-sided mill version cut at SLN (blanks ordered 12-13) or the JLCPCB V1?
       The docs read as "mill", but V1 was never formally dropped.
+- [ ] **Shelf and deck color:** the spec says "white overall" and red only on the nose and fins, so white unless you say otherwise.
 - [ ] **Edge trim:** length (perimeter not measured) and color (dark grey in the BOM).
 
 ## 2. Buy
@@ -47,8 +48,11 @@ Steel
 - [x] Gantry deck bent
 - [ ] Bend the shelves (bend allowance is Fusion's default, untested)
 
-Paint (parts painted apart, bolted on after)
-- [ ] Prime; 2K white; mask; red nose and fins; silver porthole ring
+Paint (parts painted apart, bolted on after; needs the primer and 2K from the buy list; respirator for 2K)
+- [ ] **Before painting the fuselage:** drill S4's holes and plug-weld the top bracket (it is painted with the plate)
+- [ ] Fuselage: degrease, self-etching primer, 2K white; mask, red nose and fins; silver porthole ring
+- [ ] Gantry deck: primer + 2K
+- [ ] Shelves ×5: primer + 2K (after deburr, blast, bend)
 
 Prints
 - [ ] Flame backer (white) + cord cover *(check: printed on flame print day 12-13?)*
