@@ -71,6 +71,17 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
   so they can be judged by eye and ear before saving.
 - **Nightlight by config, not assumed** (Scott 2026-12-15): an on/off setting on the page, off
   unless turned on; color, level and the 30 min timeout there too. Spec Behavior section amended.
+- **Finished-looking UI** (Scott 2026-12-15: "much more finished looking than we did with the info
+  orb"). The orb page (`hot-info-orbs/firmware/src/core/settings/SettingsPage.cpp`) is browser
+  defaults: white page, gray fieldsets, plain inputs, HTML assembled from C++ strings. For the rocket:
+  - Design it as a real page first (a mockup Scott approves), then put it in firmware; keep it as
+    its own HTML/CSS/JS file in the repo, gzipped into flash at build, not C++ string concatenation.
+  - Rocket's own look: its colors (white fuselage, red nose/fins, black shelves, the sky-blue idle),
+    a rocket silhouette header, big phone-sized controls, sliders that show their value, the test
+    launch as the main button. Few settings, so one screen, no navigation bar.
+  - Live feedback: dragging the brightness slider changes the flame while you drag.
+  - **Nothing from the internet:** the phone is on the rocket's hotspot, so no web fonts or CDN
+    scripts; everything inline. Captive portal, so the page opens itself when the phone joins.
 - Not designed yet: which values exactly.
 - **Auto dimming (idea, Scott 2026-12-15, not decided):** dim by time of day or by a light sensor.
   - *Time:* no Wi-Fi there, so no NTP. The page can set the clock from the phone's time on each
