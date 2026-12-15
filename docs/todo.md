@@ -15,10 +15,10 @@ and **republish after every edit to this file**, or the page shows the old list.
 ## 1. Decisions (Scott's call)
 
 - [ ] **Idle look:** pale sky blue breathing (#22343B, liked on the bench 12-13) instead of "flame off"?
-- [ ] **Brightness cap** for 111 LEDs: ~600 mA proposed 12-12, not decided (sets the flame +5V current).
+- [ ] **Brightness cap** for 109 LEDs: ~600 mA proposed 12-12, not decided (sets the flame +5V current).
 - [ ] **Updates without Wi-Fi:** the rocket starts its own hotspot for OTA. How is it started (e.g. a long
       press) and when does it shut off?
-- [ ] **Countdown on the flame:** digits, steps, pulses or none. Decide after seeing it lit on all 111 LEDs.
+- [ ] **Countdown on the flame:** digits, steps, pulses or none. Decide after seeing it lit on all 109 LEDs.
 - [ ] **Quiet / Loud volume levels:** set by ear once it plays through the Dayton.
 - [ ] **Auto dimming:** by time (clock set from the phone), by a light sensor, or none? A sensor needs a
       terminal, now on the mill carrier (J10, 12-15), so the board no longer waits on this
@@ -116,11 +116,11 @@ Boards
 - [ ] Buck holds up on ~0.8 A peaks into the 4 Ω speaker
 - [ ] 22 AWG bends in the ~11 mm from the carrier terminals to the bell wall
 - [ ] LAUNCH backlight verdict (bench mockup)
-- [ ] Countdown styles seen lit through the cover (needs all 111 LEDs wired)
+- [ ] Countdown styles seen lit through the cover (needs all 109 LEDs wired)
 
 ## 5. Firmware (start from `docs/firmware-kickoff.md`, fresh session)
 
-- [ ] Flame and launch on the full 111-LED map (the bench sketch still assumes run C at index 0)
+- [ ] Flame and launch on the full 109-LED map (the bench sketch still assumes run C at index 0)
 - [ ] Launch sequence synced to `launch.wav` (cue times in `sounds/README.md`)
 - [ ] Hold-2 s nightlight, sound switch, button LED glow
 - [ ] OTA hotspot (after the decision above)
@@ -132,6 +132,8 @@ Boards
 
 ## 6. Assemble
 
+- [ ] Cut L1 and L2 one LED shorter at the bottom (Scott 2026-12-15): L1 18 → 17, L2 17 → 16; tops stay
+      at the bus board. The guide and `led_map.csv` already show 109.
 - [ ] Solder the strips into the backer (`cad/flame/strip-layout.pdf`), then the bus board
 - [ ] Carrier: sockets (probe adjacent pins before inserting modules), XIAO, amp, buck set to 5 V
 - [ ] Harness and umbilical: flame, button, switch, speaker, 9 V in

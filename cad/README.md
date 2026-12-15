@@ -156,9 +156,15 @@ the x ±47.5 channels and send one data wire back up; L1→L2 and R1→R2 bottom
 C's 3 wires go up past the cord hole; C→T 3 wires round the Ø9 boss. `led_map.csv` regenerated with the
 −8 mm shift (it was pre-stretch). Text below this paragraph describes the earlier stripboard guide.
 
+**L1 and L2 one LED shorter (Scott, 2026-12-15):** L1 18 → 17 and L2 17 → 16, cut off the
+bottom, so the tops stay on the bus board and the L1→L2 U-turn data wire starts and ends one pitch
+(6.9 mm) higher. `TRIM` in `strip_layout.py`; the guide, `led_map.csv` and `tools/led-test/src/led_map.h`
+are regenerated: **109 LEDs (757 mm)**, chain indices of everything after L2 move down 2 (C now 84–105).
+R1/R2 unchanged. Reason not recorded.
+
 **LED strip layout (2026-12-12):** `cad/flame/strip-layout.pdf` (1:1 US Letter, seen from the front; print at
 100 % and check the 50 mm bar) is the template for sticking the WS2812B 144/m strip to the white backer's
-front face inside the shell. 111 LEDs (771 mm) in 8 vertical runs, chain L1 L2 L3 R1 R2 R3 C T, data in
+front face inside the shell. 111 LEDs (771 mm; 109 / 757 mm since 2026-12-15, see below) in 8 vertical runs, chain L1 L2 L3 R1 R2 R3 C T, data in
 from the wire hole; `cad/flame/led_map.csv` gives each LED's position for the firmware. Made by
 `cad/flame/strip_layout.py`, which fits a 12 mm strip (Scott measured the reel 2026-12-12) + 1 mm clearance into the cavity measured from
 `flame-shell.3mf` and checks no jumper crosses a strip. **Rejected:** strips run out along the tongues and

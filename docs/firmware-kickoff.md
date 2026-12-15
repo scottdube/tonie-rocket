@@ -22,7 +22,7 @@ Nothing in firmware is written yet. Start here, then read the files named below.
   built to blur (18 mm gap + 4 mm gyroid), so digits will likely smear; Scott: "with the diff it
   might not matter". A step-down (3 → 2 → 1 bands) or three pulses on the voice cues needs no
   legibility. Untested either way; judge by eye once the flame is lit. Cue times for "3, 2, 1" in
-  `launch.wav`: 0.22 / 1.50 / 2.64 s, "zero" 3.34 s (`sounds/README.md`). **Bench test built 2026-12-13** (`tools/led-test`, needs all 111 LEDs
+  `launch.wav`: 0.22 / 1.50 / 2.64 s, "zero" 3.34 s (`sounds/README.md`). **Bench test built 2026-12-13** (`tools/led-test`, needs all 109 LEDs
   wired): keys `3` `2` `1` hold a count, `k` steps through digits narrow (R1/C/L1) / digits wide
   (R2/C/L2, dark columns between strokes) / steps / pulses, `j` plays 3-2-1 on 1 s beats then the
   launch from ignition. Positions come from `src/led_map.h`, generated from `cad/flame/led_map.csv` by
@@ -31,7 +31,7 @@ Nothing in firmware is written yet. Start here, then read the files named below.
 - **Idle glow candidate (2026-12-13):** pale sky blue #22343B breathing, dithered (spec Behavior
   section; the BREATHE branch of `tools/led-test/src/main.cpp`). At low levels WS2812B 8-bit steps show:
   keep the per-LED error-diffusion dither and a fast frame rate for any dim fade.
-- **LED map:** `cad/flame/led_map.csv`, 111 WS2812B in chain order L1 L2 L3 R1 R2 R3 C T with
+- **LED map:** `cad/flame/led_map.csv`, 109 WS2812B (111 until 2026-12-15, when L1 and L2 lost one LED each at the bottom) in chain order L1 L2 L3 R1 R2 R3 C T with
   each LED's position, made by `cad/flame/strip_layout.py`. The firmware paints the yellow-root →
   red-tip gradient and the flicker from these positions (white backer, clear shell: the colour
   comes from the LEDs).
@@ -45,7 +45,7 @@ Nothing in firmware is written yet. Start here, then read the files named below.
 
 ## Changed since the 12-09 plan (decide or carry forward)
 
-1. **LED count 111, not ~20.** Spec line ~262 still says "~20, under ~1 A". A brightness cap of
+1. **LED count 109 (was 111 until 2026-12-15), not ~20.** Spec line ~262 still says "~20, under ~1 A". A brightness cap of
    ~600 mA was proposed on 12-12 and **not decided**. Power is injected at three points (L1, R1, C)
    from the bus board in the flame.
 2. **OTA via the rocket's own on-demand hotspot** (carrier schematic decision, 12-12). Spec line 14

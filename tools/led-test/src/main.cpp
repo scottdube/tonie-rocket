@@ -12,7 +12,7 @@
 //   p = breathe the last '#' color (idle-look test: slow swell, never fully off)
 //   m = toggle SQUEEZE: the whole flame, root to tip, on the first SQ_LEDS LEDs (the 8-LED
 //       coupon piece), instead of run C's real spacing (which shows only the root on 8)
-// Countdown test (NEEDS ALL 111 LEDs WIRED in led_map.csv order; positions from src/led_map.h):
+// Countdown test (NEEDS ALL 109 LEDs WIRED in led_map.csv order; positions from src/led_map.h):
 //   3 / 2 / 1 = hold that count in the current style   k = next style:
 //       digits narrow (strokes on R1 / C / L1, 38 mm wide), digits wide (R2 / C / L2, 76 mm,
 //       dark columns between strokes), steps (3 / 2 / 1 bands of the flame), pulses (whole flame)
@@ -25,7 +25,7 @@
 
 constexpr uint8_t DATA_PIN = D2;   // flame data pin on the carrier board
 constexpr uint16_t NUM_LEDS = 25;  // run C (22) + the 3 tip LEDs T, chained on its DOUT
-// Distance of each LED below the plate edge, mm (cad/flame/led_map.csv rows 86-110, flame v8+).
+// Distance of each LED below the plate edge, mm (cad/flame/led_map.csv rows 84-108, flame v8+).
 const float Y_MM[NUM_LEDS] = {32.47, 39.42, 46.36, 53.31, 60.25, 67.19, 74.14, 81.08, 88.03,
                               94.97, 101.92, 108.86, 115.81, 122.75, 129.69, 136.64, 143.58,
                               150.53, 157.47, 164.42, 171.36, 178.31,   // C
