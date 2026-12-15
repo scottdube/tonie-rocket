@@ -89,7 +89,11 @@ Boards
          the job assumes 0.0315 in and profiles to −0.050 (re-set `blank.thickness_in` and `cam.zcut_outline`
          if it is over ~0.035). G54 X0 Y0 = the blank's **lower-left corner**. The job uses only the bottom
          115 × 24 mm band, so the rest of the blank stays whole.
-      2. Probe (T99), `pcbmill probe-import --from-mill`, `touchoff`, `regen`, `verify`, `deploy`.
+      2. Probe (T99), `pcbmill probe-import --from-mill`, `touchoff`, `regen`, then
+         `pcbmill clear all --tool 0.125 --depth -0.005 --tool-number 610 --electrical` (one program for all
+         10 areas, ONE tool change; `--tool-number 610` always, the default is the outline tool;
+         `--electrical` = no G37, no bias, plunge exactly −0.005), then `verify`, `deploy`. Deploy ships
+         `flamebus_clear_comp.ngc` with the rest, and refuses it if it is older than the probe map.
       3. **Touch off T600 (V-bit) AND T610 (1/8 end mill) electrically, both before any cutting**, at the
          node `pcbmill touchoff` names, typing its z (Scott 2026-12-14: the end mill too, not G37). Do T610
          now because after isolation the copper under the node may be cut off from the meter clip. The
@@ -98,16 +102,12 @@ Boards
          0.0041 in pcbmill has no recorded measurement): note H610 from the tool table, MDI `G37 H610`
          3 times noting each new H610, then type the touched-off value back in (or touch off again).
          Bias = G37 reading − electrical; the scatter of the 3 says whether the ETS can be trusted.
-      4. **Clearing programs** (the floating copper): after the probe import, in the job folder run
-         `pcbmill clear N --tool 0.125 --depth -0.005 --tool-number 610 --electrical` for **N = 1 to 10**
-         (always pass `--tool-number 610`: the default is the outline tool; `--electrical` = no G37, no bias,
-         plunge exactly −0.005), then copy them by hand, since `deploy` ships only isolation/drill/outline:
-         `for n in 1 2 3 4 5 6 7 8 9 10; do cp out/clear_area${n}_comp.ngc /Volumes/Tormach/gcode/flamebus_clear${n}_comp.ngc; done`
-         Check line 4 of one file says "ELECTRICAL touch-off".
-         Run in this order: **isolation (T600) → clear 1–10 (T610) → outline (T615, 0.0945 fishtail,
-         G37 in-program as usual)**. Clearing goes before the outline so the board is still held.
+      4. Run in this order: **`flamebus_back_comp` (isolation, T600) → `flamebus_clear_comp` (T610, about
+         3 min) → `flamebus_outline_comp` (T615, 0.0945 fishtail, G37 in-program as usual; lap 1 at F15,
+         laps 2–3 at F30 since 2026-12-14)**. Clearing goes before the outline so the board is still held.
          **Skip the drill program:** its 2 holes (H1 in the GND rail, H2 in the 5V rail) exist only so
          pcbmill's mirror and frame checks have something to prove (`kicad/gen_bus_mill.py`, HOLES).
+         Cutting ≈ 31 min (isolation 26, clear 3, outline 1.5); about 2 h at the mill with probing.
       5. Check: no floating copper should be left (`kicad/check_bus_islands.py` = 0 islands, end mill ≥ 0.23
          from copper; picture `kicad/flame-bus/plots/islands-cleared.png`). Verify's 3 "PLANNED" sliver lines
          and its 10 rule-area lint warnings are these clearings, expected.
