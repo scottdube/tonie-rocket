@@ -133,7 +133,8 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     (z ~−98). **The board fits** long side along x (x −133.1..−158.5), short side z −92..−110, chip up
     under the top: chip top y ~110, board bottom ~105.4, **~10 mm over the button at the board's front
     edge**; the Ø8 cover-screw bosses at z −95.5 are only 7.5 tall (y ~55–62), no conflict. Not
-    checked by interference: the button isn't modeled, and its sizes are from the photo.
+    checked by interference: the button isn't modeled; its length is measured (29 mm below the bezel
+    incl. tabs, Scott 2026-12-15, vs ~30 from the photo, so ~0.4 mm more room here), the rest from the photo.
   - **Window (Scott asked 12-15 whether clear PETG is too diffuse): no.** An ambient sensor wants the
     total light, not an image; diffusion even helps its angle response. A thin window (0.6–1 mm) loses
     some light, but a fixed loss is a scale factor the page's dim levels absorb, and the VEML7700

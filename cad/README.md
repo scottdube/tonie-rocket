@@ -624,7 +624,7 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   fitted together) and Bell vs UmbilicalMod (1.53 cm³, the tunnel tool inside the umbilical, by
   design). Raceway clears deck, bolt heads, bell and plate.
 - **Not checked:** cover snap force (print a 30 mm coupon of channel + cover first); leg 2's
-  deck-side wall is only 0.9 mm at the groove; the button's real body depth under the bezel.
+  deck-side wall is only 0.9 mm at the groove. (Button depth under the bezel: measured 29 incl. tabs, 2026-12-15.)
 - **Into the main doc (v33, 2026-12-12):** the xref of the main doc was deleted from the Launch
   Button doc (v5) first, because a linked insert back into the main doc would be circular. The
   first insert was still refused ("undo or redo ... circular reference"); closing the Launch
@@ -665,7 +665,9 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   10 mm+ free**, but the **middle LED (x −145.8) has only ~1.2 mm** before the button's lower end
   (end rim low point ≈ y 58.7, z −128.7): room for the shoulder, then its leads must bend flat
   sideways at once, right where the button's terminals are. Settle it with the real button's length
-  under the bezel; the photo figure may be long or short. Volume
+  under the bezel; the photo figure may be long or short. **Measured by Scott 2026-12-15: 29 mm below
+  the bezel including the solder tabs** (photo said ~30), so the end sits ~1 mm further from the middle
+  LED than modeled: ~2 mm free instead of ~1.2, still bend its leads flat at once. Volume
   1413.3 mm³ = hand number. Interference clean in the Launch Button doc; main doc v35 shows only
   the two known overlaps. `cad/out/launch-backlight.3mf`. Print back wall down, no supports.
 - **LAUNCH wall to the coupon recipe, Launch Button v10 (2026-12-12; v9 = save test):** the settled
