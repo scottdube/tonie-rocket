@@ -75,8 +75,10 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     visit; the ESP32 keeps it within seconds a day while powered, but a power cut loses it (fall back
     to undimmed). An RTC module (DS3231 + cell) fixes that at the cost of a part and two pins.
   - *Light sensor:* follows the real room (naps, curtains, bedtime that moves), no clock, survives
-    power cuts. Must not see its own flame: face it away from the flame and read it during a
-    few-ms blank frame of the LEDs. **Pins:** D6 and D7 are free on both boards but are GPIO43/44,
+    power cuts. Must not see its own flame. **Scott 2026-12-15:** auto dim is defeated, or only
+    partly applied, during a launch, so the bright flame never feeds back (sample and hold the
+    level before a launch, ignore the sensor until it ends); placement away from the flame handles
+    the idle glow and nightlight. That replaces the blank-frame read proposed earlier the same day. **Pins:** D6 and D7 are free on both boards but are GPIO43/44,
     no ADC on the S3; either an RC-timing read of a phototransistor on D6/D7, or move the Quiet/Loud
     switch inputs to D6/D7 and free D3 or D4 (ADC) for an analog sensor. Decide before the carrier
     is milled: it is cheap now, a rework later.
