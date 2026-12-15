@@ -116,6 +116,23 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     is held through a launch; average it over minutes). Runner-up: behind the nose porthole (far from
     the flame, a natural "eye"), but ~0.8 m of I2C up the back of the plate. Rejected: the bell floor
     (looks down at the flame) and the deck top (the Toniebox's own light ring).
+  - **Fit checked 2026-12-15 (Launch Button doc v10, read only, nothing changed):** console frame
+    x −170.8..−120.8, y 54 (bottom) .. 114 (top, normal +y), z −143 (apron) .. −88 (back wall).
+    Flat top runs z −122.5 → −88, 3.5 shell, so the inside under it is y 110.5 down, x −124.3..−167.3
+    (43 wide), z −91.5 back to the slope (~27 deep). Button hole Ø24.2 centred (−145.8, 90.9, −130.5),
+    axis (0, −0.423, 0.906) into the console. With the listing-photo sizes (thread Ø24 ~30 long, nut
+    Ø32 × 8) the button's top edge is y ~100.6 at z −113 (nut), ~94.6 at z −110, ~89 at its end
+    (z ~−98). **The board fits** long side along x (x −133.1..−158.5), short side z −92..−110, chip up
+    under the top: chip top y ~110, board bottom ~105.4, **~10 mm over the button at the board's front
+    edge**; the Ø8 cover-screw bosses at z −95.5 are only 7.5 tall (y ~55–62), no conflict. Not
+    checked by interference: the button isn't modeled, and its sizes are from the photo.
+  - **Window (Scott asked 12-15 whether clear PETG is too diffuse): no.** An ambient sensor wants the
+    total light, not an image; diffusion even helps its angle response. A thin window (0.6–1 mm) loses
+    some light, but a fixed loss is a scale factor the page's dim levels absorb, and the VEML7700
+    resolves ~0.004 lx. What matters: keep the clear piece from light-piping the button LED/backlight
+    (it must not reach into the console cavity; the collar round the chip seals it), and the red top
+    itself bleeds light (mockup finding), which only adds room light. Clear in a red console is a
+    third filament on the H2D, so likely a separate clear plug pressed into a Ø4–5 hole.
 
 ## Not for this session
 
