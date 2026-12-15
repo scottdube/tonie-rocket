@@ -31,6 +31,11 @@ Nothing in firmware is written yet. Start here, then read the files named below.
 - **Idle glow candidate (2026-12-13):** pale sky blue #22343B breathing, dithered (spec Behavior
   section; the BREATHE branch of `tools/led-test/src/main.cpp`). At low levels WS2812B 8-bit steps show:
   keep the per-LED error-diffusion dither and a fast frame rate for any dim fade.
+- **Launch tuned on the left side + centre (Scott, 2026-12-15; `tools/led-test`, `pio run -e left-centre`):**
+  the fire comes up the CENTRE run; white venting and the roar's white stay on the side runs (weighted
+  by |x|, smooth 10-45 mm, so the right mirrors it); centre colour starts ~2/3 of the way up (orange from
+  ~75 mm below the plate). "Just about there"; recheck once the right side is lit, maybe a bit more.
+  **After the launch: no more flame, fade into the sky-blue breathing** (starts at its floor).
 - **LED map:** `cad/flame/led_map.csv`, 109 WS2812B (111 until 2026-12-15, when L1 and L2 lost one LED each at the bottom) in chain order L1 L2 L3 R1 R2 R3 C T with
   each LED's position, made by `cad/flame/strip_layout.py`. The firmware paints the yellow-root →
   red-tip gradient and the flicker from these positions (white backer, clear shell: the colour

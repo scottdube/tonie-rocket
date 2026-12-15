@@ -15,6 +15,8 @@ and **republish after every edit to this file**, or the page shows the old list.
 ## 1. Decisions (Scott's call)
 
 - [ ] **Idle look:** pale sky blue breathing (#22343B, liked on the bench 12-13) instead of "flame off"?
+      2026-12-15 (Scott): after the launch, no more flame: it goes to the sky blue. The bench launch now
+      fades into the blue breathing (`tools/led-test`).
 - [ ] **Brightness cap** for 109 LEDs: ~600 mA proposed 12-12, not decided (sets the flame +5V current).
 - [ ] **Updates without Wi-Fi:** the rocket starts its own hotspot for OTA. How is it started (e.g. a long
       press) and when does it shut off?

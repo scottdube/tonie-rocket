@@ -1,7 +1,7 @@
 // WS2812B bench test for the flame runs, on the XIAO ESP32-S3 (data on D2).
 // Starts in FLAME mode (the idle flicker from the browser preview, run C's 22 LEDs + the 3 tip LEDs).
 // Serial commands (115200), one character:
-//   f = flame idle   l = launch, synced to launch.wav (27 s; ignites at 5 s)
+//   f = flame idle   l = launch, synced to launch.wav (27 s; ignites at 5 s), ends in sky-blue breathing
 //   v = next idle look (6: classic, ember, crackle, licks, rocket, breathing)
 //   d = demo: every idle look for 10 s in turn (any f / v stops it)
 //   r g b w = hold red, green, blue, white   o = off   c = cycle colors (1 s each)
@@ -56,6 +56,8 @@ Adafruit_NeoPixel strip(MAP_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);  // whole cha
 enum Mode { FLAME, LAUNCH, HOLD, CYCLE, BREATHE, COUNT, COUNTRUN };
 uint32_t holdColor = 0x22343B;     // last '#' color, for BREATHE
 constexpr float BREATH_S = 5.0f, BREATH_FLOOR = 0.35f;
+constexpr uint32_t SKY = 0x22343B;  // pale sky blue idle (12-13); the launch ends in it (12-15)
+float breathT0 = 0;                 // breath phase origin: a breath starts at its floor here
 Mode mode = FLAME;
 uint8_t cap = 90;                   // brightness cap, of 255 (same default as the preview)
 uint32_t launchStart = 0, lastCycle = 0;
@@ -290,12 +292,14 @@ void roarColor(uint16_t i, float d, float t, float &r, float &g, float &b, float
 }
 
 void drawLaunch(float t, float lt) {
-  uint8_t idle[NUM_LEDS][3];
-  noShow = true; drawLook(t, 0); noShow = false;          // idle look into the buffer
-  for (uint16_t i = 0; i < NUM_LEDS; i++) {
-    uint32_t c = strip.getPixelColor(i);
-    idle[i][0] = c >> 16; idle[i][1] = c >> 8; idle[i][2] = c;
-  }
+  // What the launch starts from and ends in: the sky blue at its breathing floor (Scott
+  // 2026-12-15: after the launch, no more flame, back to the blue). Was the idle flame look.
+  float idle[NUM_LEDS][3];
+  const float sky[3] = {(SKY >> 16) * cap / 255.0f * BREATH_FLOOR,
+                        ((SKY >> 8) & 0xFF) * cap / 255.0f * BREATH_FLOOR,
+                        (SKY & 0xFF) * cap / 255.0f * BREATH_FLOOR};
+  for (uint16_t i = 0; i < NUM_LEDS; i++)
+    for (int c = 0; c < 3; c++) idle[i][c] = sky[c];
   const float C3 = 0.22f, C2 = 1.50f, C1 = 2.64f, C0 = 3.34f, LIFT = 4.7f;
   const float k = cap / 255.0f;
   // Venting level: steps up at each count; after "zero" the flame takes over and it thins.
@@ -383,7 +387,7 @@ void loop() {
         Serial.printf("HOLD #%s (cap %u)\n", hex, cap);
       }
     }
-    else if (k == 'p') { mode = BREATHE; Serial.printf("breathe %06X\n", (unsigned)holdColor); }
+    else if (k == 'p') { mode = BREATHE; breathT0 = millis() / 1000.0f; Serial.printf("breathe %06X\n", (unsigned)holdColor); }
     else if (k == 'm') { squeeze = !squeeze; Serial.printf("squeeze %s\n", squeeze ? "on" : "off"); }
     else if (k == 'c') { mode = CYCLE; lastCycle = 0; Serial.println("cycle"); }
     else if (k >= '1' && k <= '3') {
@@ -428,7 +432,10 @@ void loop() {
     // Synced to sounds/firmware/launch.wav (27.0 s): countdown, "lift off" at ~4.7-5.6 s,
     // roar from 8 s, 4 s fade-out ending at 27 s (sounds/README.md).
     float lt = (now - launchStart) / 1000.0f;
-    if (lt >= 27.0f) { mode = FLAME; Serial.println("flame"); drawLook(t); }
+    if (lt >= 27.0f) {           // hand over to the sky-blue breathing, starting at its floor
+      mode = BREATHE; holdColor = SKY; breathT0 = t;
+      Serial.printf("breathe %06X\n", (unsigned)holdColor);
+    }
     else drawLaunch(t, lt);     // white burst at ignition, then the orange flame grows
   } else if (mode == COUNTRUN) {
     // 3, 2, 1 on 1 s beats: a digit / band frame shows for 0.8 s with 0.2 s dark between, so
@@ -446,7 +453,7 @@ void loop() {
     }
   } else if (mode == BREATHE) {
     strip.clear();                  // the countdown may have lit LEDs past run C
-    float w = 0.5f - 0.5f * cosf(2 * PI * t / BREATH_S);   // 0..1, smooth
+    float w = 0.5f - 0.5f * cosf(2 * PI * (t - breathT0) / BREATH_S);   // 0..1, smooth
     float lvl = BREATH_FLOOR + (1 - BREATH_FLOOR) * w * w;  // squared: lingers dim, swells briefly
     // At this dimness each channel has only ~4-12 steps of 255, which showed as visible jumps.
     // Dither: carry each LED's rounding error into the next frame (frames run ~400/s here),
