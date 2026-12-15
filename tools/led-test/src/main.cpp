@@ -24,12 +24,24 @@
 #include "led_map.h"
 
 constexpr uint8_t DATA_PIN = D2;   // flame data pin on the carrier board
-constexpr uint16_t NUM_LEDS = 25;  // run C (22) + the 3 tip LEDs T, chained on its DOUT
-// Distance of each LED below the plate edge, mm (cad/flame/led_map.csv rows 84-108, flame v8+).
-const float Y_MM[NUM_LEDS] = {32.47, 39.42, 46.36, 53.31, 60.25, 67.19, 74.14, 81.08, 88.03,
-                              94.97, 101.92, 108.86, 115.81, 122.75, 129.69, 136.64, 143.58,
-                              150.53, 157.47, 164.42, 171.36, 178.31,   // C
-                              197.47, 204.42, 211.36};                  // T (tip)
+// Which LEDs are on the chain, as runs of led_map.h indices (chain order L1 L2 L3 R1 R2 R3 C T).
+#ifdef CHAIN_LEFT_CENTRE
+// Left side + centre wired, right side not, temporary jumper R1's top pad -> pad C
+// (tools/flame-left-test explains it): L1 L2 L3 then C T = 66 LEDs. Build: pio run -e left-centre
+const uint16_t CHAIN_RUNS[][2] = {{0, 41}, {84, 25}};   // (first led_map index, count)
+constexpr uint16_t NUM_LEDS = 66;
+#else
+// Bench chain: run C (22) + the 3 tip LEDs T, chained on its DOUT.
+const uint16_t CHAIN_RUNS[][2] = {{84, 25}};
+constexpr uint16_t NUM_LEDS = 25;
+#endif
+uint16_t mapIdx[NUM_LEDS];          // chain index -> led_map.h index
+float Y_MM[NUM_LEDS];               // distance of each LED below the plate edge, mm (from LED_Y)
+void buildChain() {
+  uint16_t j = 0;
+  for (auto &r : CHAIN_RUNS)
+    for (uint16_t k = 0; k < r[1]; k++) { mapIdx[j] = r[0] + k; Y_MM[j] = -LED_Y[r[0] + k]; j++; }
+}
 // Length the looks are scaled to. Not the real tip (~228): chosen so the last tip LED sits at
 // the same fraction (0.773) the last LED of the old 22-LED map did, so every look keeps the
 // shape Scott saw on 12-13/14 and the tip LEDs show its dim red end instead of staying dark.
@@ -103,8 +115,13 @@ void drawCount(uint8_t n, float level) {
   float a = cap / 255.0f * level;
   uint32_t c = strip.Color((cdColor >> 16) * a, ((cdColor >> 8) & 0xFF) * a, (cdColor & 0xFF) * a);
   strip.clear();
-  for (uint16_t i = 0; i < MAP_LEDS; i++) {
+#ifdef CHAIN_LEFT_CENTRE
+  for (uint16_t i = 0; i < NUM_LEDS; i++) {
+    float x = LED_X[mapIdx[i]], y = LED_Y[mapIdx[i]];
+#else
+  for (uint16_t i = 0; i < MAP_LEDS; i++) {   // assumes the whole flame wired in map order
     float x = LED_X[i], y = LED_Y[i];
+#endif
     bool lit;
     switch (cstyle) {
       case DIGITS_NARROW: lit = digitLit(n, x, y, 38); break;
@@ -330,6 +347,7 @@ void drawLaunch(float t, float lt) {
 
 void setup() {
   Serial.begin(115200);
+  buildChain();
   strip.begin();
   strip.setBrightness(255);         // scaling is done here, by `cap`
   randomSeed(esp_random());
