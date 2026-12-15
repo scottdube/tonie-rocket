@@ -104,6 +104,10 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     2. **Analog, with the switch moved to D6/D7:** ALS-PT19 or TEMT6000 breakout, or a GL5528 LDR +
        10 k divider (~$1 est.). 3 wires (3V3, signal, GND) into a freed ADC pin (D3 or D4).
     Either way: a harness run to the sensor and a printed window/mount facing the room, not the flame.
+  - **Candidate part (Scott, 2026-12-15):** BTFO VEML7700 2-pack, $8.99 (order-list item 17), an
+    Adafruit 4162-style board. **Feed VIN 3.3 V, not 5 V:** if it copies Adafruit's level shifters,
+    as the layout suggests, the SDA/SCL pull-ups on the host side go to VIN, and 5 V on them would
+    reach the ESP32's pins, which are not 5 V tolerant. Measure the board for the mount when it arrives.
 
 ## Not for this session
 
