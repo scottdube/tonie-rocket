@@ -95,6 +95,15 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     no ADC on the S3; either an RC-timing read of a phototransistor on D6/D7, or move the Quiet/Loud
     switch inputs to D6/D7 and free D3 or D4 (ADC) for an analog sensor. Decide before the carrier
     is milled: it is cheap now, a rework later.
+  - **Parts (2026-12-15).** On hand: nothing usable (InvenTree: the SparkFun kit's LDR #711 is at 0;
+    #57 is a slotted IR interrupter). Options, prices unverified (+40%, estimates):
+    1. **I2C sensor on D6 (SDA) / D7 (SCL), no pin swap:** VEML7700 breakout (reads down to very dark
+       rooms, eye-matched; ~$7 est.) or BH1750 / GY-302 (cheaper, ~$4 est., weaker in the dark).
+       Board: a 4-way terminal (3V3, GND, SDA, SCL) plus traces from D6, D7 and 3V3 (all three are
+       no-connects now); the breakout carries its own pull-ups.
+    2. **Analog, with the switch moved to D6/D7:** ALS-PT19 or TEMT6000 breakout, or a GL5528 LDR +
+       10 k divider (~$1 est.). 3 wires (3V3, signal, GND) into a freed ADC pin (D3 or D4).
+    Either way: a harness run to the sensor and a printed window/mount facing the room, not the flame.
 
 ## Not for this session
 
