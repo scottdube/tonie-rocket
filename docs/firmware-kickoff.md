@@ -58,6 +58,17 @@ Nothing in firmware is written yet. Start here, then read the files named below.
 4. **Speaker is the Dayton DMA45-4, 4 Ω.** Open: the 9→5 V buck must take ~0.8 A peaks; Quiet/Loud
    levels are set in firmware.
 
+## Scott's firmware ideas (2026-12-15)
+
+Scott: "the brightness and the volume limits should be able to be set in the rocket web portal".
+
+- **Settings page on the rocket's own hotspot** (the same on-demand hotspot as OTA, item 2): set the
+  **brightness limit** (flame cap, item 1; maybe idle glow and button LED too) and the **volume
+  limits** (the Quiet and Loud levels, item 4). Saved in flash (NVS), so they survive power-off.
+- The firmware keeps a hard ceiling the page cannot exceed (supply/buck current for LEDs,
+  ~0.8 A speaker peaks); the page sets values under it.
+- Not designed yet: which values exactly, a "test" button to preview the launch at the new levels.
+
 ## Not for this session
 
 PCB order, flame print (2026-12-13 is also flame print day), cover-snap coupon.

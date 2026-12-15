@@ -139,6 +139,8 @@ Boards
 - [ ] Launch sequence synced to `launch.wav` (cue times in `sounds/README.md`)
 - [ ] Hold-2 s nightlight, sound switch, button LED glow
 - [ ] OTA hotspot (after the decision above)
+- [ ] Settings page on that hotspot: brightness limit and Quiet/Loud volume limits, saved in flash,
+      under a hard ceiling in firmware (Scott 2026-12-15; `docs/firmware-kickoff.md`)
 - [ ] Tune by eye with the cover on
 
 ## 6. Assemble
