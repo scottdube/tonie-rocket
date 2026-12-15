@@ -141,8 +141,9 @@ trim them flush. The bell's inner wall is ~11 mm beyond the board rim (Ø118 at 
 
 ## One-sided mill version (`carrier-mill/`, 2026-12-13)
 
-Same schematic generator with `--mill` (different pin map, DIP-14 buffer, J7 order: see
-`docs/carrier-board.md`, "Mill version laid out"). The board is `gen_pcb_mill.py`: placement in `PLACE`,
+Same schematic generator with `--mill` (different pin map, DIP-14 buffer, J7 order, and since
+2026-12-15 a fifth terminal **J10 LIGHT** = SDA (D6), SCL (D7), GND, 3V3 for a VEML7700 on the left rim:
+see `docs/carrier-board.md`, "Mill version laid out"). The board is `gen_pcb_mill.py`: placement in `PLACE`,
 route order in `ROUTE_PLAN` (the first `PINNED` entries fixed, the rest in `DEFAULT_ORDER`), the
 single-layer router is `gridroute.py` in jumper mode. Links come out of the route, so it is two passes:
 
@@ -169,7 +170,8 @@ Search a new order after a placement change: `SEARCH=1 ORDER_SEED=n $P gen_pcb_m
 prints `SCORE unconnected failed hops`. Give a scratch path: every run without `SEARCH` rewrites
 `carrier-mill/links.json`. `NOPOUR=1` skips the pour (faster renders).
 
-STEP for Fusion: `carrier-mill/carrier-mill.step` (2026-12-13), origin = board centre (`--user-origin 150x100mm`),
+STEP for Fusion: `carrier-mill/carrier-mill.step` (2026-12-13, re-exported 2026-12-15 with J10; the
+Fusion doc `Tonie Rocket Carrier Board` still holds the 12-13 one until it is re-imported), origin = board centre (`--user-origin 150x100mm`),
 1.5 mm board, tracks, pour and silk included (silk since 2026-12-13: without `--include-silkscreen` the STEP has none; pads since the same day: without `--include-pads` every track ends at a bare hole, which Scott read as missing pads). KiCad's +Z is the component side, so flip it in Fusion: the
 board hangs component side down. **The modules are in it** (since 2026-12-13): the MAX98357A, XIAO
 ESP32S3 PLUS and LM2596 models exported from Scott's Fusion docs into `carrier-mill/3d/` (sources and

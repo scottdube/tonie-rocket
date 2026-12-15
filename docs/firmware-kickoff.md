@@ -91,10 +91,12 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     power cuts. Must not see its own flame. **Scott 2026-12-15:** auto dim is defeated, or only
     partly applied, during a launch, so the bright flame never feeds back (sample and hold the
     level before a launch, ignore the sensor until it ends); placement away from the flame handles
-    the idle glow and nightlight. That replaces the blank-frame read proposed earlier the same day. **Pins:** D6 and D7 are free on both boards but are GPIO43/44,
-    no ADC on the S3; either an RC-timing read of a phototransistor on D6/D7, or move the Quiet/Loud
-    switch inputs to D6/D7 and free D3 or D4 (ADC) for an analog sensor. Decide before the carrier
-    is milled: it is cheap now, a rework later.
+    the idle glow and nightlight. That replaces the blank-frame read proposed earlier the same day. **Pins:** D6 and D7 are GPIO43/44,
+    no ADC on the S3. **Settled 2026-12-15 (Scott: "add the sensor terminal to the mill carrier"):
+    I2C on the mill board, J10 LIGHT = SDA (D6), SCL (D7), GND, 3V3** (`docs/carrier-board.md`, mill
+    pin map). The V1 (JLCPCB) board still has D6/D7/3V3 unconnected. Firmware: `Wire.begin(D6, D7)`
+    (GPIO43, 44); they are UART0 TX/RX, so the ROM may chatter on SDA at boot: start with a bus
+    clear (9 SCL pulses) and treat a missing sensor as "no auto dim", never a fault.
   - **Parts (2026-12-15).** On hand: nothing usable (InvenTree: the SparkFun kit's LDR #711 is at 0;
     #57 is a slotted IR interrupter). Options, prices unverified (+40%, estimates):
     1. **I2C sensor on D6 (SDA) / D7 (SCL), no pin swap:** VEML7700 breakout (reads down to very dark
@@ -108,7 +110,13 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     Adafruit 4162-style board. **Feed VIN 3.3 V, not 5 V:** if it copies Adafruit's level shifters,
     as the layout suggests, the SDA/SCL pull-ups on the host side go to VIN, and 5 V on them would
     reach the ESP32's pins, which are not 5 V tolerant. Measure the board for the mount when it arrives.
-  - **Where it goes (proposal 2026-12-15, not decided, not checked in CAD):** under the flat top of
+  - **Where it goes, Scott's idea 2026-12-15 (preferred, not modeled):** on TOP of the LAUNCH console
+    in its own small extension enclosure, so the console body stands between the sensor and the
+    button LED and LAUNCH backlight: no light-tight pocket needed. Same 4 wires down through the
+    console into the raceway. To design: the box (VEML7700 board ~25 × 18, measure it), a window
+    or open top facing the room, how it fixes to the console top (screws into the top or a slide-on
+    cap), and that it reads as part of the console (a "sensor pod" on the desk).
+  - **Earlier proposal (2026-12-15, superseded by the line above; its fit check kept):** under the flat top of
     the LAUNCH console, looking up through a small window. The bell sits between it and the flame,
     and the raceway already runs from the console into the bell, so it is 4 more wires on a path that
     exists. Needs a light-tight pocket from the window to the sensor, because the button LED and the

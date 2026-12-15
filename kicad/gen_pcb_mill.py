@@ -103,7 +103,7 @@ F1_MODEL_ROT = -math.degrees(math.atan2(1.6, 5.1))   # negative: checked in the 
 
 # (net, width, pads in join order).  Order = priority: the first nets get the straight
 # lines, the later ones go round them or hop.
-DEFAULT_ORDER = "18,13,8,9,17,12,14,10,11,20,19,22,16,21,15"
+DEFAULT_ORDER = "23,24,25,18,13,8,9,17,12,14,10,11,20,19,22,16,21,15"
 PINNED = 8                                     # ORDER_SEED shuffles only after these
 ROUTE_PLAN = [
     ("/+9V_IN", PWR_W, [("J1", "1"), ("F1", "1"), ("J2", "2")]),
@@ -602,9 +602,10 @@ def silk(board, fps):
                 r.SetPosition(V((ax + bx) / 2, (ay + by) / 2))
                 r.SetTextAngleDegrees(a)
                 r.SetKeepUpright(False)
-    g.add_text(board, "Tonie Rocket carrier V1-mill 2026-12-13", -40.0, 2.0, 90.0, 1.2)   # Scott moved, 12-13
-    # repo link (2026-12-13, Scott), outboard of the title: inboard, R5/R6 stand at y -16..-4
-    g.add_text(board, "github.com/scottdube/tonie-rocket", -42.5, 2.5, 90.0, 1.0)   # Scott moved, 12-13
+    # title + repo link: on the left rim (Scott's spot, 12-13) until J10 took it 2026-12-15;
+    # now the same pair on the empty right rim, outboard of the amp, between H2 and H4
+    g.add_text(board, "Tonie Rocket carrier V1-mill 2026-12-15", 39.5, 0.0, 90.0, 1.2)
+    g.add_text(board, "github.com/scottdube/tonie-rocket", 42.0, 0.0, 90.0, 1.0)
     g.add_text(board, "XIAO ESP32-S3  USB-C ->", -20.0, -5.0, 0.0, 0.9)
     g.add_text(board, "MAX98357A", 15.2, -11.0, 0.0, 0.9)
 

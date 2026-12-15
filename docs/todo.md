@@ -21,7 +21,8 @@ and **republish after every edit to this file**, or the page shows the old list.
 - [ ] **Countdown on the flame:** digits, steps, pulses or none. Decide after seeing it lit on all 111 LEDs.
 - [ ] **Quiet / Loud volume levels:** set by ear once it plays through the Dayton.
 - [ ] **Auto dimming:** by time (clock set from the phone), by a light sensor, or none? A sensor needs a
-      pin on the carrier, so decide before milling it (`docs/firmware-kickoff.md`).
+      terminal, now on the mill carrier (J10, 12-15), so the board no longer waits on this
+      (`docs/firmware-kickoff.md`).
 - [ ] **Which carrier board:** the one-sided mill version cut at SLN (blanks ordered 12-13) or the JLCPCB V1?
       The docs read as "mill", but V1 was never formally dropped.
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.

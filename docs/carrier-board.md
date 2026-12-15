@@ -227,6 +227,24 @@ with schematic parity: 0 unconnected, 0 copper or footprint errors, 13 notes (si
 | D8 | I2S BCLK | **I2S LRC** |
 | D9 | I2S LRC | **I2S BCLK** |
 | D10 | I2S DIN | I2S DIN |
+| D6 | not connected | **SDA, light sensor (J10)** (since 2026-12-15) |
+| D7 | not connected | **SCL, light sensor (J10)** (since 2026-12-15) |
+| 3V3 | not connected | **J10 power** (since 2026-12-15) |
+
+- **J10 LIGHT (2026-12-15, Scott: "add the sensor terminal to the mill carrier")**: a 4-way 3.5 mm
+  terminal on the left rim (`terminal_place(4, -100)`), beside the XIAO's D6/D7 end, inside the GND
+  rail's arc. Pins **SDA, SCL, GND, 3V3** (silk says so), which is the VEML7700 breakout's VIN GND
+  SCL SDA reversed, so the 4 wires run straight. **3V3 only, never 5 V**: the breakout's pull-ups go
+  to its VIN and the S3 pins are not 5 V tolerant. No pull-ups on the carrier (the breakout has them).
+  I2C on D6/D7 (GPIO43/44, the UART0 pins, free because the XIAO's USB is native) rather than
+  an analog photocell: neither D6 nor D7 has an ADC, and freeing one would mean moving the sound
+  switch off D3/D4 and re-routing the left side. Route: the sensor nets go first in the tail order
+  (`DEFAULT_ORDER` 23,24,25,...); routed last they needed a third link (+3V3). Still **2 links, both
+  GND**; DRC 0 unconnected, parity 0, same 134 silk-only notes as before; `check_pcb.py` PASS 88 of
+  88 pads; ERC 0. The board title and repo link moved from the left rim (Scott's spot, which J10
+  now takes) to the empty right rim, title date 2026-12-15. The V1 (JLCPCB) board has no J10.
+  Where the sensor goes is in `docs/firmware-kickoff.md` (Scott 12-15: its own small box on top of
+  the console, so the button and LAUNCH sign can't light it).
 
 - **J7 CONSOLE pin order is BTN, LED−, GND, +5V** (silk says so), not V1's SW, GND, LED+, LED−.
   GND and LED− were swapped because the SOT-23's pin order left Q1's source and R3's GND end in

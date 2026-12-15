@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/scottdube/code/tonie-rocket/kicad/carrier-mill/carrier-mill.kicad_sch")
-		(date "2026-12-15T10:10:36")
+		(date "2026-12-15T10:13:45")
 		(tool "Eeschema 10.0.3")
 		(sheet
 			(number "1")
@@ -363,7 +363,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b3b1a386-bdfe-5c79-b4c7-5187f4d0a9ad")
+			(tstamps "4c657ac5-c4f7-5b37-82b2-7b672e42b8e2")
 			(units
 				(unit
 					(name "A")
@@ -410,7 +410,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3be0dd8c-cd05-5ac7-a019-164cea94dd44")
+			(tstamps "8bada934-10d3-584e-a439-ebad654b3783")
 			(units
 				(unit
 					(name "A")
@@ -457,7 +457,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5424f174-3d30-5fdc-a96c-3d0f0deadb18")
+			(tstamps "d70e7389-6998-508b-9cda-a529d6be8a91")
 			(units
 				(unit
 					(name "A")
@@ -504,7 +504,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5cf54e85-c424-5921-90d6-d9fc852fc853")
+			(tstamps "ba596684-7dfa-5edd-b5ee-a4a3c823f9f0")
 			(units
 				(unit
 					(name "A")
@@ -1553,6 +1553,114 @@
 			)
 		)
 		(comp
+			(ref "R11")
+			(value "0R link")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
+			(datasheet "~")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
+				(field
+					(name "Datasheet") "~")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier-mill.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b3b1a386-bdfe-5c79-b4c7-5187f4d0a9ad")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "0R link")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(datasheet "~")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet") "~")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier-mill.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "69c19c15-f366-5af5-85e9-c555f46da16c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "U1")
 			(value "74AHCT125N")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
@@ -2542,6 +2650,26 @@
 				(ref "Q1")
 				(pin "2")
 				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node

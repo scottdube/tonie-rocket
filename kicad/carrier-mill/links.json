@@ -16,14 +16,5 @@
   "rot": -180.0,
   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
   "ref": "R12"
- },
- {
-  "net": "/+3V3",
-  "pitch": 10.16,
-  "x": -31.705,
-  "y": 11.5,
-  "rot": -0.0,
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
-  "ref": "R13"
  }
 ]

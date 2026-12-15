@@ -6661,6 +6661,213 @@
 		)
 		(uuid "ea8580bd-5ded-56e0-8bd0-9c28404778f2")
 	)
+	(text "0R LINKS  crossings on the one-sided board (gen_pcb_mill.py -> links.json);\nboth pins on one net.  1/4 W axial 0R (EAONE #605), rated ~2 A (unverified)."
+		(exclude_from_sim no)
+		(at 127.0 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "546d3cd7-6ece-50bd-a844-df36c4d7f906")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 132.08 190.5 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b3b1a386-bdfe-5c79-b4c7-5187f4d0a9ad")
+		(property "Reference" "R11"
+			(at 132.08 187.96 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R link"
+			(at 132.08 193.04 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 132.08 190.5 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 132.08 190.5 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3be0dd8c-cd05-5ac7-a019-164cea94dd44")
+		)
+		(pin "2"
+			(uuid "5424f174-3d30-5fdc-a96c-3d0f0deadb18")
+		)
+		(instances
+			(project "carrier-mill"
+				(path "/7a1e5c00-0000-4000-8000-000000000001"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 128.27 190.5) (xy 123.19 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5cf54e85-c424-5921-90d6-d9fc852fc853")
+	)
+	(label "GND"
+		(at 123.19 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a3b07c1d-aede-50c5-a9ec-19b2c95a4bd3")
+	)
+	(wire
+		(pts
+			(xy 135.89 190.5) (xy 140.97 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb4ee443-a0ef-5f8a-b535-ebdd78e8c553")
+	)
+	(label "GND"
+		(at 140.97 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "00fca3bd-b45e-5ddd-9a5d-e9efc1ce0806")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 147.32000000000002 190.5 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "69c19c15-f366-5af5-85e9-c555f46da16c")
+		(property "Reference" "R12"
+			(at 147.32 187.96 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R link"
+			(at 147.32 193.04 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 147.32 190.5 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 147.32 190.5 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e15fde6c-7b53-5eb8-9ea9-a9b00279c591")
+		)
+		(pin "2"
+			(uuid "82784ac7-68e1-5b47-9ddb-2997af5accf5")
+		)
+		(instances
+			(project "carrier-mill"
+				(path "/7a1e5c00-0000-4000-8000-000000000001"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 143.51 190.5) (xy 138.43 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07bc42b9-2214-5ecd-a7bd-98dd5dcc50e6")
+	)
+	(label "GND"
+		(at 138.43 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4c64bd69-b8cf-5a6f-879e-eacd8eaa57bd")
+	)
+	(wire
+		(pts
+			(xy 151.13 190.5) (xy 156.21 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2905055b-f0ad-5cc4-bda7-32f27dc41787")
+	)
+	(label "GND"
+		(at 156.21 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5727b606-e245-52cc-86ff-76f119a26113")
+	)
 	(text "MECHANICAL"
 		(exclude_from_sim no)
 		(at 25.4 175.26 0)
@@ -6670,7 +6877,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "546d3cd7-6ece-50bd-a844-df36c4d7f906")
+		(uuid "59e2400f-d606-5a94-86cd-331903140f36")
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
@@ -6680,7 +6887,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b3b1a386-bdfe-5c79-b4c7-5187f4d0a9ad")
+		(uuid "4c657ac5-c4f7-5b37-82b2-7b672e42b8e2")
 		(property "Reference" "H1"
 			(at 38.1 186.69 0)
 			(effects
@@ -6732,7 +6939,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3be0dd8c-cd05-5ac7-a019-164cea94dd44")
+		(uuid "8bada934-10d3-584e-a439-ebad654b3783")
 		(property "Reference" "H2"
 			(at 53.34 186.69 0)
 			(effects
@@ -6784,7 +6991,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5424f174-3d30-5fdc-a96c-3d0f0deadb18")
+		(uuid "d70e7389-6998-508b-9cda-a529d6be8a91")
 		(property "Reference" "H3"
 			(at 68.58 186.69 0)
 			(effects
@@ -6836,7 +7043,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5cf54e85-c424-5921-90d6-d9fc852fc853")
+		(uuid "ba596684-7dfa-5edd-b5ee-a4a3c823f9f0")
 		(property "Reference" "H4"
 			(at 83.82 186.69 0)
 			(effects
@@ -6889,7 +7096,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "a3b07c1d-aede-50c5-a9ec-19b2c95a4bd3")
+		(uuid "36650bf7-4457-5dd7-b2d2-8c50d3925164")
 	)
 	(sheet_instances
 		(path "/"
