@@ -92,37 +92,19 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [ ] **14 mm stud spacer** behind the plate at the deck screw (Ø14 × 14, Ø5 bore): no print file yet
 
 Boards
-- [ ] **Mill the flame bus board TOMORROW 2026-12-15 at SLN** (Scott: the flames wait on it). pcbmill job
-      `~/PCBMill/flamebus` is built and passes everything that can run before probing; the probe program
-      `flamebus_probe.ngc` is already on the Tormach share. At the mill:
-      1. Blank: a 0.8 mm PATIKIL 150 × 100 (SLN RB-06), **150 side along X**, waxed. **Caliper its thickness**;
-         the job assumes 0.0315 in and profiles to −0.050 (re-set `blank.thickness_in` and `cam.zcut_outline`
-         if it is over ~0.035). G54 X0 Y0 = the blank's **lower-left corner**. The probe grid's bottom row is 0.12 in above that edge (was 0.05, moved 12-15 so a blank skewed up to ~1.5° toward +X still has every probe on copper). The job uses only the bottom
-         115 × 24 mm band, so the rest of the blank stays whole.
-      2. Probe (T99), `pcbmill probe-import --from-mill`, `touchoff`, `regen`, then
-         `pcbmill clear all --tool 0.125 --depth -0.003 --tool-number 610 --electrical` (one program for all
-         10 areas, ONE tool change; `--tool-number 610` always, the default is the outline tool;
-         `--electrical` = no G37, no bias, plunge exactly −0.003: 0.0014 of 1 oz copper + 0.0015, the worst
-         probe-map point pcbmill accepts; was −0.005, margin for the ETS error the electrical touch-off
-         removes, Scott 2026-12-14; a speck left → rerun the clear at −0.004 BEFORE the outline), then `verify`, `deploy`. Deploy ships
-         `flamebus_clear_comp.ngc` with the rest, and refuses it if it is older than the probe map.
-      3. **Touch off T600 (V-bit) AND T610 (1/8 end mill) electrically, both before any cutting**, at the
-         node `pcbmill touchoff` names, typing its z (Scott 2026-12-14: the end mill too, not G37). Do T610
-         now because after isolation the copper under the node may be cut off from the meter clip. The
-         TTS holder keeps the length when tools swap.
-         **Measure the ETS bias while T610 is in** (Scott: the ETS would be better if we got it right; the
-         0.0041 in pcbmill has no recorded measurement): note H610 from the tool table, MDI `G37 H610`
-         3 times noting each new H610, then type the touched-off value back in (or touch off again).
-         Bias = G37 reading − electrical; the scatter of the 3 says whether the ETS can be trusted.
-      4. Run in this order: **`flamebus_back_comp` (isolation, T600) → `flamebus_clear_comp` (T610, about
-         3 min) → `flamebus_outline_comp` (T615, 0.0945 fishtail, G37 in-program as usual; lap 1 at F15,
-         laps 2–3 at F30 since 2026-12-14)**. Clearing goes before the outline so the board is still held.
-         **Skip the drill program:** its 2 holes (H1 in the GND rail, H2 in the 5V rail) exist only so
-         pcbmill's mirror and frame checks have something to prove (`kicad/gen_bus_mill.py`, HOLES).
-         Cutting ≈ 31 min (isolation 26, clear 3, outline 1.5); about 2 h at the mill with probing.
-      5. Check: no floating copper should be left (`kicad/check_bus_islands.py` = 0 islands, end mill ≥ 0.23
-         from copper; picture `kicad/flame-bus/plots/islands-cleared.png`). Verify's 3 "PLANNED" sliver lines
-         and its 10 rule-area lint warnings are these clearings, expected.
+- [x] **Mill the flame bus board: CUT 2026-12-15 at SLN, came out good** (Scott: "All cuts done came out
+      good"). pcbmill job `~/PCBMill/flamebus`. What it actually ran with, for the next 0.8 mm board:
+      - Blank 0.8 mm PATIKIL 150 × 100, 150 side along X, G54 at its lower-left corner; **calipered 0.0335 in**
+        (`blank.thickness_in` 0.0335, outline `cam.zcut_outline` −0.042: 3 passes of 0.014; Scott: "much more
+        than 40 thou is a waste").
+      - **G54 Z0 set by PathPilot's Probe-tab Z probe (T99) before the probe map**: the map is recorded in
+        whatever Z frame is active, and nobody had set one (pcbmill `docs/TRAPS.md`). Map span 0.0085 in,
+        plane residual rms 0.0005.
+      - T600 and T610 touched off electrically on the tool offsets page at X0.37 Y0.87, z −0.0039. Validation
+        read 0.0015 high at the far corner (−0.0109 vs −0.0124), cause not established, so **isolation
+        `cam.zwork` −0.0035** (was −0.002) and **clear depth −0.0045** (was −0.003). Drill program skipped.
+      - Probe run 3.5 min (measured); estimated cutting: isolation ~20 min, clear ~3, outline ~1.5.
+      - ETS bias with T610 (planned): not reported, still unmeasured.
 - [ ] Mill the carrier (`kicad/carrier-mill/`) when the blanks arrive
 
 ## 4. Test and fit
