@@ -121,6 +121,15 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     console into the raceway. To design: the box (VEML7700 board ~25 × 18, measure it), a window
     or open top facing the room, how it fixes to the console top (screws into the top or a slide-on
     cap), and that it reads as part of the console (a "sensor pod" on the desk).
+  - **Pod shape decided (Scott, 2026-12-15 evening): a closed 3-ring BINDER** lying on the console top, like
+    the flight-plan binders on Mission Control consoles (NASA photo S69-34314 showed one). Its own
+    component (launch parts doc), set at a slight angle in plan so it looks put down, **glued** to the top
+    (no screws or inserts), wires through one hole from the console up into the binder's pocket. Spine to
+    the room reads **NASA** in plain letters (no meatball/worm logo in this public repo: protected
+    insignia); sensor looks up through a clear "label window" in the front cover. Not modeled; board size
+    from the listing until the VEML7700 arrives (PO-0332, placed 12-15). Rejected the same evening: sun-sensor
+    hood, warning-light lens, guarded switch (Scott "not sold"). Flat top available: 50 × 34.5 (≈45 × 32
+    inside the r2.5 rounds), so the angled binder must be ~38 × 26 to stay on it.
   - **Earlier proposal (2026-12-15, superseded by the line above; its fit check kept):** under the flat top of
     the LAUNCH console, looking up through a small window. The bell sits between it and the flame,
     and the raceway already runs from the console into the bell, so it is 4 more wires on a path that
