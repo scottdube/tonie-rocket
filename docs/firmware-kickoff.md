@@ -108,6 +108,14 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     Adafruit 4162-style board. **Feed VIN 3.3 V, not 5 V:** if it copies Adafruit's level shifters,
     as the layout suggests, the SDA/SCL pull-ups on the host side go to VIN, and 5 V on them would
     reach the ESP32's pins, which are not 5 V tolerant. Measure the board for the mount when it arrives.
+  - **Where it goes (proposal 2026-12-15, not decided, not checked in CAD):** under the flat top of
+    the LAUNCH console, looking up through a small window. The bell sits between it and the flame,
+    and the raceway already runs from the console into the bell, so it is 4 more wires on a path that
+    exists. Needs a light-tight pocket from the window to the sensor, because the button LED and the
+    LAUNCH backlight live in the same console. A hand over it at a press doesn't matter (the reading
+    is held through a launch; average it over minutes). Runner-up: behind the nose porthole (far from
+    the flame, a natural "eye"), but ~0.8 m of I2C up the back of the plate. Rejected: the bell floor
+    (looks down at the flame) and the deck top (the Toniebox's own light ring).
 
 ## Not for this session
 
