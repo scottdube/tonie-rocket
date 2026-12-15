@@ -69,6 +69,8 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
   ~0.8 A speaker peaks); the page sets values under it.
 - **Test launch button on the page** (Scott 2026-12-15): runs a full launch at the levels just set,
   so they can be judged by eye and ear before saving.
+- **Nightlight by config, not assumed** (Scott 2026-12-15): an on/off setting on the page, off
+  unless turned on; color, level and the 30 min timeout there too. Spec Behavior section amended.
 - Not designed yet: which values exactly.
 - **Auto dimming (idea, Scott 2026-12-15, not decided):** dim by time of day or by a light sensor.
   - *Time:* no Wi-Fi there, so no NTP. The page can set the clock from the phone's time on each

@@ -299,6 +299,9 @@ steel deck; since 2026-12-11 it hangs under, so revisit if the nozzle idea goes 
 - **Press:** 5 s countdown (button blinks, small flicker, "3… 2… 1…" voice) → ~15 s full
   roaring flame + rumble ("liftoff!") → ~5 s taper → off. Presses during a launch are ignored.
 - **Hold 2 s:** dim steady amber nightlight, silent, auto-off after 30 min; a press ends it early.
+  **Amended 2026-12-15 (Scott): the nightlight is a setting on the rocket's settings page, not
+  assumed.** Off unless turned on there; with it off, a 2 s hold does nothing (or whatever else the
+  hold is given). Its color, level and timeout belong on the same page.
 - **Sound switch:** Off / Quiet / Loud. Nightlight always silent.
 - Known conflict: a launch with sound plays over a Tonie story on the box above. The Off/Quiet setting covers it.
 

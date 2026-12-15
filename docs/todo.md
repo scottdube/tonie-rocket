@@ -144,6 +144,7 @@ Boards
 - [ ] Settings page on that hotspot: brightness limit and Quiet/Loud volume limits, saved in flash,
       under a hard ceiling in firmware (Scott 2026-12-15; `docs/firmware-kickoff.md`)
 - [ ] Test launch button on the settings page: full launch at the levels just set (Scott 2026-12-15)
+- [ ] Nightlight is a setting on that page, off unless turned on; color, level, timeout there (Scott 2026-12-15)
 - [ ] Tune by eye with the cover on
 
 ## 6. Assemble
