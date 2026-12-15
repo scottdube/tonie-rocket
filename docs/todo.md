@@ -135,6 +135,8 @@ Boards
 - [ ] Cut L1 and L2 one LED shorter at the bottom (Scott 2026-12-15): L1 18 → 17, L2 17 → 16; tops stay
       at the bus board. The guide and `led_map.csv` already show 109.
 - [ ] Solder the strips into the backer (`cad/flame/strip-layout.pdf`), then the bus board
+- [ ] Light test, left side + centre (before the right is wired): `tools/flame-left-test`. Needs a
+      temporary jumper R1's top data pad → pad C (C is fed from R3 in the full chain); 66 LEDs.
 - [ ] Carrier: sockets (probe adjacent pins before inserting modules), XIAO, amp, buck set to 5 V
 - [ ] Harness and umbilical: flame, button, switch, speaker, 9 V in
 - [ ] Bolt shelves and deck to the plate (M4 button heads + nylocks); bell to the deck
