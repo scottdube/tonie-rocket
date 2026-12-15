@@ -37,10 +37,11 @@ constexpr uint16_t NUM_LEDS = 25;
 #endif
 uint16_t mapIdx[NUM_LEDS];          // chain index -> led_map.h index
 float Y_MM[NUM_LEDS];               // distance of each LED below the plate edge, mm (from LED_Y)
+float X_MM[NUM_LEDS];               // across the flame, mm (0 = centre run C)
 void buildChain() {
   uint16_t j = 0;
   for (auto &r : CHAIN_RUNS)
-    for (uint16_t k = 0; k < r[1]; k++) { mapIdx[j] = r[0] + k; Y_MM[j] = -LED_Y[r[0] + k]; j++; }
+    for (uint16_t k = 0; k < r[1]; k++) { mapIdx[j] = r[0] + k; Y_MM[j] = -LED_Y[r[0] + k]; X_MM[j] = LED_X[r[0] + k]; j++; }
 }
 // Length the looks are scaled to. Not the real tip (~228): chosen so the last tip LED sits at
 // the same fraction (0.773) the last LED of the old 22-LED map did, so every look keeps the
@@ -312,20 +313,23 @@ void drawLaunch(float t, float lt) {
   for (uint16_t i = 0; i < NUM_LEDS; i++) {
     if (squeeze && i >= SQ_LEDS) { strip.setPixelColor(i, 0); continue; }
     float d = ledD(i), out[3];
+    // Scott 2026-12-15: the fire comes up the CENTRE, the white venting and the other colors stay
+    // out on the sides. side = 0 on C/T, ~0.15 on L1/R1, ~0.9 on L2/R2, 1 on L3/R3.
+    float side = squeeze ? 0 : smooth01(10, 45, fabsf(X_MM[i]));
     // Billowing cloud rolling down the flame, plus a faster small flicker.
     float bil = 0.70f + 0.20f * sinf(t * 3.0f * spd[i] + ph0[i] - d * 10) +
                 0.10f * sinf(t * 13.0f * spd[i] + ph1[i]);
-    float w = constrain(vent * bil + flash, 0.0f, 1.0f);
+    float w = constrain((vent * bil + flash) * (0.2f + 0.8f * side), 0.0f, 1.0f);
     float h = 0;
     if (grow > 0) {
-      float reach = 0.05f + 1.05f * grow;
+      float reach = (0.05f + 1.05f * grow) * (1.0f - 0.55f * side);   // sides stay short
       float lick = 0.5f + 0.5f * sinf(t * (4 + 5 * grow) * spd[i] + ph0[i] - d * 9) * sinf(t * 2.3f + ph1[i]);
       h = (1.15f - d / reach) * (0.75f + 0.35f * lick) + 0.25f * grow;
       if (h < 0.05f) h = 0;
     }
     float fr, fg, fb;
     heatColor(h, fr, fg, fb);
-    float fa = min(1.0f, h * 1.1f) * k * (0.6f + 0.4f * grow);
+    float fa = min(1.0f, h * 1.1f) * k * (0.6f + 0.4f * grow) * (1.0f - 0.5f * side);
     const float W[3] = {235, 240, 255}, F[3] = {fr * fa, fg * fa, fb * fa};  // cool steam white
     for (int c = 0; c < 3; c++) {
       float v = F[c] * (1 - w * 0.6f) + W[c] * k * w + idle[i][c] * idleGain;
@@ -334,6 +338,8 @@ void drawLaunch(float t, float lt) {
     if (roar > 0) {
       float rr, rg, rb;
       roarColor(i, d, t, rr, rg, rb);
+      float wh = 0.65f * side * (0.75f + 0.25f * bil);   // sides go to billowing steam white
+      rr += (235 * 0.85f - rr) * wh; rg += (240 * 0.85f - rg) * wh; rb += (255 * 0.85f - rb) * wh;
       out[0] = out[0] * (1 - roar) + rr * k * roar;
       out[1] = out[1] * (1 - roar) + rg * k * roar;
       out[2] = out[2] * (1 - roar) + rb * k * roar;
