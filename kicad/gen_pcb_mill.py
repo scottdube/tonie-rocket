@@ -61,6 +61,9 @@ PLACE = {
     "J8": g.terminal_place(3, -33.0),
     "J7": g.terminal_place(4, -8.0),
     "J1": g.terminal_place(2, 24.0),
+    # light sensor (2026-12-15): left rim, beside the XIAO's D6/D7 end, inside the GND rail's
+    # arc (it ends at -116) so GND taps it from outside like the other terminals
+    "J10": g.terminal_place(4, -100.0),
     # T2A square fuse (TE5, bought 12-12), THT on F; origin = pad 1 (+9V_IN, toward J1), pad 2
     # 5.08 below.  Was the 1812 SMD PTC on B until 2026-12-13.  Body clears C4 and H2's keepout.
     "F1": (22.5, -31.4, -90.0),
@@ -132,10 +135,14 @@ ROUTE_PLAN = [
     ("/GND", SIG_W, [("J3", "2"), ("J3", "4"), ("C1", "2"), ("C2", "2"), ("J5", "2"),
                      ("J6", "6"), ("J1", "2"), ("J2", "1"), ("J7", "3"), ("J8", "3"),
                      ("J9", "2"), ("Q1", "2"), ("R3", "2"), ("C3", "2"), ("C4", "2"),
-                     ("U1", "7"), ("U1", "10")]),
+                     ("U1", "7"), ("U1", "10"), ("J10", "3")]),
+    # light sensor (2026-12-15): D6 = SDA, D7 = SCL, the XIAO's 3V3 out
+    ("/SDA", SIG_W, [("J4", "7"), ("J10", "1")]),
+    ("/SCL", SIG_W, [("J5", "7"), ("J10", "2")]),
+    ("/+3V3", SIG_W, [("J5", "3"), ("J10", "4")]),
 ]
 RAIL_R, RAIL_A0, RAIL_A1 = 45.6, 154, 386     # degrees, y down: 270 = straight to the wall
-RAIL_TAPS = [("J9", "2"), ("J8", "3"), ("J7", "3"), ("J1", "2")]
+RAIL_TAPS = [("J10", "3"), ("J9", "2"), ("J8", "3"), ("J7", "3"), ("J1", "2")]
 
 
 
@@ -551,6 +558,7 @@ def add_gnd_pour(board, ni):
 
 TERM_LABELS = dict(g.TERM_LABELS)
 TERM_LABELS["J7"] = ("CONSOLE", ["BTN", "LED-", "GND", "+5V"])
+TERM_LABELS["J10"] = ("LIGHT", ["SDA", "SCL", "GND", "3V3"])
 TERM_LABELS["J2"] = (g.TERM_LABELS["J2"][0], list(reversed(g.TERM_LABELS["J2"][1])))   # pins swapped on the mill board
 
 

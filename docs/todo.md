@@ -96,7 +96,7 @@ Boards
       `flamebus_probe.ngc` is already on the Tormach share. At the mill:
       1. Blank: a 0.8 mm PATIKIL 150 × 100 (SLN RB-06), **150 side along X**, waxed. **Caliper its thickness**;
          the job assumes 0.0315 in and profiles to −0.050 (re-set `blank.thickness_in` and `cam.zcut_outline`
-         if it is over ~0.035). G54 X0 Y0 = the blank's **lower-left corner**. The job uses only the bottom
+         if it is over ~0.035). G54 X0 Y0 = the blank's **lower-left corner**. The probe grid's bottom row is 0.12 in above that edge (was 0.05, moved 12-15 so a blank skewed up to ~1.5° toward +X still has every probe on copper). The job uses only the bottom
          115 × 24 mm band, so the rest of the blank stays whole.
       2. Probe (T99), `pcbmill probe-import --from-mill`, `touchoff`, `regen`, then
          `pcbmill clear all --tool 0.125 --depth -0.003 --tool-number 610 --electrical` (one program for all

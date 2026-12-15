@@ -325,6 +325,10 @@ def build():
         # and QUIET/LOUD swapped (D3 LOUD, D4 QUIET) so both reach the switch terminal
         # without crossing: LOUD_IO takes the outer track to the outer terminal pin
         xnet.update({"D3": "LOUD_IO", "D4": "QUIET_IO"})
+        # light sensor (2026-12-15, Scott): VEML7700 breakout on I2C, D6 = SDA, D7 = SCL
+        # (GPIO43/44, no ADC on either, I2C goes through the GPIO matrix), powered from the
+        # XIAO's 3V3: the breakout pulls SDA/SCL up to its VIN, and the S3 pins are not 5 V tolerant
+        xnet.update({"D6": "SDA", "D7": "SCL", "3V3": "+3V3"})
     for ref, x, names, mirror in (("J4", 50.8, left, None), ("J5", 101.6, right, "y")):
         j = comp("Connector_Generic", "Conn_01x07", ref,
                  "XIAO left row D0-D6" if ref == "J4" else "XIAO right row 5V..D7",
@@ -341,7 +345,7 @@ def build():
     note("C1 + C2 within a few mm of the XIAO 5V pin (C2 closest).\n"
          "OTA by the rocket's own hotspot (on demand): NO copper or pour under the\n"
          "XIAO's antenna end. GPIO: D0=G1 D1=G2 D2=G3 D3=G4 D4=G5 D5=G6 D8=G7 D9=G8 D10=G9.\n"
-         "Unused: D6, D7, 3V3.",
+         + ("D6=G43 SDA, D7=G44 SCL, 3V3 out to J10 (light sensor)." if MILL else "Unused: D6, D7, 3V3."),
          (114.3, 152.4))
 
     # ---------------- audio
@@ -442,6 +446,15 @@ def build():
     resistor("R5", "1k", 355.6, 149.86, "QUIET_IO", "QUIET")
     resistor("R6", "1k", 355.6, 160.02, "LOUD_IO", "LOUD")
     note("D3/D4 internal pull-ups; Off = neither throw connected.", (304.8, 170.18))
+
+    # ---------------- light sensor (mill board only, 2026-12-15)
+    if MILL:
+        note("LIGHT SENSOR  VEML7700 breakout, I2C", (304.8, 182.88), size=2.5)
+        terminal("J10", "LIGHT SENSOR", 320.04, 200.66, 4, ["SDA", "SCL", "GND", "+3V3"])
+        note("Pin order = the breakout's VIN GND SCL SDA reversed, so the cable runs straight.\n"
+             "VIN from 3V3 ONLY: the breakout's pull-ups go to VIN and the S3 pins are not 5 V tolerant.\n"
+             "No pull-ups here: the breakout has them (10k to VIN).",
+             (304.8, 213.36))
 
     # ---------------- milled board: 0R links (the crossings), from the router's links.json
     if MILL and "--links" in sys.argv:
