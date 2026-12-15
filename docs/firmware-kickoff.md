@@ -129,7 +129,9 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     insignia); sensor looks up through a clear "label window" in the front cover. Not modeled; board size
     from the listing until the VEML7700 arrives (PO-0332, placed 12-15). Rejected the same evening: sun-sensor
     hood, warning-light lens, guarded switch (Scott "not sold"). Flat top available: 50 × 34.5 (≈45 × 32
-    inside the r2.5 rounds), so the angled binder must be ~38 × 26 to stay on it.
+    inside the r2.5 rounds). **It may hang over (Scott: "hanging over is what sells it"):** full
+    size ~44 × 30, turned a few degrees, "just enough to break the lines"; the wire hole stays under the
+    part that sits on the flat.
   - **Earlier proposal (2026-12-15, superseded by the line above; its fit check kept):** under the flat top of
     the LAUNCH console, looking up through a small window. The bell sits between it and the flame,
     and the raceway already runs from the console into the bell, so it is 4 more wires on a path that
