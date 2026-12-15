@@ -137,6 +137,8 @@ Boards
 - [ ] Solder the strips into the backer (`cad/flame/strip-layout.pdf`), then the bus board
 - [ ] Light test, left side + centre (before the right is wired): `tools/flame-left-test`. Needs a
       temporary jumper R1's top data pad → pad C (C is fed from R3 in the full chain); 66 LEDs.
+      2026-12-15: jumper on; walk (`w`) lit every LED one at a time. Segments looked dark on a
+      bench supply reading 43 mA, which Scott took for the supply's current limit; raise it and re-run `s`.
 - [ ] Carrier: sockets (probe adjacent pins before inserting modules), XIAO, amp, buck set to 5 V
 - [ ] Harness and umbilical: flame, button, switch, speaker, 9 V in
 - [ ] Bolt shelves and deck to the plate (M4 button heads + nylocks); bell to the deck
