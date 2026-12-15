@@ -20,6 +20,8 @@ and **republish after every edit to this file**, or the page shows the old list.
       press) and when does it shut off?
 - [ ] **Countdown on the flame:** digits, steps, pulses or none. Decide after seeing it lit on all 111 LEDs.
 - [ ] **Quiet / Loud volume levels:** set by ear once it plays through the Dayton.
+- [ ] **Auto dimming:** by time (clock set from the phone), by a light sensor, or none? A sensor needs a
+      pin on the carrier, so decide before milling it (`docs/firmware-kickoff.md`).
 - [ ] **Which carrier board:** the one-sided mill version cut at SLN (blanks ordered 12-13) or the JLCPCB V1?
       The docs read as "mill", but V1 was never formally dropped.
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
@@ -141,6 +143,7 @@ Boards
 - [ ] OTA hotspot (after the decision above)
 - [ ] Settings page on that hotspot: brightness limit and Quiet/Loud volume limits, saved in flash,
       under a hard ceiling in firmware (Scott 2026-12-15; `docs/firmware-kickoff.md`)
+- [ ] Test launch button on the settings page: full launch at the levels just set (Scott 2026-12-15)
 - [ ] Tune by eye with the cover on
 
 ## 6. Assemble
