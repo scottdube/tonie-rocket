@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tonie Rocket to-do</title>
+<meta name="claude:search" content="A checklist for building a steel rocket wall shelf, grouped into decisions, buying, making, testing, firmware, assembly and install. Tap an item to tick it off; ticks are saved and progress bars fill per section. Like a build punch list or project task tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111416);--ink:light-dark(#121212,#eceff1);--mut:light-dark(#5d6266,#9aa1a6);--line:light-dark(#e2e5e8,#262b2f);--red:#d7261e;--band:light-dark(#121212,#1b2024);--chip:light-dark(#f1f3f4,#1c2125)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:22px 16px 18px}
+.w{max-width:880px;margin:0 auto}
+h1{font:700 40px/1.05 "Barlow Condensed",sans-serif;margin:0 0 4px;letter-spacing:.2px}
+h1 span{color:var(--red)}
+.sum{color:#c9cfd3;font-size:15px}
+.bar{height:10px;background:#ffffff26;border-radius:5px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+input[type=search]{flex:1 1 200px;font:16px Inter,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;min-height:44px}
+input[type=search]::placeholder{color:#aab1b6}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #ffffff40;background:transparent;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#fff;color:#121212}
+button:focus-visible,input:focus-visible,.it:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#st{font-size:13px;color:#c9cfd3;width:100%}
+#st b{color:#fff}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
+nav a{flex:none;font:600 14px Inter,sans-serif;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:999px;background:var(--chip);white-space:nowrap}
+nav a small{color:var(--mut);font-weight:400}
+main{padding:0 16px 60px}
+section{padding-top:26px}
+h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 small{font:400 14px Inter,sans-serif;color:var(--mut)}
+.sbar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:8px}
+.sbar i{display:block;height:100%;background:var(--red)}
+h3{font:600 13px Inter,sans-serif;color:var(--mut);margin:16px 0 4px}
+.note{font-size:14px;color:var(--mut);margin:6px 0}
+.it{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:6px}
+.it:hover{background:var(--chip)}
+.bx{flex:none;width:24px;height:24px;border:2px solid var(--mut);border-radius:6px;margin-top:1px;display:grid;place-items:center}
+.done .bx{background:var(--red);border-color:var(--red)}
+.done .bx::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.tx{flex:1}
+.done .tx>.t{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--mut)}
+.meta{font-size:12px;color:var(--mut);margin-top:2px}
+.meta.p{color:var(--red)}
+code{font-size:.88em;background:var(--chip);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+details{margin-top:4px;font-size:14px}
+summary{color:var(--mut);cursor:pointer;min-height:28px}
+details div{white-space:pre-wrap;padding:6px 0 2px;color:var(--ink)}
+.empty{color:var(--mut);padding:10px 4px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header><div class="w">
+<h1>Tonie Rocket <span>to-do</span></h1>
+<div class="sum" id="sum">Loading the list…</div>
+<div class="bar"><i id="tb"></i></div>
+<div class="tools">
+<input type="search" id="q" placeholder="Find an item" aria-label="Find an item">
+<button id="open" aria-pressed="false">Open only</button>
+<div id="st">Connecting to saved ticks…</div>
+</div></div></header>
+<nav><div class="w" id="nav"></div></nav>
+<main><div class="w" id="list"></div></main>
+<script>
+{
+const S=/*DATA*/null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/~~([^~]+)~~/g,'<s>$1</s>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<i>$2</i>');
+const ticks={};let db=null,live=false;
+let openOnly=false;try{openOnly=localStorage.getItem('tr-open')==='1'}catch(e){}
+const ob=document.getElementById('open');ob.setAttribute('aria-pressed',openOnly);
+const items=S.flatMap(s=>s.rows.filter(r=>r.k==='item'));
+const isDone=r=>ticks[r.id]?ticks[r.id].done:r.done;
+const day=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  let all=0,dn=0,pend=0;
+  for(const r of items){all++;if(isDone(r))dn++;if(ticks[r.id]&&ticks[r.id].done!==r.done)pend++}
+  document.getElementById('sum').textContent=dn+' of '+all+' done';
+  document.getElementById('tb').style.width=(100*dn/all)+'%';
+  setStatus(pend);
+  document.getElementById('nav').innerHTML=S.map((s,i)=>{const it=s.rows.filter(r=>r.k==='item');const d=it.filter(isDone).length;return '<a href="#s'+(i+1)+'">'+esc(s.title.replace(/\s*\(.*$/,''))+' <small>'+d+'/'+it.length+'</small></a>'}).join('');
+  document.getElementById('list').innerHTML=S.map((s,i)=>{
+    const it=s.rows.filter(r=>r.k==='item');const d=it.filter(isDone).length;
+    let body='',shown=0;
+    for(const r of s.rows){
+      if(r.k==='sub'){body+='<h3>'+md(r.text)+'</h3>';continue}
+      if(r.k==='note'){if(!q&&!openOnly)body+='<p class="note">'+md(r.text)+'</p>';continue}
+      const on=isDone(r);
+      if(openOnly&&on)continue;
+      if(q&&!(r.text+' '+r.more.join(' ')).toLowerCase().includes(q))continue;
+      shown++;
+      const t=ticks[r.id];
+      let meta='';
+      if(t&&t.done!==r.done)meta='<div class="meta p">'+(t.done?'Ticked ':'Unticked ')+day(t.at)+' · not yet in todo.md</div>';
+      else if(t&&t.done&&t.at)meta='<div class="meta">Ticked '+day(t.at)+'</div>';
+      body+='<div class="it'+(on?' done':'')+'" role="checkbox" tabindex="0" aria-checked="'+on+'" data-id="'+r.id+'"><span class="bx"></span><div class="tx"><div class="t">'+md(r.text)+'</div>'+meta+(r.more.length?'<details><summary>Details</summary><div>'+md(r.more.join('\n'))+'</div></details>':'')+'</div></div>';
+    }
+    if(!shown)body+='<div class="empty">'+(q?'No match here.':'All done here.')+'</div>';
+    return '<section id="s'+(i+1)+'"><h2>'+md(s.title)+' <small>'+d+' of '+it.length+'</small></h2><div class="sbar"><i style="width:'+(it.length?100*d/it.length:0)+'%"></i></div>'+body+'</section>';
+  }).join('');
+}
+function setStatus(pend){
+  const st=document.getElementById('st');
+  if(!db){st.textContent=live===null?'Ticks can’t be saved here (signed out or no access). Changes on this screen are lost on reload.':'Connecting to saved ticks…';return}
+  st.innerHTML='Ticks save as you go.'+(pend?' <b>'+pend+'</b> not yet copied into todo.md: ask Claude to sync the to-do page.':'');
+}
+async function toggle(id){
+  const r=items.find(x=>x.id===id);if(!r)return;
+  const now=!isDone(r);
+  ticks[id]={done:now,at:Date.now()};render();
+  const el=document.querySelector('[data-id="'+id+'"]');if(el)el.focus();
+  if(!db)return;
+  try{await db.doc('ticks/'+id).set({done:now,at:ticks[id].at})}
+  catch(e){document.getElementById('st').textContent='Not saved: '+(e&&e.message||e)}
+}
+document.getElementById('list').addEventListener('click',e=>{if(e.target.closest('details'))return;const it=e.target.closest('.it');if(it)toggle(it.dataset.id)});
+document.getElementById('list').addEventListener('keydown',e=>{const it=e.target.closest('.it');if(it&&(e.key===' '||e.key==='Enter')&&e.target===it){e.preventDefault();toggle(it.dataset.id)}});
+document.getElementById('q').addEventListener('input',render);
+ob.addEventListener('click',()=>{openOnly=!openOnly;ob.setAttribute('aria-pressed',openOnly);try{localStorage.setItem('tr-open',openOnly?'1':'0')}catch(e){}render()});
+render();
+const timer=setTimeout(()=>{if(!db){live=null;render()}},10000);
+(async()=>{
+  let d=null;try{d=window.claude&&await window.claude.use('db')}catch(e){}
+  if(!d){clearTimeout(timer);live=null;render();return}
+  db=d;
+  db.collection('ticks').onSnapshot(snap=>{
+    clearTimeout(timer);
+    for(const doc of snap.docs){const v=doc.data();ticks[doc.id]={done:!!v.done,at:v.at||0}}
+    render();
+  },e=>{clearTimeout(timer);document.getElementById('st').textContent='Saved ticks didn’t load: '+(e&&e.message||e)});
+})();
+}
+</script>
+</body></html>

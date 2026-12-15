@@ -5,6 +5,13 @@ Started 2026-12-13 from the open items scattered through the spec, `cad/README.m
 **This is the one list; tick items here and keep the detail in those docs.** Items marked
 *(check)* are ones the docs don't say are done or not done.
 
+**Tick on the page, not here:** private Claude page "Tonie Rocket to-do"
+(artifact `64a498ce-5906-4c66-87c1-5fd24684ce9d`, built from this file by `tools/todo_page.py`).
+Ticks save in the page's db (`ticks/<id>`). "Sync the to-do page" = Claude reads `ticks` (db_list),
+writes `{id: done}` to a scratch JSON, runs `python3 tools/todo_page.py --apply <json>`, commits, and
+republishes `tools/todo-page/index.html`. **Sync before rewording an item** (its id is its first line)
+and **republish after every edit to this file**, or the page shows the old list.
+
 ## 1. Decisions (Scott's call)
 
 - [ ] **Idle look:** pale sky blue breathing (#22343B, liked on the bench 12-13) instead of "flame off"?
