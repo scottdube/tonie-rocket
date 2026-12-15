@@ -90,9 +90,11 @@ Boards
          if it is over ~0.035). G54 X0 Y0 = the blank's **lower-left corner**. The job uses only the bottom
          115 × 24 mm band, so the rest of the blank stays whole.
       2. Probe (T99), `pcbmill probe-import --from-mill`, `touchoff`, `regen`, then
-         `pcbmill clear all --tool 0.125 --depth -0.005 --tool-number 610 --electrical` (one program for all
+         `pcbmill clear all --tool 0.125 --depth -0.003 --tool-number 610 --electrical` (one program for all
          10 areas, ONE tool change; `--tool-number 610` always, the default is the outline tool;
-         `--electrical` = no G37, no bias, plunge exactly −0.005), then `verify`, `deploy`. Deploy ships
+         `--electrical` = no G37, no bias, plunge exactly −0.003: 0.0014 of 1 oz copper + 0.0015, the worst
+         probe-map point pcbmill accepts; was −0.005, margin for the ETS error the electrical touch-off
+         removes, Scott 2026-12-14; a speck left → rerun the clear at −0.004 BEFORE the outline), then `verify`, `deploy`. Deploy ships
          `flamebus_clear_comp.ngc` with the rest, and refuses it if it is older than the probe map.
       3. **Touch off T600 (V-bit) AND T610 (1/8 end mill) electrically, both before any cutting**, at the
          node `pcbmill touchoff` names, typing its z (Scott 2026-12-14: the end mill too, not G37). Do T610
