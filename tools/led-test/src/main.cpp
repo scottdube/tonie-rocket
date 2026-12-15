@@ -265,7 +265,7 @@ float smooth01(float e0, float e1, float x) {
 // flame lit root to tip, pale yellow at the root through yellow and orange to red, fast
 // shimmer, bright tongues running down it. Later, with the outer runs wired, white goes on
 // the outer edges (not done: the bench chain is run C only).
-void roarColor(uint16_t i, float d, float t, float &r, float &g, float &b) {
+void roarColor(uint16_t i, float d, float t, float &r, float &g, float &b, float colorUp = 1.0f) {
   const float st[][4] = {{0.00f, 255, 235, 150}, {0.22f, 255, 200, 40}, {0.48f, 255, 115, 0},
                          {0.75f, 230, 35, 0},    {1.00f, 140, 5, 0}};
   float tongue = 0;                               // two tongues racing down, 0.9 s apart
@@ -274,7 +274,8 @@ void roarColor(uint16_t i, float d, float t, float &r, float &g, float &b) {
     float z = (d / 0.9f - pos) / 0.08f;
     tongue += expf(-z * z);
   }
-  float u = d / 0.9f + 0.07f * sinf(t * 29 * spd[i] + ph0[i]) - 0.18f * tongue;
+  // colorUp > 1 pulls the orange and red stops up toward the nozzle (centre run, 2026-12-15).
+  float u = d / 0.9f * colorUp + 0.07f * sinf(t * 29 * spd[i] + ph0[i]) - 0.18f * tongue;
   u = constrain(u, 0.0f, 1.0f);
   for (int k = 0; k < 4; k++)
     if (u <= st[k + 1][0]) {
@@ -324,7 +325,7 @@ void drawLaunch(float t, float lt) {
     if (grow > 0) {
       float reach = (0.05f + 1.05f * grow) * (1.0f - 0.55f * side);   // sides stay short
       float lick = 0.5f + 0.5f * sinf(t * (4 + 5 * grow) * spd[i] + ph0[i] - d * 9) * sinf(t * 2.3f + ph1[i]);
-      h = (1.15f - d / reach) * (0.75f + 0.35f * lick) + 0.25f * grow;
+      h = (1.15f - d / reach) * (0.75f + 0.35f * lick) + 0.25f * grow - 0.15f * (1 - side);  // centre: less pale
       if (h < 0.05f) h = 0;
     }
     float fr, fg, fb;
@@ -337,7 +338,9 @@ void drawLaunch(float t, float lt) {
     }
     if (roar > 0) {
       float rr, rg, rb;
-      roarColor(i, d, t, rr, rg, rb);
+      // Scott 2026-12-15: color ~2/3 of the way up the centre (was ~1/2): orange from ~75 mm
+      // below the plate instead of ~120.
+      roarColor(i, d, t, rr, rg, rb, 1.0f + 0.55f * (1 - side));
       float wh = 0.65f * side * (0.75f + 0.25f * bil);   // sides go to billowing steam white
       rr += (235 * 0.85f - rr) * wh; rg += (240 * 0.85f - rg) * wh; rb += (255 * 0.85f - rb) * wh;
       out[0] = out[0] * (1 - roar) + rr * k * roar;
