@@ -650,7 +650,8 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   across x, ends capped. **The top back corner is cut on a slope parallel to the button axis,
   0.5 mm clear of a Ø24 cylinder** (the button thread). Size taken from Scott's listing photo of
   the Fayelume 24 mm: Ø24 thread ~22 long, ~30 overall below the bezel, nut ~Ø32 × 8 against the
-  wall (scaled from the photo's 24 and 27.6 mm marks, not measured). The square v7 hood hit the
+  wall (scaled from the photo's 24 and 27.6 mm marks). **Measured by Scott 2026-12-15: thread Ø24,
+  nut 28 across, 29 below the bezel incl. tabs**, so the real button is a little smaller than modeled everywhere. The square v7 hood hit the
   thread by ~2 mm. 3 pockets 5.2 × 2.2 in the short back wall at y 59.7, x −158.8 / −145.8 /
   −132.8, for 2 × 5 × 7 mm white LEDs (#760) aimed at the letters, leads out the back. **LED measured
   by Scott 2026-12-12: 5.0 × 2.0, 7.2 long** — pockets kept at 5.2 × 2.2 (0.1 a side; FDM holes run
