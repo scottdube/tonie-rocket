@@ -54,6 +54,7 @@ dates are build deadlines: each one needs the build to be there first. Nothing p
       gantry mount pad blocks the fourth carrier boss). Side handles from the photo skipped: too small at this scale (Scott 12-16).
       **Widened the same day (Launch Button v24, Assy v62):** window 22 × 20 → 31 across × 24 along the slope, bezel
       narrower, faceplate outside unchanged, LEDs spread to ±8 across (Scott: wider screen, narrower bezel).
+      Screen corners rounded in v25 (Assy v63): nose r2.7, window r3.
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
 - [x] **Charger post: how the barrel plug is held** (Scott approved, modeled 2026-12-13, Charger Boss v2).
       The #1201 pigtail's barrel matches the OEM pin, so the molding sits FLUSH with the post top in a
@@ -134,7 +135,7 @@ Prints (files in `cad/out/`, PETG on the H2D)
       window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
       `cad/README.md` binder section
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
-- [ ] CRT button (Launch Button v24): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black),
+- [ ] CRT button (Launch Button v25): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black),
       screen plunger `crt-screen.3mf` (clear PETG, tile 2 recipe: 4 mm faces, gyroid 15 %; black mask on
       the front). `launch-console.3mf` carries the opening, screw holes and the pillar for the 4th insert
       (re-exported 12-16 for v24, so re-slice the console if it was already set up). Press the pillar's M2 insert
