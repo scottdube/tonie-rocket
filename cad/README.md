@@ -763,7 +763,7 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   from inside the cap in this view.
 
 
-### Binder sensor pod (2026-12-15, Launch Button v12, Assy v56)
+### Binder sensor pod (2026-12-15, Launch Button v12–v13, Assy v56–v57)
 
 The VEML7700 light sensor sits in a printed **closed 3-ring binder** glued on the console top, like the
 flight-plan binders on Mission Control consoles (why and what was rejected: `docs/firmware-kickoff.md`,
@@ -772,12 +772,16 @@ x = world x, sketch y = −world z, extrude +y = up), then turned **+6° about y
 
 - **Size 40 × 36 × 9.5** (real-binder proportions at ~2×). The 40 spine runs across the console facing
   the room; the binder hangs ~7 mm past the console's back edge on purpose (Scott: "hanging over is what
-  sells it"). Rotated box: x −167.6..−124.0, z −121.5..−81.0. Clear of everything in the Assy.
+  sells it"). Rotated box (v13, no tabs): x −167.6..−124.0, z −121.5..−81.5, so 6.5 past the back edge. Clear of everything in the Assy.
 - **Bodies:** Body1 black cover (1.2 covers, hollow between them behind the spine, ends open like a real
   binder, spine edges r1.2); Body2 white pages (x ±18.5, z ±16.5, y 1.2..8.3); Body3 clear window 20 × 12
   in the top cover (also cuts Body1, kept); Body4–7 white **NASA** letters, Arial Black 5, inlaid 0.6 in
-  the spine (plain letters only, no logo in this public repo); Body8 red tab (y 3..3.6) and Body9 yellow
-  tab (y 5.4..6.0), 0.6 thick, 1.5 out of the back edge.
+  the spine (plain letters only, no logo in this public repo).
+- **Tabs dropped (v13, Scott):** v12 had a red and a yellow divider tab (6 × 3 × 0.6, 1.5 past the back
+  edge). They only butted against the page edge (a 6 × 0.6 face, no overlap), and printed base down each
+  was a 3 mm ledge over air, so they would droop and snap off. Rejected alternative: sink them 3 mm into
+  the pages (bonded 6 × 3 top and bottom) with painted support under the overhang; the red one's support
+  would sit in a 1.8 mm slot. Scott chose to drop them.
 - **Sensor pocket** x ±13.25, local z −14..5 (26.5 × 19), 8.3 up from the base through cover and pages,
   so 1.2 of window over the board. Board size from the listing; measure the real VEML7700 board when
   PO-0332 lands and resize.
@@ -786,13 +790,13 @@ x = world x, sketch y = −world z, extrude +y = up), then turned **+6° about y
   (−162.889, −106.24), joined to Console:1 Body1 (sketch `BinderMount`); holes **Ø2.4 × 2.6** in the
   binder at local (±16.5, −6.5). **Wire hole Ø5 × 4** down through the console top at (−137.32, −106.916),
   under the part of the binder that sits on the flat, into the pocket.
-- **Files:** `cad/out/launch-binder.3mf` (9 objects, component-local, model y up: in Bambu turn it so the
+- **Files:** `cad/out/launch-binder.3mf` (7 objects since v13, component-local, model y up: in Bambu turn it so the
   base is on the plate; as imported it stands on its spine). `cad/out/launch-console.3mf` re-exported with
   the pins and hole (10 objects, top now at y 116).
 - The window shows the sensor board through it; print it translucent white instead if the board looks
   wrong there (the VEML7700 reads through either; the firmware's dim levels absorb a fixed loss).
 - Built twice: the first build went into a background-loaded Launch Button copy that would not save
-  (TRAPS, 2026-12-15). v11 = save test, v12 = the binder.
+  (TRAPS, 2026-12-15). v11 = save test, v12 = the binder, v13 = tabs removed.
 
 ## Every part in its own doc (2026-12-12, Assy v44–v46)
 

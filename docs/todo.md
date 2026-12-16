@@ -79,22 +79,22 @@ Paint (parts painted apart, bolted on after; needs the primer and 2K from the bu
 Prints (files in `cad/out/`, PETG on the H2D)
 - [x] Flame diffusion coupon (12-13), LAUNCH mockup and letter coupons (12-12)
 - [x] Flame backer, white PETG HF (12-13, 4 walls, 15 % grid, ~4 h)
-- [ ] Flame cover Outer `flame-cover-outer.3mf` + Core `flame-cover-core.3mf`, clear, face down.
+- [x] Flame cover Outer `flame-cover-outer.3mf` + Core `flame-cover-core.3mf`, clear, face down.
       **Fuzzy skin on the side walls** (Bambu: Contour, outer walls only)
 - [ ] Flame cord cover `flame-cord-cover.3mf` (CA'd on after the soldering)
-- [ ] Bell `bell.3mf` (lid down, no support)
+- [x] Bell `bell.3mf` (lid down, no support)
 - [ ] Bell floor `bell-floor.3mf` (speaker pocket, switch)
-- [ ] Charger boss `charger-boss.3mf`: v2 printed 12-14 (bore too loose, plug 2 mm low); **v4** = Ø10 bore, seat up 2 mm, 3 mm shorter above the flange. Reprint and check the plug is flush
+- [x] Charger boss `charger-boss.3mf`: v2 printed 12-14 (bore too loose, plug 2 mm low); **v4** = Ø10 bore, seat up 2 mm, 3 mm shorter above the flange. Reprint and check the plug is flush
 - [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins)
 - [ ] Launch console bottom cover `launch-bottom-cover.3mf`
-- [ ] Binder sensor pod `launch-binder.3mf` (9 objects: black cover, white pages and NASA letters, clear window,
-      red and yellow tabs). In Bambu turn it so the BASE (the pocket face) is on the plate; as imported it stands on
+- [ ] Binder sensor pod `launch-binder.3mf` (7 objects since v13: black cover, white pages and NASA letters,
+      clear window). In Bambu turn it so the BASE (the pocket face) is on the plate; as imported it stands on
       its spine. Glue it to the console top over the 2 pins, wires up through the Ø5 hole. `launch-console.3mf`
-      carries the pins and hole since 12-15 (Launch Button v12)
+      carries the pins and hole since 12-15 (Launch Button v12; tabs dropped v13)
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
 - [ ] Raceway `launch-raceway.3mf` + snap covers `launch-cover-deck.3mf`, `launch-cover-gantry.3mf`
-- [ ] Deck drill jig `deck-drill-jig.3mf` *(check: was printing 12-11)*
-- [ ] Launch drill jig `launch-drill-jig.3mf` (the gantry flange's 2 × Ø3.4)
+- [x] Deck drill jig `deck-drill-jig.3mf` *(check: was printing 12-11)*
+- [x] Launch drill jig `launch-drill-jig.3mf` (the gantry flange's 2 × Ø3.4)
 - [ ] **14 mm stud spacer** behind the plate at the deck screw (Ø14 × 14, Ø5 bore): no print file yet
 
 Boards

@@ -130,7 +130,7 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     evening: sun-sensor hood, warning-light lens, guarded switch (Scott "not sold"). Flat top available:
     50 × 34.5 (≈45 × 32 inside the r2.5 rounds). **It may hang over (Scott: "hanging over is what sells
     it"), "just enough to break the lines".**
-  - **Modeled 2026-12-15 (Launch Button v12, Assy v56):** 40 × 36 × 9.5 (real-binder proportions at ~2×),
+  - **Modeled 2026-12-15 (Launch Button v12, Assy v56; tabs dropped v13 / Assy v57):** 40 × 36 × 9.5 (real-binder proportions at ~2×),
     spine across the console facing the room, turned 6°, overhangs the console's back edge ~7 mm
     (clear of everything in the Assy, checked v56); the wire hole
     (Ø5) sits under the part on the flat. Sensor pocket 26.5 × 19 × 8.3 deep from the base, board size
