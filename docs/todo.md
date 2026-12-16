@@ -139,7 +139,8 @@ Prints (files in `cad/out/`, PETG on the H2D)
       screen plunger `crt-screen.3mf` (clear PETG, tile 2 recipe: 4 mm faces, gyroid 15 %; black mask on
       the front). `launch-console.3mf` carries the opening, screw holes and the pillar for the 4th insert
       (re-exported 12-16 for v24, so re-slice the console if it was already set up). Press the pillar's M2 insert
-      from outside before the faceplate goes on
+      from outside before the faceplate goes on. **Screen test sent 2026-12-16 11:47** (`crt-screen-h2d.3mf`,
+      face down, 0.12 Fine, ~29 min): judge it before printing the black parts
 - [ ] **Raceway coupon first:** 30 mm of ribbed channel + ribbed cover, in the silk silver, to test the cover
       snap (silk PLA is weaker between layers than PETG). File `cad/out/launch-raceway-coupon.3mf` (2026-12-15):
       gantry leg + deck leg (its 0.9 wall at the groove is the weak one), each a channel and a cover piece with

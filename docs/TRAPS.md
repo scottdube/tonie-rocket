@@ -442,6 +442,21 @@ and selected a different part. What worked: import the plate, Save Project as, t
 the cloud service to the H2D). A plain trimesh 3MF imports as "not from Bambu Lab, geometry and color only", so
 filaments can't be preset in it.
 
+## Bambu Studio CLI and a scripted project (2026-12-16)
+
+Building `cad/out/crt-screen-h2d.3mf` by script for Bambu Studio 02.09.02.62:
+- **No `<metadata name="Application">BambuStudio-…</metadata>` (and the BambuStudio xmlns) in
+  `3D/3dmodel.model` = the CLI silently ignores `Metadata/project_settings.config`** and slices with generic
+  defaults (Cool Plate, 200 °C, 0.2 layers, cubic infill). Grep the G-code header for the bed type and layer height.
+- **`--outputdir` must be absolute**: a relative one segfaulted (exit 139) after "the parent path out is not there".
+- **Values changed in `project_settings.config` must also be listed in `different_settings_to_system[0]`**
+  (semicolon list). Without that the GUI loaded them but showed the preset as modified and one field read
+  "23" when the file said 2; with the list it opened clean.
+- The running GUI ignores `open -a BambuStudio file.3mf` when a project is already open. File → Open Project
+  works (Go to Folder in the panel).
+- In the Device tab, the green button top right is **Calibration**, not Print plate (that one is only in
+  Prepare/Preview). Clicking it opened the calibration dialog; closed without starting.
+
 ## Fusion: 3MF export of a new component's occurrence can be empty (2026-12-16)
 
 `design_export` 3mf with target `CrtScreen:1` (and the other new CRT components) reported success and wrote a

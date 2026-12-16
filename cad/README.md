@@ -1045,6 +1045,15 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   Launch Button only for the umbilical cut tools). Volumes: faceplate 2212, screen 4405, carrier 4482, one lump each.
 - **Print files:** `out/crt-faceplate.3mf`, `out/crt-screen.3mf`, `out/crt-carrier.3mf` (exported by BODY:
   exporting the new occurrences wrote empty 3MFs, see TRAPS), `out/launch-console.3mf` re-exported (10 objects).
+- **Screen test print (sent 2026-12-16 11:47, Dover H2D, Scott: "print the screen first as a test"):**
+  `out/crt-screen-h2d.3mf`, a Bambu project made from `crt-screen.3mf`, laid nose face down: the whole 705 mm² front
+  face (the 30.4 × 23.2 nose) on the smooth PEI plate (Bambu "High Temp Plate", glue stick), pins straight up,
+  21.5 tall, no supports. Overhangs it has to bridge: the slab's 1.8 / 1.6 ledge at z 4 and the switch tab's
+  underside (~6 × 2.7, a cantilever) at z 6.5. Clear PETG (PolyLite PETG profile, AMS A1, right nozzle),
+  0.12 Fine, 2 walls, 7 top / 7 bottom layers (0.8), gyroid 15 % (tile 2 recipe); 179 layers, 29 m 25 s, 4.0 g.
+  Elephant foot compensation left at the template's 0.15. Check: face clarity, the 0.3 gap in the window,
+  the pins' roundness, the ledge and tab undersides. Built from the raceway's H2D project settings by script,
+  sliced in the GUI (TRAPS: Bambu CLI).
 - Renders: `out/crt-button-iso.png` (outside), `out/crt-button-face.png` (straight at the screen),
   `out/crt-button-inside.png` (carrier, console hidden).
 - **Open:** spring rate, LED Vf, switch size, the carrier's real install path past the pad (dry fit). The
