@@ -78,8 +78,9 @@ On the way: SN74AHCT125N buffer (12-14).
 - [ ] M3 × 8 pan/socket ×3 (backer to cover); M3 × 12 button ×2 + M3 nylock ×2 (console)
 - [ ] Check stock, else buy: M3 × 8 button ×4 (bell to deck), M3 × 8 flat ×5 (bell floor, console
       cover), M3 × 6 pan ×4 (board to posts), M3 × 8 pan + nut ×4 (speaker)
-- [ ] CRT button fasteners for SLN: M2 × 8 button head ×4 (M2 on record are socket heads at LRD only);
-      inserts #855 and microswitch #747, LEDs #762 and springs #1002 are on hand
+- [ ] CRT button fasteners for SLN: M2 × 8 button head ×4 (M2 on record are socket heads at LRD only)
+      + M2 × 10 ×2 for the switch (through its 6.4 body into 2 more #855 inserts); inserts #855, switch #748,
+      LEDs #762 and the 7 × 12.7 springs (L2-D3 assortment) are on hand
 
 ## 3. Make
 
@@ -135,12 +136,13 @@ Prints (files in `cad/out/`, PETG on the H2D)
       window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
       `cad/README.md` binder section
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
-- [ ] CRT button (Launch Button v25): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black),
+- [ ] CRT button (Launch Button v26): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black),
       screen plunger `crt-screen.3mf` (clear PETG, tile 2 recipe: 4 mm faces, gyroid 15 %; black mask on
       the front). `launch-console.3mf` carries the opening, screw holes and the pillar for the 4th insert
       (re-exported 12-16 for v24, so re-slice the console if it was already set up). Press the pillar's M2 insert
       from outside before the faceplate goes on. **Screen test sent 2026-12-16 11:47** (`crt-screen-h2d.3mf`,
-      face down, 0.12 Fine, ~29 min): judge it before printing the black parts
+      face down, 0.12 Fine, ~29 min): judge it before printing the black parts. **v26 (12-16) moved the tab
+      over the #748 roller and widened the pins to Ø5.6: reprint the screen** (re-slice from the new `crt-screen.3mf`)
 - [ ] **Raceway coupon first:** 30 mm of ribbed channel + ribbed cover, in the silk silver, to test the cover
       snap (silk PLA is weaker between layers than PETG). File `cad/out/launch-raceway-coupon.3mf` (2026-12-15):
       gantry leg + deck leg (its 0.9 wall at the groove is the weak one), each a channel and a cover piece with
@@ -189,8 +191,9 @@ Boards
 - [ ] Buck holds up on ~0.8 A peaks into the 4 Ω speaker
 - [ ] 22 AWG bends in the ~11 mm from the carrier terminals to the bell wall
 - [ ] LAUNCH backlight verdict (bench mockup)
-- [ ] CRT button measurements before printing: #1002 spring rate (cut to ~12 for ~2 N total), green LED #762
-      Vf (sets the 4 resistors), #747 switch body and lever (placeholder 6.4 × 19.8 is a guess)
+- [ ] CRT button measurements before printing the carrier: #748 mounting-hole height above the case bottom
+      (modeled mid-body, 5.1), spring length when solid (must be under 8.5, its length at the stops), green LED
+      #762 Vf (sets the 4 resistors). Spring rate done: 130–140 g at 3–4 mm (Scott 12-16)
 - [ ] CRT button dry fit: does the carrier go in past the gantry mount pad (notched for it, path not proven),
       does the plunger slide on its pins, does the tab trip the lever before the stop posts land
 - [ ] Countdown styles seen lit through the cover (needs all 109 LEDs wired)

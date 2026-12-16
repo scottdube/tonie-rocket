@@ -1055,7 +1055,20 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   before the posts land. **Bottoms out at 15.2** (4.3 total travel). Plan: tab meets the roller 0.5 down (19.0 above
   the case bottom) at rest; clicks after 1.5 of press (17.5); stop posts land at 2.0 (17.0), still 1.8 above
   bottom-out. #748 numbers: body 19.8 × 10.2 × 6.4, holes Ø2.46 at 9.5, roller top 19.5 / 17.5 click / 15.2 bottom. The screen's tab presses the roller.
-- **Springs:** 2 × #1002 (4.8 OD, ID 4.17) on the guide pins, cut to ~12 for ~2 N total; rate not measured.
+  **Remodeled for #748, Launch Button v26 + Assy v64 (2026-12-16):** the stand-in (now component
+  `Switch748Placeholder`) is the 19.8 × 10.2 × 6.4 body at w −14.3 → −24.5 plus lever and a 3 × 4.8 roller block, drawn
+  pressed 0.5 by the screen tab (roller top at w −5.5). The screen's tab moved over the roller:
+  ScrBody tab now x −39.07 → −46.0, y 149.3 → 155.3 (was y 142.8 → 148.8). Travel as planned: click after 1.5,
+  posts land at 2.0, 1.8 short of bottom-out. **Carrier switch wall** thickened to 4 mm (x −47.17 → −51.17,
+  w −10 → −24.5, CarSwWall/Extrude8; started at w −6 it cut 0.6 into the console's back wall, so the top 4 mm
+  stay 2 thick) with **2 × Ø3.2 × 3.5 M2 insert holes** from the switch side at y 141.05 / 150.55 (9.5 apart),
+  w −19.4. **Hole height on #748 is assumed mid-body (5.1 above the case bottom): not measured.**
+- **Springs:** 2 × the **7 OD × 12.7 free** spring from the L2-D3 assortment (Scott 12-16, ID ~6; nothing in
+  B2-R7C1 came close). Rate measured by Scott: **130–140 g at 3–4 mm** each = ~0.38 N/mm. Guide pins Ø3.6 → **Ø5.6**
+  (ScrPins2), carrier bores Ø4.0 → **Ø6.0** (CarMods). Rest gap screen → carrier 10.5 (w −5.5 → −16): preload
+  2.2 = ~0.8 N each, ~1.7 N for the pair; at the stops (2.0 in) 4.2 = ~1.6 N each, ~3.2 N pair. Compressed
+  length at the stops 8.5: check the spring is not solid by then. A Ø7.2 spring envelope on both pins hit nothing
+  (interference, stand-in deleted). Old plan (#1002, 4.8 OD) dropped: no stock spring near that size.
 - **Why the 4th screw goes into the console:** the console's +x mount pad (x −130 → −124.3, holds the gantry
   nyloc pockets, cannot move) sat where the carrier's lower-right boss was. A straight install along the
   normal drags the pad through anything in front of it, so the carrier lost that corner and the screw lands
@@ -1078,5 +1091,5 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   sliced in the GUI (TRAPS: Bambu CLI).
 - Renders: `out/crt-button-iso.png` (outside), `out/crt-button-face.png` (straight at the screen),
   `out/crt-button-inside.png` (carrier, console hidden).
-- **Open:** spring rate, LED Vf, switch size, the carrier's real install path past the pad (dry fit). The
+- **Open:** #748 mounting-hole height (assumed mid-body), spring solid length, LED Vf, the carrier's real install path past the pad (dry fit). The 12-16 screen test print predates v26 (tab moved, pins Ø5.6): reprint, and re-slice `crt-screen-h2d.3mf` from the new `crt-screen.3mf`. The
   photo's side handles are skipped: too small at this scale (Scott 12-16).
