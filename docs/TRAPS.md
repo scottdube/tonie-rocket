@@ -498,3 +498,7 @@ the opening sweeps through the pad. The CRT carrier first clashed (0.19 cm³) an
   although it reaches the NUC on the same IoT subnet: the zone firewall allows named hosts only.
   `flamelink.py` falls back to USB serial silently, so a key that "worked" may have gone over USB:
   test the network with `curl http://<ip>/`, not with key.py.
+- "Blue Bird Cottage" is WPA2/WPA3 transition (scan enc 7); the XIAO was refused there (reason 2,
+  then 39) with the password entered twice, while it joined the WPA2-only IoT SSID at once. Unproven
+  whether it is the password or the ESP32 trying SAE (WPA3) against UniFi; the SSID's case matters too
+  (lower-case gave reason 201, no AP found).
