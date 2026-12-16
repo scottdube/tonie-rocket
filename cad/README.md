@@ -688,6 +688,15 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   re-exported as 10 objects (Body1 red, Body2–7 white, Body13 red, BlackCore + IslandCore black).
   In Bambu Studio: assign colours per object, elephant foot 0, red + black at 100 % infill.
   Main doc **v37** links v10 (143/143 healthy, Bell 211395 mm³ unchanged).
+  **Print setup (2026-12-16, Scott):** face down on the smooth Engineering plate. Measured from the 3MF
+  (union of the 10 objects, Fusion z up = face down as exported): bed contact 733 mm², one real ceiling,
+  the inside of the back wall, 40 × 39 at z −94 (≈ 49 mm up), on tree supports inside the box, removed
+  through the open bottom. Bottom down was rejected: less overhang (30 × 28 under the top), but the
+  LAUNCH face would print as a vertical wall, which no coupon tested. **Filament layout:** white is only
+  in z −143 → −142.4 (3 layers) and black only in z −142.2 → −139.5 (BlackCore + IslandCore, behind the
+  red face), red in every layer. So red alone on the left nozzle (AMS HT), white + black on the right AMS:
+  one filament swap in the whole job. Rejected: black in the HT with red + white sharing the right
+  nozzle (a red/white swap twice in each of the 3 letter layers).
 - **LAUNCH backlight mockup (2026-12-12, Fusion doc `Tonie Rocket LAU Mockup` v3, project Shop /
   Tonie Rocket; the doc name is left over from the first, LAU-only version):** cut from a local
   copy of the Launch Button v8 (break_link of an inserted Launch Button), so it has the real letters,
