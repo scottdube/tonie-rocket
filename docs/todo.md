@@ -87,6 +87,10 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [ ] Charger boss `charger-boss.3mf`: v2 printed 12-14 (bore too loose, plug 2 mm low); **v4** = Ø10 bore, seat up 2 mm, 3 mm shorter above the flange. Reprint and check the plug is flush
 - [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins)
 - [ ] Launch console bottom cover `launch-bottom-cover.3mf`
+- [ ] Binder sensor pod `launch-binder.3mf` (9 objects: black cover, white pages and NASA letters, clear window,
+      red and yellow tabs). In Bambu turn it so the BASE (the pocket face) is on the plate; as imported it stands on
+      its spine. Glue it to the console top over the 2 pins, wires up through the Ø5 hole. `launch-console.3mf`
+      carries the pins and hole since 12-15 (Launch Button v12)
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
 - [ ] Raceway `launch-raceway.3mf` + snap covers `launch-cover-deck.3mf`, `launch-cover-gantry.3mf`
 - [ ] Deck drill jig `deck-drill-jig.3mf` *(check: was printing 12-11)*

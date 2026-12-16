@@ -217,6 +217,13 @@ splines and the A's small counter can't be offset that far. Pockets were left st
   worked: close the edited copy (edits lost), `doc_open` the lineage URN with force_api_open, redo
   the edits, save (v9 test, v10 real). So open a linked doc top-level BEFORE editing it. The stale
   "modified" v5 copy was only the old link, with v5's exact timeline.
+- **It happened again 2026-12-15** (binder sensor pod). The Launch Button was edited in the copy the
+  Assy had loaded (no tab); every feature verified, then `doc_save` returned true with the cloud still
+  at v10 and the doc modified. `doc_close` on that copy also failed ("still reads isValid=true"), so it
+  stays in the session, modified, and must never be saved. `doc_open` of the lineage URN with
+  force_api_open=true gave a separate top-level copy; save test v11, redo, v12. **Before the first edit
+  to any linked part doc: `doc_open(lineage, force_api_open=true)`, then a no-op `doc_save` (or one
+  feature then save) and check version_confirmed, before building anything long.**
 
 ## "Removed components are out of date" warning vs the API update (2026-12-12)
 

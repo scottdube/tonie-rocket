@@ -126,12 +126,17 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     component (launch parts doc), set at a slight angle in plan so it looks put down, **glued** to the top
     (no screws or inserts), wires through one hole from the console up into the binder's pocket. Spine to
     the room reads **NASA** in plain letters (no meatball/worm logo in this public repo: protected
-    insignia); sensor looks up through a clear "label window" in the front cover. Not modeled; board size
-    from the listing until the VEML7700 arrives (PO-0332, placed 12-15). Rejected the same evening: sun-sensor
-    hood, warning-light lens, guarded switch (Scott "not sold"). Flat top available: 50 × 34.5 (≈45 × 32
-    inside the r2.5 rounds). **It may hang over (Scott: "hanging over is what sells it"):** full
-    size ~44 × 30, turned a few degrees, "just enough to break the lines"; the wire hole stays under the
-    part that sits on the flat.
+    insignia); sensor looks up through a clear "label window" in the front cover. Rejected the same
+    evening: sun-sensor hood, warning-light lens, guarded switch (Scott "not sold"). Flat top available:
+    50 × 34.5 (≈45 × 32 inside the r2.5 rounds). **It may hang over (Scott: "hanging over is what sells
+    it"), "just enough to break the lines".**
+  - **Modeled 2026-12-15 (Launch Button v12, Assy v56):** 40 × 36 × 9.5 (real-binder proportions at ~2×),
+    spine across the console facing the room, turned 6°, overhangs the console's back edge ~7 mm
+    (clear of everything in the Assy, checked v56); the wire hole
+    (Ø5) sits under the part on the flat. Sensor pocket 26.5 × 19 × 8.3 deep from the base, board size
+    from the listing until the VEML7700 arrives (PO-0332, placed 12-15): measure it then. Prints base
+    down, so the 2 locating pins (Ø2 × 2) are on the CONSOLE top and the binder has Ø2.4 holes
+    (Scott: "depending on print orientation the pins could come out of the console top"). Detail: `cad/README.md`, Launch console section.
   - **Earlier proposal (2026-12-15, superseded by the line above; its fit check kept):** under the flat top of
     the LAUNCH console, looking up through a small window. The bell sits between it and the flame,
     and the raceway already runs from the console into the bell, so it is 4 more wires on a path that
