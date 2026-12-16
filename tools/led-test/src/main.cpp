@@ -8,6 +8,7 @@
 //   a = diffusion coupon: warm orange, every LED   e = warm orange, every other LED
 //       (stands in for 60/m; cad/coupon/README.md)
 //   + / - = brightness cap up / down by 10
+//   i = Wi-Fi status and IP (bench_net.h: keys and uploads over the shop Wi-Fi)
 //   z = toggle warm colors on the bottom 4 LEDs of L1 and R1 in the launch roar (-e full)
 //   y / Y = launch roar centre brightness -/+ 0.1, u / U = its colors pulled up -/+ 0.1
 //   x = CRT green diffusion test (2026-12-16): only the bottom 3 LEDs of run C (R1 on -e left-r1), pure green (the
@@ -403,6 +404,31 @@ void drawLaunch(float t, float lt) {
   strip.show();
 }
 
+// ---- Console: everything printed goes to USB serial and, during a network request, back to the
+// caller too. Keys come from USB serial or from the network (bench_net.h), through one queue.
+struct Tee : Print {
+  String cap_;                       // what the current network request printed
+  bool capturing = false;
+  size_t write(uint8_t c) override {
+    Serial.write(c);
+    if (capturing && cap_.length() < 2048) cap_ += (char)c;
+    return 1;
+  }
+  size_t write(const uint8_t *b, size_t n) override { for (size_t i = 0; i < n; i++) write(b[i]); return n; }
+} con;
+String inq;                          // keys waiting to be handled
+int nextKey(uint32_t waitMs = 0) {   // next queued key; waits for USB serial up to waitMs ('#' + 6 hex)
+  uint32_t t0 = millis();
+  while (!inq.length()) {
+    if (Serial.available()) { inq += (char)Serial.read(); break; }
+    if (millis() - t0 >= waitMs) return -1;
+    delay(1);
+  }
+  char c = inq[0]; inq.remove(0, 1); return c;
+}
+void handleKey(char raw);
+#include "bench_net.h"
+
 void setup() {
   Serial.begin(115200);
   buildChain();
@@ -414,63 +440,85 @@ void setup() {
     ph1[i] = random(0, 628) / 100.0f;
     spd[i] = 0.7f + random(0, 60) / 100.0f;
   }
+  netBegin();
 }
 
-void loop() {
-  while (Serial.available()) {
-    char k = tolower(Serial.read());
-    if (k == 'f') { mode = FLAME; demo = false; Serial.printf("flame, look %s\n", LOOK_NAME[look]); }
-    else if (k == 'v') { look = Look((look + 1) % N_LOOKS); mode = FLAME; demo = false; Serial.printf("look %s\n", LOOK_NAME[look]); }
-    else if (k == 'd') { demo = true; demoSince = millis(); look = L_CLASSIC; mode = FLAME; Serial.printf("demo: look %s\n", LOOK_NAME[look]); }
-    else if (k == 'l') { mode = LAUNCH; launchStart = millis(); Serial.println("launch"); }
+void handleKey(char raw) {
+    char k = tolower(raw);
+    if (k == 'f') { mode = FLAME; demo = false; con.printf("flame, look %s\n", LOOK_NAME[look]); }
+    else if (k == 'v') { look = Look((look + 1) % N_LOOKS); mode = FLAME; demo = false; con.printf("look %s\n", LOOK_NAME[look]); }
+    else if (k == 'd') { demo = true; demoSince = millis(); look = L_CLASSIC; mode = FLAME; con.printf("demo: look %s\n", LOOK_NAME[look]); }
+    else if (k == 'l') { mode = LAUNCH; launchStart = millis(); con.println("launch"); }
     else if (k == '#') {               // hold an arbitrary color: '#' + 6 hex digits
       char hex[7] = {0};
-      if (Serial.readBytes(hex, 6) == 6) {
+      int got = 0;
+      for (int c; got < 6 && (c = nextKey(1000)) >= 0; ) hex[got++] = c;
+      if (got == 6) {
         uint32_t c = strtoul(hex, nullptr, 16);
         holdColor = c; cdColor = c; crtColor = c;
         mode = HOLD; fillScaled(c >> 16, (c >> 8) & 0xFF, c & 0xFF);
-        Serial.printf("HOLD #%s (cap %u)\n", hex, cap);
+        con.printf("HOLD #%s (cap %u)\n", hex, cap);
       }
     }
-    else if (k == 'p') { mode = BREATHE; breathT0 = millis() / 1000.0f; Serial.printf("breathe %06X\n", (unsigned)holdColor); }
-    else if (k == 'x') { mode = CRT; Serial.printf("CRT test #%06X on LEDs %u %u %u (cap %u)\n", (unsigned)crtColor, CRT_MAP[0], CRT_MAP[1], CRT_MAP[2], cap); }
-    else if (k == 'm') { squeeze = !squeeze; Serial.printf("squeeze %s\n", squeeze ? "on" : "off"); }
-    else if (k == 'c') { mode = CYCLE; lastCycle = 0; Serial.println("cycle"); }
+    else if (k == 'p') { mode = BREATHE; breathT0 = millis() / 1000.0f; con.printf("breathe %06X\n", (unsigned)holdColor); }
+    else if (k == 'x') { mode = CRT; con.printf("CRT test #%06X on LEDs %u %u %u (cap %u)\n", (unsigned)crtColor, CRT_MAP[0], CRT_MAP[1], CRT_MAP[2], cap); }
+    else if (k == 'm') { squeeze = !squeeze; con.printf("squeeze %s\n", squeeze ? "on" : "off"); }
+    else if (k == 'c') { mode = CYCLE; lastCycle = 0; con.println("cycle"); }
     else if (k >= '1' && k <= '3') {
       holdCount = k - '0'; mode = COUNT; drawCount(holdCount, 1);
-      Serial.printf("count %u, %s (cap %u)\n", holdCount, STYLE_NAME[cstyle], cap);
+      con.printf("count %u, %s (cap %u)\n", holdCount, STYLE_NAME[cstyle], cap);
     }
     else if (k == 'k') {
       cstyle = CStyle((cstyle + 1) % N_STYLES);
       if (mode == COUNT) drawCount(holdCount, 1);
-      Serial.printf("style %s\n", STYLE_NAME[cstyle]);
+      con.printf("style %s\n", STYLE_NAME[cstyle]);
     }
-    else if (k == 'j') { mode = COUNTRUN; countStart = millis(); Serial.printf("countdown, %s\n", STYLE_NAME[cstyle]); }
+    else if (k == 'j') { mode = COUNTRUN; countStart = millis(); con.printf("countdown, %s\n", STYLE_NAME[cstyle]); }
     else if (k == 'a' || k == 'e') {   // coupon test: fixed warm orange, all or every other
       mode = HOLD;
       strip.clear();
       for (uint16_t i = 0; i < NUM_LEDS; i += (k == 'a' ? 1 : 2))
         strip.setPixelColor(i, strip.Color(255 * cap / 255, 100 * cap / 255, 0));
       strip.show();
-      Serial.printf("HOLD orange %s (cap %u)\n", k == 'a' ? "all" : "every other", cap);
+      con.printf("HOLD orange %s (cap %u)\n", k == 'a' ? "all" : "every other", cap);
     }
-    else if (k == 'z') { spreadL1R1 = !spreadL1R1; Serial.printf("L1/R1 bottom warm %s\n", spreadL1R1 ? "ON" : "OFF"); }
-    else if (k == 'y' || k == 'Y' || k == 'u' || k == 'U') {
-      if (k == 'y' || k == 'Y') CENTRE_GAIN = constrain(CENTRE_GAIN + (k == 'Y' ? 0.1f : -0.1f), 0.0f, 2.0f);
-      else CENTRE_UP = constrain(CENTRE_UP + (k == 'U' ? 0.1f : -0.1f), 0.0f, 2.0f);
-      Serial.printf("centre gain %.1f, color-up %.2f, warm %.2f\n", CENTRE_GAIN, CENTRE_UP, CENTRE_WARM);
+    else if (k == 'i') {               // network status (bench_net.h)
+#ifdef BENCH_NET
+      con.printf("wifi %s (status %d), ip %s, rssi %d\n", WiFi.status() == WL_CONNECTED ? "up" : "down",
+                 (int)WiFi.status(), WiFi.localIP().toString().c_str(), WiFi.RSSI());
+      con.printf("  disconnects %d, last reason %d, events %s\n", discCount, lastDiscReason, wifiEvents.c_str());
+      if (raw == 'I') {                // scan: is the shop SSID seen, and how strong
+        int n = WiFi.scanNetworks();
+        for (int j = 0; j < n; j++)
+          if (WiFi.SSID(j) == WIFI_SSID) con.printf("  seen: ch %d rssi %d\n", WiFi.channel(j), WiFi.RSSI(j));
+        con.printf("  %d networks in the scan\n", n);
+      }
+#else
+      con.println("no wifi in this build (no src/wifi_secrets.h)");
+#endif
+    }
+    else if (k == 'z') { spreadL1R1 = !spreadL1R1; con.printf("L1/R1 bottom warm %s\n", spreadL1R1 ? "ON" : "OFF"); }
+    else if (k == 'y' || k == 'u') {   // raw, not k: Y / U go up (tolower had made them go down)
+      if (k == 'y') CENTRE_GAIN = constrain(CENTRE_GAIN + (raw == 'Y' ? 0.1f : -0.1f), 0.0f, 2.0f);
+      else CENTRE_UP = constrain(CENTRE_UP + (raw == 'U' ? 0.1f : -0.1f), 0.0f, 2.0f);
+      con.printf("centre gain %.1f, color-up %.2f, warm %.2f\n", CENTRE_GAIN, CENTRE_UP, CENTRE_WARM);
     }
     else if (k == '+' || k == '-') {
       cap = constrain(cap + (k == '+' ? 10 : -10), 10, 255);
-      Serial.printf("cap %u\n", cap);
+      con.printf("cap %u\n", cap);
     } else {
       for (size_t i = 0; i < N_STEPS; i++)
         if (steps[i].key == k) {
           mode = HOLD; fillScaled(steps[i].r, steps[i].g, steps[i].b);
-          Serial.printf("HOLD %s (cap %u)\n", steps[i].name, cap);
+          con.printf("HOLD %s (cap %u)\n", steps[i].name, cap);
         }
     }
-  }
+}
+
+void loop() {
+  while (Serial.available()) inq += (char)Serial.read();
+  for (int c; (c = nextKey()) >= 0; ) handleKey(c);
+  netLoop();
   uint32_t now = millis();
   float t = now / 1000.0f;
   if (mode == CRT) {               // redrawn every frame so + / - act at once
@@ -485,7 +533,7 @@ void loop() {
   if (mode == FLAME) {
     if (demo && now - demoSince >= DEMO_MS) {
       look = Look((look + 1) % N_LOOKS); demoSince = now;
-      Serial.printf("demo: look %s\n", LOOK_NAME[look]);
+      con.printf("demo: look %s\n", LOOK_NAME[look]);
     }
     drawLook(t);
   }
@@ -495,7 +543,7 @@ void loop() {
     float lt = (now - launchStart) / 1000.0f;
     if (lt >= 27.0f) {           // hand over to the sky-blue breathing, starting at its floor
       mode = BREATHE; holdColor = SKY; breathT0 = t;
-      Serial.printf("breathe %06X\n", (unsigned)holdColor);
+      con.printf("breathe %06X\n", (unsigned)holdColor);
     }
     else drawLaunch(t, lt);     // white burst at ignition, then the orange flame grows
   } else if (mode == COUNTRUN) {
@@ -505,7 +553,7 @@ void loop() {
     if (ct >= 3.0f) {
       mode = LAUNCH;
       launchStart = now - (uint32_t)(LAUNCH_IGNITE_S * 1000);   // skip the launch's pre-roll
-      Serial.println("launch (from ignition)");
+      con.println("launch (from ignition)");
     } else {
       uint8_t n = 3 - (uint8_t)ct;
       float tb = ct - floorf(ct);
@@ -543,7 +591,7 @@ void loop() {
   } else if (mode == CYCLE && now - lastCycle >= 1000) {
     const Step &s = steps[cycleIdx];
     fillScaled(s.r, s.g, s.b);
-    Serial.printf("cycle %s\n", s.name);
+    con.printf("cycle %s\n", s.name);
     cycleIdx = (cycleIdx + 1) % N_STEPS;
     lastCycle = now;
   }
