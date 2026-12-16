@@ -12,6 +12,21 @@ writes `{id: done}` to a scratch JSON, runs `python3 tools/todo_page.py --apply 
 republishes `tools/todo-page/index.html`. **Sync before rewording an item** (its id is its first line)
 and **republish after every edit to this file**, or the page shows the old list.
 
+## 0. Dates: everything shot before leaving SLN Sun 2027-01-03
+
+Set 2026-12-16 from the film storyboard (`docs/build-video.md`, "Shooting deadline"). The camera
+dates are build deadlines: each one needs the build to be there first. Nothing planned 12-24 or 12-25.
+
+- [ ] **By Thu 12-17:** a Toniebox and some Tonies at SLN for the bench close-ups (with the coupons and flame tiles)
+- [ ] **By Fri 12-18:** primer + 2K bought; firmware session started (`docs/firmware-kickoff.md`)
+- [ ] **Thu 12-17 to Fri 12-18, steel day:** cut the fifth shelf; deburr, blast and bend all five; cut, bend and weld the top bracket
+- [ ] **Sat 12-19:** whole flame lit in the dark on `tools/led-test` (no firmware needed)
+- [ ] **By Mon 12-21:** console, CRT button, binder, bell floor, cord cover printed; deck holes drilled through the jig
+- [ ] **Sat 12-19 to Tue 12-22:** paint, then ~5 days for the 2K to cure
+- [ ] **Before 12-27:** carrier milled and stuffed, firmware running the launch
+- [ ] **Sun 12-27 to Mon 12-28:** assembly, hung on the wall
+- [ ] **Tue 12-29: hero launch** (12-30 to 1-2 free for a reshoot)
+
 ## 1. Decisions (Scott's call)
 
 - [ ] **Idle look:** pale sky blue breathing (#22343B, liked on the bench 12-13) instead of "flame off"?
@@ -154,6 +169,12 @@ Boards
       - Probe run 3.5 min (measured); estimated cutting: isolation ~20 min, clear ~3, outline ~1.5.
       - ETS bias with T610 (planned): not reported, still unmeasured.
 - [ ] Mill the carrier (`kicad/carrier-mill/`): blanks here since 2026-12-16
+      Job made 2026-12-16: `~/PCBMill/carrier` (files `kicad/carrier-mill/fab/`, 89 holes on 4 bits, annulus
+      all ≥ 0.25). Set like the flame bus (iso width 0.03, zwork −0.0035); blank 150 × 100, 150 along X;
+      thickness 0.059 nominal (**caliper it**), outline −0.066 in 5 passes. Ø96 board on a 100 blank leaves
+      ~0.8 mm a side past the outline cutter: hold it by the 150 ends. Still open: 10 sliver FAILs at
+      iso 0.03 (three are islands of 155, 14 and 5 mm²; the rest under 1.5 mm²) to look at before cutting;
+      check 2 (mirror) FAILs but is a false alarm, holes checked 89/89 (pcbmill issue 009); probe map at the mill.
 
 ## 4. Test and fit
 
