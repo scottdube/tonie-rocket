@@ -677,6 +677,8 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   LED than modeled: ~2 mm free instead of ~1.2, still bend its leads flat at once. Volume
   1413.3 mm³ = hand number. Interference clean in the Launch Button doc; main doc v35 shows only
   the two known overlaps. `cad/out/launch-backlight.3mf`. Print back wall down, no supports.
+  **Superseded 2026-12-16 (Launch Button v27):** flat top with a window for a 6-pixel WS2812B strip; the
+  #760 pockets are unused. See the CRT section, v27.
 - **LAUNCH wall to the coupon recipe, Launch Button v10 (2026-12-12; v9 = save test):** the settled
   coupon layering carried into the real console. **0.8 red face** (Body1) round a **BlackCore**
   #202020 at x −167.3..−124.3, y 55.2..69.22, z −142.2..−139.5 (sketch BlackCoreOutline on
@@ -1000,7 +1002,7 @@ gluing separately printed bands (tiny parts, and the H2D prints both colors in o
 - Render: `out/launch-raceway-hose.png`.
 
 
-## CRT LAUNCH button (Launch Button v25, Assy v63, 2026-12-16)
+## CRT LAUNCH button (Launch Button v27, Assy v65, 2026-12-16)
 
 Replaces the Fayelume 24 mm button (dropped for terrible quality, Scott 12-16). Green-screen "CRT" from the 1968 Mission Control console photo
 Scott picked (S68-55742). All in the Launch Button doc; the slope face's sketch frame is the reference:
@@ -1103,9 +1105,24 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   ~2.5 behind the screen's back at rest, ~0.5 when pressed to the stops, ~10.5 behind the face. And #762 is a
   CLEAR lens (narrow beam), not a wide flat SMD. Expect four hot spots; the test above is the optimistic case.
   **Brightness (Scott, same rig):** 90 → 70 not visible, 30 clearly dimmer; **40 of 255 pure green is the starting
-  point** ("a glow instead of a brightness"). Tune again in the real carrier. Proposed and not yet decided: WS2812B
-  strip pieces on the carrier instead of the #762s, on one data chain with the LAUNCH backlight so each can run its own pattern.
+  point** ("a glow instead of a brightness"). Tune again in the real carrier. Proposed here, then **built in v27
+  (below, Scott 12-16: "Go ahead")**.
+- **v27 (Assy v65, 2026-12-16): strips instead of discrete LEDs** (Scott: one 4-LED strip, not 2 × 2, to save
+  soldering; console and CRT on one data chain so each can run its own pattern). **CrtCarrier:** the 4 #762 holes
+  filled (Extrude11); a box behind the plate (Extrude13) holds a **4-pixel WS2812B piece** (144/m, the flame's
+  12 × 2.2 strip) in a 28.2 × 12.4 pocket with slots at both ends for the leads (Extrude14, sketch CarStripTray).
+  The strip lies ~15 behind the screen's back, the distance of the good bench test, centred 2 off the screen centre.
+  **Backlight hood (Body2):** sloped roof filled flat at z −131 (Extrude8; the Fayelume thread it dodged is gone),
+  cavity re-cut with a 1.2 top (Extrude9), an 8 × 39.8 window in the top (Extrude10) for a **6-pixel strip lying
+  face down over the letters**, and both end walls notched 2 × 8, 2.2 deep for its leads (Extrude12, sketch
+  BlStripEnds). The 3 × #760 pockets are no longer used. **Room above the hood is tight:** a dummy strip on the
+  window ledges cleared the console at 1.2 tall but hit it at 2.2 (0.0115 cm³) at the back corner (x −125.9,
+  y 67.8). The real strip is 2.2 thick but sits partly down in the window; check it at the dry fit, and sand
+  the strip's back corner side of the hood top if it binds. Interference in the Launch Button doc after v27: only the old
+  PodDrillJig vs Console pair. Files: `out/crt-carrier.3mf`, `out/launch-backlight.3mf` (both exported by body
+  after unhiding; see TRAPS). Data chain: carrier board D1 → U1 gate D → R2 330R → J7.2 → CRT strip (4) →
+  LAUNCH strip (6); +5 V and GND from J7.3/J7.4.
 - Renders: `out/crt-button-iso.png` (outside), `out/crt-button-face.png` (straight at the screen),
   `out/crt-button-inside.png` (carrier, console hidden).
-- **Open:** #748 mounting-hole height (assumed mid-body), spring solid length, LED Vf, the carrier's real install path past the pad (dry fit). The 12-16 screen test print predates v26 (tab moved, pins Ø5.6): reprint, and re-slice `crt-screen-h2d.3mf` from the new `crt-screen.3mf`. The
+- **Open:** #748 mounting-hole height (assumed mid-body), spring solid length, the carrier's real install path past the pad (dry fit), the backlight strip's room above the hood (dry fit). The 12-16 screen test print predates v26 (tab moved, pins Ø5.6): reprint **with supports under the shoulder ledge and the tab**, re-sliced from the new `crt-screen.3mf` (copied to Downloads as `crt-screen-v26.3mf` 12-16 for Scott to open). The
   photo's side handles are skipped: too small at this scale (Scott 12-16).

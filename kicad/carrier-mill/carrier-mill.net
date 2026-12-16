@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/scottdube/code/tonie-rocket/kicad/carrier-mill/carrier-mill.kicad_sch")
-		(date "2026-12-15T10:13:45")
+		(date "2026-12-16T14:15:26")
 		(tool "Eeschema 10.0.3")
 		(sheet
 			(number "1")
@@ -201,7 +201,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "377e0a9e-33e3-55b6-8d45-f7c9a3d60984")
+			(tstamps "f624ac99-727b-5c50-b826-5738079c22c9")
 			(units
 				(unit
 					(name "A")
@@ -255,7 +255,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cd2e5489-94fd-5734-945c-f1a6d576745b")
+			(tstamps "3aaf5997-51d8-5b33-b1df-0a29739d946b")
 			(units
 				(unit
 					(name "A")
@@ -363,7 +363,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4c657ac5-c4f7-5b37-82b2-7b672e42b8e2")
+			(tstamps "00fca3bd-b45e-5ddd-9a5d-e9efc1ce0806")
 			(units
 				(unit
 					(name "A")
@@ -410,7 +410,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8bada934-10d3-584e-a439-ebad654b3783")
+			(tstamps "69c19c15-f366-5af5-85e9-c555f46da16c")
 			(units
 				(unit
 					(name "A")
@@ -457,7 +457,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d70e7389-6998-508b-9cda-a529d6be8a91")
+			(tstamps "e15fde6c-7b53-5eb8-9ea9-a9b00279c591")
 			(units
 				(unit
 					(name "A")
@@ -504,7 +504,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ba596684-7dfa-5edd-b5ee-a4a3c823f9f0")
+			(tstamps "82784ac7-68e1-5b47-9ddb-2997af5accf5")
 			(units
 				(unit
 					(name "A")
@@ -986,7 +986,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "30a8667d-294a-5afd-b111-57e6e5f39efb")
+			(tstamps "f1d54809-e428-5427-93a4-bbd3ed095994")
 			(units
 				(unit
 					(name "A")
@@ -1043,7 +1043,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8fadb6ca-fb2d-531f-96ce-908fe4bb9614")
+			(tstamps "80b780e9-ed6e-5c28-9a7a-29b71f0da790")
 			(units
 				(unit
 					(name "A")
@@ -1100,7 +1100,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "40d0edc7-83a3-53cd-a73f-2122058ce424")
+			(tstamps "29f2aeb1-60ed-5e9e-ba5f-79990f5f9c3a")
 			(units
 				(unit
 					(name "A")
@@ -1176,59 +1176,6 @@
 			)
 		)
 		(comp
-			(ref "Q1")
-			(value "AO3400A")
-			(footprint "Package_TO_SOT_SMD:SOT-23")
-			(datasheet "~")
-			(fields
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet") "~")
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Transistor_FET")
-				(part "Q_NMOS_GSD")
-				(description "N-MOSFET transistor, gate/source/drain")
-			)
-			(property
-				(name "Sheetname")
-				(value "")
-			)
-			(property
-				(name "Sheetfile")
-				(value "carrier-mill.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "transistor NMOS N-MOS N-MOSFET")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "3d58eb66-8e79-534f-b20a-fae855182807")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "R1")
 			(value "1k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
@@ -1284,7 +1231,7 @@
 		)
 		(comp
 			(ref "R2")
-			(value "100R")
+			(value "330R")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(datasheet "~")
 			(fields
@@ -1321,61 +1268,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6e7203e0-3d1b-51f8-9efc-2bc89212caf3")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R3")
-			(value "100k")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
-			(datasheet "~")
-			(fields
-				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
-				(field
-					(name "Datasheet") "~")
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "")
-			)
-			(property
-				(name "Sheetfile")
-				(value "carrier-mill.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "679232dd-cf8b-53ce-b3fa-57f5d663cd9b")
+			(tstamps "3d58eb66-8e79-534f-b20a-fae855182807")
 			(units
 				(unit
 					(name "A")
@@ -1429,7 +1322,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "548b1c44-55b2-5050-abba-47366e308dc5")
+			(tstamps "c9459494-c522-58ec-8f97-cb995ca3c97c")
 			(units
 				(unit
 					(name "A")
@@ -1483,7 +1376,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "29f2aeb1-60ed-5e9e-ba5f-79990f5f9c3a")
+			(tstamps "5d325a53-6abf-5009-98da-3d008f6815f6")
 			(units
 				(unit
 					(name "A")
@@ -1537,7 +1430,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "910c6711-dd6c-51d7-99fb-12eeece174cd")
+			(tstamps "5e6789d9-1b59-5e11-a2a8-67a034c24655")
 			(units
 				(unit
 					(name "A")
@@ -1554,6 +1447,60 @@
 		)
 		(comp
 			(ref "R11")
+			(value "0R link")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
+			(datasheet "~")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
+				(field
+					(name "Datasheet") "~")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier-mill.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1aef0fac-9ca0-501a-b318-0166e4457ea1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
 			(value "0R link")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(datasheet "~")
@@ -1591,7 +1538,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b3b1a386-bdfe-5c79-b4c7-5187f4d0a9ad")
+			(tstamps "da25713c-958f-54ea-8d8e-359f6421dc7e")
 			(units
 				(unit
 					(name "A")
@@ -1607,7 +1554,7 @@
 			)
 		)
 		(comp
-			(ref "R12")
+			(ref "R13")
 			(value "0R link")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(datasheet "~")
@@ -1645,7 +1592,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "69c19c15-f366-5af5-85e9-c555f46da16c")
+			(tstamps "ea8580bd-5ded-56e0-8bd0-9c28404778f2")
 			(units
 				(unit
 					(name "A")
@@ -1699,9 +1646,9 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b73746cf-3f20-5031-82cc-9ddd34142e17" "f624ac99-727b-5c50-b826-5738079c22c9"
-				"7c0b036e-8c9b-5152-9f15-2e640a23ee95" "d9916ef0-b75c-5642-9d9d-324c0c999754"
-				"3db6b1ad-f014-51f7-abf6-bc49e7ee1b32"
+			(tstamps "d97b4781-d4c7-5f37-9186-c1550d289f50" "404109dd-1ca6-563e-b491-aa32fed33aa8"
+				"4ed4eb40-1b2f-51e8-b1c4-546ef1cee42d" "c2aa3faf-a4bf-5585-9d73-f424126e5389"
+				"1cae0f2a-8aff-5efe-ab33-273ff855aa89"
 			)
 			(units
 				(unit
@@ -2239,42 +2186,6 @@
 					(name "Description") "Mounting Hole without connection")
 			)
 		)
-		(libpart
-			(lib "Transistor_FET")
-			(part "Q_NMOS_GSD")
-			(description "N-MOSFET transistor, gate/source/drain")
-			(fields
-				(field
-					(name "Reference") "Q")
-				(field
-					(name "Value") "Q_NMOS_GSD")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "N-MOSFET transistor, gate/source/drain")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "G")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "S")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "D")
-					(type "passive")
-				)
-			)
-		)
 	)
 	(libraries
 		(library
@@ -2296,10 +2207,6 @@
 		(library
 			(logical "Mechanical")
 			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
-		)
-		(library
-			(logical "Transistor_FET")
-			(uri "${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym")
 		)
 	)
 	(nets
@@ -2377,16 +2284,6 @@
 			(node
 				(ref "U1")
 				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U1")
-				(pin "12")
-				(pintype "input")
-			)
-			(node
-				(ref "U1")
-				(pin "13")
 				(pintype "input")
 			)
 			(node
@@ -2517,6 +2414,63 @@
 		)
 		(net
 			(code "9")
+			(name "/CON_5V")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "11")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "10")
+			(name "/CON_DIN")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/CON_IO")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "12")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "12")
 			(name "/FLAME_5V")
 			(class "Default")
 			(node
@@ -2531,7 +2485,7 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "13")
 			(name "/FLAME_DIN")
 			(class "Default")
 			(node
@@ -2547,7 +2501,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "14")
 			(name "/FLAME_IO")
 			(class "Default")
 			(node
@@ -2563,7 +2517,7 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "15")
 			(name "/GND")
 			(class "Power,Default")
 			(node
@@ -2647,22 +2601,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "Q1")
-				(pin "2")
-				(pinfunction "S_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R11")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R11")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "R12")
 				(pin "1")
 				(pintype "passive")
@@ -2673,7 +2611,12 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R3")
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -2684,13 +2627,18 @@
 			)
 			(node
 				(ref "U1")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U1")
 				(pin "7")
 				(pinfunction "GND_7")
 				(pintype "power_in")
 			)
 		)
 		(net
-			(code "13")
+			(code "16")
 			(name "/I2S_BCLK")
 			(class "Default")
 			(node
@@ -2707,7 +2655,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "17")
 			(name "/I2S_DIN")
 			(class "Default")
 			(node
@@ -2724,7 +2672,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "18")
 			(name "/I2S_LRC")
 			(class "Default")
 			(node
@@ -2737,60 +2685,6 @@
 				(ref "J6")
 				(pin "1")
 				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "16")
-			(name "/LED_GATE")
-			(class "Default")
-			(node
-				(ref "Q1")
-				(pin "1")
-				(pinfunction "G_1")
-				(pintype "input")
-			)
-			(node
-				(ref "R2")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R3")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "17")
-			(name "/LED_GATE_IO")
-			(class "Default")
-			(node
-				(ref "J4")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R2")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "18")
-			(name "/LED_K")
-			(class "Default")
-			(node
-				(ref "J7")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q1")
-				(pin "3")
-				(pinfunction "D_3")
 				(pintype "passive")
 			)
 		)
@@ -2920,16 +2814,6 @@
 			(node
 				(ref "U1")
 				(pin "6")
-				(pintype "tri_state+no_connect")
-			)
-		)
-		(net
-			(code "28")
-			(name "unconnected-(U1-Pad11)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "11")
 				(pintype "tri_state+no_connect")
 			)
 		)

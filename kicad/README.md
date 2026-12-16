@@ -141,7 +141,8 @@ trim them flush. The bell's inner wall is ~11 mm beyond the board rim (Ø118 at 
 
 ## One-sided mill version (`carrier-mill/`, 2026-12-13)
 
-Same schematic generator with `--mill` (different pin map, DIP-14 buffer, J7 order, and since
+Same schematic generator with `--mill` (different pin map, DIP-14 buffer, J7 = BTN, DIN, GND, +5V with
+the console on WS2812B through U1 gate D since 2026-12-16 (no MOSFET), and since
 2026-12-15 a fifth terminal **J10 LIGHT** = SDA (D6), SCL (D7), GND, 3V3 for a VEML7700 on the left rim:
 see `docs/carrier-board.md`, "Mill version laid out"). The board is `gen_pcb_mill.py`: placement in `PLACE`,
 route order in `ROUTE_PLAN` (the first `PINNED` entries fixed, the rest in `DEFAULT_ORDER`), the
@@ -168,10 +169,15 @@ iCloud-evicted plugin icon in `~/Documents/KiCad/10.0/3rdparty` blocks its start
 
 Search a new order after a placement change: `SEARCH=1 ORDER_SEED=n $P gen_pcb_mill.py /tmp/x.kicad_pcb`
 prints `SCORE unconnected failed hops`. Give a scratch path: every run without `SEARCH` rewrites
-`carrier-mill/links.json`. `NOPOUR=1` skips the pour (faster renders).
+`carrier-mill/links.json`. `NOPOUR=1` skips the pour (faster renders). **`unconnected` counts each hop
+twice** (a hop is two pads joined only by a future link), so `6 0 3` is fully routed with 3 links.
+`SAVEB=<path>` saves the search board, for a `kicad-cli pcb drc` look at what is open.
+Link symbols are spaced 22.86 on the sheet (were 15.24 until 2026-12-16: two links of different
+nets touched there and shorted CON_DIN to GND in the netlist; ERC calls it multiple_net_names).
 
-STEP for Fusion: `carrier-mill/carrier-mill.step` (2026-12-13, re-exported 2026-12-15 with J10; the
-Fusion doc `Tonie Rocket Carrier Board` still holds the 12-13 one until it is re-imported), origin = board centre (`--user-origin 150x100mm`),
+STEP for Fusion: `carrier-mill/carrier-mill.step` (2026-12-13, re-exported 2026-12-15 with J10 and
+2026-12-16 for the console strips; the Fusion doc `Tonie Rocket Carrier Board` still holds the 12-13
+one until it is re-imported), origin = board centre (`--user-origin 150x100mm`),
 1.5 mm board, tracks, pour and silk included (silk since 2026-12-13: without `--include-silkscreen` the STEP has none; pads since the same day: without `--include-pads` every track ends at a bare hole, which Scott read as missing pads). KiCad's +Z is the component side, so flip it in Fusion: the
 board hangs component side down. **The modules are in it** (since 2026-12-13): the MAX98357A, XIAO
 ESP32S3 PLUS and LM2596 models exported from Scott's Fusion docs into `carrier-mill/3d/` (sources and

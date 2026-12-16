@@ -54,6 +54,9 @@ dates are build deadlines: each one needs the build to be there first. Nothing p
       gantry mount pad blocks the fourth carrier boss). Side handles from the photo skipped: too small at this scale (Scott 12-16).
       **Widened the same day (Launch Button v24, Assy v62):** window 22 × 20 → 31 across × 24 along the slope, bezel
       narrower, faceplate outside unchanged, LEDs spread to ±8 across (Scott: wider screen, narrower bezel).
+      **v27 (Assy v65, 12-16, Scott "Go ahead"):** the 4 × #762 and the 3 × #760 backlight LEDs are replaced
+      by WS2812B strip pieces on one data chain from D1: 4 pixels in a tray on the carrier, 6 pixels lying
+      face down in a window in the backlight hood's top. U1's spare gate D drives the line instead of the MOSFET.
       Screen corners rounded in v25 (Assy v63): nose r2.7, window r3.
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
 - [x] **Charger post: how the barrel plug is held** (Scott approved, modeled 2026-12-13, Charger Boss v2).
@@ -80,7 +83,7 @@ On the way: SN74AHCT125N buffer (12-14).
       cover), M3 × 6 pan ×4 (board to posts), M3 × 8 pan + nut ×4 (speaker)
 - [ ] CRT button fasteners for SLN: M2 × 8 button head ×4 (M2 on record are socket heads at LRD only)
       + M2 × 10 ×2 for the switch (through its 6.4 body into 2 more #855 inserts); inserts #855, switch #748,
-      LEDs #762 and the 7 × 12.7 springs (L2-D3 assortment) are on hand
+      the 7 × 12.7 springs (L2-D3 assortment) are on hand
 
 ## 3. Make
 
@@ -135,14 +138,17 @@ Prints (files in `cad/out/`, PETG on the H2D)
       the VEML7700 when it lands, then resize and reprint if it differs**. Result: outside good, but the clear
       window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
       `cad/README.md` binder section
-- [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
-- [ ] CRT button (Launch Button v26): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black),
+- [ ] LAUNCH backlight hood `launch-backlight.3mf` (white; v27 12-16: flat top with a window for the 6-pixel strip)
+- [ ] Cut and wire the console strips from the flame's spare WS2812B: 4 pixels (CRT carrier) + 6 pixels
+      (backlight), CRT first in the chain; leads out the slots at the strip ends
+- [ ] CRT button (Launch Button v27): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black),
       screen plunger `crt-screen.3mf` (clear PETG, tile 2 recipe: 4 mm faces, gyroid 15 %; black mask on
       the front). `launch-console.3mf` carries the opening, screw holes and the pillar for the 4th insert
       (re-exported 12-16 for v24, so re-slice the console if it was already set up). Press the pillar's M2 insert
       from outside before the faceplate goes on. **Screen test sent 2026-12-16 11:47** (`crt-screen-h2d.3mf`,
       face down, 0.12 Fine, ~29 min): judge it before printing the black parts. **v26 (12-16) moved the tab
-      over the #748 roller and widened the pins to Ø5.6: reprint the screen** (re-slice from the new `crt-screen.3mf`)
+      over the #748 roller and widened the pins to Ø5.6: reprint the screen** (re-slice from the new `crt-screen.3mf`, copied to Downloads as `crt-screen-v26.3mf`)
+      **with supports under the shoulder ledge and the tab** (the 12-16 test came out frothy there)
 - [ ] **Raceway coupon first:** 30 mm of ribbed channel + ribbed cover, in the silk silver, to test the cover
       snap (silk PLA is weaker between layers than PETG). File `cad/out/launch-raceway-coupon.3mf` (2026-12-15):
       gantry leg + deck leg (its 0.9 wall at the groove is the weak one), each a channel and a cover piece with
@@ -178,9 +184,13 @@ Boards
       Job made 2026-12-16: `~/PCBMill/carrier` (files `kicad/carrier-mill/fab/`, 89 holes on 4 bits, annulus
       all ≥ 0.25). Set like the flame bus (iso width 0.03, zwork −0.0035); blank 150 × 100, 150 along X;
       thickness 0.059 nominal (**caliper it**), outline −0.066 in 5 passes. Ø96 board on a 100 blank leaves
-      ~0.8 mm a side past the outline cutter: hold it by the 150 ends. Still open: 10 sliver FAILs at
-      iso 0.03 (three are islands of 155, 14 and 5 mm²; the rest under 1.5 mm²) to look at before cutting;
+      ~0.8 mm a side past the outline cutter: hold it by the 150 ends. **Board changed 2026-12-16** (console
+      on WS2812B: MOSFET gone, U1 gate D + R2 over U1, 3 links R11 CON_DIN 15.24, R12/R13 GND); job re-fed
+      the same day. Still open: 13 sliver FAILs at iso 0.03 (was 10; biggest islands 156, 39, 14 and
+      10 mm²) to look at before cutting;
       check 2 (mirror) FAILs but is a false alarm, holes checked 89/89 (pcbmill issue 009); probe map at the mill.
+- [ ] Re-import `kicad/carrier-mill/carrier-mill.step` into Fusion doc `Tonie Rocket Carrier Board` (it holds the
+      12-13 board; the 12-16 one has no MOSFET and R2 across U1), update the reference in the Assy, check interference.
 
 ## 4. Test and fit
 
@@ -192,10 +202,11 @@ Boards
 - [ ] 22 AWG bends in the ~11 mm from the carrier terminals to the bell wall
 - [ ] LAUNCH backlight verdict (bench mockup)
 - [ ] CRT button measurements before printing the carrier: #748 mounting-hole height above the case bottom
-      (modeled mid-body, 5.1), spring length when solid (must be under 8.5, its length at the stops), green LED
-      #762 Vf (sets the 4 resistors). Spring rate done: 130–140 g at 3–4 mm (Scott 12-16)
+      (modeled mid-body, 5.1), spring length when solid (must be under 8.5, its length at the stops). LED Vf no longer
+      needed (strips since v27). Spring rate done: 130–140 g at 3–4 mm (Scott 12-16)
 - [ ] CRT button dry fit: does the carrier go in past the gantry mount pad (notched for it, path not proven),
-      does the plunger slide on its pins, does the tab trip the lever before the stop posts land
+      does the plunger slide on its pins, does the tab trip the lever before the stop posts land,
+      does the 6-pixel strip fit above the hood (only 1.2–2.2 mm to the console at the back corner)
 - [ ] Countdown styles seen lit through the cover (needs all 109 LEDs wired)
 
 ## 5. Firmware (start from `docs/firmware-kickoff.md`, fresh session)

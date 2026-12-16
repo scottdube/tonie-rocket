@@ -21,11 +21,11 @@ draft, Task "main.cpp"), power in the spec's Electronics section, parts in `docs
 | 9 V in (from the wall wart lead) | 2 | +9 V, GND |
 | Speaker (Dayton DMA45-4, 4 Ω) | 2 | on the amp breakout's own terminal, not the carrier |
 | Flame WS2812B strip | 3 | 5 V, GND, DIN |
-| LAUNCH console | 4 | button switch, GND, LED +5 V, LED − (switched by the MOSFET; button LED + the 3 backlight LEDs in parallel) |
+| LAUNCH console | 4 | button switch, GND, +5 V, DIN. **Since 2026-12-16 (mill board) DIN = WS2812B data**: one chain, CRT strip 4 pixels then LAUNCH backlight 6 (Launch Button v27). Before that: LED +5 V and LED − switched by a MOSFET (button LED + 3 backlight LEDs) |
 | Sound switch (Off/Quiet/Loud) | 3 | Quiet, Loud, GND |
 | *Optional:* 9 V out to the Toniebox charger plug | 2 | +9 V, GND, unfused (spec: a rocket fault must not stop charging). Puts the split on the board instead of a splice in the bell. **Lead = the male 5.5 × 2.1 plug pigtail, UltraPoE CT-DCCORD-M, #1201, 12 in leads (Scott, 2026-12-12)**: the plug points up in the deck boss on the bell axis, and its leads come down to the board. The plug sits above the board (y 62–75) and the terminals are underneath, so the leads either go round the rim (11 mm gap to the bell wall), through a small wire hole near the center, or to a terminal on the board's top face. 12 in is far more than the ~5 cm needed: trim |
 
-The 3 × 150 Ω backlight resistors stay at the hood, so the console run stays 4 wires.
+The 3 × 150 Ω backlight resistors stay at the hood, so the console run stays 4 wires. (Superseded on the mill board 2026-12-16: the console is WS2812B strips, no resistors.)
 
 ## On the board
 
@@ -35,7 +35,7 @@ The 3 × 150 Ω backlight resistors stay at the hood, so the console run stays 4
 | Audio | MAX98357A | module (#22) or the chip on a custom board; GAIN floating (9 dB); SD to spare D5 if idle hiss |
 | 9 → 5 V | buck, ≥2 A | LM2596 module (#28) is 43 × 21 × 14, the biggest thing on the board; a chip-down buck on a custom board is ~10 × 10 |
 | Fuse | T2A 250 V slow-blow square micro fuse, radial (bought 12-12) | **settled 2026-12-13:** 9 V side ahead of the buck, 2 A slow-blow (the fuse Scott bought; the 1.1 A PTC line below was never reconciled with the order list) |
-| Button LED driver | AO3400A + 100 Ω gate + 100 k gate→GND | drives button LED + backlight together |
+| Button LED driver | AO3400A + 100 Ω gate + 100 k gate→GND | drives button LED + backlight together. **Mill board since 2026-12-16: gone**, U1's spare gate D buffers the console WS2812B data instead (R2 330R in series) |
 | Flame data | 330 Ω series + 74AHCT1G125 (3.3 → 5 V) | the plan made the buffer conditional ("if LED 1 flickers"); on a custom board just fit it |
 | Flame bulk cap | 1000 µF on 5 V at the flame terminal | |
 | Decoupling | 100 nF at the buffer; buck in/out caps if chip-down | |
@@ -219,7 +219,7 @@ with schematic parity: 0 unconnected, 0 copper or footprint errors, 13 notes (si
 | XIAO pin | V1 | Mill board |
 |---|---|---|
 | D0 | BTN | BTN |
-| D1 | LED gate (PWM) | LED gate (PWM) |
+| D1 | LED gate (PWM) | **CONSOLE data (WS2812B, through U1 gate D)** (since 2026-12-16) |
 | D2 | FLAME data | FLAME data (through U1 gate C) |
 | D3 | QUIET | **LOUD** |
 | D4 | LOUD | **QUIET** |
@@ -246,16 +246,28 @@ with schematic parity: 0 unconnected, 0 copper or footprint errors, 13 notes (si
   Where the sensor goes is in `docs/firmware-kickoff.md` (Scott 12-15: its own small box on top of
   the console, so the button and LAUNCH sign can't light it).
 
-- **J7 CONSOLE pin order is BTN, LED−, GND, +5V** (silk says so), not V1's SW, GND, LED+, LED−.
-  GND and LED− were swapped because the SOT-23's pin order left Q1's source and R3's GND end in
-  a pocket with no ground.
-- **U1 = SN74AHCT125N (DIP-14)**: gate C is used (A pin 9 = FLAME_IO, Y pin 8, OE pin 10 to GND).
-  Gates A, B, D have OE and A tied to +5V, outputs not connected. Ordered from Amazon (Bridgold 10 pcs);
+- **Console on WS2812B (2026-12-16, Scott: "Go ahead")**: J7 CONSOLE is **BTN, DIN, GND, +5V**
+  (silk says so). D1 → U1 gate D (A 12, Y 11, OE 13 to GND) → R2 330R → J7.2 → CRT strip (4) →
+  LAUNCH backlight strip (6). Q1 (AO3400A) and R3 are gone. Before: BTN, LED−, GND, +5V with the
+  MOSFET switching LED−. **R2 lies across the top of U1** (pad 1 by U1.11, pad 2 east of the chip)
+  so its body bridges CON_IO (J4.2 → U1.12), the way a 0R link would, and CON_DIN runs down the
+  old LED corridor to J7.2. With R2 left where the MOSFET's gate resistor was, U1.11 had to cross
+  CON_IO: the best of 96 random route orders was all routed with 8 links; most failed BTN_IO.
+  Now **3 links: R11 CON_DIN (15.24), R12 GND (7.62), R13 GND (10.16)**, order `DEFAULT_ORDER`
+  23,24,25,15,18,... (BTN_IO 4th; 16 random orders did worse). ERC 0, `check_netlist.py` 0
+  mismatches, DRC 0 unconnected, parity 0, 133 notes (silk, plus 2 dangling +5V stubs of 0.7 mm,
+  harmless), `check_pcb.py` PASS 85 of 85 pads. pcbmill job `~/PCBMill/carrier` re-fed the same
+  day: 89 holes, rings ≥ 0.25, 13 sliver FAILs to look at (was 10). The 3D plots
+  (`plots/carrier-mill-3d-*.png`) and the Fusion `Tonie Rocket Carrier Board` doc still show the
+  MOSFET board; `carrier-mill.step` is current.
+- **U1 = SN74AHCT125N (DIP-14)**: gate C drives the flame (A pin 9 = FLAME_IO, Y pin 8, OE pin 10
+  to GND), gate D the console since 2026-12-16 (A 12, Y 11, OE 13 to GND).
+  Gates A and B have OE and A tied to +5V, outputs not connected. Ordered from Amazon (Bridgold 10 pcs);
   the order isn't confirmed in InvenTree yet.
 - **JP1 lies under the XIAO**, diagonally across the three I2S lines (an axial 0R position, 7.62).
   AMP_SD has to cross the I2S bundle in every layout, because the amp has SD between DIN and GND/VIN.
   JP1 makes that crossing. To fit it, pull the XIAO out of its sockets.
-- R3 and JP1 use 7.62 axial footprints. R4 stands upright (2.54). Q1 is SMD on the copper side. F1 was too until 2026-12-13 (now THT, below).
+- JP1 uses a 7.62 axial footprint (R3 did too, until 2026-12-16). R4 stands upright (2.54). Q1 was SMD on the copper side (gone 2026-12-16). F1 was too until 2026-12-13 (now THT, below).
 - **0R links are KiCad 10 jumper-pad footprints** (`jumper_pad_groups`, written into the file by the
   generator), so DRC treats each link as one conductor. Kit #605 (EAONE, SLN Laser Area L2-D4).
 
@@ -285,7 +297,7 @@ reaches out the other side, and the copper sits offset from the hole (KiCad pad 
 across the row stays 0.30 on the 1.181 bit). The socket rows are mostly 1.78 × 3.0 now (Scott asked,
 same day), the DIP 1.6 × 3.0. 11 plated pads stay under 2.3 where tracks pass on both sides
 (J4.1, J4.5, J5.1, J5.3, J6.1, J6.2, J6.6 among them); elsewhere 2.5–2.6 round or ovals to 3.0.
-The pads show grey in the STEP: that is KiCad's colour for exposed pads, not a finish; the board is bare copper. Q1's SOT-23 pads stay stock (tracks too close to lengthen them).
+The pads show grey in the STEP: that is KiCad's colour for exposed pads, not a finish; the board is bare copper. Q1's SOT-23 pads stayed stock (tracks too close to lengthen them); Q1 is gone since 2026-12-16.
 DRC: 0 clearance, 0 unconnected, parity 0, 134 cosmetic silk notes (silk clipped by the larger pads),
 `lib_footprint_mismatch` set to ignore (the pads differ from the library on purpose). Growing the
 pads before routing failed: TRAPS.md.

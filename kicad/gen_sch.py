@@ -329,6 +329,9 @@ def build():
         # (GPIO43/44, no ADC on either, I2C goes through the GPIO matrix), powered from the
         # XIAO's 3V3: the breakout pulls SDA/SCL up to its VIN, and the S3 pins are not 5 V tolerant
         xnet.update({"D6": "SDA", "D7": "SCL", "3V3": "+3V3"})
+        # console strips (2026-12-16, Scott): the CRT screen (4) and the LAUNCH sign (6) are
+        # WS2812B pixels on one chain, so D1 is a data line through U1 gate D, not a MOSFET gate
+        xnet.update({"D1": "CON_IO"})
     for ref, x, names, mirror in (("J4", 50.8, left, None), ("J5", 101.6, right, "y")):
         j = comp("Connector_Generic", "Conn_01x07", ref,
                  "XIAO left row D0-D6" if ref == "J4" else "XIAO right row 5V..D7",
@@ -375,20 +378,28 @@ def build():
     note("LAUNCH CONSOLE",
          (190.5, 116.84), size=2.5)
     terminal("J7", "CONSOLE", 205.74, 132.08, 4,
-             ["BTN", "LED_K", "GND", "+5V"] if MILL else ["BTN", "GND", "+5V", "LED_K"])
+             ["BTN", "CON_DIN", "GND", "+5V"] if MILL else ["BTN", "GND", "+5V", "LED_K"])
     resistor("R1", "1k", 243.84, 129.54, "BTN_IO", "BTN")
-    q = comp("Transistor_FET", "Q_NMOS_GSD", "Q1", "AO3400A", 289.56, 147.32,
+    if MILL:
+        # 2026-12-16: no LED switch.  The console carries a WS2812B chain (CRT 4 + LAUNCH 6),
+        # driven 5 V by U1 gate D (pins 12 A, 11 Y, 13 OE#) and R2 in series like R4 on the flame.
+        resistor("R2", "330R", 243.84, 144.78, "CON_5V", "CON_DIN")
+        note("R1 in series on the button input (D0 internal pull-up; switch to GND).\n"
+             "D1 -> U1 gate D -> R2 -> J7.2: WS2812B data for the console chain\n"
+             "(CRT screen 4 pixels, then LAUNCH sign 6). Strip 5V/GND from J7.4/J7.3.",
+             (190.5, 172.72))
+    q = None if MILL else comp("Transistor_FET", "Q_NMOS_GSD", "Q1", "AO3400A", 289.56, 147.32,
              footprint="Package_TO_SOT_SMD:SOT-23", ref_off=(7.62, -1.27), val_off=(7.62, 1.27))
-    tie(q, "1", "LED_GATE")
-    tie(q, "2", "GND")
-    tie(q, "3", "LED_K")
-    resistor("R2", "100R", 243.84, 144.78, "LED_GATE_IO", "LED_GATE")
-    resistor("R3", "100k", 266.7, 162.56, "LED_GATE", "GND", rot=0,
-             **({"fp": HDR2} if MILL else {}))      # mill: 7.62 pitch fits above the DIP
-    note("R1 in series on the button input (D0 internal pull-up; switch to GND).\n"
-         "Q1 low-side switch, PWM from D1 for the breathe; ~60 mA total.\n"
-         "Button LED + 3 backlight LEDs in parallel; their 150R stay at the hood.",
-         (190.5, 172.72))
+    if not MILL:
+        tie(q, "1", "LED_GATE")
+        tie(q, "2", "GND")
+        tie(q, "3", "LED_K")
+        resistor("R2", "100R", 243.84, 144.78, "LED_GATE_IO", "LED_GATE")
+        resistor("R3", "100k", 266.7, 162.56, "LED_GATE", "GND", rot=0)
+        note("R1 in series on the button input (D0 internal pull-up; switch to GND).\n"
+             "Q1 low-side switch, PWM from D1 for the breathe; ~60 mA total.\n"
+             "Button LED + 3 backlight LEDs in parallel; their 150R stay at the hood.",
+             (190.5, 172.72))
 
     # ---------------- flame strip
     note("FLAME  WS2812B strip", (304.8, 40.64), size=2.5)
@@ -396,8 +407,9 @@ def build():
         # 74AHCT125N DIP-14 (TI SN74AHCT125N; Bridgold 10-pack on Amazon B08R6BCSYC).
         # Placed as its parent 74LS125 (74AHCT125 extends it; same pinout).
         dip = "Package_DIP:DIP-14_W7.62mm"
-        # Gate C does the work (milled layout: its A/Y pins face the XIAO and J8); gates
-        # A, B, D are tied to +5V (OE# high = output Hi-Z, A high), so GND pins are 7, 10.
+        # Gate C drives the flame (milled layout: its A/Y pins face the XIAO and J8), gate D
+        # the console chain (since 2026-12-16); A, B are tied to +5V (OE# high = output Hi-Z,
+        # A high), so GND pins are 7, 10, 13.
         pos = {1: (330.2, 63.5), 2: (391.16, 50.8), 3: (391.16, 71.12), 4: (391.16, 91.44)}
         for k in (1, 2, 3, 4):
             x, y = pos[k]
@@ -409,6 +421,10 @@ def build():
                 tie(ug, oe, "GND")      # OE#: always enabled
                 tie(ug, a, "FLAME_IO")
                 tie(ug, yy, "FLAME_5V")
+            elif k == 4:                # console chain (2026-12-16)
+                tie(ug, oe, "GND")
+                tie(ug, a, "CON_IO")
+                tie(ug, yy, "CON_5V")
             else:
                 tie(ug, oe, "+5V")
                 tie(ug, a, "+5V")
@@ -433,7 +449,7 @@ def build():
              ["+5V", "FLAME_DIN", "GND"])
     cap("C4", "1000uF 10V", 360.68, 101.6, "+5V", "GND", polar=True,
         fp="Capacitor_THT:CP_Radial_D10.0mm_P5.00mm")
-    note(("74AHCT125N (DIP-14) is in the 74LS125 symbol (same pinout); gate C used; A, B, D to +5V (Hi-Z).\n"
+    note(("74AHCT125N (DIP-14) is in the 74LS125 symbol (same pinout); gate C flame, D console; A, B to +5V (Hi-Z).\n"
           if MILL else
           "74AHCT1G125 is in the LVC1G125 symbol (same pinout: 1 OE#, 2 A, 3 GND, 4 Y, 5 VCC).\n")
          + "C4 at J8. The 74AHCT input reads 3.3 V as high (VIH 2.0 V).",
@@ -465,7 +481,7 @@ def build():
              (127.0, 175.26))
         for k, d in enumerate(links):
             net = d["net"].lstrip("/")
-            resistor(d["ref"], "0R link", 132.08 + 15.24 * (k % 8), 190.5 + 12.7 * (k // 8),
+            resistor(d["ref"], "0R link", 132.08 + 22.86 * (k % 6), 190.5 + 12.7 * (k // 6),
                      net, net, fp=d["footprint"])
 
     # ---------------- mechanical

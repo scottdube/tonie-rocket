@@ -477,3 +477,15 @@ the opening sweeps through the pad. The CRT carrier first clashed (0.19 cm³) an
   loaded as references), `doc_activate(name=...)` landed on a stale v10 reference copy, not the v23 being
   edited. Edits there would be lost (see the save trap above). Activate by the session handle from
   `doc_get` (`session:...`) and confirm the version or timeline length before the first edit.
+
+## Mill carrier: schematic link symbols can short two nets (2026-12-16)
+
+- `gen_sch.py --links` drew the 0R link symbols 15.24 apart; each symbol's label stubs reach the
+  next one. Harmless while every link was GND. The first non-GND link (R11, CON_DIN) touched R12 (GND),
+  so the netlist merged CON_DIN into GND: ERC `multiple_net_names`, `check_netlist` MISMATCH GND, and
+  pass 2 of `gen_pcb_mill.py` died on `assert rt.pads[k][0] == net` at J3.2. Spaced 22.86 now.
+- `SEARCH=1` prints `SCORE unconnected failed hops`; `unconnected` counts each hop twice (both pads of a
+  future link). `6 0 3` = fully routed with 3 links, not 6 open nets.
+- A prune pass for dangling stubs was tried and dropped: the router lays some short pieces twice, so a
+  stub's loose end "touches" its twin, and GND ends that meet only the pour look loose before the pour
+  exists (it removed a real 3.18 mm GND trace). The 2 dangling +5V stubs (0.7 mm) stay as DRC notes.

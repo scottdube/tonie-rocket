@@ -44,8 +44,11 @@ Nothing in firmware is written yet. Start here, then read the files named below.
   +5V/DIN/GND, J9 switch Quiet/GND/Loud). XIAO ESP32-S3 + MAX98357A on sockets.
 - **Two boards, two pin maps (2026-12-13).** The one-sided MILL board (`kicad/carrier-mill/`, likely
   the one built, cut at SLN) has D3 = LOUD, D4 = QUIET, D8 = I2S LRC, D9 = I2S BCLK, and J7 wired as
-  BTN, LED−, GND, +5V. V1 (JLCPCB) keeps D3 QUIET, D4 LOUD, D8 BCLK, D9 LRC. Unchanged on both: D0 BTN,
-  D1 LED gate, D2 flame data, D5 AMP SD, D10 DIN. Make the pins a per-board config (table in
+  BTN, DIN, GND, +5V. V1 (JLCPCB) keeps D3 QUIET, D4 LOUD, D8 BCLK, D9 LRC. Unchanged on both: D0 BTN,
+  D2 flame data, D5 AMP SD, D10 DIN. **D1 differs since 2026-12-16:** on the mill board it is the
+  CONSOLE WS2812B data (through U1 gate D): one chain, CRT strip 4 pixels then LAUNCH backlight 6, so
+  the screen and the sign can do different things (Scott wanted them not blinking in unison). Start
+  the CRT at pure green 40/255 (diffusion test 12-16: a glow, not a bright spot). V1 keeps D1 = LED gate. Make the pins a per-board config (table in
   `docs/carrier-board.md`, "Mill version laid out"), not constants.
 
 ## Changed since the 12-09 plan (decide or carry forward)
@@ -56,10 +59,10 @@ Nothing in firmware is written yet. Start here, then read the files named below.
 2. **OTA via the rocket's own on-demand hotspot** (carrier schematic decision, 12-12). Spec line 14
    still says "Wi-Fi disabled in firmware". Resolve with Scott: how the hotspot is started (e.g. a
    long press) and when it shuts off; there is no Wi-Fi at my grandson's house.
-3. **The button is the Fayelume 24 mm 5 V LED button** (bought 12-12), not the 60 mm arcade
-   button. Its LED is PWM-dimmed from D1 through the AO3400: soft glow at idle, full on a press,
-   and it follows Off/Quiet/Loud. The 3 white LAUNCH backlight LEDs are wired across the button's
-   LED, so they do whatever it does.
+3. **The button is the printed CRT** (2026-12-16; the Fayelume 24 mm LED button was dropped for
+   poor quality): a green "screen" plunger on a roller-lever microswitch (D0), lit by a 4-pixel
+   WS2812B strip; the LAUNCH backlight is a 6-pixel strip after it on the same data line (D1, mill
+   board). Was: Fayelume LED PWM-dimmed from D1 through the AO3400, backlight wired across it.
 4. **Speaker is the Dayton DMA45-4, 4 Ω.** Open: the 9→5 V buck must take ~0.8 A peaks; Quiet/Loud
    levels are set in firmware.
 

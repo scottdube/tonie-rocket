@@ -1,7 +1,7 @@
 """Single-sided, milled variant of the carrier board (carrier-mill/).
 
 Same circuit as V1 (gen_pcb.py), laid out for the SLN Tormach + pcbmill:
-  * every track on B.Cu, no vias; THT parts on the bare F face, SMD (Q1) flipped to B
+  * every track on B.Cu, no vias; THT parts on the bare F face (no SMD since 2026-12-16)
   * shop milled rules: 0.5 clearance, 0.6 signal / 1.0 power tracks, 0.5 edge
   * a crossing the router cannot avoid hops over with a 0 ohm resistor (1/4 W axial,
     7.62 / 10.16 / 15.24 pitch), placed as a real part R11, R12 ... so F8 keeps it.
@@ -86,24 +86,26 @@ PLACE = {
     "R4": (-25.0, -27.6, 33.0),            # standing, parallel to J8's inner edge; pad 2 (-22.87, -28.98)
     "C3": (-14.7, -28.5, 180.0),           # pad 1 +5V (U1.5 side), pad 2 GND (U1.7 side)
     "C4": (9.0, -29.0, 0.0),               # 1000 uF on the wall 5 V rail
-    # console (J7 on this board: BTN, LED-, GND, +5V from the right; GND and LED- swapped
-    # 12-13 because the SOT-23 pin order put Q1 source + R3.2 in a pocket with no ground): R1 BTN, R2 gate,
-    # R3 pull-down (7.62), Q1 (SMD, on B) between R2 and J7.3
+    # console (J7 on this board: BTN, CON_DIN, GND, +5V from the right).  Until 2026-12-16 J7.2
+    # was LED- switched by Q1 (SOT-23 on B) with R3 pull-down; now the console is a WS2812B
+    # chain (CRT 4 + LAUNCH 6) driven by U1 gate D (12 A, 11 Y, 13 OE#) and R2 330R in series.
     "R1": (0.5, -25.54, 90.0),             # pad 2 (0.5, -35.7) -> J7.1
-    "R2": (-3.0, -25.54, 90.0),            # pad 2 (-3.0, -35.7) -> Q1 gate
-    "R3": (-7.2, -28.08, 90.0),            # pad 1 gate (bottom), pad 2 GND (-7.2, -35.7)
-    "Q1": (-5.0, -38.4, 90.0),             # drain (3) up to J7.3, gate (1) to R2, source (2) by R3.2
+    # R2 lies across the top of U1 (2026-12-16): pad 1 just above U1.11, pad 2 (-3.96, -12.8)
+    # east of the chip, so its body bridges CON_IO (J4.2 -> U1.12) the way a 0R link would, and
+    # CON_DIN drops down the old LED corridor to J7.2.  Left at (-3, -25.54) upright, U1.11 had
+    # to cross CON_IO: best of 96 orders = all routed but 8 links, or BTN_IO failed.
+    "R2": (-14.12, -12.8, 0.0),
     # Toniebox out: wire entry faces the centre hole, where the #1201 pigtail comes down. Until
     # 2026-12-13 it was rot 180 with the entry 2 mm from C4 (Scott, 3D preview). Pin order swapped
     # in the mill schematic (1 GND, 2 +9V_IN) so both pads keep their holes and nets.
     "J2": (5.0, -16.5, 0.0),
 }
-SMD_ON_B = ("Q1",)
+SMD_ON_B = ()
 F1_MODEL_ROT = -math.degrees(math.atan2(1.6, 5.1))   # negative: checked in the render 12-13
 
 # (net, width, pads in join order).  Order = priority: the first nets get the straight
 # lines, the later ones go round them or hop.
-DEFAULT_ORDER = "23,24,25,18,13,8,9,17,12,14,10,11,20,19,22,16,21,15"
+DEFAULT_ORDER = "23,24,25,15,18,13,8,9,17,12,14,10,11,20,19,22,16,21"
 PINNED = 8                                     # ORDER_SEED shuffles only after these
 ROUTE_PLAN = [
     ("/+9V_IN", PWR_W, [("J1", "1"), ("F1", "1"), ("J2", "2")]),
@@ -126,16 +128,15 @@ ROUTE_PLAN = [
     ("/FLAME_DIN", SIG_W, [("R4", "2"), ("J8", "2")]),
     ("/BTN_IO", SIG_W, [("J4", "1"), ("R1", "1")]),
     ("/BTN", SIG_W, [("R1", "2"), ("J7", "1")]),
-    ("/LED_GATE_IO", SIG_W, [("J4", "2"), ("R2", "1")]),
-    ("/LED_GATE", SIG_W, [("R2", "2"), ("R3", "1"), ("Q1", "1")]),
-    ("/LED_K", SIG_W, [("Q1", "3"), ("J7", "2")]),
+    ("/CON_IO", SIG_W, [("J4", "2"), ("U1", "12")]),       # D1 (same slots as the old LED nets,
+    ("/CON_5V", SIG_W, [("U1", "11"), ("R2", "1")]),       # so DEFAULT_ORDER indices still hold)
+    ("/CON_DIN", SIG_W, [("R2", "2"), ("J7", "2")]),
     ("/+5V", PWR_W, [("J8", "1"), ("C3", "1"), ("U1", "5"), ("J7", "4"), ("C4", "1")]),
-    ("/+5V", SIG_W, [("U1", "5"), ("U1", "4"), ("U1", "2"), ("U1", "1"), ("U1", "14"),
-                     ("U1", "13"), ("U1", "12")]),
+    ("/+5V", SIG_W, [("U1", "5"), ("U1", "4"), ("U1", "2"), ("U1", "1"), ("U1", "14")]),
     ("/GND", SIG_W, [("J3", "2"), ("J3", "4"), ("C1", "2"), ("C2", "2"), ("J5", "2"),
                      ("J6", "6"), ("J1", "2"), ("J2", "1"), ("J7", "3"), ("J8", "3"),
-                     ("J9", "2"), ("Q1", "2"), ("R3", "2"), ("C3", "2"), ("C4", "2"),
-                     ("U1", "7"), ("U1", "10"), ("J10", "3")]),
+                     ("J9", "2"), ("C3", "2"), ("C4", "2"),
+                     ("U1", "7"), ("U1", "10"), ("U1", "13"), ("J10", "3")]),
     # light sensor (2026-12-15): D6 = SDA, D7 = SCL, the XIAO's 3V3 out
     ("/SDA", SIG_W, [("J4", "7"), ("J10", "1")]),
     ("/SCL", SIG_W, [("J5", "7"), ("J10", "2")]),
@@ -411,8 +412,9 @@ def run_router(fps):
     rt.add_fixed("/GND", PWR_W, rail)
     idx = list(range(len(ROUTE_PLAN)))         # entries by their ROUTE_PLAN index
     seed = os.environ.get("ORDER_SEED")
-    # default tail order = ORDER_SEED 11 of the 12-13 search (39 seeds): every net
-    # routed, 2 links, both GND.  ORDER / ORDER_SEED override it for a new search.
+    # default tail order (2026-12-16, console on gate D): the 12-13 order with BTN_IO moved up
+    # to 4th; every net routed, 3 links (2 GND + 1 CON_DIN 15.24). 16 random orders did worse.
+    # Before: ORDER_SEED 11 of the 12-13 search (39 seeds), 2 links, both GND.  ORDER / ORDER_SEED override it for a new search.
     order = os.environ.get("ORDER") or (None if seed else DEFAULT_ORDER)
     if order:                                  # explicit tail order (promotion search)
         head = [int(t) for t in order.split(",") if t]
@@ -557,7 +559,7 @@ def add_gnd_pour(board, ni):
 
 
 TERM_LABELS = dict(g.TERM_LABELS)
-TERM_LABELS["J7"] = ("CONSOLE", ["BTN", "LED-", "GND", "+5V"])
+TERM_LABELS["J7"] = ("CONSOLE", ["BTN", "DIN", "GND", "+5V"])
 TERM_LABELS["J10"] = ("LIGHT", ["SDA", "SCL", "GND", "3V3"])
 TERM_LABELS["J2"] = (g.TERM_LABELS["J2"][0], list(reversed(g.TERM_LABELS["J2"][1])))   # pins swapped on the mill board
 
@@ -641,7 +643,10 @@ def score(board, nets, rt):
         board.Add(t)
     add_gnd_pour(board, nets["/GND"])
     board.BuildConnectivity()
+    if os.environ.get("SAVEB"):
+        pcbnew.SaveBoard(os.environ["SAVEB"], board)
     return board.GetConnectivity().GetUnconnectedCount(False)
+
 
 
 def main():
