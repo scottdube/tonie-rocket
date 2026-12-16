@@ -8,6 +8,9 @@
 //   a = diffusion coupon: warm orange, every LED   e = warm orange, every other LED
 //       (stands in for 60/m; cad/coupon/README.md)
 //   + / - = brightness cap up / down by 10
+//   x = CRT green diffusion test (2026-12-16): only the bottom 3 LEDs of run C, pure green (the
+//       WS2812B green die is ~520-525 nm like the 5 mm green LEDs #762), everything else dark;
+//       + / - change its level live. '#RRGGBB' then x tries another green.
 //   #RRGGBB = hold any color (hex, scaled by cap), e.g. #87CEEB sky blue
 //   p = breathe the last '#' color (idle-look test: slow swell, never fully off)
 //   m = toggle SQUEEZE: the whole flame, root to tip, on the first SQ_LEDS LEDs (the 8-LED
@@ -53,7 +56,9 @@ bool squeeze = false;
 
 Adafruit_NeoPixel strip(MAP_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);  // whole chain; flame modes use 0..NUM_LEDS-1
 
-enum Mode { FLAME, LAUNCH, HOLD, CYCLE, BREATHE, COUNT, COUNTRUN };
+enum Mode { FLAME, LAUNCH, HOLD, CYCLE, BREATHE, COUNT, COUNTRUN, CRT };
+uint32_t crtColor = 0x00FF00;      // CRT test color; '#' changes it
+constexpr uint16_t CRT_MAP[3] = {103, 104, 105};   // led_map.h: run C's bottom 3 (above the tip T)
 uint32_t holdColor = 0x22343B;     // last '#' color, for BREATHE
 constexpr float BREATH_S = 5.0f, BREATH_FLOOR = 0.35f;
 constexpr uint32_t SKY = 0x22343B;  // pale sky blue idle (12-13); the launch ends in it (12-15)
@@ -382,12 +387,13 @@ void loop() {
       char hex[7] = {0};
       if (Serial.readBytes(hex, 6) == 6) {
         uint32_t c = strtoul(hex, nullptr, 16);
-        holdColor = c; cdColor = c;
+        holdColor = c; cdColor = c; crtColor = c;
         mode = HOLD; fillScaled(c >> 16, (c >> 8) & 0xFF, c & 0xFF);
         Serial.printf("HOLD #%s (cap %u)\n", hex, cap);
       }
     }
     else if (k == 'p') { mode = BREATHE; breathT0 = millis() / 1000.0f; Serial.printf("breathe %06X\n", (unsigned)holdColor); }
+    else if (k == 'x') { mode = CRT; Serial.printf("CRT test #%06X on run C's bottom 3 (cap %u)\n", (unsigned)crtColor, cap); }
     else if (k == 'm') { squeeze = !squeeze; Serial.printf("squeeze %s\n", squeeze ? "on" : "off"); }
     else if (k == 'c') { mode = CYCLE; lastCycle = 0; Serial.println("cycle"); }
     else if (k >= '1' && k <= '3') {
@@ -421,6 +427,15 @@ void loop() {
   }
   uint32_t now = millis();
   float t = now / 1000.0f;
+  if (mode == CRT) {               // redrawn every frame so + / - act at once
+    strip.clear();
+    for (uint16_t i = 0; i < NUM_LEDS; i++)
+      for (uint16_t m : CRT_MAP)
+        if (mapIdx[i] == m)
+          strip.setPixelColor(i, strip.Color((crtColor >> 16) * cap / 255, ((crtColor >> 8) & 0xFF) * cap / 255,
+                                             (crtColor & 0xFF) * cap / 255));
+    strip.show();
+  }
   if (mode == FLAME) {
     if (demo && now - demoSince >= DEMO_MS) {
       look = Look((look + 1) % N_LOOKS); demoSince = now;
