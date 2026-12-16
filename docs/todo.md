@@ -32,7 +32,9 @@ and **republish after every edit to this file**, or the page shows the old list.
       red slope, pull handles each side as the module's mount, from the 1968 Mission Control console Scott picked
       (S68-55742; crop kept locally in `docs/reference/nasa-consoles/`, not in git). Slope is ~44 × 45, so
       bezel + handles fit ~39 wide: bezel ~29 × 27, handles ~12 long (scaled from the photo, ±1 mm).
-      The console's button opening waits on this
+      The console's button opening waits on this. Fixing (Scott 12-16): 4 × M2 through the faceplate face into
+      **M2 × 3.0 heat-set inserts** in the slope wall (on hand, SLN AT-D1 ×100). M2 screws on record are socket
+      heads at LRD only (×5 mm 16, ×16 mm 14): for SLN, find or buy M2 × 5 (button head looks most like the photo's fasteners)
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
 - [x] **Charger post: how the barrel plug is held** (Scott approved, modeled 2026-12-13, Charger Boss v2).
       The #1201 pigtail's barrel matches the OEM pin, so the molding sits FLUSH with the post top in a
