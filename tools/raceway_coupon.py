@@ -1,6 +1,6 @@
-import trimesh, numpy as np
 """Cut 30 mm snap-test coupons (one per raceway leg) from the raceway print files and lay them in print position. Rejected: cutting by hand in the slicer every time the raceway changes."""
-OUT="/Users/scottdube/code/tonie-rocket/cad/out/"
+import trimesh, numpy as np, os
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","cad","out")+"/"  # reads the 3 raceway 3MFs, writes launch-raceway-coupon.3mf
 def objs(f):
     sc=trimesh.load(OUT+f+".3mf",force="scene"); d={}
     for node in sc.graph.nodes_geometry:
