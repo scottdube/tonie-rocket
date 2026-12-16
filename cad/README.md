@@ -1095,6 +1095,9 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   (Scott: not ordinary stringing, so drying the PETG is not the fix). Both of those
   undersides do a job: the shoulder seats on the faceplate at rest, the tab presses the roller. Rough edges
   there would shift the rest position and could catch on return. **They need support** (Scott).
+  **Green diffusion test (12-16, photo):** the screen laid on R1's bottom 3 WS2812B at pure green, cap 90 (a stand-in
+  for the 4 × #762, which sit farther back in the carrier). The whole face glows evenly, with only two faint brighter
+  patches over the LEDs. The gyroid's wavy diamond pattern and the face's fine crosshatch both show through.
 - Renders: `out/crt-button-iso.png` (outside), `out/crt-button-face.png` (straight at the screen),
   `out/crt-button-inside.png` (carrier, console hidden).
 - **Open:** #748 mounting-hole height (assumed mid-body), spring solid length, LED Vf, the carrier's real install path past the pad (dry fit). The 12-16 screen test print predates v26 (tab moved, pins Ø5.6): reprint, and re-slice `crt-screen-h2d.3mf` from the new `crt-screen.3mf`. The
