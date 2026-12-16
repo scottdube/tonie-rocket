@@ -64,7 +64,7 @@ Adafruit_NeoPixel strip(MAP_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);  // whole cha
 enum Mode { FLAME, LAUNCH, HOLD, CYCLE, BREATHE, COUNT, COUNTRUN, CRT };
 uint32_t crtColor = 0x00FF00;      // CRT test color; '#' changes it
 #ifdef CHAIN_LEFT_R1
-constexpr uint16_t CRT_MAP[3] = {56, 57, 58};      // led_map.h: R1's bottom 3 (C has no data on this chain)
+constexpr uint16_t CRT_MAP[3] = {55, 56, 57};      // R1 is 17 on the bench, not the map's 18: its real bottom 3
 #else
 constexpr uint16_t CRT_MAP[3] = {103, 104, 105};   // led_map.h: run C's bottom 3 (above the tip T)
 #endif
