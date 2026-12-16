@@ -488,9 +488,14 @@ void handleKey(char raw) {
                  (int)WiFi.status(), WiFi.localIP().toString().c_str(), WiFi.RSSI());
       con.printf("  disconnects %d, last reason %d, events %s\n", discCount, lastDiscReason, wifiEvents.c_str());
       if (raw == 'I') {                // scan: is the shop SSID seen, and how strong
+        bool up = WiFi.status() == WL_CONNECTED;
+        if (!up) WiFi.disconnect();    // a scan fails (-2) while it keeps retrying the connect
         int n = WiFi.scanNetworks();
-        for (int j = 0; j < n; j++)
-          if (WiFi.SSID(j) == WIFI_SSID) con.printf("  seen: ch %d rssi %d\n", WiFi.channel(j), WiFi.RSSI(j));
+        for (int j = 0; j < n; j++)    // 2.4 GHz only: the ESP32-S3 has no 5 GHz radio
+          con.printf("  %s '%s' ch %d rssi %d enc %d %s\n", WiFi.SSID(j) == WIFI_SSID ? "MATCH" : "     ",
+                     WiFi.SSID(j).c_str(), WiFi.channel(j), WiFi.RSSI(j), (int)WiFi.encryptionType(j),
+                     WiFi.BSSIDstr(j).c_str());
+        if (!up) WiFi.begin(WIFI_SSID, WIFI_PASS);
         con.printf("  %d networks in the scan\n", n);
       }
 #else
