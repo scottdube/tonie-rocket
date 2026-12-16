@@ -1042,7 +1042,8 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   **Design switches to #748 (Scott 12-16: bigger, better click).** Photo 12-16: black body, red roller, pins NC / NO / C,
   lever pivots at the C end, roller over the NC end ~1 mm in from it and ~8 above the body top. Proportions match
   the standard SS-5: 19.8 × 10.2 × 6.4, 2 holes ~9.5 apart (the mat scale reads ~12 % large on both photos, so
-  ratios only). The placeholder is already this size; still to check: its roller end and height vs the photo. The screen's tab presses the roller.
+  ratios only). The placeholder is already this size; still to check: its roller end and height vs the photo.
+  **Mounting holes measured Ø0.097" = 2.46 mm (Scott, 12-16):** M2 screws (M2.5 will not pass), into M2 inserts in the carrier. The screen's tab presses the roller.
 - **Springs:** 2 × #1002 (4.8 OD, ID 4.17) on the guide pins, cut to ~12 for ~2 N total; rate not measured.
 - **Why the 4th screw goes into the console:** the console's +x mount pad (x −130 → −124.3, holds the gantry
   nyloc pockets, cannot move) sat where the carrier's lower-right boss was. A straight install along the
