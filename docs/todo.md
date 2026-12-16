@@ -27,6 +27,12 @@ and **republish after every edit to this file**, or the page shows the old list.
       (`docs/firmware-kickoff.md`).
 - [ ] **Which carrier board:** the one-sided mill version cut at SLN (blanks ordered 12-13) or the JLCPCB V1?
       The docs read as "mill", but V1 was never formally dropped.
+- [ ] **LAUNCH button: stock unlit button or a printed green-screen CRT** (Scott, 2026-12-16; why the
+      Fayelume is being changed is not recorded yet). CRT leaning: square-ish rounded bezel recessed in the
+      red slope, pull handles each side as the module's mount, from the 1968 Mission Control console Scott picked
+      (S68-55742; crop kept locally in `docs/reference/nasa-consoles/`, not in git). Slope is ~44 × 45, so
+      bezel + handles fit ~39 wide: bezel ~29 × 27, handles ~12 long (scaled from the photo, ±1 mm).
+      The console's button opening waits on this
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
 - [x] **Charger post: how the barrel plug is held** (Scott approved, modeled 2026-12-13, Charger Boss v2).
       The #1201 pigtail's barrel matches the OEM pin, so the molding sits FLUSH with the post top in a
