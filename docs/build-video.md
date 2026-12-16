@@ -1,0 +1,239 @@
+# Build film: outline and draft script
+
+**DRAFT, started 2026-12-15. Nothing is decided until Scott says so.** This is the long-form film that
+tells the whole build. The step clips listed in `docs/videos.md` (the nozzle timelapse, the plasma cuts)
+stay as they are. When the outline is agreed, it becomes a storyboard artifact with a session plan,
+built from `~/code/docs/templates/video-storyboard/`.
+
+**Why make it (Scott, 2026-12-15):** to show what we can do and what is possible, and to get other people
+to go out and build.
+
+**Rules for anything public:** use "my grandson", never his name. No house, no town, no house video.
+US spelling. Personal channel, project playlist (`docs/videos.md`).
+
+## The idea in one line
+
+*A picture on a screen became a steel rocket that launches. I'm not an engineer. Every step is something
+you can learn, and none of it went right the first time.*
+
+The film has three threads:
+
+1. **Picture → model → steel.** The same rocket at each stage: the Grok render, the Fusion model, the
+   cut plate, the finished rocket. Dissolves between them are the film's visual signature.
+2. **Coupon first.** This build is full of small test pieces: the gantry coupon, the four flame tiles,
+   the LAUNCH letter coupons, the drill jigs, the binder test print. This is the practical lesson the
+   film teaches: try it small, fail cheap, then cut the real part. The failures are told on purpose
+   (they're listed in Segment 4).
+3. **A partner at the keyboard** *(decision A below)*. Claude modeled in Fusion, generated the boards
+   in KiCad, found and trimmed the NASA audio, and kept the record (285 commits from 12-09 to 12-15).
+   Scott made every call. Showing that is what "show what's possible" means in 2026.
+
+## Format (proposal)
+
+| Piece | Length | Where |
+|---|---|---|
+| **Main film** | 8–9 min | Personal channel, top of the project playlist |
+| **Short** (vertical) | 45–60 s | Hook launch → plasma → print → LEDs → launch; "files are free, link in description" |
+| Step clips | as made | Already in the playlist; the main film links to them |
+
+**Release:** after the rocket is delivered and working. No date assumed.
+
+## Outline
+
+Times are targets. VO is read at about 150 words a minute; nat-sound stretches (plasma, launch) are
+counted separately.
+
+| # | Segment | Time | Picture | Have / need |
+|---|---|---|---|---|
+| 0 | Cold open: LAUNCH | 0:00–0:35 | Dark shop, finger on LAUNCH, countdown, flame, roar | **need** (final assembly) |
+| 1 | Why | 0:35–1:20 | Toniebox + Tonies on a bench, the 3 rules as cards | need (stills are cheap) |
+| 2 | Picture to plan | 1:20–2:40 | Grok renders v1 (rejected) and v2, Fusion turntable, half-moon shelf, J-2 bell | **have** renders; need screen recordings |
+| 3 | Steel | 2:40–4:10 | Plasma cut, gantry coupon, deburr, blast, brake | **have** plasma IMG_5065/5070, stills 5064/5071/5072/5074; need blast + brake |
+| 4 | Printing and the coupons | 4:10–5:40 | Nozzle timelapse, LAUNCH failures → coupons → win, flame tiles, reprints | **have** most (see list) |
+| 5 | Sound, light, brain | 5:40–7:00 | NASA clip, flame strips, bus board on the Tormach, bench launch | have photos; need mill + bench video |
+| 6 | Paint and assembly | 7:00–7:50 | Primer, 2K, mask peel, edge trim, bolting up, hanging | **all need** (not done yet) |
+| 7 | Launch and the message | 7:50–9:00 | Full 27 s launch, nat sound, then the close | need |
+
+## Draft script
+
+Scott's voice, first person. *[Brackets]* are picture or sound notes. Lines marked **(A)** exist only if
+decision A is "show Claude". Lines marked **(fill)** wait on something that hasn't happened.
+
+### 0. Cold open (≈20 words of VO)
+
+*[Black. A finger comes into frame and presses the glowing LAUNCH button. The rocket's own speaker:
+"Three, two, one, zero, and lift off!" The flame goes white, then orange up the middle, and the roar
+comes in. Let it run 8–10 s, then cut hard to black.]*
+
+> **(fill)** [N] days ago, this was a picture on my screen. Here's how it got off the ground.
+
+*[Title: TONIE ROCKET]*
+
+### 1. Why (≈95 words)
+
+> My grandson is three and a half, and he loves his Toniebox. You set a little figure on top and it
+> plays his story. The trouble is, the figures end up everywhere.
+>
+> So I wanted to build him a place for them. He likes rockets, so it was going to be a rocket.
+>
+> I gave myself three rules. It has to work on its own: no app, no Wi-Fi, just plug it in. It has to be
+> safe for a three-year-old: no sharp edges, and he can't pull it off the wall. And it has to hold the
+> box and every one of his Tonies.
+
+*[The rules come up as three cards, one at a time.]*
+
+### 2. Picture to plan (≈150 words)
+
+> I started from a plywood rocket shelf I found online, and asked an AI image tool to draw my version.
+> The first one came back as a round 3-D rocket. Not what I meant. I wanted a flat rocket with shelves
+> sticking off it. Second try, that was it.
+>
+> **(A)** Then it went into Fusion, and here's the part I want you to see. I designed this with Claude,
+> an AI assistant, working right alongside me. I'd say what I wanted, like "make the shelves a half
+> moon, this is a rocket," and it would model it, check the fit, and write down why. I made the calls.
+> It did a lot of the clicking, and it never forgot a decision.
+>
+> Under the deck is the nozzle. I drew its shape from the J-2 engine, the one on the upper stages of
+> the Saturn V. It hides everything: the brain, the amplifier, the speaker, and the charger for the
+> Toniebox.
+
+*[Dissolve: render v2 → Fusion front view (`cad/out/assembly-front.png`) → the cut plate.
+Screen recording: the shelf changing from a rectangle to the half moon.]*
+
+### 3. Steel (≈135 words + 8 s plasma sound)
+
+> The rocket is 14-gauge steel. The plate and the launch deck both came out of one sheet I had on the
+> rack, cut on the plasma table.
+
+*[Plasma nat sound, 6–8 s, close on the torch.]*
+
+> Before the real deck, I cut a test piece, a coupon, of just the lattice side. Thin webs of steel can
+> warp or burn away. A coupon costs ten minutes and some scrap. Getting it wrong costs the sheet. You'll
+> hear "coupon" a lot in this video.
+>
+> Then deburr, bead blast and bend. The shelves bolt on instead of welding, so the body can be painted
+> white and the shelves black, with no masking around welds. And the bolt heads under each shelf read
+> as rivets.
+>
+> One mistake: I nested the shelves on one sheet and it only held four. I need five. Count twice.
+
+### 4. Printing and the coupons (≈170 words)
+
+> Everything that isn't steel is 3-D printed. The nozzle took about eight hours.
+
+*[Nozzle timelapse, 30 s compressed to ~5 s.]*
+
+> The LAUNCH button fought me. I wanted the letters to glow. On the first try the white letters were so
+> thick they blocked the light, and the red plastic around them glowed instead. So: coupons. Thin white
+> letters were better. Thin letters with a black core behind the red: that's the one.
+
+*[`launch-mockup-full-letters-lit.jpg` → `launch-coupon-thin-letters-lit.jpg` →
+`launch-coupon-black-core-lit-1.jpg`, with a ✗ ✗ ✓ beside each.]*
+
+> The flame is clear plastic over 109 LEDs, and the trick is making it glow instead of showing a row of
+> dots. I printed four test tiles and held each one over a strip of lights. Tile two won.
+>
+> Not every test passes. The charger post came out too loose and the plug sat two millimeters low.
+> Reprint. The little NASA binder that hides the light sensor: the window sagged. Reprint. That's
+> normal. That's the job.
+
+### 5. Sound, light, brain (≈160 words)
+
+> NASA puts its launch audio in the public domain. I listened to eight launches, and this is the one.
+
+*[Play from `sounds/firmware/launch.wav`: "…Americans return to space as Discovery clears the
+tower."]*
+
+> That's Discovery in 1988, the first shuttle to fly after Challenger. Under it is the roar from a
+> later Discovery launch. The first time I heard the two together, I got goosebumps.
+>
+> The flame is 109 LEDs that can each be set to any color, laid into a printed backer. To get power to
+> them I milled a little circuit board on my Tormach, scraping the copper away with a tiny cutter. It
+> came out good on the first cut.
+>
+> The brain is an ESP32 board about the size of a postage stamp. It plays the sound and runs the flame
+> in time with it: white venting during the countdown, the flame lights on "one," it roars, and then it
+> settles to a soft blue glow.
+
+*[Bench test: the flame runs in time with the audio, from `tools/led-test`.]*
+
+### 6. Paint and assembly (≈60 words, write after the shoot)
+
+> **(fill)** Self-etching primer, then 2K white on the body. Mask it, and the nose and fins go red. The
+> shelves and the deck are black. A rubber edge goes all the way around, so there's no steel edge for a
+> little head to find. Then it all bolts together.
+
+*[The mask peel off the red nose is the shot to get in this segment.]*
+
+### 7. Launch and the message (≈130 words + 27 s launch)
+
+*[The full launch, locked off, nat sound from the rocket's own speaker. No VO over it.]*
+
+> I'm not an engineer. I never had a day of engineering school. What I have is a shop, a reason to
+> build, and the habit of cutting a test piece before the real one.
+>
+> Every skill in this build, plasma, printing, soldering, a little code, is one you can pick up one
+> project at a time. **(A)** And these days you don't have to figure it all out alone.
+>
+> Everything for this rocket is free on GitHub: the CAD, the circuit boards, the code and the sound.
+> The link is below.
+>
+> So what are you going to build? Go make something for somebody you love.
+
+*[End card: picture → model → steel → finished, four frames in a row. **(fill)** One true line from
+delivery day if there is one; leave it out if there isn't.]*
+
+## Media in hand (2026-12-15)
+
+FilmCraft project `~/Movies/Tonie Rocket/plasma-cut/` (outside this repo, never commit footage here):
+
+- *Plasma video*: IMG_5065 (3:07) and IMG_5070 (2:55), 4K30, both 12-11.
+- *Rocket stills*: IMG_5064 blank on the table, 5071 deck/gantry, 5072 plate, 5074 plate cleaned.
+- *LAUNCH button*: IMG_5082–5086, printed console lit and unlit.
+- *Print timelapses*: the nozzle (30 s) plus four short ones from 12-14 and 12-15 (2–5 s each);
+  **which part each one shows is still to be identified.**
+- In this repo: the Grok renders, CAD renders (`cad/out/*.png`), KiCad 3D views, LAUNCH coupon photos,
+  bench photos (`docs/reference/`), and `sounds/firmware/launch.wav` (NASA, public domain).
+
+## Still to film, as the build goes
+
+Each line goes with an open item in `docs/todo.md`. Phone on a tripod, locked off, 4K30. Record no
+narration while shooting; VO is recorded later (template rule).
+
+| When | Shot | Segment |
+|---|---|---|
+| Fifth shelf cut | Plasma from a second angle; a close-up on the torch | 3 |
+| Shelves deburr/blast | Glove-port view through the blast cabinet window | 3 |
+| Shelves bend | The brake fold from the side, one shelf | 3 |
+| Top bracket | Plug weld, a close-up through a welding filter if there's a way | 3 |
+| Deck holes | Drilling through the printed jig | 4 |
+| Console print | H2D timelapse of the 10-object LAUNCH console (timelapse on) | 4 |
+| Binder reprint | H2D timelapse | 4 |
+| **Carrier board mill** | Tormach isolation pass, phone on a magnetic arm; the finished board in hand | 5 |
+| Flame wiring | Macro: strips into the backer, solder joints, the bus board | 5 |
+| First full flame | All 109 LEDs in a dark shop, idle then launch | 5 |
+| Firmware | Phone screen recording of the rocket's hotspot settings page | 5 |
+| Paint | Primer, 2K, **mask peel on the red nose**, edge trim going on | 6 |
+| Assembly | Shelves bolting on, rocket on a shop wall, Toniebox on the deck, Tonies along the arcs | 6 |
+| **Hero launch** | Dark shop, locked off, full 27 s, the rocket's own sound recorded live (the one exception to "no live sound") | 0, 7 |
+| Screen | Claude at work in Fusion (shelf to half moon), KiCad 3D board, the repo's commit list | 2, 5 **(A)** |
+
+## Decisions for Scott
+
+- **A. How much of Claude goes on screen?** (1) Shown as a partner: screen recordings and the lines
+  marked (A). (2) Mentioned once in Segment 2. (3) Left out. **Proposed: (1).** The brief is "show our
+  capabilities and what's possible," and that is the part most viewers haven't seen.
+- **B. The ending without his house.** Proposed: the hero launch in the shop, then a single text line from
+  delivery day. Alternative: a small hand pressing LAUNCH, filmed at SLN, if he is ever there.
+- **C. Voice.** Proposed: Scott's own voice, a practice read after the first rough cut and the final read
+  on the good mic.
+- **D. Length.** Proposed: 8–9 min plus a Short.
+
+## Facts to check before the final read
+
+- "[N] days": count from 2026-12-09 (spec) to the day of the hero launch.
+- STS-26 (1988, first flight after Challenger) and STS-131 (Discovery) are from general knowledge; check
+  against the NASA page in `sounds/README.md`.
+- "Eight hours" for the nozzle (Scott, from `docs/videos.md`); "109 LEDs" is the count since 12-15.
+- "I never had a day of engineering school" paraphrases Scott (2026-11-16); he signs off on that line in
+  his own words.

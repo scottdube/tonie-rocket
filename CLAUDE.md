@@ -21,7 +21,7 @@ my grandson's house: **must be self-sufficient, no Wi-Fi/HA.** Opened 2026-12-09
 - **Firmware not started; planned for a fresh session: start from `docs/firmware-kickoff.md`.** Bench test sketch `tools/led-test` (XIAO S3, D2) lit run C 2026-12-13 and runs the flame idle + a launch synced to `launch.wav`; Scott liked it, tuning to do.
 - InvenTree: project part #1555, build BO-0024 (`shop-inventory/scripts/tonie_rocket_project.py`). XIAO claimed from SLN B3-R3C4; amp + speaker only at LRD; shopping list in the part note.
 - Sound: `sounds/firmware/launch.wav` APPROVED by Scott 2026-12-09 ("goosebumps"); flame cue ~5 s. See `sounds/README.md`.
-- **Videos:** `docs/videos.md` (personal channel; playlist PLR6bbfWg4JCA, manual order). Nozzle bell timelapse public since 2026-12-13, description + tags done; plasma clips not uploaded.
+- **Videos:** `docs/videos.md` (personal channel; playlist PLR6bbfWg4JCA, manual order). Nozzle bell timelapse public since 2026-12-13, description + tags done; plasma clips not uploaded. **Long-form build film: DRAFT outline + script in `docs/build-video.md`** (2026-12-15; decisions A–D for Scott, then a storyboard from `~/code/docs/templates/video-storyboard/`).
 - **PUBLIC repo `github.com/scottdube/tonie-rocket` since 2026-12-13.** History was scrubbed of the
   grandson's first name before the first push (pre-scrub history: `~/code/tonie-rocket-prescrub.bundle`,
   never push it). **Never write his name in this repo** (docs, code, commit messages, silk): "my

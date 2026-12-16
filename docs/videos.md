@@ -6,6 +6,8 @@ videos go in build order, not upload order): "Toniebox Rocket Shelf Build: Plasm
 Printing, LED Flame", https://www.youtube.com/playlist?list=PLR6bbfWg4JCA. When the plasma clips go
 up, drag them ABOVE the nozzle timelapse (the plate was cut 12-11, the bell printed 12-12).
 
+**Long-form build film:** draft outline, script and still-to-film list in `docs/build-video.md` (2026-12-15).
+
 **Public descriptions name no one and no place:** "my grandson", never his name, his house or the
 town. No house video.
 
