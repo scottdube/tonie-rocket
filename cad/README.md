@@ -1052,7 +1052,9 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   the tab, move the body back; needs the caliper roller height and the travel to the click.
   **Measured (Scott 12-16): roller top 19.5 above the case bottom at rest** = 9.3 above the 10.2 body top. **Clicks at 17.5** (2.0 of roller travel). The screen
   travels 2.0 to its stop posts, so the tab must start pressed on the roller (~0.5 preload) to click with margin
-  before the posts land; needs the roller's bottom-out height. The screen's tab presses the roller.
+  before the posts land. **Bottoms out at 15.2** (4.3 total travel). Plan: tab meets the roller 0.5 down (19.0 above
+  the case bottom) at rest; clicks after 1.5 of press (17.5); stop posts land at 2.0 (17.0), still 1.8 above
+  bottom-out. #748 numbers: body 19.8 × 10.2 × 6.4, holes Ø2.46 at 9.5, roller top 19.5 / 17.5 click / 15.2 bottom. The screen's tab presses the roller.
 - **Springs:** 2 × #1002 (4.8 OD, ID 4.17) on the guide pins, cut to ~12 for ~2 N total; rate not measured.
 - **Why the 4th screw goes into the console:** the console's +x mount pad (x −130 → −124.3, holds the gantry
   nyloc pockets, cannot move) sat where the carrier's lower-right boss was. A straight install along the
