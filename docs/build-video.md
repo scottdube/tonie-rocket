@@ -1,9 +1,15 @@
 # Build film: outline and draft script
 
-**DRAFT, started 2026-12-15. Nothing is decided until Scott says so.** This is the long-form film that
-tells the whole build. The step clips listed in `docs/videos.md` (the nozzle timelapse, the plasma cuts)
-stay as they are. When the outline is agreed, it becomes a storyboard artifact with a session plan,
-built from `~/code/docs/templates/video-storyboard/`.
+**DRAFT, started 2026-12-15.** This is the long-form film that tells the whole build. The step clips
+listed in `docs/videos.md` (the nozzle timelapse, the plasma cuts) stay as they are.
+
+**Storyboard (2026-12-16):** private Claude page "Tonie Rocket build film storyboard",
+https://claude.ai/artifact/1ogmqbJdNFVZJr8B7bWHkG (slug `0684b975-0d87-4c6b-bcc1-3dc8fecbe375`), built from
+`~/code/docs/templates/video-storyboard/`. 60 shots R01–R60 in script order, 14 sessions (0 = in hand, 23
+shots, ticked in its db `shots/<id>` on publish). Source and thumbnails live outside this repo in
+`~/Movies/Tonie Rocket/storyboard/` (shop photos; republish with publish_files from there, then
+declare `db: {}` only if a publish drops it). **When a shot lands, tick `shots/<id>` the same turn.**
+The card text is this script split into shots; change the script here first, then the page.
 
 **Why make it (Scott, 2026-12-15):** to show what we can do and what is possible, and to get other people
 to go out and build.
@@ -255,11 +261,15 @@ address on screen is fine). Record silently and voice it later, like every other
 - ~~**A. How much of Claude goes on screen?**~~ **Decided 2026-12-15 (Scott): shown as a partner.**
   The lines marked (A) stay, and the four screen shots are on the to-film list. Rejected: one mention in
   Segment 2, and leaving it out.
-- **B. The ending without his house.** Proposed: the hero launch in the shop, then a single text line from
-  delivery day. Alternative: a small hand pressing LAUNCH, filmed at SLN, if he is ever there.
-- **C. Voice.** Proposed: Scott's own voice, a practice read after the first rough cut and the final read
-  on the good mic.
-- **D. Length.** Proposed: 8–9 min plus a Short.
+- **B–D taken as proposed on 2026-12-16**, when Scott answered the question "take the proposals for ending,
+  voice and length, and build the storyboard?" with "build the storyboard". He can still change any of them.
+  - **B. The ending without his house:** the hero launch in the shop, then one text line from delivery day
+    only if there is a true one. Not taken: a small hand pressing LAUNCH, filmed at SLN (only if he is
+    ever there).
+  - **C. Voice:** Scott's own, a practice read early (storyboard session 3) and the final read on the good
+    mic after a rough cut (session 13).
+  - **D. Length:** 8–9 min main film (the storyboard adds up to 8:16) plus a 45–60 s Short cut from R01,
+    R19, R27, R40, R45, R55 and the R58 card, with no extra shooting.
 
 ## Facts to check before the final read
 
