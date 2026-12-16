@@ -1065,7 +1065,7 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   w −19.4. **Hole height on #748 is assumed mid-body (5.1 above the case bottom): not measured.**
 - **Springs:** 2 × the **7.14 OD × 12.7 free** spring from the L2-D3 "200PC Spring Assortment" (20 sizes, 10 of
   this one; lid photo 12-16; Scott: ID ~6; nothing in B2-R7C1 came close). Next size down in the kit if this one
-  is too stiff or goes solid: 6.35 × 10.31 (would need the rest gap cut to ~9). Rate measured by Scott: **130–140 g at 3–4 mm** each = ~0.38 N/mm. Guide pins Ø3.6 → **Ø5.6**
+  goes solid: 6.35 × 10.31, but it needs the rest gap cut to ~9 and thinner pins (its ID is ~5.3, under the Ø5.6 pins). Rate measured by Scott: **130–140 g at 3–4 mm** each = ~0.38 N/mm. Guide pins Ø3.6 → **Ø5.6**
   (ScrPins2), carrier bores Ø4.0 → **Ø6.0** (CarMods). Rest gap screen → carrier 10.5 (w −5.5 → −16): preload
   2.2 = ~0.8 N each, ~1.7 N for the pair; at the stops (2.0 in) 4.2 = ~1.6 N each, ~3.2 N pair. Compressed
   length at the stops 8.5: check the spring is not solid by then. A Ø7.2 spring envelope on both pins hit nothing
