@@ -115,7 +115,8 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     Adafruit 4162-style board. **Feed VIN 3.3 V, not 5 V:** if it copies Adafruit's level shifters,
     as the layout suggests, the SDA/SCL pull-ups on the host side go to VIN, and 5 V on them would
     reach the ESP32's pins, which are not 5 V tolerant. Measure the board for the mount when it arrives.
-  - **Where it goes, Scott's idea 2026-12-15 (preferred, not modeled):** on TOP of the LAUNCH console
+  - **Where it goes, Scott's idea 2026-12-15 (preferred; Scott has it mostly modeled, shaped like a
+    3-ring binder; which Fusion doc not recorded yet):** on TOP of the LAUNCH console
     in its own small extension enclosure, so the console body stands between the sensor and the
     button LED and LAUNCH backlight: no light-tight pocket needed. Same 4 wires down through the
     console into the raceway. To design: the box (VEML7700 board ~25 × 18, measure it), a window
