@@ -236,8 +236,12 @@ Boards
       (59) and C / T get no data until R2 and R3 are in; `tools/led-test` env `left-r1` drives that chain.
       **R1 is 17 LEDs on the bench, not 18** (CRT green test 12-16: the map's last R1 LED, index 58, does not
       exist; Scott: shortened like L1). **Fixed 2026-12-16:** `TRIM` R1 1 in `strip_layout.py`, map + guide +
-      `led_map.h` regenerated, 108 LEDs (C now 83..104, T 105..107). R2 is still 17 in the map, not yet counted.
-- [ ] **Full-flame test, all 8 runs** (2026-12-16, sketch `tools/flame-full-test`, `pio run -t upload`): starts in
+      `led_map.h` regenerated. **R2 is 16** (full-flame test below), trimmed the same way: **107 LEDs**
+      (C 82..103, T 104..106); the sketches now take run starts from `RUNS` in `led_map.h`.
+- [x] **Full-flame test, all 8 runs, PASSED 2026-12-16** (photo): all 8 runs light, every white entry LED
+      where it belongs (L1 L3 R1 R3 C T at the top, L2 R2 at the bottom); only fault was R2's count (16, not
+      the map's 17: its 17th yellow sat on R3's first LED). The first boot showed nothing because the picture
+      was sent once before the flame's 5V was up; the sketch now resends it every 200 ms. Sketch `tools/flame-full-test`, `pio run -t upload`): starts in
       segments (L1 red, L2 green, L3 blue, R1 cyan, R2 yellow, R3 purple, C amber, T pink, first LED of each
       white); `n` one run alone with its last LED dim white to count it; `w` walk; `f` flame; `1`..`8` then
       `[` `]` fixes a run's count live. 5V from the bench supply (~1 A white at cap 40). Then

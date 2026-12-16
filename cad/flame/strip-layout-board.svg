@@ -111,8 +111,8 @@
 <text x="180.00" y="178.94" font-size="3.22" text-anchor="middle" dominant-baseline="central">49</text>
 <text x="180.00" y="248.39" font-size="3.22" text-anchor="middle" dominant-baseline="central">54</text>
 <text x="180.00" y="290.06" font-size="3.22" text-anchor="middle" dominant-baseline="central">57</text>
-<g transform="translate(218.00,297.00) rotate(-90.00) scale(2.0000)">
-<rect x="0" y="-6.00" width="118.06" height="12.00" fill="#fafafa" stroke="#444" stroke-width="0.15"/>
+<g transform="translate(218.00,283.11) rotate(-90.00) scale(2.0000)">
+<rect x="0" y="-6.00" width="111.11" height="12.00" fill="#fafafa" stroke="#444" stroke-width="0.15"/>
 <rect x="0.97" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
 <rect x="7.92" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
 <rect x="14.86" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
@@ -129,15 +129,14 @@
 <rect x="91.25" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
 <rect x="98.19" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
 <rect x="105.14" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
-<rect x="112.08" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
 <line x1="0.00" y1="-7.50" x2="0.00" y2="7.50" stroke="#c00" stroke-width="0.20"/>
-<line x1="118.06" y1="-7.50" x2="118.06" y2="7.50" stroke="#c00" stroke-width="0.20"/>
+<line x1="111.11" y1="-7.50" x2="111.11" y2="7.50" stroke="#c00" stroke-width="0.20"/>
 </g>
-<text x="218.00" y="290.06" font-size="3.22" text-anchor="middle" dominant-baseline="central">58</text>
-<text x="218.00" y="276.17" font-size="3.22" text-anchor="middle" dominant-baseline="central">59</text>
-<text x="218.00" y="206.72" font-size="3.22" text-anchor="middle" dominant-baseline="central">64</text>
-<text x="218.00" y="137.28" font-size="3.22" text-anchor="middle" dominant-baseline="central">69</text>
-<text x="218.00" y="67.83" font-size="3.22" text-anchor="middle" dominant-baseline="central">74</text>
+<text x="218.00" y="276.17" font-size="3.22" text-anchor="middle" dominant-baseline="central">58</text>
+<text x="218.00" y="262.28" font-size="3.22" text-anchor="middle" dominant-baseline="central">59</text>
+<text x="218.00" y="192.83" font-size="3.22" text-anchor="middle" dominant-baseline="central">64</text>
+<text x="218.00" y="123.39" font-size="3.22" text-anchor="middle" dominant-baseline="central">69</text>
+<text x="218.00" y="67.83" font-size="3.22" text-anchor="middle" dominant-baseline="central">73</text>
 <g transform="translate(256.00,132.00) rotate(90.00) scale(2.0000)">
 <rect x="0" y="-6.00" width="55.56" height="12.00" fill="#fafafa" stroke="#444" stroke-width="0.15"/>
 <rect x="0.97" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
@@ -151,9 +150,9 @@
 <line x1="0.00" y1="-7.50" x2="0.00" y2="7.50" stroke="#c00" stroke-width="0.20"/>
 <line x1="55.56" y1="-7.50" x2="55.56" y2="7.50" stroke="#c00" stroke-width="0.20"/>
 </g>
-<text x="256.00" y="138.94" font-size="3.22" text-anchor="middle" dominant-baseline="central">75</text>
-<text x="256.00" y="194.50" font-size="3.22" text-anchor="middle" dominant-baseline="central">79</text>
-<text x="256.00" y="236.17" font-size="3.22" text-anchor="middle" dominant-baseline="central">82</text>
+<text x="256.00" y="138.94" font-size="3.22" text-anchor="middle" dominant-baseline="central">74</text>
+<text x="256.00" y="208.39" font-size="3.22" text-anchor="middle" dominant-baseline="central">79</text>
+<text x="256.00" y="236.17" font-size="3.22" text-anchor="middle" dominant-baseline="central">81</text>
 <g transform="translate(142.00,82.00) rotate(90.00) scale(2.0000)">
 <rect x="0" y="-6.00" width="152.78" height="12.00" fill="#fafafa" stroke="#444" stroke-width="0.15"/>
 <rect x="0.97" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
@@ -181,12 +180,12 @@
 <line x1="0.00" y1="-7.50" x2="0.00" y2="7.50" stroke="#c00" stroke-width="0.20"/>
 <line x1="152.78" y1="-7.50" x2="152.78" y2="7.50" stroke="#c00" stroke-width="0.20"/>
 </g>
-<text x="142.00" y="88.94" font-size="3.22" text-anchor="middle" dominant-baseline="central">83</text>
-<text x="142.00" y="102.83" font-size="3.22" text-anchor="middle" dominant-baseline="central">84</text>
-<text x="142.00" y="172.28" font-size="3.22" text-anchor="middle" dominant-baseline="central">89</text>
-<text x="142.00" y="241.72" font-size="3.22" text-anchor="middle" dominant-baseline="central">94</text>
-<text x="142.00" y="311.17" font-size="3.22" text-anchor="middle" dominant-baseline="central">99</text>
-<text x="142.00" y="380.61" font-size="3.22" text-anchor="middle" dominant-baseline="central">104</text>
+<text x="142.00" y="88.94" font-size="3.22" text-anchor="middle" dominant-baseline="central">82</text>
+<text x="142.00" y="116.72" font-size="3.22" text-anchor="middle" dominant-baseline="central">84</text>
+<text x="142.00" y="186.17" font-size="3.22" text-anchor="middle" dominant-baseline="central">89</text>
+<text x="142.00" y="255.61" font-size="3.22" text-anchor="middle" dominant-baseline="central">94</text>
+<text x="142.00" y="325.06" font-size="3.22" text-anchor="middle" dominant-baseline="central">99</text>
+<text x="142.00" y="380.61" font-size="3.22" text-anchor="middle" dominant-baseline="central">103</text>
 <g transform="translate(142.00,412.00) rotate(90.00) scale(2.0000)">
 <rect x="0" y="-6.00" width="20.83" height="12.00" fill="#fafafa" stroke="#444" stroke-width="0.15"/>
 <rect x="0.97" y="-2.5" width="5" height="5" fill="#ffd54f" stroke="#a07800" stroke-width="0.2"/>
@@ -195,8 +194,8 @@
 <line x1="0.00" y1="-7.50" x2="0.00" y2="7.50" stroke="#c00" stroke-width="0.20"/>
 <line x1="20.83" y1="-7.50" x2="20.83" y2="7.50" stroke="#c00" stroke-width="0.20"/>
 </g>
-<text x="142.00" y="418.94" font-size="3.22" text-anchor="middle" dominant-baseline="central">105</text>
-<text x="142.00" y="446.72" font-size="3.22" text-anchor="middle" dominant-baseline="central">107</text>
+<text x="142.00" y="418.94" font-size="3.22" text-anchor="middle" dominant-baseline="central">104</text>
+<text x="142.00" y="446.72" font-size="3.22" text-anchor="middle" dominant-baseline="central">106</text>
 <polygon points="42.00,58.21 42.00,37.21 47.00,28.41 237.00,28.41 242.00,37.21 242.00,58.21" fill="#d7ecd7" stroke="#2e7d32" stroke-width="0.60"/>
 <rect x="43.20" y="52.01" width="197.60" height="5.00" fill="#d08a3a"/>
 <rect x="43.20" y="44.61" width="197.60" height="5.00" fill="#d08a3a"/>
@@ -287,9 +286,9 @@
 <polyline points="104.60,295.00 90.00,292.00 78.00,286.11 65.40,281.11" fill="none" stroke="#1565c0" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="104.60" cy="295.00" r="1.00" fill="#1565c0"/>
 <circle cx="65.40" cy="281.11" r="1.00" fill="#1565c0"/>
-<polyline points="180.60,295.00 194.00,292.00 206.00,300.00 217.40,295.00" fill="none" stroke="#1565c0" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="180.60,295.00 194.00,292.00 206.00,286.11 217.40,281.11" fill="none" stroke="#1565c0" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="180.60" cy="295.00" r="1.00" fill="#1565c0"/>
-<circle cx="217.40" cy="295.00" r="1.00" fill="#1565c0"/>
+<circle cx="217.40" cy="281.11" r="1.00" fill="#1565c0"/>
 <polyline points="44.00,54.51 48.80,60.61 48.80,139.80 34.60,139.80 34.60,134.00" fill="none" stroke="#333333" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="44.00" cy="54.51" r="1.00" fill="#333333"/>
 <circle cx="34.60" cy="134.00" r="1.00" fill="#333333"/>

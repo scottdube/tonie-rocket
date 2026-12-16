@@ -1,9 +1,9 @@
 // Full-flame test, XIAO ESP32-S3, data on D2: all 8 runs wired, chain L1 L2 L3 R1 R2 R3 C T.
 // Same keys as tools/flame-left-test (which passed on the left side 2026-12-15), for the whole flame.
 // The runs and their counts come from led_map.h (generated from cad/flame/led_map.csv):
-// L1 17, L2 16, L3 8, R1 17, R2 17, R3 8, C 22, T 3 = 108 since 2026-12-16 (R1 trimmed to 17).
-// R2 has not been counted on the bench: if it was trimmed like L2 (16), fix it with the keys below
-// and every run after it lines up again.
+// L1 17, L2 16, L3 8, R1 17, R2 16, R3 8, C 22, T 3 = 107 since 2026-12-16 (R1 and R2 trimmed;
+// R2's count came from this test's first run: its 17th yellow landed on R3's first LED).
+// A run counted wrong: fix it with the keys below, and every run after it lines up again.
 //
 // Serial keys (115200):
 //   s = segments (starts here): each run its own color, its FIRST LED white (where data enters and
@@ -191,4 +191,8 @@ void loop() {
   uint32_t now = millis();
   if (mode == WALK && now - lastStep >= 150) { lastStep = now; stepWalk(); }
   if (mode == FLAME && now - lastStep >= 20) { lastStep = now; drawFlame(now / 1000.0f); }
+  // Resend a still picture every 200 ms: drawn once, it stayed dark when the flame's 5V came up after
+  // the XIAO (2026-12-16: segments dark at boot, the flame fine because it redraws every frame).
+  static uint32_t lastHold = 0;
+  if ((mode == SEGMENTS || mode == SINGLE || mode == HOLD) && now - lastHold >= 200) { lastHold = now; redraw(); }
 }

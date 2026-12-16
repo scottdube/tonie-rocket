@@ -15,7 +15,7 @@
 //   p = breathe the last '#' color (idle-look test: slow swell, never fully off)
 //   m = toggle SQUEEZE: the whole flame, root to tip, on the first SQ_LEDS LEDs (the 8-LED
 //       coupon piece), instead of run C's real spacing (which shows only the root on 8)
-// Countdown test (NEEDS ALL 108 LEDs WIRED (-e full) in led_map.csv order; positions from src/led_map.h):
+// Countdown test (NEEDS ALL 107 LEDs WIRED (-e full) in led_map.csv order; positions from src/led_map.h):
 //   3 / 2 / 1 = hold that count in the current style   k = next style:
 //       digits narrow (strokes on R1 / C / L1, 38 mm wide), digits wide (R2 / C / L2, 76 mm,
 //       dark columns between strokes), steps (3 / 2 / 1 bands of the flame), pulses (whole flame)
@@ -40,11 +40,11 @@ constexpr uint16_t NUM_LEDS = MAP_LEDS;
 #elif defined(CHAIN_LEFT_CENTRE)
 // Left side + centre wired, right side not, temporary jumper R1's top pad -> pad C
 // (tools/flame-left-test explains it): L1 L2 L3 then C T = 66 LEDs. Build: pio run -e left-centre
-const uint16_t CHAIN_RUNS[][2] = {{0, 41}, {83, 25}};   // (first led_map index, count)
+const uint16_t CHAIN_RUNS[][2] = {{0, 41}, {RUNS[6].start, 25}};   // (first led_map index, count)
 constexpr uint16_t NUM_LEDS = 66;
 #else
 // Bench chain: run C (22) + the 3 tip LEDs T, chained on its DOUT.
-const uint16_t CHAIN_RUNS[][2] = {{83, 25}};
+const uint16_t CHAIN_RUNS[][2] = {{RUNS[6].start, 25}};   // C + T
 constexpr uint16_t NUM_LEDS = 25;
 #endif
 uint16_t mapIdx[NUM_LEDS];          // chain index -> led_map.h index
@@ -68,9 +68,9 @@ Adafruit_NeoPixel strip(MAP_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);  // whole cha
 enum Mode { FLAME, LAUNCH, HOLD, CYCLE, BREATHE, COUNT, COUNTRUN, CRT };
 uint32_t crtColor = 0x00FF00;      // CRT test color; '#' changes it
 #ifdef CHAIN_LEFT_R1
-constexpr uint16_t CRT_MAP[3] = {55, 56, 57};      // R1's bottom 3 (R1 = 41..57 since the map has 17)
+const uint16_t CRT_MAP[3] = {(uint16_t)(RUNS[4].start - 3), (uint16_t)(RUNS[4].start - 2), (uint16_t)(RUNS[4].start - 1)};   // R1's bottom 3
 #else
-constexpr uint16_t CRT_MAP[3] = {102, 103, 104};   // led_map.h: run C's bottom 3 (above the tip T)
+const uint16_t CRT_MAP[3] = {(uint16_t)(RUNS[7].start - 3), (uint16_t)(RUNS[7].start - 2), (uint16_t)(RUNS[7].start - 1)};   // run C's bottom 3 (above the tip T)
 #endif
 uint32_t holdColor = 0x22343B;     // last '#' color, for BREATHE
 constexpr float BREATH_S = 5.0f, BREATH_FLOOR = 0.35f;

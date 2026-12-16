@@ -10,7 +10,7 @@
 //   data wire goes onto that R1 pad.
 //
 // With the jumper the chain is L1(17) L2(16) L3(8) C(22) T(3) = 66 LEDs, indices 0..65 here;
-// positions come from the full map (C and T sit at 83..107 there since R1 went to 17, 2026-12-16).
+// positions come from the full map (C and T start at RUNS[6], RUNS[7] in led_map.h).
 // No jumper? Key x switches to "C fed alone": move the feed data wire from pad F to pad C, and the
 // chain is C(22) T(3) only. The left side then stays dark (it gets no data).
 //
@@ -31,8 +31,8 @@ constexpr uint8_t DATA_PIN = D2;
 struct Run { const char *name; uint16_t mapStart, n; uint8_t r, g, b; };
 // mapStart = index of the run's first LED in led_map.h (chain L1 L2 L3 R1 R2 R3 C T).
 const Run JUMPERED[] = {{"L1", 0, 17, 255, 0, 0}, {"L2", 17, 16, 0, 255, 0}, {"L3", 33, 8, 0, 0, 255},
-                        {"C", 83, 22, 255, 160, 0}, {"T", 105, 3, 255, 0, 255}};
-const Run C_ALONE[] = {{"C", 83, 22, 255, 160, 0}, {"T", 105, 3, 255, 0, 255}};
+                        {"C", RUNS[6].start, 22, 255, 160, 0}, {"T", RUNS[7].start, 3, 255, 0, 255}};
+const Run C_ALONE[] = {{"C", RUNS[6].start, 22, 255, 160, 0}, {"T", RUNS[7].start, 3, 255, 0, 255}};
 constexpr uint16_t MAX_LEDS = 66;
 
 bool cAlone = false;
