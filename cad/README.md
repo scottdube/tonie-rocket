@@ -1032,7 +1032,9 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   slab lands on them: the toddler load goes into the carrier, never the switch), switch mount plate on the
   low side. **Notched** over sketch x −5.5 → −33, y < 131.3 so it clears the gantry mount pad.
 - **CrtSwitchPlaceholder:** #747 roller-lever microswitch body 6.4 × 19.8 × 10.2 + roller, a guess until
-  measured. The screen's tab presses the roller.
+  measured. **Mismatch found 12-16:** 19.8 × 6.4 × 10.2 is the SS-5 size, i.e. #748 (Taiss SS-5GL2, 5 A), not
+  #747, which InvenTree calls sub-miniature mouse-switch size (smaller). Both are in SLN B3-R1C6. The screen's
+  tab position (already in the 12-16 test print) depends on which switch it is and where its roller sits. The screen's tab presses the roller.
 - **Springs:** 2 × #1002 (4.8 OD, ID 4.17) on the guide pins, cut to ~12 for ~2 N total; rate not measured.
 - **Why the 4th screw goes into the console:** the console's +x mount pad (x −130 → −124.3, holds the gantry
   nyloc pockets, cannot move) sat where the carrier's lower-right boss was. A straight install along the
