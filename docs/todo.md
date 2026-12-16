@@ -91,9 +91,11 @@ Prints (files in `cad/out/`, PETG on the H2D)
       clear window). In Bambu turn it so the BASE (the pocket face) is on the plate; as imported it stands on
       its spine. Glue it to the console top over the 2 pins, wires up through the Ø5 hole. `launch-console.3mf`
       carries the pins and hole since 12-15 (Launch Button v12; tabs dropped v13).
-      No support (the top over the pocket is a 19 mm bridge). **Hold until the VEML7700 is measured**
-      (pocket and spacer are from the listing). With it: board spacer `launch-binder-spacer.3mf` (black,
-      flat), under the board, open side toward the header pins
+      No support (the top over the pocket is a 19 mm bridge). With it: board spacer `launch-binder-spacer.3mf`
+      (black, flat), under the board, open side toward the header pins.
+      **Test print 2026-12-15** (binder + spacer on one plate, H2D: black PETG HF left nozzle / AMS HT, white
+      + clear right; Bambu said ~45 min) as a fit check. Pocket and spacer are from the listing: **measure
+      the VEML7700 when it lands, then resize and reprint if it differs**
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
 - [ ] Raceway `launch-raceway.3mf` + snap covers `launch-cover-deck.3mf`, `launch-cover-gantry.3mf`
 - [x] Deck drill jig `deck-drill-jig.3mf` *(check: was printing 12-11)*
