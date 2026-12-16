@@ -42,16 +42,16 @@ dates are build deadlines: each one needs the build to be there first. Nothing p
       (`docs/firmware-kickoff.md`).
 - [ ] **Which carrier board:** the one-sided mill version cut at SLN (blanks ordered 12-13) or the JLCPCB V1?
       The docs read as "mill", but V1 was never formally dropped.
-- [x] **LAUNCH button: printed green-screen CRT** (Scott, 2026-12-16; chosen over the stock unlit button;
-      why the Fayelume was dropped is not recorded, and InvenTree #1562 shows it at NO STOCK although it was
-      bought 12-12). From the 1968 Mission Control console Scott picked (S68-55742; crop kept locally in
+- [x] **LAUNCH button: printed green-screen CRT** (Scott, 2026-12-16; chosen over the stock unlit button.
+      Fayelume dropped for terrible quality (Scott 12-16); InvenTree #1562 shows NO STOCK because it was
+      probably never received there). From the 1968 Mission Control console Scott picked (S68-55742; crop kept locally in
       `docs/reference/nasa-consoles/`, not in git). **Modeled 2026-12-16, Launch Button v23, Assy v61**
       (`cad/README.md`, CRT button): black faceplate in a 1.5 recess, clear PETG screen plunger (tile 2
       diffuser, black mask on the front) on 2 guide pins, black carrier behind with 4 green LEDs (#762), side
       roller-lever microswitch #747 pressed by a tab, 2 × #1002 springs cut to ~12 (~2 N), stop posts that
       take a toddler's weight so the switch never does. Fixing: 4 × M2 × 8 through the faceplate, 3 into
       M2 × 3.0 inserts (#855, SLN AT-D1) in the carrier bosses, 1 into an insert in a console pillar (the
-      gantry mount pad blocks the fourth carrier boss). Handles from the photo not modeled.
+      gantry mount pad blocks the fourth carrier boss). Side handles from the photo skipped: too small at this scale (Scott 12-16).
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
 - [x] **Charger post: how the barrel plug is held** (Scott approved, modeled 2026-12-13, Charger Boss v2).
       The #1201 pigtail's barrel matches the OEM pin, so the molding sits FLUSH with the post top in a

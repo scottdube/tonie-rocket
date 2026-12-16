@@ -1002,7 +1002,7 @@ gluing separately printed bands (tiny parts, and the H2D prints both colors in o
 
 ## CRT LAUNCH button (Launch Button v23, Assy v61, 2026-12-16)
 
-Replaces the Fayelume 24 mm button. Green-screen "CRT" from the 1968 Mission Control console photo
+Replaces the Fayelume 24 mm button (dropped for terrible quality, Scott 12-16). Green-screen "CRT" from the 1968 Mission Control console photo
 Scott picked (S68-55742). All in the Launch Button doc; the slope face's sketch frame is the reference:
 origin (0, 67.28, −144.27), sketch x = (0, −0.906, −0.423) (more negative = higher up the slope),
 sketch y = world −x, normal (0, 0.423, −0.906) outward; "w" below = offset along that normal, 0 = outer face.
@@ -1032,5 +1032,5 @@ sketch y = world −x, normal (0, 0.423, −0.906) outward; "w" below = offset a
 - **Print files:** `out/crt-faceplate.3mf`, `out/crt-screen.3mf`, `out/crt-carrier.3mf` (exported by BODY:
   exporting the new occurrences wrote empty 3MFs, see TRAPS), `out/launch-console.3mf` re-exported (10 objects).
 - Renders: `out/crt-button-iso.png` (outside), `out/crt-button-inside.png` (carrier, console hidden).
-- **Open:** spring rate, LED Vf, switch size, the carrier's real install path past the pad (dry fit), the
-  photo's side handles (not modeled).
+- **Open:** spring rate, LED Vf, switch size, the carrier's real install path past the pad (dry fit). The
+  photo's side handles are skipped: too small at this scale (Scott 12-16).
