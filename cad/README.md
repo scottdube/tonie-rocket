@@ -806,9 +806,14 @@ x = world x, sketch y = −world z, extrude +y = up), then turned **+6° about y
   Tree support on: grows from the plate inside the pocket to interface layers at 7.8–8.2 against the
   ceiling and window, +5 min, +0.9 g, and buys nothing. **The cost driver is colour, not support:** the
   white pages show on three edges, so every layer 1.4–8.4 has black and white = **44 filament changes**,
-  and the prime tower is the largest single extrusion (948 mm, outer walls 450). Untested: black on one
-  nozzle, white + clear on the other (set in the GUI; forcing `filament_map` in the CLI project changed
-  nothing). Scratch tools and the sliced G-code were in the session scratchpad, not kept.
+  and the prime tower is the largest single extrusion (948 mm, outer walls 450). Those numbers are
+  already **two nozzles**: Bambu's "Auto For Flush" put black on one and white + clear on the other
+  (`filament_nozzle_map = 0,1,1` in the G-code), so 41 of the 44 changes purge nothing and only white →
+  clear flushes. **Forced onto one nozzle: 1 h 47 min and ~33 g** (23 black, 8.4 white, 1.7 clear),
+  against 37 min and 9.7 g. Keep the default mapping. Purge figures use the template's flush matrix, so
+  treat both as rough; the GUI recalculates them for the real colours. Black PETG on hand: InvenTree
+  #1294, PETG HF Black refill 1 kg (a refill: needs a spool), SLN/Garage/WS3. Scratch tools and the sliced
+  G-code were in the session scratchpad, not kept.
 - **Fixing:** glued, no screws or inserts (Scott). It prints BASE DOWN (the face on the console, for its
   texture), so the 2 locating pins are on the console: **Ø2 × 2 tall** at world (−130.07, −109.689) and
   (−162.889, −106.24), joined to Console:1 Body1 (sketch `BinderMount`); holes **Ø2.4 × 2.6** in the
