@@ -1049,7 +1049,8 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   centre (y 144.3…147.3) standing 2 above it, like a plunger. The real roller sits at one end (~1 in from the NC
   end, ~9 off centre across) with its centre ~8 above the body. So the screen's tab, aimed at the centre nub,
   misses the roller, and the body would sit ~8 too close. Fix: model body + lever + roller, put the roller under
-  the tab, move the body back; needs the caliper roller height and the travel to the click. The screen's tab presses the roller.
+  the tab, move the body back; needs the caliper roller height and the travel to the click.
+  **Measured (Scott 12-16): roller top 19.5 above the case bottom at rest** = 9.3 above the 10.2 body top. The screen's tab presses the roller.
 - **Springs:** 2 × #1002 (4.8 OD, ID 4.17) on the guide pins, cut to ~12 for ~2 N total; rate not measured.
 - **Why the 4th screw goes into the console:** the console's +x mount pad (x −130 → −124.3, holds the gantry
   nyloc pockets, cannot move) sat where the carrier's lower-right boss was. A straight install along the
