@@ -95,7 +95,9 @@ Prints (files in `cad/out/`, PETG on the H2D)
       (black, flat), under the board, open side toward the header pins.
       **Test print 2026-12-15** (binder + spacer on one plate, H2D: black PETG HF left nozzle / AMS HT, white
       + clear right; Bambu said ~45 min) as a fit check. Pocket and spacer are from the listing: **measure
-      the VEML7700 when it lands, then resize and reprint if it differs**
+      the VEML7700 when it lands, then resize and reprint if it differs**. Result: outside good, but the clear
+      window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
+      `cad/README.md` binder section
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
 - [ ] Raceway `launch-raceway.3mf` + snap covers `launch-cover-deck.3mf`, `launch-cover-gantry.3mf`
 - [x] Deck drill jig `deck-drill-jig.3mf` *(check: was printing 12-11)*

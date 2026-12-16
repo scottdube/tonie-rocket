@@ -815,6 +815,17 @@ x = world x, sketch y = −world z, extrude +y = up), then turned **+6° about y
   treat both as rough; the GUI recalculates them for the real colours. Black PETG on hand: InvenTree
   #1294, PETG HF Black refill 1 kg (a refill: needs a spool), SLN/Garage/WS3. Scratch tools and the sliced
   G-code were in the session scratchpad, not kept.
+- **Test print (2026-12-15, H2D, binder + spacer, ~45 min in Bambu Studio):** the outside came out
+  well: black and white edges, pin holes round, top cover and its 1.5 lip fine (bridges at 8.6 and 8.8 held).
+  **The clear window's first layer FAILED as a bridge:** clear PETG spaghetti loops hang down into the
+  pocket from the window's underside (photos from Scott). The black ceiling round it held. So the
+  "accepted haze" above was wrong: it is not haze, it is loose strands where the board goes. **Proposed
+  fix (not decided): print it upside down, top cover on the plate.** The window then prints first on the
+  plate (flat, no bridge), the pocket is open upward (no ceiling bridge at all), and the pin and wire holes
+  open upward. The base-cover lip becomes the overhang the top-cover lip is now (it printed fine). Costs:
+  the top and window take the plate's finish (textured PEI = binder-vinyl look and a frosted window), and
+  the glued base becomes a smooth top surface. Rejected: support under the window (scars the face the
+  sensor looks through); a separate clear window glued in (one more part and a glue line in view).
 - **Fixing:** glued, no screws or inserts (Scott). It prints BASE DOWN (the face on the console, for its
   texture), so the 2 locating pins are on the console: **Ø2 × 2 tall** at world (−130.07, −109.689) and
   (−162.889, −106.24), joined to Console:1 Body1 (sketch `BinderMount`); holes **Ø2.4 × 2.6** in the
