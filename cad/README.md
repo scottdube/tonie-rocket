@@ -1043,7 +1043,13 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   lever pivots at the C end, roller over the NC end ~1 mm in from it and ~8 above the body top. Proportions match
   the standard SS-5: 19.8 × 10.2 × 6.4, 2 holes ~9.5 apart (the mat scale reads ~12 % large on both photos, so
   ratios only). The placeholder is already this size; still to check: its roller end and height vs the photo.
-  **Mounting holes measured Ø0.097" = 2.46 mm (Scott, 12-16):** M2 screws (M2.5 will not pass), into M2 inserts in the carrier. Outer edges ~12 apart (Scott) = **centres 9.5**. The screen's tab presses the roller.
+  **Mounting holes measured Ø0.097" = 2.46 mm (Scott, 12-16):** M2 screws (M2.5 will not pass), into M2 inserts in the carrier. Outer edges ~12 apart (Scott) = **centres 9.5**.
+  **Placeholder checked against #748 (12-16): wrong actuator.** Its box is right (6.4 along the slope × 19.8 across
+  × 10.2 deep, sketch SwBody x −40.77…−47.17, y 135.9…155.7), but the "roller" is a 2 × 3 × 2 nub at the body's
+  centre (y 144.3…147.3) standing 2 above it, like a plunger. The real roller sits at one end (~1 in from the NC
+  end, ~9 off centre across) with its centre ~8 above the body. So the screen's tab, aimed at the centre nub,
+  misses the roller, and the body would sit ~8 too close. Fix: model body + lever + roller, put the roller under
+  the tab, move the body back; needs the caliper roller height and the travel to the click. The screen's tab presses the roller.
 - **Springs:** 2 × #1002 (4.8 OD, ID 4.17) on the guide pins, cut to ~12 for ~2 N total; rate not measured.
 - **Why the 4th screw goes into the console:** the console's +x mount pad (x −130 → −124.3, holds the gantry
   nyloc pockets, cannot move) sat where the carrier's lower-right boss was. A straight install along the
