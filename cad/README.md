@@ -1091,7 +1091,8 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   the pins' roundness, the ledge and tab undersides. Built from the raceway's H2D project settings by script,
   sliced in the GUI (TRAPS: Bambu CLI).
   **Result (Scott, photo 12-16):** the face and pins came out fine. The shoulder ledge and the tab's underside
-  printed unsupported and came out frothy and drooped, and there is PETG stringing all round. Both of those
+  printed unsupported and came out frothy, and the loose strands round the slab are that overhang falling
+  (Scott: not ordinary stringing, so drying the PETG is not the fix). Both of those
   undersides do a job: the shoulder seats on the faceplate at rest, the tab presses the roller. Rough edges
   there would shift the rest position and could catch on return. **They need support** (Scott).
 - Renders: `out/crt-button-iso.png` (outside), `out/crt-button-face.png` (straight at the screen),
