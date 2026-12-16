@@ -144,7 +144,7 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [ ] Cut and wire the console strips from the flame's spare WS2812B: 4 pixels (CRT carrier) + 6 pixels
       (backlight), CRT first in the chain; leads out the slots at the strip ends
 - [ ] CRT button (Launch Button v27): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black,
-      v30 12-16: switch wall cut out) + **switch bracket `crt-switch-bracket.3mf` (black, new v30)**: switch on its 2 pegs, bracket into
+      v30 12-16: switch wall cut out; **printing in black PETG**, Scott 12-16: plenty on hand) + **switch bracket `crt-switch-bracket.3mf` (black, new v30)**: switch on its 2 pegs, bracket into
       the carrier from behind, 2 × M2 × 6 from the screen side into 2 M2 inserts in the bracket tabs (both in
       Downloads as `-v30`; `cad/README.md` CRT section),
       screen plunger `crt-screen.3mf` (clear PETG, tile 2 recipe: 4 mm faces, gyroid 15 %; black mask on
