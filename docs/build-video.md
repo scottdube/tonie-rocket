@@ -50,7 +50,7 @@ counted separately.
 | 2 | Picture to plan | 1:20–2:40 | Grok renders v1 (rejected) and v2, Fusion turntable, half-moon shelf, J-2 bell | **have** renders; need screen recordings |
 | 3 | Steel | 2:40–4:10 | Plasma cut, gantry coupon, deburr, blast, brake | **have** plasma IMG_5065/5070, stills 5064/5071/5072/5074; need blast + brake |
 | 4 | Printing and the coupons | 4:10–5:40 | Nozzle timelapse, LAUNCH failures → coupons → win, flame tiles, reprints | **have** most (see list) |
-| 5 | Sound, light, brain | 5:40–7:00 | NASA clip, flame strips, bus board on the Tormach, bench launch | have photos; need mill + bench video |
+| 5 | Sound, light, brain | 5:40–7:00 | NASA clip, flame strips, bus board on the Tormach, bench launch | **have** bench launch video, lit-flame stills, mill stills + Live clips; need first full flame |
 | 6 | Paint and assembly | 7:00–7:50 | Primer, 2K, mask peel, edge trim, bolting up, hanging | **all need** (not done yet) |
 | 7 | Launch and the message | 7:50–9:00 | Full 27 s launch, nat sound, then the close | need |
 
@@ -160,7 +160,8 @@ tower."]*
 > **(A)** To make the flame light right on "one," Claude measured where each word of the countdown falls
 > in the recording, to a twentieth of a second.
 
-*[Bench test: the flame runs in time with the audio, from `tools/led-test`.]*
+*[IMG_5087: the bench launch on run C, 38 s, 12-13. Then the lit flame under its cover, IMG_5094–5097
+(Live clips move). The mill: IMG_5098–5100 cutting, 5101–5103 the board, 5104–5105 in the backer.]*
 
 ### 6. Paint and assembly (≈60 words, write after the shoot)
 
@@ -197,6 +198,24 @@ FilmCraft project `~/Movies/Tonie Rocket/plasma-cut/` (outside this repo, never 
 - *LAUNCH button*: IMG_5082–5086, printed console lit and unlit.
 - *Print timelapses*: the nozzle (30 s) plus four short ones from 12-14 and 12-15 (2–5 s each);
   **which part each one shows is still to be identified.**
+- **Photos, 12-12 to 12-15** (Scott: "in photos"; found 2026-12-15). Unmodified originals, with each
+  Live Photo's 1.5–3 s clip, are copied into `media/photos-1212-1215/` beside the FilmCraft project.
+  They are not imported into a bin yet:
+  - IMG_5078–5080 (12-12): **wide shots of the SLN shop**, an establishing shot for segment 1 or 3.
+  - IMG_5081 (12-12): the amp on its sockets on perfboard.
+  - **IMG_5087.MOV (12-13 14:00, 38 s, has audio):** run C of the flame on the bench, the launch effect
+    synced to `launch.wav` (matches commit "launch synced to launch.wav", 13:59). Segment 5.
+  - IMG_5088–5089 (12-13): pressing the LED strip into the backer. IMG_5090: the backer from behind with
+    the strip. IMG_5091: the desk at the time of the diffusion coupon tests (what it shows is unclear).
+  - IMG_5093 (12-14): the H2D screen while the charger boss prints ("15 min left"). Good for the
+    reprint beat in segment 4.
+  - **IMG_5094–5097 (12-14 16:04): the flame lit under its clear cover.** Orange/red, then
+    yellow/white: the idle looks (commit "six idle flame looks", 16:03).
+  - **IMG_5098–5105 (12-15): the bus board.** The Tormach cutting it (5098–5099), PathPilot (5100), the
+    board on the blank (5101), cut free (5102), on a ruler (5103), laid in the backer with the strip
+    (5104–5105).
+  - IMG_5107 (12-15 18:01): the left + centre walk test, every run lit in color.
+  - The other photos from those days are personal and stay out of the film.
 - In this repo: the Grok renders, CAD renders (`cad/out/*.png`), KiCad 3D views, LAUNCH coupon photos,
   bench photos (`docs/reference/`), and `sounds/firmware/launch.wav` (NASA, public domain).
 
@@ -216,7 +235,7 @@ narration while shooting; VO is recorded later (template rule).
 | Binder reprint | H2D timelapse | 4 |
 | **Carrier board mill** | Tormach isolation pass, phone on a magnetic arm; the finished board in hand | 5 |
 | Flame wiring | Macro: strips into the backer, solder joints, the bus board | 5 |
-| First full flame | All 109 LEDs in a dark shop, idle then launch | 5 |
+| First full flame | All 109 LEDs in a dark shop, idle then launch (the bench clip IMG_5087 is run C only) | 5 |
 | Firmware | Phone screen recording of the rocket's hotspot settings page | 5 |
 | Paint | Primer, 2K, **mask peel on the red nose**, edge trim going on | 6 |
 | Assembly | Shelves bolting on, rocket on a shop wall, Toniebox on the deck, Tonies along the arcs | 6 |
