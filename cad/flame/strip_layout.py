@@ -101,9 +101,9 @@ LABEL = {'L3OUT_D': '>L3', 'L2_D': 'L2', 'L1_D': 'L1', 'FEED_D': 'F', 'C_D': 'C'
 def pad_x(xc, direction, sig):
     return B.strip_pad_x(xc, direction, sig)
 
-# LEDs cut off the bottom of a run after fitting (Scott 2026-12-15: L1 and L2 one LED shorter).
+# LEDs cut off the bottom of a run after fitting (Scott 2026-12-15: L1 and L2 one LED shorter; R1 too, 12-16).
 # The tops stay on the bus board, so the bottom U-turn wire L1->L2 gets one pitch longer each side.
-TRIM = {'L1': 1, 'L2': 1}
+TRIM = {'L1': 1, 'L2': 1, 'R1': 1}   # R1: Scott 2026-12-16 (bench count 17)
 
 def build():
     segs = []

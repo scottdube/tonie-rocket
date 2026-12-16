@@ -15,7 +15,7 @@
 //   p = breathe the last '#' color (idle-look test: slow swell, never fully off)
 //   m = toggle SQUEEZE: the whole flame, root to tip, on the first SQ_LEDS LEDs (the 8-LED
 //       coupon piece), instead of run C's real spacing (which shows only the root on 8)
-// Countdown test (NEEDS ALL 109 LEDs WIRED in led_map.csv order; positions from src/led_map.h):
+// Countdown test (NEEDS ALL 108 LEDs WIRED (-e full) in led_map.csv order; positions from src/led_map.h):
 //   3 / 2 / 1 = hold that count in the current style   k = next style:
 //       digits narrow (strokes on R1 / C / L1, 38 mm wide), digits wide (R2 / C / L2, 76 mm,
 //       dark columns between strokes), steps (3 / 2 / 1 bands of the flame), pulses (whole flame)
@@ -29,18 +29,22 @@
 constexpr uint8_t DATA_PIN = D2;   // flame data pin on the carrier board
 // Which LEDs are on the chain, as runs of led_map.h indices (chain order L1 L2 L3 R1 R2 R3 C T).
 #if defined(CHAIN_LEFT_R1)
-// Left side + R1 wired, jumper R1 -> C removed (Scott 2026-12-16): L1 L2 L3 R1 = 59 LEDs, the
+// Left side + R1 wired, jumper R1 -> C removed (Scott 2026-12-16): L1 L2 L3 R1 = 58 LEDs, the
 // centre gets no data until R2 R3 are in. Build: pio run -e left-r1
-const uint16_t CHAIN_RUNS[][2] = {{0, 59}};
-constexpr uint16_t NUM_LEDS = 59;
+const uint16_t CHAIN_RUNS[][2] = {{0, 58}};
+constexpr uint16_t NUM_LEDS = 58;
+#elif defined(CHAIN_FULL)
+// The whole flame, all 8 runs (2026-12-16): 108 LEDs in map order. Build: pio run -e full
+const uint16_t CHAIN_RUNS[][2] = {{0, MAP_LEDS}};
+constexpr uint16_t NUM_LEDS = MAP_LEDS;
 #elif defined(CHAIN_LEFT_CENTRE)
 // Left side + centre wired, right side not, temporary jumper R1's top pad -> pad C
 // (tools/flame-left-test explains it): L1 L2 L3 then C T = 66 LEDs. Build: pio run -e left-centre
-const uint16_t CHAIN_RUNS[][2] = {{0, 41}, {84, 25}};   // (first led_map index, count)
+const uint16_t CHAIN_RUNS[][2] = {{0, 41}, {83, 25}};   // (first led_map index, count)
 constexpr uint16_t NUM_LEDS = 66;
 #else
 // Bench chain: run C (22) + the 3 tip LEDs T, chained on its DOUT.
-const uint16_t CHAIN_RUNS[][2] = {{84, 25}};
+const uint16_t CHAIN_RUNS[][2] = {{83, 25}};
 constexpr uint16_t NUM_LEDS = 25;
 #endif
 uint16_t mapIdx[NUM_LEDS];          // chain index -> led_map.h index
@@ -64,9 +68,9 @@ Adafruit_NeoPixel strip(MAP_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);  // whole cha
 enum Mode { FLAME, LAUNCH, HOLD, CYCLE, BREATHE, COUNT, COUNTRUN, CRT };
 uint32_t crtColor = 0x00FF00;      // CRT test color; '#' changes it
 #ifdef CHAIN_LEFT_R1
-constexpr uint16_t CRT_MAP[3] = {55, 56, 57};      // R1 is 17 on the bench, not the map's 18: its real bottom 3
+constexpr uint16_t CRT_MAP[3] = {55, 56, 57};      // R1's bottom 3 (R1 = 41..57 since the map has 17)
 #else
-constexpr uint16_t CRT_MAP[3] = {103, 104, 105};   // led_map.h: run C's bottom 3 (above the tip T)
+constexpr uint16_t CRT_MAP[3] = {102, 103, 104};   // led_map.h: run C's bottom 3 (above the tip T)
 #endif
 uint32_t holdColor = 0x22343B;     // last '#' color, for BREATHE
 constexpr float BREATH_S = 5.0f, BREATH_FLOOR = 0.35f;

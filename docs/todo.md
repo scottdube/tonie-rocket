@@ -235,8 +235,13 @@ Boards
       all match `led_map.csv`. **2026-12-16: jumper removed and R1 wired in (Scott)**, so the chain is L1 L2 L3 R1
       (59) and C / T get no data until R2 and R3 are in; `tools/led-test` env `left-r1` drives that chain.
       **R1 is 17 LEDs on the bench, not 18** (CRT green test 12-16: the map's last R1 LED, index 58, does not
-      exist; Scott: shortened like L1). `cad/flame/led_map.csv`, `strip_layout.py` and the guide still say 18:
-      update them (and check R2 against L2's 16) before the full-chain firmware.
+      exist; Scott: shortened like L1). **Fixed 2026-12-16:** `TRIM` R1 1 in `strip_layout.py`, map + guide +
+      `led_map.h` regenerated, 108 LEDs (C now 83..104, T 105..107). R2 is still 17 in the map, not yet counted.
+- [ ] **Full-flame test, all 8 runs** (2026-12-16, sketch `tools/flame-full-test`, `pio run -t upload`): starts in
+      segments (L1 red, L2 green, L3 blue, R1 cyan, R2 yellow, R3 purple, C amber, T pink, first LED of each
+      white); `n` one run alone with its last LED dim white to count it; `w` walk; `f` flame; `1`..`8` then
+      `[` `]` fixes a run's count live. 5V from the bench supply (~1 A white at cap 40). Then
+      `tools/led-test -e full` for the looks, launch and countdown on the whole flame.
 - [ ] Carrier: sockets (probe adjacent pins before inserting modules), XIAO, amp, buck set to 5 V
 - [ ] Harness and umbilical: flame, button, switch, speaker, 9 V in
 - [ ] Bolt shelves and deck to the plate (M4 button heads + nylocks); bell to the deck
