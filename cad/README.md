@@ -968,5 +968,11 @@ gluing separately printed bands (tiny parts, and the H2D prints both colors in o
 - **Filament:** silver = GIANTARM Silk Metallic Silver PLA 1.75 (on hand, bought 2023; the nozzle bell's).
   Black must be PLA too: PETG does not fuse to PLA. Silk PLA has weaker layer adhesion, so **print the
   30 mm channel + cover coupon first** and check the snap (`docs/todo.md`).
+- **Covers still come off (checked 2026-12-15 from body boxes):** every black piece printed with the
+  channel stays outside the opening (leg 1 opening x −116.9 → −111.7: BandIn ≤ −116.9, BandOut and
+  BlkBracket ≥ −111.7; leg 2 opening z −14.7 → −8.5: BandIn ≥ −8.5, BandOut and BlkCollar ≤ −14.7), and every
+  piece printed with a cover sits inside the opening with 0.2 a side (BandCover x −116.7 → −111.9 /
+  z −14.5 → −8.7), so it leaves with the cover. Snap engagement unchanged. Only the silk PLA's
+  stiffness is unproven: that is what the coupon tests.
 - Render: `out/launch-raceway-hose.png`.
 
