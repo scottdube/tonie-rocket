@@ -974,5 +974,10 @@ gluing separately printed bands (tiny parts, and the H2D prints both colors in o
   piece printed with a cover sits inside the opening with 0.2 a side (BandCover x −116.7 → −111.9 /
   z −14.5 → −8.7), so it leaves with the cover. Snap engagement unchanged. Only the silk PLA's
   stiffness is unproven: that is what the coupon tests.
+- **Snap coupon** `out/launch-raceway-coupon.3mf` (`tools/raceway_coupon.py`, needs trimesh + manifold3d):
+  30 mm of leg 1 (z −99 → −69, band 1) and of leg 2 (x −103 → −73, band 4, the 0.9 wall), channel + cover
+  each, cut from the three print files and turned to print position: (x, y, z) → (x, z, −y), channel's flat top
+  on the bed, cover's inner face on the bed. Volumes: L1 channel 1549, cover 220; L2 channel 1388, cover 261.
+  The full raceway 3MFs are in Fusion's Y-up frame like the other exports: lay them flat in the slicer.
 - Render: `out/launch-raceway-hose.png`.
 

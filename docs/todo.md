@@ -100,7 +100,9 @@ Prints (files in `cad/out/`, PETG on the H2D)
       `cad/README.md` binder section
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
 - [ ] **Raceway coupon first:** 30 mm of ribbed channel + ribbed cover, in the silk silver, to test the cover
-      snap (silk PLA is weaker between layers than PETG). Cut it from the raceway in the slicer.
+      snap (silk PLA is weaker between layers than PETG). File `cad/out/launch-raceway-coupon.3mf` (2026-12-15):
+      gantry leg + deck leg (its 0.9 wall at the groove is the weak one), each a channel and a cover piece with
+      one black band, already laid flat (channel top down, cover inner face down). Black = the `Blk` parts.
 - [ ] Raceway `launch-raceway.3mf` + snap covers `launch-cover-deck.3mf`, `launch-cover-gantry.3mf`:
       **two colors in one job** (H2D both nozzles): silver = GIANTARM Silk Metallic Silver PLA (on hand, the
       nozzle bell's filament), black = **black PLA** (PETG won't fuse to PLA). The black objects in each 3MF
