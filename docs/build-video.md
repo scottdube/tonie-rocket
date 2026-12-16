@@ -11,6 +11,16 @@ shots, ticked in its db `shots/<id>` on publish). Source and thumbnails live out
 declare `db: {}` only if a publish drops it). **When a shot lands, tick `shots/<id>` the same turn.**
 The card text is this script split into shots; change the script here first, then the page.
 
+**Cards (session 1), made 2026-12-16, waiting on Scott's yes to the look:** `tools/film_cards.py` renders
+R03 title, R07–R09 rule cards, R38 waveform (launch.wav: STS-26 voice in white, the STS-131 roar in orange
+from 8.0 s), R39 NASA photo and R58 GitHub card as 3840 × 2160 PNGs through headless Chrome (Avenir Next
+Condensed, near-black, flame orange #ff6b1a). Output in `~/Movies/Tonie Rocket/plasma-cut/media/cards/`,
+imported into the FilmCraft bin **Cards** with the uncropped NASA original. Photo: NASA EC88-0197-1,
+"Liftoff of STS-26", images.nasa.gov, public domain, credited on the card; kept in `media/nasa/` with
+s26-s-030 (the wider pad view across the water, not used). Checked 2026-12-16 against NASA: STS-26 =
+Discovery, 29 Sep 1988, first flight after Challenger; STS-131 = Discovery, 5 Apr 2010. The GitHub
+address loads signed out.
+
 **Why make it (Scott, 2026-12-15):** to show what we can do and what is possible, and to get other people
 to go out and build.
 
