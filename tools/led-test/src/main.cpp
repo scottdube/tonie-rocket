@@ -8,7 +8,7 @@
 //   a = diffusion coupon: warm orange, every LED   e = warm orange, every other LED
 //       (stands in for 60/m; cad/coupon/README.md)
 //   + / - = brightness cap up / down by 10
-//   x = CRT green diffusion test (2026-12-16): only the bottom 3 LEDs of run C, pure green (the
+//   x = CRT green diffusion test (2026-12-16): only the bottom 3 LEDs of run C (R1 on -e left-r1), pure green (the
 //       WS2812B green die is ~520-525 nm like the 5 mm green LEDs #762), everything else dark;
 //       + / - change its level live. '#RRGGBB' then x tries another green.
 //   #RRGGBB = hold any color (hex, scaled by cap), e.g. #87CEEB sky blue
@@ -28,7 +28,12 @@
 
 constexpr uint8_t DATA_PIN = D2;   // flame data pin on the carrier board
 // Which LEDs are on the chain, as runs of led_map.h indices (chain order L1 L2 L3 R1 R2 R3 C T).
-#ifdef CHAIN_LEFT_CENTRE
+#if defined(CHAIN_LEFT_R1)
+// Left side + R1 wired, jumper R1 -> C removed (Scott 2026-12-16): L1 L2 L3 R1 = 59 LEDs, the
+// centre gets no data until R2 R3 are in. Build: pio run -e left-r1
+const uint16_t CHAIN_RUNS[][2] = {{0, 59}};
+constexpr uint16_t NUM_LEDS = 59;
+#elif defined(CHAIN_LEFT_CENTRE)
 // Left side + centre wired, right side not, temporary jumper R1's top pad -> pad C
 // (tools/flame-left-test explains it): L1 L2 L3 then C T = 66 LEDs. Build: pio run -e left-centre
 const uint16_t CHAIN_RUNS[][2] = {{0, 41}, {84, 25}};   // (first led_map index, count)
@@ -58,7 +63,11 @@ Adafruit_NeoPixel strip(MAP_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);  // whole cha
 
 enum Mode { FLAME, LAUNCH, HOLD, CYCLE, BREATHE, COUNT, COUNTRUN, CRT };
 uint32_t crtColor = 0x00FF00;      // CRT test color; '#' changes it
+#ifdef CHAIN_LEFT_R1
+constexpr uint16_t CRT_MAP[3] = {56, 57, 58};      // led_map.h: R1's bottom 3 (C has no data on this chain)
+#else
 constexpr uint16_t CRT_MAP[3] = {103, 104, 105};   // led_map.h: run C's bottom 3 (above the tip T)
+#endif
 uint32_t holdColor = 0x22343B;     // last '#' color, for BREATHE
 constexpr float BREATH_S = 5.0f, BREATH_FLOOR = 0.35f;
 constexpr uint32_t SKY = 0x22343B;  // pale sky blue idle (12-13); the launch ends in it (12-15)
@@ -123,7 +132,7 @@ void drawCount(uint8_t n, float level) {
   float a = cap / 255.0f * level;
   uint32_t c = strip.Color((cdColor >> 16) * a, ((cdColor >> 8) & 0xFF) * a, (cdColor & 0xFF) * a);
   strip.clear();
-#ifdef CHAIN_LEFT_CENTRE
+#if defined(CHAIN_LEFT_CENTRE) || defined(CHAIN_LEFT_R1)
   for (uint16_t i = 0; i < NUM_LEDS; i++) {
     float x = LED_X[mapIdx[i]], y = LED_Y[mapIdx[i]];
 #else
@@ -393,7 +402,7 @@ void loop() {
       }
     }
     else if (k == 'p') { mode = BREATHE; breathT0 = millis() / 1000.0f; Serial.printf("breathe %06X\n", (unsigned)holdColor); }
-    else if (k == 'x') { mode = CRT; Serial.printf("CRT test #%06X on run C's bottom 3 (cap %u)\n", (unsigned)crtColor, cap); }
+    else if (k == 'x') { mode = CRT; Serial.printf("CRT test #%06X on LEDs %u %u %u (cap %u)\n", (unsigned)crtColor, CRT_MAP[0], CRT_MAP[1], CRT_MAP[2], cap); }
     else if (k == 'm') { squeeze = !squeeze; Serial.printf("squeeze %s\n", squeeze ? "on" : "off"); }
     else if (k == 'c') { mode = CYCLE; lastCycle = 0; Serial.println("cycle"); }
     else if (k >= '1' && k <= '3') {

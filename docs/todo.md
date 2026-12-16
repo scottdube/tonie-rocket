@@ -221,7 +221,8 @@ Boards
       bench supply reading 43 mA, which Scott took for the supply's current limit. **With the limit raised,
       `s` PASSED (photo 2026-12-15):** every run its own color, every white entry LED at the right end
       (L1, L3, C, T top; L2 bottom), so the order, direction and the counts L1 17 / L2 16 / L3 8 / C 22 / T 3
-      all match `led_map.csv`. Jumper R1 → C still on: remove it before R1's data wire.
+      all match `led_map.csv`. **2026-12-16: jumper removed and R1 wired in (Scott)**, so the chain is L1 L2 L3 R1
+      (59) and C / T get no data until R2 and R3 are in; `tools/led-test` env `left-r1` drives that chain.
 - [ ] Carrier: sockets (probe adjacent pins before inserting modules), XIAO, amp, buck set to 5 V
 - [ ] Harness and umbilical: flame, button, switch, speaker, 9 V in
 - [ ] Bolt shelves and deck to the plate (M4 button heads + nylocks); bell to the deck
