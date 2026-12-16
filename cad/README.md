@@ -1034,7 +1034,11 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
 - **CrtSwitchPlaceholder:** #747 roller-lever microswitch body 6.4 × 19.8 × 10.2 + roller, a guess until
   measured. **Mismatch found 12-16:** 19.8 × 6.4 × 10.2 is the SS-5 size, i.e. #748 (Taiss SS-5GL2, 5 A), not
   #747, which InvenTree calls sub-miniature mouse-switch size (smaller). Both are in SLN B3-R1C6. The screen's
-  tab position (already in the 12-16 test print) depends on which switch it is and where its roller sits. The screen's tab presses the roller.
+  tab position (already in the 12-16 test print) depends on which switch it is and where its roller sits.
+  **#747 confirmed as the switch (Scott, photo 12-16, now the part's image in InvenTree):** marked 1A 125V AC,
+  C / NO / NC pins, 2 through mounting holes, long lever pivoting at the C end with the roller above the body
+  near the NC end. Its proportions (hole spacing half the body length) match the common 12.8 × 6.5 × 5.8
+  sub-miniature with Ø2.3 holes 6.5 apart; the photo's scale is not good enough to size it. Caliper it before remodeling. The screen's tab presses the roller.
 - **Springs:** 2 × #1002 (4.8 OD, ID 4.17) on the guide pins, cut to ~12 for ~2 N total; rate not measured.
 - **Why the 4th screw goes into the console:** the console's +x mount pad (x −130 → −124.3, holds the gantry
   nyloc pockets, cannot move) sat where the carrier's lower-right boss was. A straight install along the
