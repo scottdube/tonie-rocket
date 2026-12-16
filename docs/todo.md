@@ -201,9 +201,9 @@ Boards
 - [ ] Buck holds up on ~0.8 A peaks into the 4 Ω speaker
 - [ ] 22 AWG bends in the ~11 mm from the carrier terminals to the bell wall
 - [ ] LAUNCH backlight verdict (bench mockup)
-- [ ] CRT button measurements before printing the carrier: #748 mounting-hole height above the case bottom
-      (modeled mid-body, 5.1), spring length when solid (must be under 8.5, its length at the stops). LED Vf no longer
-      needed (strips since v27). Spring rate done: 130–140 g at 3–4 mm (Scott 12-16)
+- [ ] CRT button measurement before printing the carrier: spring length when solid (must be under 8.5, its length
+      at the stops). Done 12-16: #748 hole centre 2.77 above the case bottom (carrier v29); spring rate 130–140 g at
+      3–4 mm; LED Vf no longer needed (strips since v27)
 - [ ] CRT button dry fit: does the carrier go in past the gantry mount pad (notched for it, path not proven),
       does the plunger slide on its pins, does the tab trip the lever before the stop posts land,
       does the 6-pixel strip fit above the hood (only 1.2–2.2 mm to the console at the back corner)

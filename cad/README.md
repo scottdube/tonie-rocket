@@ -1064,7 +1064,7 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   posts land at 2.0, 1.8 short of bottom-out. **Carrier switch wall** thickened to 4 mm (x −47.17 → −51.17,
   w −10 → −24.5, CarSwWall/Extrude8; started at w −6 it cut 0.6 into the console's back wall, so the top 4 mm
   stay 2 thick) with **2 × Ø3.2 × 3.5 M2 insert holes** from the switch side at y 141.05 / 150.55 (9.5 apart),
-  w −19.4. **Hole height on #748 is assumed mid-body (5.1 above the case bottom): not measured.**
+  w −19.4. **Hole height on #748 measured 12-16 (Scott: pin in the hole, 4.0 from the case bottom to the top of the pin): centre 2.77 above the case bottom; holes moved there in Launch Button v29 + Assy v67** (were mid-body 5.1, a guess). Only ~1.2 of wall is left between each Ø3.2 insert hole and the wall end: watch for bulging when the inserts go in.
 - **Springs:** 2 × the **7.14 OD × 12.7 free** spring from the L2-D3 "200PC Spring Assortment" (20 sizes, 10 of
   this one; lid photo 12-16; Scott: ID ~6; nothing in B2-R7C1 came close). Next size down in the kit if this one
   goes solid: 6.35 × 10.31, but it needs the rest gap cut to ~9 and thinner pins (its ID is ~5.3, under the Ø5.6 pins). Rate measured by Scott: **130–140 g at 3–4 mm** each = ~0.38 N/mm. Guide pins Ø3.6 → **Ø5.6**
@@ -1124,5 +1124,5 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   LAUNCH strip (6); +5 V and GND from J7.3/J7.4.
 - Renders: `out/crt-button-iso.png` (outside), `out/crt-button-face.png` (straight at the screen),
   `out/crt-button-inside.png` (carrier, console hidden).
-- **Open:** #748 mounting-hole height (assumed mid-body), spring solid length, the carrier's real install path past the pad (dry fit), the backlight strip's room above the hood (dry fit). The 12-16 screen test print predates v26 (tab moved, pins Ø5.6): reprint **with supports under the shoulder ledge and the tab**, re-sliced from the new `crt-screen.3mf` (copied to Downloads as `crt-screen-v26.3mf` 12-16 for Scott to open). The
+- **Open:** spring solid length, the carrier's real install path past the pad (dry fit), the backlight strip's room above the hood (dry fit). The 12-16 screen test print predates v26 (tab moved, pins Ø5.6): reprint **with supports under the shoulder ledge and the tab**, re-sliced from the new `crt-screen.3mf` (copied to Downloads as `crt-screen-v26.3mf` 12-16 for Scott to open). The
   photo's side handles are skipped: too small at this scale (Scott 12-16).

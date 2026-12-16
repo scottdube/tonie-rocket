@@ -81,7 +81,16 @@ void netLoop() {
     web.begin();
     con.printf("wifi up: http://%s/  (tonie-flame.local)\n", WiFi.localIP().toString().c_str());
   }
-  if (netUp && WiFi.status() != WL_CONNECTED) netUp = false;   // WiFi reconnects by itself
+  if (netUp && WiFi.status() != WL_CONNECTED) netUp = false;
+  // The core gives up after a few refusals (reason 39 seen 12-16): try again every 20 s.
+  static uint32_t lastTry = 0;
+  // Only when it has really dropped: status 0 (IDLE) is normal while IoT's DHCP takes 30-40 s.
+  wl_status_t st = WiFi.status();
+  if (!netUp && (st == WL_DISCONNECTED || st == WL_CONNECT_FAILED || st == WL_NO_SSID_AVAIL)
+      && millis() - lastTry > 45000) {
+    lastTry = millis();
+    WiFi.disconnect(); WiFi.begin(WIFI_SSID, WIFI_PASS);
+  }
   if (netUp) web.handleClient();
 }
 #else
