@@ -431,3 +431,13 @@ small jogs (the stretch band) failed with ASM_REM_NO_SOLUTION; a solid plug shel
   band 1 only; the pattern ran 56 mm further. Size a cut over the whole pattern span. The miss showed
   up only as Assy interference with the deck gantry plate (19 mm³), so run interference after any band,
   rib or collar change: the gantry plate sits flush with leg 1's inner wall.
+
+## Bambu Studio: set part filaments in the saved project, not the object list (2026-12-15)
+
+Driving Bambu Studio 02.09.02.62 from Claude: in a multi-part object, right-click a part → Change Filament → 3
+closed the menu and left the part on 1. Clicking the Fila. cell did nothing. Clicking a row scrolled the list
+and selected a different part. What worked: import the plate, Save Project as, then in the unzipped project set
+`<metadata key="extruder" value="3"/>` on the parts in `Metadata/model_settings.config`, rezip with
+`[Content_Types].xml` first, and reopen. The file then slices and sends normally (Print plate → Send went through
+the cloud service to the H2D). A plain trimesh 3MF imports as "not from Bambu Lab, geometry and color only", so
+filaments can't be preset in it.

@@ -979,5 +979,14 @@ gluing separately printed bands (tiny parts, and the H2D prints both colors in o
   each, cut from the three print files and turned to print position: (x, y, z) → (x, z, −y), channel's flat top
   on the bed, cover's inner face on the bed. Volumes: L1 channel 1549, cover 220; L2 channel 1388, cover 261.
   The full raceway 3MFs are in Fusion's Y-up frame like the other exports: lay them flat in the slicer.
+- **Whole-raceway plate** `out/launch-raceway-plate.3mf` (`tools/raceway_plate.py`): the three print
+  files turned to print position the same way and laid side by side, 8 mm apart (217.9 × 121.6 × 11.9).
+  **Bambu project** `out/launch-raceway-plate-h2d.3mf` (Dover H2D, 0.20 Standard, Textured PEI): one object,
+  21 parts, the 18 `Blk*` on filament 1 (black, left nozzle), RacewayChannel/CoverGantry/CoverDeck on
+  filament 3 (silver, right nozzle). Made by saving the imported plate from Bambu Studio and setting
+  `extruder` to 3 on those three parts in `Metadata/model_settings.config`: the part filament menu would
+  not apply from the object list. Sliced 1 h 12 m, 19.9 g. **Printed 2026-12-15 night at SLN** (`docs/todo.md`).
+  Raised band pieces (`BlkBand4In`/`5In` from z 8.0) rest on the channel wall: 71 % of their underside is
+  on the channel, the rest on the band itself.
 - Render: `out/launch-raceway-hose.png`.
 

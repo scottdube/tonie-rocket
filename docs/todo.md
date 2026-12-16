@@ -106,7 +106,12 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [ ] Raceway `launch-raceway.3mf` + snap covers `launch-cover-deck.3mf`, `launch-cover-gantry.3mf`:
       **two colors in one job** (H2D both nozzles): silver = GIANTARM Silk Metallic Silver PLA (on hand, the
       nozzle bell's filament), black = **black PLA** (PETG won't fuse to PLA). The black objects in each 3MF
-      (names start `Blk`) are the clamp bands, bracket and collar: printed in place, **no glue** (2026-12-15)
+      (names start `Blk`) are the clamp bands, bracket and collar: printed in place, **no glue** (2026-12-15).
+      **PRINTING 2026-12-15 23:38 on the SLN H2D, whole raceway on one plate, coupon skipped** (Scott: "print
+      what we have so far"): `cad/out/launch-raceway-plate-h2d.3mf`, 1 h 12 m, 19.9 g, 59 layers, finish ~00:50.
+      Black = the AMS HT spool (left nozzle), RFID reads **Bambu PLA-CF Lava Gray** after a refill-spool mix-up;
+      **ID what is really in it** (Scott 12-15). Silver = AMS A2 (right nozzle), set as Generic PLA. Check the
+      cover snap on this print as the coupon would have
 - [x] Deck drill jig `deck-drill-jig.3mf` *(check: was printing 12-11)*
 - [x] Launch drill jig `launch-drill-jig.3mf` (the gantry flange's 2 × Ø3.4)
 - [ ] **14 mm stud spacer** behind the plate at the deck screw (Ø14 × 14, Ø5 bore): no print file yet
