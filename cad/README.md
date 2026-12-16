@@ -797,6 +797,18 @@ x = world x, sketch y = −world z, extrude +y = up), then turned **+6° about y
   (19 mm span, short for PETG; the sag is on the window's inside face, toward the sensor); the cover's
   1.5 lip over the pages on the three open edges is a short overhang. If Bambu's auto support is on
   it would grow trees in the pocket: removable from below, but they scar the window's underside.
+- **Slice check (2026-12-15, Bambu Studio CLI 02.09.02.62, H2D 0.4, 0.20 Standard, PETG Basic profile on
+  all three slots, black / white / clear, one nozzle):** confirms the above. Support off: 48 layers,
+  **~37 min, ~9.7 g** (4.9 black, 3.7 white, 1.2 clear, prime tower included; flush waste not trusted,
+  the CLI kept the template's flush matrix). The only real bridge is the pocket ceiling at 8.6; the
+  clear window lies wholly over the pocket, so **its first layer is a bridge too** (clear strands on
+  the face the sensor looks through: haze is a fixed loss for an ambient-light reading, so accepted).
+  Tree support on: grows from the plate inside the pocket to interface layers at 7.8–8.2 against the
+  ceiling and window, +5 min, +0.9 g, and buys nothing. **The cost driver is colour, not support:** the
+  white pages show on three edges, so every layer 1.4–8.4 has black and white = **44 filament changes**,
+  and the prime tower is the largest single extrusion (948 mm, outer walls 450). Untested: black on one
+  nozzle, white + clear on the other (set in the GUI; forcing `filament_map` in the CLI project changed
+  nothing). Scratch tools and the sliced G-code were in the session scratchpad, not kept.
 - **Fixing:** glued, no screws or inserts (Scott). It prints BASE DOWN (the face on the console, for its
   texture), so the 2 locating pins are on the console: **Ø2 × 2 tall** at world (−130.07, −109.689) and
   (−162.889, −106.24), joined to Console:1 Body1 (sketch `BinderMount`); holes **Ø2.4 × 2.6** in the
