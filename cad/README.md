@@ -1015,6 +1015,8 @@ the console wall ring the wider opening removes (0.578 cm³ = exactly that ring)
 clears the pillar by ~0.57 at its clipped corners; going wider means notching the slab round the pillar.
 **v25 rounded the screen's corners** (Scott 12-16): nose corners r2.7, faceplate window corners r3, so the
 0.3 gap stays even all round. Only the visible parts were rounded; the slab and console opening stay clipped.
+Screen to window gap 0.3 a side (Scott 12-16: good). If it rubs, file the faceplate window, never the
+screen: the clear PETG edges are what shows, the window's inner wall is not.
 
 - **Console:** bezel recess 38 × 42 × 1.5 (2.0 of the 3.5 wall left); window cut through, 28.4 × 35 with 3.4 corner clips (Extrude19; the v23 24.4 × 26 cut is still in the
   timeline, inside it), centre
