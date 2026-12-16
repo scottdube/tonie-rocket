@@ -24,7 +24,7 @@ The film has three threads:
    the LAUNCH letter coupons, the drill jigs, the binder test print. This is the practical lesson the
    film teaches: try it small, fail cheap, then cut the real part. The failures are told on purpose
    (they're listed in Segment 4).
-3. **A partner at the keyboard** *(decision A below)*. Claude modeled in Fusion, generated the boards
+3. **A partner at the keyboard** (decision A: shown as a partner, Scott 2026-12-15). Claude modeled in Fusion, generated the boards
    in KiCad, found and trimmed the NASA audio, and kept the record (285 commits from 12-09 to 12-15).
    Scott made every call. Showing that is what "show what's possible" means in 2026.
 
@@ -56,8 +56,8 @@ counted separately.
 
 ## Draft script
 
-Scott's voice, first person. *[Brackets]* are picture or sound notes. Lines marked **(A)** exist only if
-decision A is "show Claude". Lines marked **(fill)** wait on something that hasn't happened.
+Scott's voice, first person. *[Brackets]* are picture or sound notes. Lines marked **(A)** are the partner
+thread (decision A, kept). Lines marked **(fill)** wait on something that hasn't happened.
 
 ### 0. Cold open (≈20 words of VO)
 
@@ -139,7 +139,9 @@ Screen recording: the shelf changing from a rectangle to the half moon.]*
 
 ### 5. Sound, light, brain (≈160 words)
 
-> NASA puts its launch audio in the public domain. I listened to eight launches, and this is the one.
+> NASA puts its launch audio in the public domain. **(A)** Claude can't hear, so it pulled eight
+> launches and built me a page that plays each one with its words on screen. I picked by ear, and this
+> is the one.
 
 *[Play from `sounds/firmware/launch.wav`: "…Americans return to space as Discovery clears the
 tower."]*
@@ -154,6 +156,9 @@ tower."]*
 > The brain is an ESP32 board about the size of a postage stamp. It plays the sound and runs the flame
 > in time with it: white venting during the countdown, the flame lights on "one," it roars, and then it
 > settles to a soft blue glow.
+>
+> **(A)** To make the flame light right on "one," Claude measured where each word of the countdown falls
+> in the recording, to a twentieth of a second.
 
 *[Bench test: the flame runs in time with the audio, from `tools/led-test`.]*
 
@@ -216,13 +221,21 @@ narration while shooting; VO is recorded later (template rule).
 | Paint | Primer, 2K, **mask peel on the red nose**, edge trim going on | 6 |
 | Assembly | Shelves bolting on, rocket on a shop wall, Toniebox on the deck, Tonies along the arcs | 6 |
 | **Hero launch** | Dark shop, locked off, full 27 s, the rocket's own sound recorded live (the one exception to "no live sound") | 0, 7 |
-| Screen | Claude at work in Fusion (shelf to half moon), KiCad 3D board, the repo's commit list | 2, 5 **(A)** |
+| Screen **(A)** | Claude at work in Fusion: Scott asks, the shelf turns into the half moon | 2 |
+| Screen **(A)** | The NASA listening page (`sounds/nasa/index.html`) playing a clip with its words | 5 |
+| Screen **(A)** | KiCad 3D board view; the milled board in hand beside it | 5 |
+| Screen **(A)** | Scroll of the repo's commit list and `docs/TRAPS.md`: everything written down | 2 or 7 |
+
+**Recording Claude on screen (A):** the screen recordings have to be of real work, not staged. Record
+during the next real design step. Before recording, collapse the app's sidebar, because the session list
+shows other projects. Keep email addresses and street addresses out of frame (a private 192.168.x.x
+address on screen is fine). Record silently and voice it later, like every other shot.
 
 ## Decisions for Scott
 
-- **A. How much of Claude goes on screen?** (1) Shown as a partner: screen recordings and the lines
-  marked (A). (2) Mentioned once in Segment 2. (3) Left out. **Proposed: (1).** The brief is "show our
-  capabilities and what's possible," and that is the part most viewers haven't seen.
+- ~~**A. How much of Claude goes on screen?**~~ **Decided 2026-12-15 (Scott): shown as a partner.**
+  The lines marked (A) stay, and the four screen shots are on the to-film list. Rejected: one mention in
+  Segment 2, and leaving it out.
 - **B. The ending without his house.** Proposed: the hero launch in the shop, then a single text line from
   delivery day. Alternative: a small hand pressing LAUNCH, filmed at SLN, if he is ever there.
 - **C. Voice.** Proposed: Scott's own voice, a practice read after the first rough cut and the final read
