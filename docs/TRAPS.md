@@ -455,3 +455,10 @@ Sketches on the console's slope face also pick up the face's projected edges, wh
 pieces: choose profiles by area and centroid from `sketch_get`, never by index alone. And the +x mount pad
 (x −130 → −124.3, z −129.5 → −101) sits inside the slope's footprint: a part pushed in along the normal from
 the opening sweeps through the pad. The CRT carrier first clashed (0.19 cm³) and was notched round it.
+
+## doc_activate by name picks any open copy (2026-12-16)
+
+- With several "Tonie Rocket Launch Button" copies open (the real top-level one plus stale copies the Assy
+  loaded as references), `doc_activate(name=...)` landed on a stale v10 reference copy, not the v23 being
+  edited. Edits there would be lost (see the save trap above). Activate by the session handle from
+  `doc_get` (`session:...`) and confirm the version or timeline length before the first edit.

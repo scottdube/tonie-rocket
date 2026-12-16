@@ -52,6 +52,8 @@ dates are build deadlines: each one needs the build to be there first. Nothing p
       take a toddler's weight so the switch never does. Fixing: 4 × M2 × 8 through the faceplate, 3 into
       M2 × 3.0 inserts (#855, SLN AT-D1) in the carrier bosses, 1 into an insert in a console pillar (the
       gantry mount pad blocks the fourth carrier boss). Side handles from the photo skipped: too small at this scale (Scott 12-16).
+      **Widened the same day (Launch Button v24, Assy v62):** window 22 × 20 → 31 across × 24 along the slope, bezel
+      narrower, faceplate outside unchanged, LEDs spread to ±8 across (Scott: wider screen, narrower bezel).
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
 - [x] **Charger post: how the barrel plug is held** (Scott approved, modeled 2026-12-13, Charger Boss v2).
       The #1201 pigtail's barrel matches the OEM pin, so the molding sits FLUSH with the post top in a
@@ -132,10 +134,10 @@ Prints (files in `cad/out/`, PETG on the H2D)
       window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
       `cad/README.md` binder section
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
-- [ ] CRT button (Launch Button v23): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black),
+- [ ] CRT button (Launch Button v24): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black),
       screen plunger `crt-screen.3mf` (clear PETG, tile 2 recipe: 4 mm faces, gyroid 15 %; black mask on
       the front). `launch-console.3mf` carries the opening, screw holes and the pillar for the 4th insert
-      (re-exported 12-16, so re-slice the console if it was already set up). Press the pillar's M2 insert
+      (re-exported 12-16 for v24, so re-slice the console if it was already set up). Press the pillar's M2 insert
       from outside before the faceplate goes on
 - [ ] **Raceway coupon first:** 30 mm of ribbed channel + ribbed cover, in the silk silver, to test the cover
       snap (silk PLA is weaker between layers than PETG). File `cad/out/launch-raceway-coupon.3mf` (2026-12-15):
