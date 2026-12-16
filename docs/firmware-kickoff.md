@@ -22,7 +22,7 @@ Nothing in firmware is written yet. Start here, then read the files named below.
   built to blur (18 mm gap + 4 mm gyroid), so digits will likely smear; Scott: "with the diff it
   might not matter". A step-down (3 → 2 → 1 bands) or three pulses on the voice cues needs no
   legibility. Untested either way; judge by eye once the flame is lit. Cue times for "3, 2, 1" in
-  `launch.wav`: 0.22 / 1.50 / 2.64 s, "zero" 3.34 s (`sounds/README.md`). **Bench test built 2026-12-13** (`tools/led-test`, needs all 109 LEDs
+  `launch.wav`: 0.22 / 1.50 / 2.64 s, "zero" 3.34 s (`sounds/README.md`). **Bench test built 2026-12-13** (`tools/led-test`, needs all 107 LEDs
   wired): keys `3` `2` `1` hold a count, `k` steps through digits narrow (R1/C/L1) / digits wide
   (R2/C/L2, dark columns between strokes) / steps / pulses, `j` plays 3-2-1 on 1 s beats then the
   launch from ignition. Positions come from `src/led_map.h`, generated from `cad/flame/led_map.csv` by
@@ -36,7 +36,12 @@ Nothing in firmware is written yet. Start here, then read the files named below.
   by |x|, smooth 10-45 mm, so the right mirrors it); centre colour starts ~2/3 of the way up (orange from
   ~75 mm below the plate). "Just about there"; recheck once the right side is lit, maybe a bit more.
   **After the launch: no more flame, fade into the sky-blue breathing** (starts at its floor).
-- **LED map:** `cad/flame/led_map.csv`, 109 WS2812B (111 until 2026-12-15, when L1 and L2 lost one LED each at the bottom) in chain order L1 L2 L3 R1 R2 R3 C T with
+- **Launch on the whole flame, 2026-12-16 (Scott: "pretty darn close to perfect", tune again later;
+  `pio run -e full`):** roar centre warmer and brighter: pale root skipped (`CENTRE_WARM` 0.15), color stops
+  pulled up further (`CENTRE_UP` 0.85, was 0.55), 40% brighter (`CENTRE_GAIN` 0.40); the bottom 4 LEDs of
+  L1 and R1 ramp into the same warm treatment (no steam white, orange-red, `spreadOf()`). All in the roar
+  (10-23 s) only.
+- **LED map:** `cad/flame/led_map.csv`, 107 WS2812B (111 until 2026-12-15, when L1 and L2 lost one LED each at the bottom; R1 and R2 one each 2026-12-16) in chain order L1 L2 L3 R1 R2 R3 C T with
   each LED's position, made by `cad/flame/strip_layout.py`. The firmware paints the yellow-root →
   red-tip gradient and the flicker from these positions (white backer, clear shell: the colour
   comes from the LEDs).
