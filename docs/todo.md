@@ -99,7 +99,12 @@ Prints (files in `cad/out/`, PETG on the H2D)
       window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
       `cad/README.md` binder section
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
-- [ ] Raceway `launch-raceway.3mf` + snap covers `launch-cover-deck.3mf`, `launch-cover-gantry.3mf`
+- [ ] **Raceway coupon first:** 30 mm of ribbed channel + ribbed cover, in the silk silver, to test the cover
+      snap (silk PLA is weaker between layers than PETG). Cut it from the raceway in the slicer.
+- [ ] Raceway `launch-raceway.3mf` + snap covers `launch-cover-deck.3mf`, `launch-cover-gantry.3mf`:
+      **two colors in one job** (H2D both nozzles): silver = GIANTARM Silk Metallic Silver PLA (on hand, the
+      nozzle bell's filament), black = **black PLA** (PETG won't fuse to PLA). The black objects in each 3MF
+      (names start `Blk`) are the clamp bands, bracket and collar: printed in place, **no glue** (2026-12-15)
 - [x] Deck drill jig `deck-drill-jig.3mf` *(check: was printing 12-11)*
 - [x] Launch drill jig `launch-drill-jig.3mf` (the gantry flange's 2 × Ø3.4)
 - [ ] **14 mm stud spacer** behind the plate at the deck screw (Ø14 × 14, Ø5 bore): no print file yet

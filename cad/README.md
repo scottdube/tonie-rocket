@@ -932,3 +932,41 @@ Body4) is left as it was.
   `Outsides x4` (outside loops, 5 mm lead-in, as Profile2). Holes first so no part drops before its holes.
 - Tool: the doc's only plasma tool, "Mild Steel - 16 GA", on 20 ga shelves. Fine (Scott, 2026-12-13): the
   tool only carries the speeds, and they suit this cut. No machine assigned (same as Setup1).
+
+## Raceway: umbilical-hose look (2026-12-15, Launch Button v20, Assy v59)
+
+Scott wanted the raceway to look "more like what you'd find under the rocket": a ground umbilical
+hose, silver and black to go with the silver bell. Rejected: a plain painted channel (what it was), and
+gluing separately printed bands (tiny parts, and the H2D prints both colors in one job anyway).
+
+- **Silver hose** (RacewayChannel, CoverGantry, CoverDeck; appearance #BFC3C8): r1 on the bottom outer
+  edges (Fillet2); corrugation ribs 2 wide, 0.8 proud, 4 pitch on the two visible outer walls (leg 1 outer
+  face x −109.7 → −108.9, rib centres z −96 … −20; leg 2 deck-side face to z −17.0, centres x −104 … −28;
+  RwRib1/2, Extrude10/11, R-Pattern1/2) and across both covers, stopping 1 mm short of the edges
+  (CoverRib1/2, Extrude12/13, R-Pattern3/4). Top face flat (it sits on the deck).
+- **Black hardware**, separate bodies for the second color (appearance #1A1A1A, names start `Blk`):
+  - Clamp bands 4 wide: leg 1 at z −86, −58, −30 (BandLeg1, Extrude14, R-Pattern5 3 × 28), leg 2 at x −90,
+    −66 (BandLeg2, Extrude15, R-Pattern6 2 × 24). Each band is cut by the channel and by its cover (keep
+    tools), so it is three pieces that read as one ring: `BlkBandNOut` (outside the channel), `BlkBandNIn`
+    (the L inside the cover groove line), `BlkBandNCover` (on the cover).
+  - `BlkBracket`: block z −128 → −100 round leg 1 (BracketCollar, Extrude16), Ø6.4 access holes cut
+    through it (BracketAccess, Extrude19).
+  - `BlkCollar` + `BlkCollarCover`: oversize collar x −26 → −20.2 at the umbilical socket (Collar, Extrude17).
+  - BandInTrim (Extrude20, 110 deep) trims the leg-1 `BlkBandNIn` pieces back to x −118.9: they first
+    poked 0.6 into the deck gantry side plate (Assy interference 19 mm³ on v19).
+- **Volumes (mm³):** RacewayChannel 10228.7, CoverGantry 794.3, CoverDeck 803.0, BlkBracket 504.5,
+  BlkCollar 136.6, BlkCollarCover 77.4; per band: leg 1 Out 50.59 / In 4.8 / Cover 22.4, leg 2 Out 49.39 /
+  In 11.04 / Cover 26.8. Hand checks: BandOut 90.96 − 24 − 16.8 + 0.43 = 50.59; bracket 782.3 − 168 − 115.8
+  + 6.0 = 504.5; BandIn 2 × 0.6 × 4 = 4.8; collar hand 138.0 vs 136.6 (socket-end detail, accepted).
+- **Interference (Assy v59, Launch Button v20):** raceway, bell, deck, charger boss, console, bell floor:
+  0. Ribs and bands clear the deck bolt heads, the bell plate (leg-2 bands vs its r20 arc) and the
+  fuselage plate (BlkBand4In 4.5 mm off it); the collar sits 0.2 off the bell, like the channel end.
+- **Print files:** `out/launch-raceway.3mf` 13 objects (RacewayChannel + 10 band pieces + BlkBracket +
+  BlkCollar), `out/launch-cover-gantry.3mf` 4 (CoverGantry + BlkBand1–3Cover), `out/launch-cover-deck.3mf`
+  4 (CoverDeck + BlkBand4–5Cover + BlkCollarCover). Assign every `Blk*` object to the black PLA filament.
+  Exported with the other bodies hidden (export takes visible bodies only).
+- **Filament:** silver = GIANTARM Silk Metallic Silver PLA 1.75 (on hand, bought 2023; the nozzle bell's).
+  Black must be PLA too: PETG does not fuse to PLA. Silk PLA has weaker layer adhesion, so **print the
+  30 mm channel + cover coupon first** and check the snap (`docs/todo.md`).
+- Render: `out/launch-raceway-hose.png`.
+

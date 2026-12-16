@@ -149,6 +149,12 @@ reach. v2:
   1.2 mm grooves, 0.4 engagement each side). Leg 1 runs down the gantry flange's inner face, leg 2
   along under the deck (z −7 to −16.2, between the deck bolt heads and the bell top plate) to the
   bell's umbilical. The covers come off from below with the rocket on the wall.
+  **Look (2026-12-15, Scott: "more like what you'd find under the rocket"):** a ground-umbilical
+  hose in silver and black, to go with the silver bell. Silver hose with corrugation ribs on the
+  two outer side walls and across the covers; black clamp bands (3 on the gantry leg, 2 under the
+  deck), a black mounting-bracket block at the console end carrying the access holes, and a black
+  disconnect collar at the umbilical socket. Two-color print (silk silver PLA + black PLA), bands
+  fused in place, not glued. Size, snap, path and holes unchanged.
 - **Umbilical change (cut into the Bell in main doc v33, 2026-12-12):** a side pad on the umbilical with a socket
   for the raceway end, a wire tunnel 6.2 × 8 through it, and a Ø8 bore down to the existing Ø10
   wire channel at y 46. Modeled as ADD/CUT tool bodies in the Launch Button doc; the Bell's

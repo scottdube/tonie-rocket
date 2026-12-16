@@ -417,3 +417,17 @@ small jogs (the stretch band) failed with ASM_REM_NO_SOLUTION; a solid plug shel
 `flame-shell.3mf` was removed from `cad/out/` as a stale print file, and that broke
 `cad/flame/strip_layout.py`, which measures the cavity from it. Caught the same day; restored as
 `cad/flame/flame-shell-prestretch.3mf`. **Before deleting an export, grep the repo for its name.**
+
+## Fusion: four traps from the raceway hose look (2026-12-15)
+
+- **A sketch lands in the root component** unless the target component is activated first
+  (`design_activate_component`), even when its geometry is all in that component's space.
+- **Joining bodies that don't touch fuses nothing**: the combine "succeeds" and leaves them separate.
+  Cut or join each piece where it actually overlaps.
+- **A cut can split one body into several.** Cutting the bracket's access holes with a cut that ran
+  through more than the bracket left it in 3 bodies; a shorter cut (start at the wall, 4 deep) kept it one.
+  Check the body count after every cut.
+- **A cut sized for the first patterned copy misses the others.** The band trim was 70 deep and reached
+  band 1 only; the pattern ran 56 mm further. Size a cut over the whole pattern span. The miss showed
+  up only as Assy interference with the deck gantry plate (19 mm³), so run interference after any band,
+  rib or collar change: the gantry plate sits flush with leg 1's inner wall.
