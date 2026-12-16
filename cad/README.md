@@ -810,7 +810,8 @@ x = world x, sketch y = −world z, extrude +y = up), then turned **+6° about y
   already **two nozzles**: Bambu's "Auto For Flush" put black on one and white + clear on the other
   (`filament_nozzle_map = 0,1,1` in the G-code), so 41 of the 44 changes purge nothing and only white →
   clear flushes. **Forced onto one nozzle: 1 h 47 min and ~33 g** (23 black, 8.4 white, 1.7 clear),
-  against 37 min and 9.7 g. Keep the default mapping. Purge figures use the template's flush matrix, so
+  against 37 min and 9.7 g. Keep the default mapping: it gave black `filament_map` 1 = the LEFT nozzle,
+  which at SLN is the AMS HT, where the black PETG HF is loaded (white + clear in the AMS, right). Purge figures use the template's flush matrix, so
   treat both as rough; the GUI recalculates them for the real colours. Black PETG on hand: InvenTree
   #1294, PETG HF Black refill 1 kg (a refill: needs a spool), SLN/Garage/WS3. Scratch tools and the sliced
   G-code were in the session scratchpad, not kept.
