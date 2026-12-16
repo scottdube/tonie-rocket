@@ -8,6 +8,8 @@
 //   a = diffusion coupon: warm orange, every LED   e = warm orange, every other LED
 //       (stands in for 60/m; cad/coupon/README.md)
 //   + / - = brightness cap up / down by 10
+//   z = toggle warm colors on the bottom 4 LEDs of L1 and R1 in the launch roar (-e full)
+//   y / Y = launch roar centre brightness -/+ 0.1, u / U = its colors pulled up -/+ 0.1
 //   x = CRT green diffusion test (2026-12-16): only the bottom 3 LEDs of run C (R1 on -e left-r1), pure green (the
 //       WS2812B green die is ~520-525 nm like the 5 mm green LEDs #762), everything else dark;
 //       + / - change its level live. '#RRGGBB' then x tries another green.
@@ -285,7 +287,7 @@ float smooth01(float e0, float e1, float x) {
 // flame lit root to tip, pale yellow at the root through yellow and orange to red, fast
 // shimmer, bright tongues running down it. Later, with the outer runs wired, white goes on
 // the outer edges (not done: the bench chain is run C only).
-void roarColor(uint16_t i, float d, float t, float &r, float &g, float &b, float colorUp = 1.0f) {
+void roarColor(uint16_t i, float d, float t, float &r, float &g, float &b, float colorUp = 1.0f, float warm = 0) {
   const float st[][4] = {{0.00f, 255, 235, 150}, {0.22f, 255, 200, 40}, {0.48f, 255, 115, 0},
                          {0.75f, 230, 35, 0},    {1.00f, 140, 5, 0}};
   float tongue = 0;                               // two tongues racing down, 0.9 s apart
@@ -295,7 +297,8 @@ void roarColor(uint16_t i, float d, float t, float &r, float &g, float &b, float
     tongue += expf(-z * z);
   }
   // colorUp > 1 pulls the orange and red stops up toward the nozzle (centre run, 2026-12-15).
-  float u = d / 0.9f * colorUp + 0.07f * sinf(t * 29 * spd[i] + ph0[i]) - 0.18f * tongue;
+  // warm > 0 skips the pale root, so the centre starts at yellow (Scott 2026-12-16).
+  float u = d / 0.9f * colorUp + warm + 0.07f * sinf(t * 29 * spd[i] + ph0[i]) - 0.18f * tongue;
   u = constrain(u, 0.0f, 1.0f);
   for (int k = 0; k < 4; k++)
     if (u <= st[k + 1][0]) {
@@ -307,6 +310,24 @@ void roarColor(uint16_t i, float d, float t, float &r, float &g, float &b, float
     }
   float a = 0.80f + 0.12f * sinf(t * 21 * spd[i] + ph1[i]) + 0.15f * tongue;
   r *= a; g *= a; b *= a;
+}
+
+// Centre-of-flame roar tuning (side = 0): colors pulled up, root less pale, brighter. Live keys
+// c / C = gain -/+ 0.1, u / U = color-up -/+ 0.1 (Scott 2026-12-16: was 0.55 up, 0 warm, 0 gain).
+float CENTRE_UP = 0.85f, CENTRE_WARM = 0.15f, CENTRE_GAIN = 0.40f;
+// Scott 2026-12-16: try the warm colors on the bottom LEDs of L1 and R1 too. z toggles it (A/B).
+// SPREAD_N bottom LEDs of each, ramping in toward the bottom: no steam white, orange to red, brighter.
+bool spreadL1R1 = true;
+constexpr uint8_t SPREAD_N = 4;
+float spreadOf(uint16_t i) {
+#ifdef CHAIN_FULL
+  if (!spreadL1R1) return 0;
+  for (int r : {0, 3}) {                       // RUNS[0] = L1, RUNS[3] = R1
+    int from_bottom = (int)(RUNS[r].start + RUNS[r].n - 1) - (int)i;
+    if (from_bottom >= 0 && from_bottom < SPREAD_N) return 1.0f - from_bottom / (float)SPREAD_N;
+  }
+#endif
+  return 0;
 }
 
 void drawLaunch(float t, float lt) {
@@ -362,8 +383,14 @@ void drawLaunch(float t, float lt) {
       float rr, rg, rb;
       // Scott 2026-12-15: color ~2/3 of the way up the centre (was ~1/2): orange from ~75 mm
       // below the plate instead of ~120.
-      roarColor(i, d, t, rr, rg, rb, 1.0f + 0.55f * (1 - side));
-      float wh = 0.65f * side * (0.75f + 0.25f * bil);   // sides go to billowing steam white
+      // Scott 2026-12-16 (first look at all 8 runs): centre brighter and more orange, yellow, red.
+      float sp = spreadOf(i);
+      float rside = side * (1 - sp);
+      // On the spread LEDs, color-up eases back so they sit on orange-red, not the deep red below C's yellow.
+      roarColor(i, d, t, rr, rg, rb, (1.0f + CENTRE_UP * (1 - rside)) * (1 - sp) + 1.25f * sp, CENTRE_WARM * (1 - rside));
+      float cg = 1 + CENTRE_GAIN * (1 - rside);
+      rr *= cg; rg *= cg; rb *= cg;
+      float wh = 0.65f * rside * (0.75f + 0.25f * bil);   // sides go to billowing steam white
       rr += (235 * 0.85f - rr) * wh; rg += (240 * 0.85f - rg) * wh; rb += (255 * 0.85f - rb) * wh;
       out[0] = out[0] * (1 - roar) + rr * k * roar;
       out[1] = out[1] * (1 - roar) + rg * k * roar;
@@ -426,6 +453,12 @@ void loop() {
         strip.setPixelColor(i, strip.Color(255 * cap / 255, 100 * cap / 255, 0));
       strip.show();
       Serial.printf("HOLD orange %s (cap %u)\n", k == 'a' ? "all" : "every other", cap);
+    }
+    else if (k == 'z') { spreadL1R1 = !spreadL1R1; Serial.printf("L1/R1 bottom warm %s\n", spreadL1R1 ? "ON" : "OFF"); }
+    else if (k == 'y' || k == 'Y' || k == 'u' || k == 'U') {
+      if (k == 'y' || k == 'Y') CENTRE_GAIN = constrain(CENTRE_GAIN + (k == 'Y' ? 0.1f : -0.1f), 0.0f, 2.0f);
+      else CENTRE_UP = constrain(CENTRE_UP + (k == 'U' ? 0.1f : -0.1f), 0.0f, 2.0f);
+      Serial.printf("centre gain %.1f, color-up %.2f, warm %.2f\n", CENTRE_GAIN, CENTRE_UP, CENTRE_WARM);
     }
     else if (k == '+' || k == '-') {
       cap = constrain(cap + (k == '+' ? 10 : -10), 10, 255);
