@@ -1090,6 +1090,10 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   Elephant foot compensation left at the template's 0.15. Check: face clarity, the 0.3 gap in the window,
   the pins' roundness, the ledge and tab undersides. Built from the raceway's H2D project settings by script,
   sliced in the GUI (TRAPS: Bambu CLI).
+  **Result (Scott, photo 12-16):** the face and pins came out fine. The shoulder ledge and the tab's underside
+  printed unsupported and came out frothy and drooped, and there is PETG stringing all round. Both of those
+  undersides do a job: the shoulder seats on the faceplate at rest, the tab presses the roller. Rough edges
+  there would shift the rest position and could catch on return. **They need support** (Scott).
 - Renders: `out/crt-button-iso.png` (outside), `out/crt-button-face.png` (straight at the screen),
   `out/crt-button-inside.png` (carrier, console hidden).
 - **Open:** #748 mounting-hole height (assumed mid-body), spring solid length, LED Vf, the carrier's real install path past the pad (dry fit). The 12-16 screen test print predates v26 (tab moved, pins Ø5.6): reprint, and re-slice `crt-screen-h2d.3mf` from the new `crt-screen.3mf`. The
