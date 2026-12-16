@@ -489,3 +489,12 @@ the opening sweeps through the pad. The CRT carrier first clashed (0.19 cm³) an
 - A prune pass for dangling stubs was tried and dropped: the router lays some short pieces twice, so a
   stub's loose end "touches" its twin, and GND ends that meet only the pour look loose before the pour
   exists (it removed a real 3.18 mm GND trace). The 2 dangling +5V stubs (0.7 mm) stay as DRC notes.
+
+## Bench Wi-Fi for the test sketch (2026-12-16)
+
+- The XIAO joins the shop IoT Wi-Fi at once but the DHCP lease took ~30-40 s (events 0 2 4, then 7
+  much later). "wifi down, status 0" in the first half-minute is not a failure: `i` again later.
+- The laptop on Trusted cannot reach the board on IoT (ping and TCP 80 both refused at the gateway),
+  although it reaches the NUC on the same IoT subnet: the zone firewall allows named hosts only.
+  `flamelink.py` falls back to USB serial silently, so a key that "worked" may have gone over USB:
+  test the network with `curl http://<ip>/`, not with key.py.
