@@ -27,14 +27,16 @@ and **republish after every edit to this file**, or the page shows the old list.
       (`docs/firmware-kickoff.md`).
 - [ ] **Which carrier board:** the one-sided mill version cut at SLN (blanks ordered 12-13) or the JLCPCB V1?
       The docs read as "mill", but V1 was never formally dropped.
-- [ ] **LAUNCH button: stock unlit button or a printed green-screen CRT** (Scott, 2026-12-16; why the
-      Fayelume is being changed is not recorded yet). CRT leaning: square-ish rounded bezel recessed in the
-      red slope, pull handles each side as the module's mount, from the 1968 Mission Control console Scott picked
-      (S68-55742; crop kept locally in `docs/reference/nasa-consoles/`, not in git). Slope is ~44 × 45, so
-      bezel + handles fit ~39 wide: bezel ~29 × 27, handles ~12 long (scaled from the photo, ±1 mm).
-      The console's button opening waits on this. Fixing (Scott 12-16): 4 × M2 through the faceplate face into
-      **M2 × 3.0 heat-set inserts** in the slope wall (on hand, SLN AT-D1 ×100). M2 screws on record are socket
-      heads at LRD only (×5 mm 16, ×16 mm 14): for SLN, find or buy M2 × 5 (button head looks most like the photo's fasteners)
+- [x] **LAUNCH button: printed green-screen CRT** (Scott, 2026-12-16; chosen over the stock unlit button;
+      why the Fayelume was dropped is not recorded, and InvenTree #1562 shows it at NO STOCK although it was
+      bought 12-12). From the 1968 Mission Control console Scott picked (S68-55742; crop kept locally in
+      `docs/reference/nasa-consoles/`, not in git). **Modeled 2026-12-16, Launch Button v23, Assy v61**
+      (`cad/README.md`, CRT button): black faceplate in a 1.5 recess, clear PETG screen plunger (tile 2
+      diffuser, black mask on the front) on 2 guide pins, black carrier behind with 4 green LEDs (#762), side
+      roller-lever microswitch #747 pressed by a tab, 2 × #1002 springs cut to ~12 (~2 N), stop posts that
+      take a toddler's weight so the switch never does. Fixing: 4 × M2 × 8 through the faceplate, 3 into
+      M2 × 3.0 inserts (#855, SLN AT-D1) in the carrier bosses, 1 into an insert in a console pillar (the
+      gantry mount pad blocks the fourth carrier boss). Handles from the photo not modeled.
 - [x] **Shelf and deck color: black** (Scott, 2026-12-13). Fuselage stays white with a red nose and fins.
 - [x] **Charger post: how the barrel plug is held** (Scott approved, modeled 2026-12-13, Charger Boss v2).
       The #1201 pigtail's barrel matches the OEM pin, so the molding sits FLUSH with the post top in a
@@ -46,7 +48,8 @@ and **republish after every edit to this file**, or the page shows the old list.
 ## 2. Buy
 
 Arrived: clear PETG, white PETG HF, WS2812B 144/m strip (12-12); LED button, T2A fuses (12-12).
-On the way: SN74AHCT125N buffer (12-14), 1.5 mm single-sided blanks (ordered 12-13).
+Arrived 2026-12-16 (Scott): 1.5 mm single-sided blanks (ordered 12-13).
+On the way: SN74AHCT125N buffer (12-14).
 
 - [ ] Mini toggle ON-OFF-ON (SPDT, center off, 6 mm bushing): the Off / Quiet / Loud switch
 - [ ] 9 V 3 A wall supply, 5.5 × 2.1 barrel, center positive, UL listed
@@ -57,6 +60,8 @@ On the way: SN74AHCT125N buffer (12-14), 1.5 mm single-sided blanks (ordered 12-
 - [ ] M3 × 8 pan/socket ×3 (backer to cover); M3 × 12 button ×2 + M3 nylock ×2 (console)
 - [ ] Check stock, else buy: M3 × 8 button ×4 (bell to deck), M3 × 8 flat ×5 (bell floor, console
       cover), M3 × 6 pan ×4 (board to posts), M3 × 8 pan + nut ×4 (speaker)
+- [ ] CRT button fasteners for SLN: M2 × 8 button head ×4 (M2 on record are socket heads at LRD only);
+      inserts #855 and microswitch #747, LEDs #762 and springs #1002 are on hand
 
 ## 3. Make
 
@@ -112,6 +117,11 @@ Prints (files in `cad/out/`, PETG on the H2D)
       window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
       `cad/README.md` binder section
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white)
+- [ ] CRT button (Launch Button v23): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black),
+      screen plunger `crt-screen.3mf` (clear PETG, tile 2 recipe: 4 mm faces, gyroid 15 %; black mask on
+      the front). `launch-console.3mf` carries the opening, screw holes and the pillar for the 4th insert
+      (re-exported 12-16, so re-slice the console if it was already set up). Press the pillar's M2 insert
+      from outside before the faceplate goes on
 - [ ] **Raceway coupon first:** 30 mm of ribbed channel + ribbed cover, in the silk silver, to test the cover
       snap (silk PLA is weaker between layers than PETG). File `cad/out/launch-raceway-coupon.3mf` (2026-12-15):
       gantry leg + deck leg (its 0.9 wall at the groove is the weak one), each a channel and a cover piece with
@@ -143,7 +153,7 @@ Boards
         `cam.zwork` −0.0035** (was −0.002) and **clear depth −0.0045** (was −0.003). Drill program skipped.
       - Probe run 3.5 min (measured); estimated cutting: isolation ~20 min, clear ~3, outline ~1.5.
       - ETS bias with T610 (planned): not reported, still unmeasured.
-- [ ] Mill the carrier (`kicad/carrier-mill/`) when the blanks arrive
+- [ ] Mill the carrier (`kicad/carrier-mill/`): blanks here since 2026-12-16
 
 ## 4. Test and fit
 
@@ -154,6 +164,10 @@ Boards
 - [ ] Buck holds up on ~0.8 A peaks into the 4 Ω speaker
 - [ ] 22 AWG bends in the ~11 mm from the carrier terminals to the bell wall
 - [ ] LAUNCH backlight verdict (bench mockup)
+- [ ] CRT button measurements before printing: #1002 spring rate (cut to ~12 for ~2 N total), green LED #762
+      Vf (sets the 4 resistors), #747 switch body and lever (placeholder 6.4 × 19.8 is a guess)
+- [ ] CRT button dry fit: does the carrier go in past the gantry mount pad (notched for it, path not proven),
+      does the plunger slide on its pins, does the tab trip the lever before the stop posts land
 - [ ] Countdown styles seen lit through the cover (needs all 109 LEDs wired)
 
 ## 5. Firmware (start from `docs/firmware-kickoff.md`, fresh session)

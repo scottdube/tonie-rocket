@@ -999,3 +999,38 @@ gluing separately printed bands (tiny parts, and the H2D prints both colors in o
   on the channel, the rest on the band itself.
 - Render: `out/launch-raceway-hose.png`.
 
+
+## CRT LAUNCH button (Launch Button v23, Assy v61, 2026-12-16)
+
+Replaces the Fayelume 24 mm button. Green-screen "CRT" from the 1968 Mission Control console photo
+Scott picked (S68-55742). All in the Launch Button doc; the slope face's sketch frame is the reference:
+origin (0, 67.28, −144.27), sketch x = (0, −0.906, −0.423) (more negative = higher up the slope),
+sketch y = world −x, normal (0, 0.423, −0.906) outward; "w" below = offset along that normal, 0 = outer face.
+
+- **Console:** bezel recess 38 × 42 × 1.5 (2.0 of the 3.5 wall left); window cut 24.4 × 26 through, centre
+  sketch (−27.27, 145.8) = world x −145.8; 4 × Ø2.4 screw holes at sketch (−11.97 / −42.57, 128 / 163.6).
+  **Pillar** Ø6.5 at (−11.97, 128) from w −3.4 to −13.4 bridging the wall to the gantry mount pad, with a
+  Ø3.2 × 4 bore for an M2 × 3.0 insert, pressed from outside before the faceplate goes on.
+- **CrtFaceplate** (black): 37.6 × 41.6 × 2 (w −1.5 → +0.5, 0.5 proud), window 20 × 22, 4 × Ø2.4.
+- **CrtScreen** (clear PETG, tile 2 diffuser recipe, black mask on the front): nose 19.4 × 21.4 to w +2.5
+  (2 proud of the faceplate), slab 23.6 × 25.2 behind the faceplate (the hard stop outward), ears trimmed to
+  clear the pad, switch tab on the low side, **2 guide pins Ø3.6** at sketch y 134.0 / 157.6 from w −5.5 to −19.
+- **CrtCarrier** (black): plate 39.9 × 41 at w −16 → −18 with pin holes Ø4.0, 4 LED holes Ø5.1 for the green
+  5 mm LEDs (#762), 3 bosses Ø6.5 with Ø3.2 insert bores (#855), 4 stop posts Ø4 topped at w −7.5 (the screen
+  slab lands on them: the toddler load goes into the carrier, never the switch), switch mount plate on the
+  low side. **Notched** over sketch x −5.5 → −33, y < 131.3 so it clears the gantry mount pad.
+- **CrtSwitchPlaceholder:** #747 roller-lever microswitch body 6.4 × 19.8 × 10.2 + roller, a guess until
+  measured. The screen's tab presses the roller.
+- **Springs:** 2 × #1002 (4.8 OD, ID 4.17) on the guide pins, cut to ~12 for ~2 N total; rate not measured.
+- **Why the 4th screw goes into the console:** the console's +x mount pad (x −130 → −124.3, holds the gantry
+  nyloc pockets, cannot move) sat where the carrier's lower-right boss was. A straight install along the
+  normal drags the pad through anything in front of it, so the carrier lost that corner and the screw lands
+  in the pillar instead. Moving the CRT up the slope was not tried: the window is centred under LAUNCH.
+- **Checks:** interference in the Launch Button doc = only the old PodDrillJig pairs (never fitted together).
+  Assy v61: the one new pair is CrtScreen vs the Bell's nested, older copy of the Console (the Bell links the
+  Launch Button only for the umbilical cut tools). Volumes: faceplate 2212, screen 4405, carrier 4482, one lump each.
+- **Print files:** `out/crt-faceplate.3mf`, `out/crt-screen.3mf`, `out/crt-carrier.3mf` (exported by BODY:
+  exporting the new occurrences wrote empty 3MFs, see TRAPS), `out/launch-console.3mf` re-exported (10 objects).
+- Renders: `out/crt-button-iso.png` (outside), `out/crt-button-inside.png` (carrier, console hidden).
+- **Open:** spring rate, LED Vf, switch size, the carrier's real install path past the pad (dry fit), the
+  photo's side handles (not modeled).

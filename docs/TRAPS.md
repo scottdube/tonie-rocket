@@ -441,3 +441,17 @@ and selected a different part. What worked: import the plate, Save Project as, t
 `[Content_Types].xml` first, and reopen. The file then slices and sends normally (Print plate → Send went through
 the cloud service to the H2D). A plain trimesh 3MF imports as "not from Bambu Lab, geometry and color only", so
 filaments can't be preset in it.
+
+## Fusion: 3MF export of a new component's occurrence can be empty (2026-12-16)
+
+`design_export` 3mf with target `CrtScreen:1` (and the other new CRT components) reported success and wrote a
+~1.7 KB 3MF with zero vertices. Exporting the body (`CrtScreen:1:Body1`) wrote the real mesh. The Console
+occurrence exported fine the same way. Count `<vertex` in `3D/3dmodel.model` after every export. Those
+occurrences had also been left hidden after a `fit_to` screenshot, which may be the cause; not proven.
+
+## Launch console: the gantry mount pad blocks anything installed along the slope normal (2026-12-16)
+
+Sketches on the console's slope face also pick up the face's projected edges, which split new profiles into
+pieces: choose profiles by area and centroid from `sketch_get`, never by index alone. And the +x mount pad
+(x −130 → −124.3, z −129.5 → −101) sits inside the slope's footprint: a part pushed in along the normal from
+the opening sweeps through the pad. The CRT carrier first clashed (0.19 cm³) and was notched round it.
