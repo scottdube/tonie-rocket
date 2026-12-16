@@ -127,6 +127,8 @@ Prints (files in `cad/out/`, PETG on the H2D)
       and black both in the right AMS**: white is only in the first 3 layers and black only from 0.8 to 3.5 mm,
       so the right nozzle swaps once, and red (every layer, most of the part) never waits on a swap
 - [ ] Launch console bottom cover `launch-bottom-cover.3mf`
+      **Hold: Scott objects to screws on the back edge only (12-16).** Plan: a hook tongue on the front edge into a
+      slot inside the console front wall, so the back screws pull it closed. Not modeled yet (after the carrier).
 - [ ] Binder sensor pod `launch-binder.3mf` (7 objects since v13: black cover, white pages and NASA letters,
       clear window). In Bambu turn it so the BASE (the pocket face) is on the plate; as imported it stands on
       its spine. Glue it to the console top over the 2 pins, wires up through the Ø5 hole. `launch-console.3mf`
@@ -141,7 +143,10 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white; v27 12-16: flat top with a window for the 6-pixel strip)
 - [ ] Cut and wire the console strips from the flame's spare WS2812B: 4 pixels (CRT carrier) + 6 pixels
       (backlight), CRT first in the chain; leads out the slots at the strip ends
-- [ ] CRT button (Launch Button v27): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black),
+- [ ] CRT button (Launch Button v27): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black,
+      v30 12-16: switch wall cut out) + **switch bracket `crt-switch-bracket.3mf` (black, new v30)**: switch on its 2 pegs, bracket into
+      the carrier from behind, 2 × M2 × 6 from the screen side into 2 M2 inserts in the bracket tabs (both in
+      Downloads as `-v30`; `cad/README.md` CRT section),
       screen plunger `crt-screen.3mf` (clear PETG, tile 2 recipe: 4 mm faces, gyroid 15 %; black mask on
       the front). `launch-console.3mf` carries the opening, screw holes and the pillar for the 4th insert
       (re-exported 12-16 for v24, so re-slice the console if it was already set up). Press the pillar's M2 insert
