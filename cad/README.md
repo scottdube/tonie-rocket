@@ -824,7 +824,9 @@ x = world x, sketch y = −world z, extrude +y = up), then turned **+6° about y
   plate (flat, no bridge), the pocket is open upward (no ceiling bridge at all), and the pin and wire holes
   open upward. The base-cover lip becomes the overhang the top-cover lip is now (it printed fine). Costs:
   the top and window take the plate's finish (textured PEI = binder-vinyl look and a frosted window), and
-  the glued base becomes a smooth top surface. Rejected: support under the window (scars the face the
+  the glued base becomes a smooth top surface. Or print it on the **Smooth PEI plate for the H2D** (InvenTree #1302,
+  bought from Bambu 2025-11-22, shipped to SLN) for a glossy top and a clearer window; PETG on smooth PEI
+  wants glue stick as a release layer. Rejected: support under the window (scars the face the
   sensor looks through); a separate clear window glued in (one more part and a glue line in view).
 - **Fixing:** glued, no screws or inserts (Scott). It prints BASE DOWN (the face on the console, for its
   texture), so the 2 locating pins are on the console: **Ø2 × 2 tall** at world (−130.07, −109.689) and
