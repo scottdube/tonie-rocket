@@ -763,7 +763,7 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   from inside the cap in this view.
 
 
-### Binder sensor pod (2026-12-15, Launch Button v12–v13, Assy v56–v57)
+### Binder sensor pod (2026-12-15, Launch Button v12–v15, Assy v56–v58)
 
 The VEML7700 light sensor sits in a printed **closed 3-ring binder** glued on the console top, like the
 flight-plan binders on Mission Control consoles (why and what was rejected: `docs/firmware-kickoff.md`,
@@ -785,18 +785,31 @@ x = world x, sketch y = −world z, extrude +y = up), then turned **+6° about y
 - **Sensor pocket** x ±13.25, local z −14..5 (26.5 × 19), 8.3 up from the base through cover and pages,
   so 1.2 of window over the board. Board size from the listing; measure the real VEML7700 board when
   PO-0332 lands and resize.
+- **Board spacer (v14, Scott 12-15):** nothing held the board up in an 8.3 pocket, so a loose printed
+  U frame (body `BoardSpacer` in Binder, sketch `BinderSpacer`) stands on the console top inside the
+  pocket: 25.9 × 18.4 × **3.5** (0.3 clear of the pocket a side), side walls 1.2, closed wall 1.5,
+  open on the long side toward the spine (local z −13.7) so the header solder joints and wires hang
+  over no wall; the Ø5 wire hole lands inside the U. Height = 8.3 pocket − 0.2 air − 3.0 VEML7700
+  package (datasheet 6.8 × 2.35 × 3.0) − 1.6 board. Gluing the binder down traps board and spacer;
+  no glue near the sensor. Rejected: hot glue round the board edge (messy, not undoable). Listing
+  numbers: measure the board (thickness, tallest part, header edge) and redo pocket + spacer.
+- **Print support:** none. Base down, the top cover and window bridge the 26.5 × 19 pocket at 8.3
+  (19 mm span, short for PETG; the sag is on the window's inside face, toward the sensor); the cover's
+  1.5 lip over the pages on the three open edges is a short overhang. If Bambu's auto support is on
+  it would grow trees in the pocket: removable from below, but they scar the window's underside.
 - **Fixing:** glued, no screws or inserts (Scott). It prints BASE DOWN (the face on the console, for its
   texture), so the 2 locating pins are on the console: **Ø2 × 2 tall** at world (−130.07, −109.689) and
   (−162.889, −106.24), joined to Console:1 Body1 (sketch `BinderMount`); holes **Ø2.4 × 2.6** in the
   binder at local (±16.5, −6.5). **Wire hole Ø5 × 4** down through the console top at (−137.32, −106.916),
   under the part of the binder that sits on the flat, into the pocket.
-- **Files:** `cad/out/launch-binder.3mf` (7 objects since v13, component-local, model y up: in Bambu turn it so the
+- **Files:** `cad/out/launch-binder-spacer.3mf` (BoardSpacer alone, prints flat as exported) and
+  `cad/out/launch-binder.3mf` (7 objects since v13, exported with the spacer hidden, component-local, model y up: in Bambu turn it so the
   base is on the plate; as imported it stands on its spine). `cad/out/launch-console.3mf` re-exported with
   the pins and hole (10 objects, top now at y 116).
 - The window shows the sensor board through it; print it translucent white instead if the board looks
   wrong there (the VEML7700 reads through either; the firmware's dim levels absorb a fixed loss).
 - Built twice: the first build went into a background-loaded Launch Button copy that would not save
-  (TRAPS, 2026-12-15). v11 = save test, v12 = the binder, v13 = tabs removed.
+  (TRAPS, 2026-12-15). v11 = save test, v12 = the binder, v13 = tabs removed, v14 = board spacer, v15 = visibility only.
 
 ## Every part in its own doc (2026-12-12, Assy v44–v46)
 

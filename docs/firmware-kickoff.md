@@ -136,7 +136,9 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     (Ø5) sits under the part on the flat. Sensor pocket 26.5 × 19 × 8.3 deep from the base, board size
     from the listing until the VEML7700 arrives (PO-0332, placed 12-15): measure it then. Prints base
     down, so the 2 locating pins (Ø2 × 2) are on the CONSOLE top and the binder has Ø2.4 holes
-    (Scott: "depending on print orientation the pins could come out of the console top"). Detail: `cad/README.md`, Launch console section.
+    (Scott: "depending on print orientation the pins could come out of the console top"). A loose
+    3.5 mm U spacer under the board holds the sensor up at the window (v14; height = pocket − VEML7700
+    3.0 package − 1.6 board − 0.2), `launch-binder-spacer.3mf`. Detail: `cad/README.md`, Launch console section.
   - **Earlier proposal (2026-12-15, superseded by the line above; its fit check kept):** under the flat top of
     the LAUNCH console, looking up through a small window. The bell sits between it and the flame,
     and the raceway already runs from the console into the bell, so it is 4 more wires on a path that
