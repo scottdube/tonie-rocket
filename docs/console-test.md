@@ -118,13 +118,15 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
   bright for this to mean much; repeat in a dark room.
 - **Light pollution round the LAUNCH sign (Scott, by eye, backlight at the test's 120/255):** a dirty glow
   round the letters and light under the front where the bottom cover's hook goes in. Likely path: the
-  hood's own hook notch (33 wide × 2.6, bottom wall, letter side) opens the hood right behind the letters,
-  and with the bottom cover off on the bench nothing closes it. Sketch now has a hand-set backlight
+  hood's own hook notch (33 wide × 2.6, bottom wall, letter side) opens the hood right behind the letters.
+  **The bottom cover WAS on** (Scott corrected me: I had assumed it off), so light gets past the installed
+  hook: the 0.3 gap round the hook leg, or through the hook itself. Sketch now has a hand-set backlight
   (CONSOLE mode `+`/`-`, `A` = back to the sensor) to judge it at lower levels; first held at 40.
-  **Stepped down by eye (Scott, room ~320 lx, bottom cover off, CRT at its green 40 throughout):** 40 still
+  **Stepped down by eye (Scott, room ~320 lx, bottom cover on, CRT at its green 40 throughout):** 40 still
   leaking, 30 better but still there, 20 tried, **~5 "might work"** (held at 6, the nearest step). So the
   backlight wants about 1/20 of the test curve's top (120), and the real dimming range sits far lower than
   the test's 6–120. **Then 10: "I think 10 will work"** (Scott): a slight underline of light where the
   cover hook goes, which he accepts. **Settled for now: LAUNCH backlight 10/255** in a ~320 lx room.
-  Not yet tried: the steps with the bottom cover on (it closes the hook notch).
+  Possible fixes if the underline bothers him later (none chosen): black tape or foil over the notch round
+  the hook, or a hood revision that closes the notch with a baffle the hook slides behind.
 - Still to do: test 4 rerun, test 6 by eye, test 8 cross-talk once the console is closed.
