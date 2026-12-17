@@ -11,15 +11,22 @@ shots, ticked in its db `shots/<id>` on publish). Source and thumbnails live out
 declare `db: {}` only if a publish drops it). **When a shot lands, tick `shots/<id>` the same turn.**
 The card text is this script split into shots; change the script here first, then the page.
 
-**Shooting deadline, moved 2026-12-17 (Scott): the rocket is a Christmas gift, finished by Tue 12-22, Wed
-12-23 at the latest.** Every shot that needs the rocket is taken at SLN by then (no house video, so nothing
-after it is delivered); he still leaves SLN for LRD on Sun 1-3, and screen recordings, both narration reads
-and the edit-built pieces need only the laptop or a mic and can wait. Session dates, in build order: bench
-close-ups Thu 12-17; steel day Fri 12-18; prints as they come, by Sun 12-20; the whole flame in the dark
-Sat 12-19 (`tools/led-test`, no firmware needed); paint Sat 12-19 to Sun 12-20; **assembly and the hero
-launch Mon 12-21**, Tue 12-22 free for a reshoot. The 12-16 plan (assembly 12-27/28, hero launch 12-29)
-assumed ~5 days of 2K cure; the SprayMax 2K Topcoat TDS gives touch dry ~3 h and polishable ~1 day
-(`docs/todo.md` section 0). Full schedule: `docs/todo.md` section 0.
+**Shooting deadline (Scott, 2026-12-16): every shot is in by Sat 2027-01-02; he leaves SLN for LRD on
+Sun 1-3.** The storyboard sessions were reordered and dated that day so the ones that need the shop or the
+rocket come first, in build order: bench close-ups Thu 12-17; steel day (fifth shelf, shelves blasted and
+bent, top bracket) Thu 12-17 to Fri 12-18; prints as they come, by Mon 12-21; the whole flame in the dark
+Sat 12-19 (tools/led-test, no firmware needed); paint Sat 12-19 to Tue 12-22; assembly Sun 12-27 to Mon
+12-28; **hero launch Tue 12-29**, with 12-30 to 1-2 free for a reshoot. Screen recordings, both narration
+reads and the edit-built pieces need only the laptop or a mic and move to LRD. What the dates lean on, none
+of it done on 12-16: primer and 2K bought by Fri 12-18, the firmware session started by Fri 12-18, the
+carrier board milled (blanks ordered 12-13), and a Toniebox with Tonies at SLN for 12-17. No time was set
+aside on 12-24 and 12-25; that was not asked.
+
+**The film and the build are on two different timelines (Scott, 2026-12-17).** The build is a Christmas gift,
+finished by Tue 12-22, Wed 12-23 at the latest (`docs/todo.md` section 0); the dates above are film dates only
+and no longer say when the build gets there. Open: the assembly (12-27/28) and hero launch (12-29) sessions
+fall after the rocket is due to leave SLN, so where those are shot is Scott's to say (asked 2026-12-17).
+Paint: the SprayMax 2K Topcoat TDS gives touch dry ~3 h and polishable ~1 day, not the ~5 days assumed here.
 
 **Cards (session 1), made 2026-12-16, waiting on Scott's yes to the look:** `tools/film_cards.py` renders
 R03 title, R07–R09 rule cards, R38 waveform (launch.wav: STS-26 voice in white, the STS-131 roar in orange

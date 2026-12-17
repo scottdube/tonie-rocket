@@ -15,10 +15,9 @@ and **republish after every edit to this file**, or the page shows the old list.
 ## 0. Dates: FINISHED by Tue 2026-12-22, Wed 12-23 at the latest (Christmas gift)
 
 **Scott, 2026-12-17: it is a Christmas gift, so the whole rocket is done by Tue 12-22, no later than
-Wed 12-23.** This replaces the 12-16 dates (assembly 12-27/28, hero launch 12-29), which were set from
-the film storyboard; the build now sets the dates and the camera follows it. Every shot that needs the
-rocket is taken at SLN by 12-22 (no house video, so not after it is delivered); screen recordings,
-narration and the edit still have until Scott leaves SLN on Sun 2027-01-03.
+Wed 12-23.** This replaces the 12-16 dates (assembly 12-27/28), which had been set from the film
+storyboard. **The build and the film are on two different timelines** (Scott, 12-17): film dates live in
+`docs/build-video.md` and the storyboard page, not here.
 
 **Paint is no longer the long pole.** The "~5 days to cure" was never a data-sheet figure. SprayMax 2K
 Topcoat white (art. 3680223) TDS, read 2026-12-17: dust dry 16 min, dry to touch ~3 h, ready for polishing
@@ -26,8 +25,8 @@ Topcoat white (art. 3680223) TDS, read 2026-12-17: dust dry 16 min, dry to touch
 Bolting up a day after the last coat is the plan; pad the bolt heads and go easy on the nylocks.
 **Firmware is the long pole:** not started on 12-17, and nothing runs on the rocket without it.
 
-- [ ] **Thu 12-17:** a Toniebox and some Tonies at SLN for the bench close-ups; prints start on the H2D overnight
-      (console, CRT parts, binder, bell, bell floor, cord cover, flame covers if not done)
+- [ ] **Thu 12-17:** prints start on the H2D overnight (console, CRT parts, binder, bell, bell floor, cord cover,
+      flame covers if not done)
 - [ ] **Fri 12-18, steel day:** cut the fifth shelf; deburr, blast and bend all five; cut, bend and plug-weld
       the top bracket; drill S4's holes in the plate; deck bell-screw and console holes through the jigs
 - [ ] **Fri 12-18:** primer + 2K **bought locally** (no time for shipping); carrier job fixed (outline + clear on,
@@ -39,8 +38,8 @@ Bolting up a day after the last coat is the plan; pad the bolt heads and go easy
       soldered into the backer + bus board; whole flame lit in the dark on `tools/led-test` (no firmware needed)
 - [ ] **Sun 12-20:** mask on the touch-dry white, red nose and fins, silver porthole ring; flame covers on.
       Firmware running the launch on the carrier
-- [ ] **Mon 12-21: assembly**, hung on a shop wall, full bench test from the real 9 V adapter; **hero launch** shot
-- [ ] **Tue 12-22: DONE.** Reshoot or fix day; it leaves SLN finished
+- [ ] **Mon 12-21: assembly**, hung on a shop wall, full bench test from the real 9 V adapter
+- [ ] **Tue 12-22: DONE.** Fix day; it leaves SLN finished
 - [ ] **Wed 12-23:** last-resort slack only
 
 ## 1. Decisions (Scott's call)
