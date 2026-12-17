@@ -140,6 +140,10 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
   dropouts logged while it was glued.
 - The binder seats flat on its pins over the glued board (Scott). With it on, the live reading fell from ~570 to
   ~150 and then ~60 while Scott was handling it; not a settled figure (the loose-binder test earlier gave ~68 %).
+- **Bottom cover screwed on (Scott 12-17): "went like butter".** The hook underline stays at 10/255 and
+  Scott likes it ("kind of straight ... almost like we planned it"): keep it, no fix.
+- Console-to-gantry nylocks: the installed carrier covers one hex pocket (TRAPS). Scott will try seating
+  the nut with tweezers on 12-18 before pulling the carrier.
 - **Binder glued on (Scott, later 12-17):** ~550 lx with it off (reading taken while the glue was going on),
   **~313 lx steady with it glued on: the window passes ~57 %** (loose-binder test earlier: ~68 %).
 - Still to do: test 8 cross-talk in a dark room with the console closed. (Binder resize dropped, Scott 12-17:
