@@ -502,3 +502,8 @@ the opening sweeps through the pad. The CRT carrier first clashed (0.19 cm³) an
   then 39) with the password entered twice, while it joined the WPA2-only IoT SSID at once. Unproven
   whether it is the password or the ESP32 trying SAE (WPA3) against UniFi; the SSID's case matters too
   (lower-case gave reason 201, no AP found).
+- **Console-to-gantry nylocks go in BEFORE the CRT carrier** (Scott, 2026-12-17). The 2 × M3 nylocks sit
+  in hex pockets in the console's gantry-side mount pad, and the installed carrier covers one pocket, so
+  once the carrier is in there is no way to seat that nut. The nut needs no access afterwards (the M3 × 12
+  is driven from the raceway side), so the fix is order only: nylocks in (a drop of glue), then the carrier.
+  Not yet checked: whether the screw tip, through the nut, reaches the carrier.

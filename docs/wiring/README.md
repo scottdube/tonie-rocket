@@ -2,6 +2,9 @@
 
 ## LAUNCH console (`console-wiring.svg` / `.png`, 2026-12-17)
 
+**Before the CRT carrier goes in: press the 2 M3 nylocks into the mount pad's hex pockets (drop of glue).**
+The carrier covers one pocket once installed (Scott, 12-17; `docs/TRAPS.md`).
+
 Wiring and assembly order for the console as of Launch Button v38 (CRT button, WS2812B strips, binder
 sensor) on the mill carrier. Scott: very tight inside, so the order matters; one 5 V wire shared by the
 LEDs and the light sensor.
