@@ -201,6 +201,9 @@ Boards
       the same day. Still open: 13 sliver FAILs at iso 0.03 (was 10; biggest islands 156, 39, 14 and
       10 mm²) to look at before cutting;
       check 2 (mirror) FAILs but is a false alarm, holes checked 89/89 (pcbmill issue 009); probe map at the mill.
+      **Found 2026-12-17: the job has `outline_enabled: false`** (job.json; no `outline=` in `out/millproject`,
+      no outline or clear program in `out/`), so the −0.066 / 5-pass outline above is set but switched off,
+      and nothing clears the islands (the flame bus had `flamebus_clear.ngc`). Turn both on and re-feed before cutting.
 - [ ] Re-import `kicad/carrier-mill/carrier-mill.step` into Fusion doc `Tonie Rocket Carrier Board` (it holds the
       12-13 board; the 12-16 one has no MOSFET and R2 across U1), update the reference in the Assy, check interference.
 
