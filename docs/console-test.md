@@ -89,3 +89,4 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
 - Boot: no sensor (expected), button reads up.
 - Test 2 walk: **3 green (CRT) + 5 white (LAUNCH)**, chain = 8, matches the sketch default.
 - Test 3: all 8 clean through red, green, blue, white (Scott).
+- Test 7 wiggle (leads at the pads, raceway bundle, strips on white): no flicker (Scott). **Lights stage passes.**
