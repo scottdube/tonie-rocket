@@ -30,6 +30,7 @@ Bolting up a day after the last coat is the plan; pad the bolt heads and go easy
 - [ ] **Thu 12-17: are the amp and the Dayton at SLN?** InvenTree (read 12-17) has all 3 MAX98357A (#22: LRD RB-04
       ×1, LRD F1-R2C6 ×2) and the only DMA45-4 (#52, LRD RB-04) at LRD. If not here, order today. Also never
       bought: the 9 V 3 A wall supply (buy list), which the buck test and the final test both need
+      **Answered 12-17 (Scott): amp and speaker ARE at SLN**; InvenTree still shows them at LRD (not corrected).
 - [ ] **Fri 12-18, steel day:** cut the fifth shelf; deburr, blast and bend all five; cut, bend and plug-weld
       the top bracket; drill S4's holes in the plate; deck bell-screw and console holes through the jigs
 - [ ] **Fri 12-18:** primer + 2K **bought locally** (no time for shipping); carrier job fixed (outline + clear on,
@@ -92,6 +93,9 @@ On the way: SN74AHCT125N buffer (12-14).
 
 - [ ] Mini toggle ON-OFF-ON (SPDT, center off, 6 mm bushing): the Off / Quiet / Loud switch
 - [ ] 9 V 3 A wall supply, 5.5 × 2.1 barrel, center positive, UL listed
+      **2.5 is fine (12-17):** every 9 V 3 A supply Scott found is 5.5 × 2.5. The supply's plug never meets the
+      Toniebox (that is the #1201 2.1 pigtail off the carrier), so cut the plug and land the cord on the 9 V terminal,
+      or use a 2.5 female pigtail. Check center + with a meter before it touches the board.
 - [x] ~~Long-barrel plug~~ not needed: the #1201 pigtail's barrel matches the OEM pin length (Scott, 2026-12-13)
 - [ ] Self-etching primer ×2; SprayMax 2K gloss white ×2, red ×1, **black ×1–2** (5 shelves + deck); silver paint pen
 - [ ] Rubber U-channel edge trim for 1.5–2 mm sheet, ~3 m
