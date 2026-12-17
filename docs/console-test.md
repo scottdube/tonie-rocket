@@ -83,4 +83,9 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
 
 ## Results
 
-(none yet)
+**2026-12-17, lights stage (bare XIAO on USB, harness wired to the sensor leads, sensor not connected):**
+- The first try showed only a pulsing yellow light: the XIAO still held an older sketch and DIN was on D2
+  (the flame's pin) from the flame tests. Flashed the console test and moved DIN to **D1**.
+- Boot: no sensor (expected), button reads up.
+- Test 2 walk: **3 green (CRT) + 5 white (LAUNCH)**, chain = 8, matches the sketch default.
+- Test 3: all 8 clean through red, green, blue, white (Scott).
