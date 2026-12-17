@@ -145,7 +145,7 @@ Prints (files in `cad/out/`, PETG on the H2D)
       window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
       `cad/README.md` binder section
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white; v27 12-16: flat top with a window for the 6-pixel strip; v35: bottom wall notched for the cover hook)
-- [ ] Cut and wire the console strips from the flame's spare WS2812B: 2–3 pixels (CRT carrier; 4 overhang the screen, Scott 12-16, pocket unchanged) + 6 pixels
+- [ ] Cut and wire the console strips from the flame's spare WS2812B: 2–3 pixels (CRT carrier; 4 overhang the screen, Scott 12-16, pocket unchanged) + 5 pixels (Scott 12-17; was 6)
       (backlight), CRT first in the chain; leads out the slots at the strip ends
 - [ ] CRT button (Launch Button v27): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black,
       v30 12-16: switch wall cut out; **printing in black PETG**, Scott 12-16: plenty on hand) + **switch bracket `crt-switch-bracket.3mf` (black, new v30)**: switch on its 2 pegs, bracket into
@@ -216,7 +216,7 @@ Boards
       3–4 mm; LED Vf no longer needed (strips since v27)
 - [ ] CRT button dry fit: does the carrier go in past the gantry mount pad (notched for it, path not proven),
       does the plunger slide on its pins, does the tab trip the lever before the stop posts land,
-      does the 6-pixel strip fit above the hood (only 1.2–2.2 mm to the console at the back corner)
+      does the 5-pixel strip fit above the hood (only 1.2–2.2 mm to the console at the back corner)
 - [ ] Countdown styles seen lit through the cover (needs all 109 LEDs wired)
 
 ## 5. Firmware (start from `docs/firmware-kickoff.md`, fresh session)

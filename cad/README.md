@@ -1133,7 +1133,8 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   The strip lies ~15 behind the screen's back, the distance of the good bench test, centred 2 off the screen centre.
   **Backlight hood (Body2):** sloped roof filled flat at z −131 (Extrude8; the Fayelume thread it dodged is gone),
   cavity re-cut with a 1.2 top (Extrude9), an 8 × 39.8 window in the top (Extrude10) for a **6-pixel strip lying
-  face down over the letters**, and both end walls notched 2 × 8, 2.2 deep for its leads (Extrude12, sketch
+  face down over the letters** (**cut to 5 pixels, Scott 2026-12-17**: 5 at 144/m is ~34.7 long in the 39.8 window, ~2.5 spare
+  each end; window and notches unchanged), and both end walls notched 2 × 8, 2.2 deep for its leads (Extrude12, sketch
   BlStripEnds). The 3 × #760 pockets are no longer used. **Room above the hood is tight:** a dummy strip on the
   window ledges cleared the console at 1.2 tall but hit it at 2.2 (0.0115 cm³) at the back corner (x −125.9,
   y 67.8). The real strip is 2.2 thick but sits partly down in the window; check it at the dry fit, and sand

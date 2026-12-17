@@ -51,7 +51,7 @@ Nothing in firmware is written yet. Start here, then read the files named below.
   the one built, cut at SLN) has D3 = LOUD, D4 = QUIET, D8 = I2S LRC, D9 = I2S BCLK, and J7 wired as
   BTN, DIN, GND, +5V. V1 (JLCPCB) keeps D3 QUIET, D4 LOUD, D8 BCLK, D9 LRC. Unchanged on both: D0 BTN,
   D2 flame data, D5 AMP SD, D10 DIN. **D1 differs since 2026-12-16:** on the mill board it is the
-  CONSOLE WS2812B data (through U1 gate D): one chain, CRT strip 2–3 pixels (count it on the bench; was 4) then LAUNCH backlight 6, so
+  CONSOLE WS2812B data (through U1 gate D): one chain, CRT strip 2–3 pixels (count it on the bench; was 4) then LAUNCH backlight **5** (Scott 12-17; was 6), so
   the screen and the sign can do different things (Scott wanted them not blinking in unison). Start
   the CRT at pure green 40/255 (diffusion test 12-16: a glow, not a bright spot). V1 keeps D1 = LED gate. Make the pins a per-board config (table in
   `docs/carrier-board.md`, "Mill version laid out"), not constants.
@@ -68,7 +68,7 @@ Nothing in firmware is written yet. Start here, then read the files named below.
    poor quality): a green "screen" plunger on a roller-lever microswitch (D0), **wired NO to GND
    (2026-12-17): `pinMode(D0, INPUT_PULLUP)`, pressed = LOW; no pull-up on the board** (why NO:
    `docs/carrier-board.md`, LAUNCH console row), lit by a 4-pixel
-   WS2812B strip; the LAUNCH backlight is a 6-pixel strip after it on the same data line (D1, mill
+   WS2812B strip; the LAUNCH backlight is a **5-pixel** strip (12-17; was 6) after it on the same data line (D1, mill
    board). Was: Fayelume LED PWM-dimmed from D1 through the AO3400, backlight wired across it.
 4. **Speaker is the Dayton DMA45-4, 4 Ω.** Open: the 9→5 V buck must take ~0.8 A peaks; Quiet/Loud
    levels are set in firmware.
