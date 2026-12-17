@@ -21,7 +21,7 @@ LEDs and the light sensor.
   Uno, 3V for a Feather). The host-side pull-ups go to VIN, which is how a 5 V micro gets 5 V logic. So
   "3.3 or 5 V" means VIN = the host's logic level, not a jumper. Adafruit's board has no voltage jumper.
   This BTFO board (16.35 × 16.72) is not Adafruit's layout (25.4 × 17.8) and has no paperwork of its own,
-  but it behaved the same way on the meter.
+  but it behaved the same way on the meter, and has no jumpers (Scott looked, 12-17).
 - **Backlight hood (Scott, 2026-12-17; hood v38):** wire the strip, stick it by its own tape to the inside of
   the hood's back wall, LEDs toward the letters, leads straight back off the pads into the open corner bays
   (never bent at the pad), dry fit, then glue the hood behind LAUNCH; hot glue or caulk in the bays if light
