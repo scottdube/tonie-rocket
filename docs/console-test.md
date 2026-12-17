@@ -127,6 +127,10 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
   backlight wants about 1/20 of the test curve's top (120), and the real dimming range sits far lower than
   the test's 6–120. **Then 10: "I think 10 will work"** (Scott): a slight underline of light where the
   cover hook goes, which he accepts. **Settled for now: LAUNCH backlight 10/255** in a ~320 lx room.
+  Photo `docs/reference/console-lit-backlight-10.jpg` (Scott, 12-17, backlight 10, cover on, binder on;
+  metadata stripped): letters white and crisp; a lighter red band round the word where the hood sits behind
+  the face, and a bright red line under the word at the hook. CRT green even, "looks good" (Scott). Photos
+  don't show this console as the eye sees it (cad/README, coupon notes), so judge by eye, not by this.
   Possible fixes if the underline bothers him later (none chosen): black tape or foil over the notch round
   the hook, or a hood revision that closes the notch with a baffle the hook slides behind.
 - Still to do: test 4 rerun, test 6 by eye, test 8 cross-talk once the console is closed.
