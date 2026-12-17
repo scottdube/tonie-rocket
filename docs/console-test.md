@@ -51,7 +51,7 @@ The binder's pocket (26.5 × 19) and spacer were sized from the listing, so chec
 | GND (black) | GND | |
 | +5V (red) | 5V | USB powers it: 8 pixels at the test levels ~0.1 A, a launch flash ~0.35 A |
 | SDA (blue) | D6 | |
-| SCL (purple) | D7 | |
+| SCL (white; no purple on hand, Scott 12-17) | D7 | |
 
 A bare XIAO drives the strip at 3.3 V where the carrier's U1 gives 5 V. A short strip usually takes 3.3 V
 fine (the flame tests did). If the first pixel flickers or shows wrong colors on the bench, it's the 3.3 V
@@ -90,3 +90,8 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
 - Test 2 walk: **3 green (CRT) + 5 white (LAUNCH)**, chain = 8, matches the sketch default.
 - Test 3: all 8 clean through red, green, blue, white (Scott).
 - Test 7 wiggle (leads at the pads, raceway bundle, strips on white): no flicker (Scott). **Lights stage passes.**
+- Test 4 button, first run: Scott pressed 20, the log has **10** (one held through the restart, so the boot line
+  said "pressed at boot"; then 9 in ~25 s, each once, held 0.2–0.3 s, no doubles; then nothing for the last
+  ~2.5 min of a 3 min window, reading "up" throughout = NO wiring correct). Not settled whether the other 10
+  fell outside the window or stopped registering. **Rerun it** (10 presses, a flash each) before sealing.
+- SCL wire is **white**, not purple (Scott 12-17: only blue and white left). Diagram updated.

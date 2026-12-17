@@ -98,7 +98,8 @@
     <path d="M1280 320 H1315 V385 H1240 V440" stroke="#d0021b"/>
     <!-- SDA, SCL -->
     <path d="M270 510 H1060" stroke="#1f5fd6"/>
-    <path d="M270 535 H1060" stroke="#8e44ad"/>
+    <path d="M270 535 H1060" stroke="#888" stroke-width="5"/>
+    <path d="M270 535 H1060" stroke="#fff" stroke-width="2.5"/>
     <!-- 3V3 alternative -->
     <path d="M270 585 H1150 V560" stroke="#e67e22" stroke-dasharray="8 6"/>
   </g>
@@ -114,7 +115,7 @@
     <text x="310" y="201" fill="#111">GND (black)</text>
     <text x="310" y="231" fill="#d0021b">+5V (red)</text>
     <text x="310" y="506" fill="#1f5fd6">SDA (blue)</text>
-    <text x="310" y="531" fill="#8e44ad">SCL (purple)</text>
+    <text x="310" y="531" fill="#666">SCL (white)</text>
     <text x="310" y="581" fill="#b35900">3V3 (orange, maybe)</text>
   </g>
 
