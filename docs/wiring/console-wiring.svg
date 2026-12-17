@@ -140,15 +140,15 @@
   <text x="40" y="672" font-size="19" font-weight="bold">Assembly order (it is tight in there: wire and test before the CRT goes in)</text>
   <g font-size="14">
     <text x="40" y="702"><tspan font-weight="bold">1  Inserts first.</tspan> M2 (#855): console pillar (from outside), 3 carrier bosses, 2 bracket tabs. M3: 2 cover bosses.</text>
-    <text x="40" y="726"><tspan font-weight="bold">2  Glue the backlight hood</tspan> behind LAUNCH; let it cure.</text>
-    <text x="40" y="750"><tspan font-weight="bold">3  Solder the console harness on the bench, every lead long:</tspan> switch (BTN to NO, GND to C, plus the GND jumper off C), CRT strip IN and OUT,</text>
-    <text x="64" y="770">backlight strip IN, and the +5V / GND taps on the backlight's free OUT end. Solder the switch before it goes on its PETG pegs.</text>
-    <text x="40" y="794"><tspan font-weight="bold">4  Switch onto the bracket pegs,</tspan> bracket into the carrier from behind, 2 × M2 × 6 from the screen side. CRT strip into the tray, leads out the end slots.</text>
-    <text x="40" y="818"><tspan font-weight="bold">5  Thread before the carrier goes in</tspan> (it may hide the Ø5 hole): the 6 raceway wires out the Ø6 hole; SDA, SCL and the 2 taps up the Ø5 hole.</text>
-    <text x="40" y="842"><tspan font-weight="bold">6  Solder the VEML7700 on top, then bench test</tspan> on J7 / J10: strips light (CRT first in the chain), button pressed reads LOW, sensor answers on I2C.</text>
-    <text x="40" y="866"><tspan font-weight="bold">7  CRT stack:</tspan> springs on the screen pins, screen into the window, carrier onto the pins, faceplate from outside, 4 × M2 × 8 (3 carrier, 1 pillar).</text>
-    <text x="64" y="886">Press it: it must click before it lands on the stop posts.</text>
-    <text x="40" y="910"><tspan font-weight="bold">8  Backlight strip face down</tspan> in the hood's top window, leads in the end notches. Sand the hood top's back corner if it binds.</text>
+    <text x="40" y="726"><tspan font-weight="bold">2  Solder the console harness on the bench, every lead long:</tspan> switch (BTN to NO, GND to C, plus the GND jumper off C), CRT strip IN and OUT,</text>
+    <text x="64" y="746">backlight strip IN, and the +5V / GND taps on the backlight's free OUT end. Solder the switch before it goes on its PETG pegs.</text>
+    <text x="40" y="770"><tspan font-weight="bold">3  Backlight strip into the hood:</tspan> face down across the top window, leads out the end notches, a dab of hot glue on each end ledge.</text>
+    <text x="64" y="790">Dry fit the hood: strip clears the console at the back corner (sand the hood top if not), open side to the letters, hook notch at the bottom.</text>
+    <text x="40" y="814"><tspan font-weight="bold">4  Glue the hood</tspan> behind LAUNCH, centred, glue kept thin: squeeze-out in a letter pocket shows as a dark spot. Let it cure.</text>
+    <text x="40" y="838"><tspan font-weight="bold">5  Switch onto the bracket pegs,</tspan> bracket into the carrier from behind, 2 × M2 × 6 from the screen side. CRT strip into the tray, leads out the end slots.</text>
+    <text x="40" y="862"><tspan font-weight="bold">6  Thread before the carrier goes in</tspan> (it may hide the Ø5 hole): the 6 raceway wires out the Ø6 hole; SDA, SCL and the 2 taps up the Ø5 hole.</text>
+    <text x="40" y="886"><tspan font-weight="bold">7  Solder the VEML7700 on top, then bench test</tspan> on J7 / J10: strips light (CRT first in the chain), button pressed reads LOW, sensor answers on I2C.</text>
+    <text x="40" y="910"><tspan font-weight="bold">8  CRT stack:</tspan> springs on the screen pins, screen into the window, carrier onto the pins, faceplate from outside, 4 × M2 × 8 (3 carrier, 1 pillar). Must click before the stops.</text>
     <text x="40" y="934"><tspan font-weight="bold">9  Binder:</tspan> sensor on its spacer in the pocket, binder glued onto the 2 pins. Retest.</text>
     <text x="40" y="958"><tspan font-weight="bold">10 Console onto the gantry</tspan> (2 × M3 × 12 + nylocs in the pad pockets), wires into the raceway, covers snapped on, ends into J7 / J10.</text>
     <text x="40" y="982"><tspan font-weight="bold">11 Bottom cover last:</tspan> tip the hook into the groove over the apron ledge, swing the back up, 2 × M3 flat head.</text>
@@ -156,6 +156,6 @@
   <g font-size="13" fill="#9a3412">
     <text x="40" y="1020"><tspan font-weight="bold">Not checked yet:</tspan> sensor 5 V (power VIN at 5 V, nothing on SDA/SCL, meter SDA to GND: ~3.3 V = share 5 V, ~5 V = use 3V3) ·</text>
     <text x="40" y="1040">the carrier's path into the console · lead lengths (cut long, trim at the dry fit) · leads through the tray slots and the Ø5 / Ø6 holes.</text>
-    <text x="40" y="1060">Order is from the CAD notes, not a dry fit: if step 7 fights the leads, swap 7 and 8.</text>
+    <text x="40" y="1060">Order is from the CAD notes, not a dry fit. Steps 3–4 (strip in the hood, then glue) are Scott’s order, 2026-12-17.</text>
   </g>
 </svg>

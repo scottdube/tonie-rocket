@@ -12,6 +12,10 @@ LEDs and the light sensor.
 - **The sensor's 5 V is not settled.** `carrier-board.md` says 3V3 only, from the listing (pull-ups on VIN
   would put 5 V on the ESP32's I2C pins). Check the real board first: VIN at 5 V, nothing on SDA/SCL, meter
   SDA to GND. ~3.3 V = share 5 V as drawn; ~5 V = a 7th wire from J10 3V3 to VIN and no strip tap.
+- **Backlight hood (Scott, 2026-12-17):** wire the strip, lay it face down in the hood's top window (hot-glue dab
+  on each end ledge), dry fit, then glue the hood behind LAUNCH. Rejected: gluing the empty hood first and
+  fitting the strip inside the console (my first draft): the back-corner clearance would only show up after
+  the glue, and the strip goes in blind.
 - **Order rule:** the harness is soldered and tested before the CRT stack goes in, and the sensor leads go
   up the Ø5 hole before the carrier can hide it. The order comes from the CAD notes, not a dry fit; the
   carrier's install path into the console is still unmeasured.
