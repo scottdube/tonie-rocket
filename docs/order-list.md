@@ -32,6 +32,6 @@ built-in browser and Claude in Chrome (2026-12-10). No prices verified. Nothing 
 17. **Light sensor for auto dim (optional, 2026-12-15):** BTFO "2pcs VEML7700 Ambient Light Sensors
     Module", **$8.99 for 2** (Scott's screenshot of the live listing, 12-15; Prime, sold by PARKTION).
     Adafruit 4162-style board (pins VIN, GND, 3Vo, SCL, SDA; silk misprinted "UEML 7700"). Not bought
-    as of 12-15. Power VIN from 3.3 V, not 5 V (see `firmware-kickoff.md`).
+    as of 12-15. **Arrived 2026-12-17** (Scott; PO-0332). Power VIN from 3.3 V, not 5 V (see `firmware-kickoff.md`).
 
 Checked in InvenTree 2026-12-10, no need to buy: MOSFET (AO3400A / 2N7002), M4 × 10 button heads.

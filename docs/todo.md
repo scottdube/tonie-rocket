@@ -217,6 +217,9 @@ Boards
 - [ ] CRT button dry fit: does the carrier go in past the gantry mount pad (notched for it, path not proven),
       does the plunger slide on its pins, does the tab trip the lever before the stop posts land,
       do the backlight leads clear the console out of the hood's corner bays, any hot spots through the letters (strip on the back wall since v38)
+- [ ] Console bench test before sealing (`docs/console-test.md`, sketch `tools/console-test`, 12-17): sensor
+      5 V check first, then button, both strips, sensor, launch flash, wiggle, cross-talk. Hood v38 printed and
+      VEML7700 arrived 12-17
 - [ ] Countdown styles seen lit through the cover (needs all 109 LEDs wired)
 
 ## 5. Firmware (start from `docs/firmware-kickoff.md`, fresh session)

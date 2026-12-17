@@ -1,0 +1,69 @@
+# LAUNCH console bench test
+
+Written 2026-12-17, when the backlight hood (v38) was printed and the VEML7700 arrived. Run it with the
+harness soldered and **before the console is sealed** (hood glued behind LAUNCH, binder glued on top):
+after that, a bad joint means cutting something open. Sketch: `tools/console-test` (builds clean, PlatformIO,
+same platform as the flame tests). **Not yet run on hardware.** Harness and assembly order:
+`docs/wiring/console-wiring.svg`.
+
+## 0. Before anything touches the XIAO: the sensor's 5 V check
+
+The harness takes the sensor's VIN off the backlight strip's +5V. That is safe only if this board's
+SDA/SCL pull-ups go to its own 3.3 V regulator, not to VIN (`carrier-board.md`, J10). Check the real board:
+
+1. VIN to 5 V and GND to GND, nothing on SDA or SCL.
+2. Meter SDA to GND, then SCL to GND.
+   - **~3.3 V:** the pull-ups are on the 3.3 V side. Sharing 5 V is fine, wire it as drawn.
+   - **~5 V:** the pull-ups are on VIN. Feed VIN from 3V3 instead (the 7th wire, the orange dashed one
+     on the diagram) and leave the strip tap off.
+3. Write the reading down here.
+
+While you're at it, measure the board (length × width × thickness, and the chip's height above the board).
+The binder's pocket (26.5 × 19) and spacer were sized from the listing, so check them against the real board.
+
+## 1. Bench wiring
+
+**On the carrier:** plug the harness into J7 and J10 and you're done. U1 and R2 are already on the data line.
+
+**Bare XIAO (carrier not milled yet):** the harness's carrier ends go to the XIAO's pins:
+
+| Harness wire | XIAO | Note |
+|---|---|---|
+| BTN (yellow) | D0 | switch NO; C goes to GND |
+| DIN (green) | D1 through a 330 Ω | the carrier's R2 |
+| GND (black) | GND | |
+| +5V (red) | 5V | USB powers it: 8 pixels at the test levels ~0.1 A, a launch flash ~0.35 A |
+| SDA (blue) | D6 | |
+| SCL (purple) | D7 | |
+
+A bare XIAO drives the strip at 3.3 V where the carrier's U1 gives 5 V. A short strip usually takes 3.3 V
+fine (the flame tests did). If the first pixel flickers or shows wrong colors on the bench, it's the 3.3 V
+level, not the joint.
+
+## 2. Flash
+
+```
+cd tools/console-test
+pio run -t upload
+pio device monitor
+```
+
+## 3. Tests (pass = all of these)
+
+| # | Do | Pass |
+|---|---|---|
+| 1 | Watch the boot lines | `VEML7700 OK (ID 0x..81)` and `button reads up at boot`. A press read at boot = wired to NC or BTN shorted to GND. No sensor: SDA/SCL swapped is the usual cause |
+| 2 | Boot walk (or `w`) | Pixels light one at a time: green on the CRT strip, white on LAUNCH, nothing past the end. **Count the CRT pixels:** if pixel 3 (green) lights nothing, the CRT strip has 2, so press `2`. A red pixel lighting = an extra pixel on a strip |
+| 3 | `r`, `g`, `b`, then `W` | Every pixel shows each color. A pixel that loses a color or turns yellow in `W` = a bad 5V or GND joint |
+| 4 | Press the CRT button 20 times (`a` mode) | Exactly 20 `PRESS` lines, one per press, each with its `release`. Two per press = contact bounce longer than 25 ms |
+| 5 | Room light (`a` mode prints once a second) | A sensible lux (a lit room is roughly 50–500). Hand over the sensor: lux drops and the backlight dims. Phone flashlight on it: lux rises, backlight brightens. The range switches without errors |
+| 6 | Press in `a` mode | 3 s launch: CRT flashing, backlight full, the line says `LAUNCH (lux held)`, then back to the glow |
+| 7 | Wiggle each lead and the raceway bundle in `a` mode | No flicker, the sensor never drops out (`! sensor stopped answering`), no stray `PRESS` |
+| 8 | `x` (cross-talk) | On the open bench the LEDs will add light: that is expected. Repeat once the hood and binder are on and the console is closed: it should read about 0 lx added |
+
+The backlight's dim curve here (0.3 lx → 6/255 up to 300 lx → 120/255) is only for this test. The real one
+isn't designed yet (`firmware-kickoff.md`, auto dimming).
+
+## Results
+
+(none yet)

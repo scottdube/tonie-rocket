@@ -3,3 +3,6 @@ tools/todo-page/
 # bench Wi-Fi for the test sketches (never public)
 tools/*/src/wifi_secrets.h
 tools/led-test/.flame_host
+
+# PlatformIO build output
+.pio/

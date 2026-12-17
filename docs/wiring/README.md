@@ -18,6 +18,7 @@ LEDs and the light sensor.
   leaks. (The first version of this step laid the strip in a window in the hood's top; that hood is gone.) Rejected: gluing the empty hood first and
   fitting the strip inside the console (my first draft): the back-corner clearance would only show up after
   the glue, and the strip goes in blind.
+- **Bench test before sealing:** `docs/console-test.md` (sketch `tools/console-test`).
 - **Order rule:** the harness is soldered and tested before the CRT stack goes in, and the sensor leads go
   up the Ø5 hole before the carrier can hide it. The order comes from the CAD notes, not a dry fit; the
   carrier's install path into the console is still unmeasured.
