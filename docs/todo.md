@@ -27,6 +27,9 @@ Bolting up a day after the last coat is the plan; pad the bolt heads and go easy
 
 - [ ] **Thu 12-17:** prints start on the H2D overnight (console, CRT parts, binder, bell, bell floor, cord cover,
       flame covers if not done)
+- [ ] **Thu 12-17: are the amp and the Dayton at SLN?** InvenTree (read 12-17) has all 3 MAX98357A (#22: LRD RB-04
+      ×1, LRD F1-R2C6 ×2) and the only DMA45-4 (#52, LRD RB-04) at LRD. If not here, order today. Also never
+      bought: the 9 V 3 A wall supply (buy list), which the buck test and the final test both need
 - [ ] **Fri 12-18, steel day:** cut the fifth shelf; deburr, blast and bend all five; cut, bend and plug-weld
       the top bracket; drill S4's holes in the plate; deck bell-screw and console holes through the jigs
 - [ ] **Fri 12-18:** primer + 2K **bought locally** (no time for shipping); carrier job fixed (outline + clear on,
@@ -233,6 +236,11 @@ Boards
       5.0 V on a meter. Load test first: ~6 Ω power resistor across the output, ~0.8 A and ~4.2 W, so a 10 W
       part or short bursts. Then the real load: XIAO + amp + Dayton playing `launch.wav` on Loud, plus flame
       LEDs at the brightness cap; watch the 5 V rail on the Rigol for droop or a XIAO reset at the peaks.
+      No amp needed for the worst case: the flame alone (`tools/led-test -e full`, `w`), cap raised until the
+      5 V side reads ~1.9 A (the launch worst case in `docs/bom.md`; flame-full-test drew ~1 A at cap 40).
+      XIAO on the buck's 5 V with USB unplugged, keys over the shop Wi-Fi (`bench_net.h`). No power resistors
+      in InvenTree (RX24 10R 10 W #719 has no stock). Pass: ≥ 4.75 V at the flame, ripple < 100 mV p-p, no
+      reset, module touchable after 30 s; note the 9 V input current (T2A fuse, 3 A supply).
 - [ ] 22 AWG bends in the ~11 mm from the carrier terminals to the bell wall
 - [ ] LAUNCH backlight verdict (bench mockup)
 - [ ] CRT button measurement before printing the carrier: spring length when solid (must be under 8.5, its length
