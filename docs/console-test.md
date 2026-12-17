@@ -124,5 +124,7 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
   **Stepped down by eye (Scott, room ~320 lx, bottom cover off, CRT at its green 40 throughout):** 40 still
   leaking, 30 better but still there, 20 tried, **~5 "might work"** (held at 6, the nearest step). So the
   backlight wants about 1/20 of the test curve's top (120), and the real dimming range sits far lower than
-  the test's 6–120. Not yet tried: the same steps with the bottom cover on (it closes the hook notch).
+  the test's 6–120. **Then 10: "I think 10 will work"** (Scott): a slight underline of light where the
+  cover hook goes, which he accepts. **Settled for now: LAUNCH backlight 10/255** in a ~320 lx room.
+  Not yet tried: the steps with the bottom cover on (it closes the hook notch).
 - Still to do: test 4 rerun, test 6 by eye, test 8 cross-talk once the console is closed.
