@@ -114,7 +114,8 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     clear (9 SCL pulses) and treat a missing sensor as "no auto dim", never a fault. **Bench-tested 2026-12-17**
     (`tools/console-test`, `docs/console-test.md`): VIN must be 3V3 (the board's pull-ups go to VIN); auto-ranging
     one step per reading gives a capped reading or two on a sudden change, so on raw 65535 jump to the least
-    sensitive range.
+    sensitive range. **LAUNCH backlight level (Scott by eye, 12-17, bench, ~320 lx room): ~5/255 looks right;**
+    20–40 leaks a dirty glow round the letters and under the front. The test curve's 6–120 is far too bright.
   - **Parts (2026-12-15).** On hand: nothing usable (InvenTree: the SparkFun kit's LDR #711 is at 0;
     #57 is a slotted IR interrupter). Options, prices unverified (+40%, estimates):
     1. **I2C sensor on D6 (SDA) / D7 (SCL), no pin swap:** VEML7700 breakout (reads down to very dark

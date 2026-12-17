@@ -121,4 +121,8 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
   hood's own hook notch (33 wide × 2.6, bottom wall, letter side) opens the hood right behind the letters,
   and with the bottom cover off on the bench nothing closes it. Sketch now has a hand-set backlight
   (CONSOLE mode `+`/`-`, `A` = back to the sensor) to judge it at lower levels; first held at 40.
+  **Stepped down by eye (Scott, room ~320 lx, bottom cover off, CRT at its green 40 throughout):** 40 still
+  leaking, 30 better but still there, 20 tried, **~5 "might work"** (held at 6, the nearest step). So the
+  backlight wants about 1/20 of the test curve's top (120), and the real dimming range sits far lower than
+  the test's 6–120. Not yet tried: the same steps with the bottom cover on (it closes the hook notch).
 - Still to do: test 4 rerun, test 6 by eye, test 8 cross-talk once the console is closed.
