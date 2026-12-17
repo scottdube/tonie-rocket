@@ -136,5 +136,7 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
 - **Test 4 rerun: pass, 10 of 10** (Scott 12-17, console assembled, screw back in): each press counted
   once, held 0.22–0.29 s, no doubles. The first run's missing 10 are put down to presses outside its window.
 - **Test 6: pass** by eye: every press gave the launch flash (Scott).
+- After hot-gluing the sensor board to the console top: rescan finds it (ID 0xC481), ~570 lx steady, no
+  dropouts logged while it was glued.
 - Still to do: test 8 cross-talk in a dark room with the console closed. (Binder resize dropped, Scott 12-17:
   sensor and binder hot-glued, `cad/README.md`.)
