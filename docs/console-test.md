@@ -138,5 +138,7 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
 - **Test 6: pass** by eye: every press gave the launch flash (Scott).
 - After hot-gluing the sensor board to the console top: rescan finds it (ID 0xC481), ~570 lx steady, no
   dropouts logged while it was glued.
+- The binder seats flat on its pins over the glued board (Scott). With it on, the live reading fell from ~570 to
+  ~150 and then ~60 while Scott was handling it; not a settled figure (the loose-binder test earlier gave ~68 %).
 - Still to do: test 8 cross-talk in a dark room with the console closed. (Binder resize dropped, Scott 12-17:
   sensor and binder hot-glued, `cad/README.md`.)
