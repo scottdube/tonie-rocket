@@ -15,6 +15,13 @@ LEDs and the light sensor.
   So VIN comes from J10 3V3 on a 7th wire; the backlight's +5V OUT pad stays empty and only the GND tap is
   used. VIN is the board's regulator INPUT, so 3.3 V there backfeeds nothing; never put anything on 3Vo
   (the regulator's output), which is what would backfeed it (Scott's concern).
+  **Why "3.3 or 5 V" boards still need 3V3 here** (checked 2026-12-17 against Adafruit's VEML7700 guide,
+  learn.adafruit.com/adafruit-veml7700, the design this board copies): the board has a regulator and a
+  level shifter, and Adafruit says to give VIN the same voltage as the microcontroller's logic (5 V for an
+  Uno, 3V for a Feather). The host-side pull-ups go to VIN, which is how a 5 V micro gets 5 V logic. So
+  "3.3 or 5 V" means VIN = the host's logic level, not a jumper. Adafruit's board has no voltage jumper.
+  This BTFO board (16.35 × 16.72) is not Adafruit's layout (25.4 × 17.8) and has no paperwork of its own,
+  but it behaved the same way on the meter.
 - **Backlight hood (Scott, 2026-12-17; hood v38):** wire the strip, stick it by its own tape to the inside of
   the hood's back wall, LEDs toward the letters, leads straight back off the pads into the open corner bays
   (never bent at the pad), dry fit, then glue the hood behind LAUNCH; hot glue or caulk in the bays if light
