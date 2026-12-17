@@ -92,7 +92,8 @@ Arrived 2026-12-16 (Scott): 1.5 mm single-sided blanks (ordered 12-13).
 On the way: SN74AHCT125N buffer (12-14).
 
 - [ ] Mini toggle ON-OFF-ON (SPDT, center off, 6 mm bushing): the Off / Quiet / Loud switch
-- [ ] 9 V 3 A wall supply, 5.5 × 2.1 barrel, center positive, UL listed
+- [x] 9 V 3 A wall supply, 5.5 × 2.1 barrel, center positive, UL listed
+      **ORDERED 2026-12-17 (Scott)**, 5.5 × 2.5; arrival date not recorded (needed for the Mon 12-21 full test).
       **2.5 is fine (12-17):** every 9 V 3 A supply Scott found is 5.5 × 2.5. The supply's plug never meets the
       Toniebox (that is the #1201 2.1 pigtail off the carrier), so cut the plug and land the cord on the 9 V terminal,
       or use a 2.5 female pigtail. Check center + with a meter before it touches the board.
