@@ -1131,7 +1131,7 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   cuts the strip to 2–3 pixels; the pocket is left as is (Scott: "ready to print as is"). Turning it across was ruled out:
   the guide posts leave ~17 mm between them.**
   The strip lies ~15 behind the screen's back, the distance of the good bench test, centred 2 off the screen centre.
-  **Backlight hood (Body2):** sloped roof filled flat at z −131 (Extrude8; the Fayelume thread it dodged is gone),
+  **Backlight hood (Body2), v27 (superseded by v38 below):** sloped roof filled flat at z −131 (Extrude8; the Fayelume thread it dodged is gone),
   cavity re-cut with a 1.2 top (Extrude9), an 8 × 39.8 window in the top (Extrude10) for a **6-pixel strip lying
   face down over the letters** (**cut to 5 pixels, Scott 2026-12-17**: 5 at 144/m is ~34.7 long in the 39.8 window, ~2.5 spare
   each end; window and notches unchanged), and both end walls notched 2 × 8, 2.2 deep for its leads (Extrude12, sketch
@@ -1141,8 +1141,28 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   the strip's back corner side of the hood top if it binds. Interference in the Launch Button doc after v27: only the old
   PodDrillJig vs Console pair. Files: `out/crt-carrier.3mf`, `out/launch-backlight.3mf` (both exported by body
   after unhiding; see TRAPS). Data chain: carrier board D1 → U1 gate D → R2 330R → J7.2 → CRT strip (2–3, was 4) →
-  LAUNCH strip (6); +5 V and GND from J7.3/J7.4.
+  LAUNCH strip (6, cut to 5); +5 V and GND from J7.3/J7.4.
+  **Backlight hood closed at the back, Launch Button v38 (2026-12-17, Scott "Redesign the hood"):** the v27 hood
+  was open to the console behind the strip, so any gap round a strip lying in the window would leak light, and
+  a strip caught only on two ledges would work loose. Now the strip sticks **by its own tape to the inside face
+  of a solid back wall**, LEDs facing the letters. Box x −166.9..−124.7, y 55.0..69.0, z −139.5..−131
+  (Extrude14, sketch HoodV37Outer), open on the letter side; cavity 39.8 × 12.4 (for the 12-wide strip), back
+  wall 1.2, top and bottom walls 0.8, end walls 1.2 (Extrude15, HoodV37Cavity). **Wire bays** (Extrude17,
+  HoodV37WireBays): both back corners cut open 4.05 wide × 12.4 tall and 4.5 deep (z −131..−135.5), through the
+  end walls, so the solid back runs x −163.15..−128.45 = 34.7, exactly the 5-pixel strip; its end pads sit at
+  the bay edge and the leads leave the pads straight back and arc out into the console without being bent at
+  the pad (Scott: the wires are stiff and the pads delicate). Light out of the bays gets hot glue or caulk
+  (Scott). Hook notch re-cut in the bottom wall (Extrude16, HoodV37HookNotch, z −137.1..−139.7, 33 wide).
+  The v27 window and end notches (Extrude10, Extrude12) are suppressed. The whole hood sits 0.4 lower than
+  v27 at the top: the first build (top at 69.4) touched the console (0.0003 cm³), so everything moved down
+  0.4 (sketch moves, same features). Checks: 1 body, 1 lump, 1145.9 mm³; interference none for the hood;
+  1.55 to the CRT carrier (unchanged), 0.3 to the bottom cover's hook leg; back face 430.3 mm² = 34.7 × 12.4
+  (no hole in it). `out/launch-backlight.3mf` re-exported by body (40 vertices, bbox matches); view
+  `out/backlight-hood-v38-back.png`. Print back wall down, no supports. **The Assy still links the Launch
+  Button at its old version:** it had unsaved changes of unknown origin on 12-17, so it was not updated.
+  Open: the LEDs are now on the back wall, about 5 mm from the letters' back face (strip 2.2 thick), so
+  check for hot spots at the dry fit.
 - Renders: `out/crt-button-iso.png` (outside), `out/crt-button-face.png` (straight at the screen),
   `out/crt-button-inside.png` (carrier, console hidden).
-- **Open:** spring solid length, the carrier's real install path past the pad (dry fit), the backlight strip's room above the hood (dry fit). The 12-16 screen test print predates v26 (tab moved, pins Ø5.6): reprint **with supports under the shoulder ledge and the tab**, re-sliced from the new `crt-screen.3mf` (copied to Downloads as `crt-screen-v26.3mf` 12-16 for Scott to open). The
+- **Open:** spring solid length, the carrier's real install path past the pad (dry fit), hot spots from the backlight strip on the hood's back wall (v38, dry fit). The 12-16 screen test print predates v26 (tab moved, pins Ø5.6): reprint **with supports under the shoulder ledge and the tab**, re-sliced from the new `crt-screen.3mf` (copied to Downloads as `crt-screen-v26.3mf` 12-16 for Scott to open). The
   photo's side handles are skipped: too small at this scale (Scott 12-16).

@@ -144,9 +144,9 @@ Prints (files in `cad/out/`, PETG on the H2D)
       the VEML7700 when it lands, then resize and reprint if it differs**. Result: outside good, but the clear
       window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
       `cad/README.md` binder section
-- [ ] LAUNCH backlight hood `launch-backlight.3mf` (white; v27 12-16: flat top with a window for the 6-pixel strip; v35: bottom wall notched for the cover hook)
+- [ ] LAUNCH backlight hood `launch-backlight.3mf` (white; v38 12-17: closed back, the 5-pixel strip sticks to it by its tape, wire bays open at both back corners; print back wall down)
 - [ ] Cut and wire the console strips from the flame's spare WS2812B: 2–3 pixels (CRT carrier; 4 overhang the screen, Scott 12-16, pocket unchanged) + 5 pixels (Scott 12-17; was 6)
-      (backlight), CRT first in the chain; leads out the slots at the strip ends
+      (backlight), CRT first in the chain; CRT leads out the tray's end slots, backlight leads straight back off the pads into the hood's corner bays (don't bend at the pad)
 - [ ] CRT button (Launch Button v27): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black,
       v30 12-16: switch wall cut out; **printing in black PETG**, Scott 12-16: plenty on hand) + **switch bracket `crt-switch-bracket.3mf` (black, new v30)**: switch on its 2 pegs, bracket into
       the carrier from behind, 2 × M2 × 6 from the screen side into 2 M2 inserts in the bracket tabs (both in
@@ -216,7 +216,7 @@ Boards
       3–4 mm; LED Vf no longer needed (strips since v27)
 - [ ] CRT button dry fit: does the carrier go in past the gantry mount pad (notched for it, path not proven),
       does the plunger slide on its pins, does the tab trip the lever before the stop posts land,
-      does the 5-pixel strip fit above the hood (only 1.2–2.2 mm to the console at the back corner)
+      do the backlight leads clear the console out of the hood's corner bays, any hot spots through the letters (strip on the back wall since v38)
 - [ ] Countdown styles seen lit through the cover (needs all 109 LEDs wired)
 
 ## 5. Firmware (start from `docs/firmware-kickoff.md`, fresh session)
