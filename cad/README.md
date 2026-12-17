@@ -819,6 +819,10 @@ x = world x, sketch y = −world z, extrude +y = up), then turned **+6° about y
   package (datasheet 6.8 × 2.35 × 3.0) − 1.6 board. Gluing the binder down traps board and spacer;
   no glue near the sensor. Rejected: hot glue round the board edge (messy, not undoable). Listing
   numbers: measure the board (thickness, tallest part, header edge) and redo pocket + spacer.
+- **Real board measured (Scott, 2026-12-17): 16.35 × 16.72**, against the listing's ~25 × 18 that the
+  pocket (26.5 × 19) and spacer (25.9 × 18.4) were sized to. Far smaller and nearly square, so the board
+  would slide about ~10 mm in the pocket and the spacer is the wrong size. Still to measure before the redo:
+  thickness, the sensor chip's position on the board, the tallest part, which edge the wires leave from.
 - **Print support:** none. Base down, the top cover and window bridge the 26.5 × 19 pocket at 8.3
   (19 mm span, short for PETG; the sag is on the window's inside face, toward the sensor); the cover's
   1.5 lip over the pages on the three open edges is a short overhang. If Bambu's auto support is on
