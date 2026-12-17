@@ -12,20 +12,36 @@ writes `{id: done}` to a scratch JSON, runs `python3 tools/todo_page.py --apply 
 republishes `tools/todo-page/index.html`. **Sync before rewording an item** (its id is its first line)
 and **republish after every edit to this file**, or the page shows the old list.
 
-## 0. Dates: everything shot before leaving SLN Sun 2027-01-03
+## 0. Dates: FINISHED by Tue 2026-12-22, Wed 12-23 at the latest (Christmas gift)
 
-Set 2026-12-16 from the film storyboard (`docs/build-video.md`, "Shooting deadline"). The camera
-dates are build deadlines: each one needs the build to be there first. Nothing planned 12-24 or 12-25.
+**Scott, 2026-12-17: it is a Christmas gift, so the whole rocket is done by Tue 12-22, no later than
+Wed 12-23.** This replaces the 12-16 dates (assembly 12-27/28, hero launch 12-29), which were set from
+the film storyboard; the build now sets the dates and the camera follows it. Every shot that needs the
+rocket is taken at SLN by 12-22 (no house video, so not after it is delivered); screen recordings,
+narration and the edit still have until Scott leaves SLN on Sun 2027-01-03.
 
-- [ ] **By Thu 12-17:** a Toniebox and some Tonies at SLN for the bench close-ups (with the coupons and flame tiles)
-- [ ] **By Fri 12-18:** primer + 2K bought; firmware session started (`docs/firmware-kickoff.md`)
-- [ ] **Thu 12-17 to Fri 12-18, steel day:** cut the fifth shelf; deburr, blast and bend all five; cut, bend and weld the top bracket
-- [ ] **Sat 12-19:** whole flame lit in the dark on `tools/led-test` (no firmware needed)
-- [ ] **By Mon 12-21:** console, CRT button, binder, bell floor, cord cover printed; deck holes drilled through the jig
-- [ ] **Sat 12-19 to Tue 12-22:** paint, then ~5 days for the 2K to cure
-- [ ] **Before 12-27:** carrier milled and stuffed, firmware running the launch
-- [ ] **Sun 12-27 to Mon 12-28:** assembly, hung on the wall
-- [ ] **Tue 12-29: hero launch** (12-30 to 1-2 free for a reshoot)
+**Paint is no longer the long pole.** The "~5 days to cure" was never a data-sheet figure. SprayMax 2K
+Topcoat white (art. 3680223) TDS, read 2026-12-17: dust dry 16 min, dry to touch ~3 h, ready for polishing
+~1 day at 68 °F (DIN 53150); pot life ~24 h once activated, so a can's coats all go on the same day.
+Bolting up a day after the last coat is the plan; pad the bolt heads and go easy on the nylocks.
+**Firmware is the long pole:** not started on 12-17, and nothing runs on the rocket without it.
+
+- [ ] **Thu 12-17:** a Toniebox and some Tonies at SLN for the bench close-ups; prints start on the H2D overnight
+      (console, CRT parts, binder, bell, bell floor, cord cover, flame covers if not done)
+- [ ] **Fri 12-18, steel day:** cut the fifth shelf; deburr, blast and bend all five; cut, bend and plug-weld
+      the top bracket; drill S4's holes in the plate; deck bell-screw and console holes through the jigs
+- [ ] **Fri 12-18:** primer + 2K **bought locally** (no time for shipping); carrier job fixed (outline + clear on,
+      slivers reviewed) and the **carrier milled**; firmware session started (`docs/firmware-kickoff.md`)
+- [ ] **Fri 12-18:** firmware v1 scope settled (proposed: launch on the button with countdown off, idle
+      sky-blue breathing, Off/Quiet/Loud, brightness cap; OTA hotspot and auto dimming after delivery)
+- [ ] **Sat 12-19, paint day:** primer on everything; 2K white on the fuselage (one can, all coats that day);
+      2K black on the shelves and deck. Carrier stuffed and powered (buck set to 5.0 V first). Flame strips
+      soldered into the backer + bus board; whole flame lit in the dark on `tools/led-test` (no firmware needed)
+- [ ] **Sun 12-20:** mask on the touch-dry white, red nose and fins, silver porthole ring; flame covers on.
+      Firmware running the launch on the carrier
+- [ ] **Mon 12-21: assembly**, hung on a shop wall, full bench test from the real 9 V adapter; **hero launch** shot
+- [ ] **Tue 12-22: DONE.** Reshoot or fix day; it leaves SLN finished
+- [ ] **Wed 12-23:** last-resort slack only
 
 ## 1. Decisions (Scott's call)
 
@@ -214,6 +230,10 @@ Boards
 - [ ] Cover Outer/Core lip-and-groove fit (0.1 mm a side, unproven)
 - [ ] Real barrel plug, speaker and switch fit in the bell
 - [ ] Buck holds up on ~0.8 A peaks into the 4 Ω speaker
+      Off the board, on jumpers (12-17): LM2596 module fed 9 V (bench supply, then the real adapter), set to
+      5.0 V on a meter. Load test first: ~6 Ω power resistor across the output, ~0.8 A and ~4.2 W, so a 10 W
+      part or short bursts. Then the real load: XIAO + amp + Dayton playing `launch.wav` on Loud, plus flame
+      LEDs at the brightness cap; watch the 5 V rail on the Rigol for droop or a XIAO reset at the peaks.
 - [ ] 22 AWG bends in the ~11 mm from the carrier terminals to the bell wall
 - [ ] LAUNCH backlight verdict (bench mockup)
 - [ ] CRT button measurement before printing the carrier: spring length when solid (must be under 8.5, its length

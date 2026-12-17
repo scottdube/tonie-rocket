@@ -3,6 +3,8 @@
 Flat steel rocket-silhouette wall shelf for my grandson's (3½) Toniebox and ~20 Tonies,
 with a 3D-printed launch deck and a lit, sounding printed flame. Built at SLN, lives at
 my grandson's house: **must be self-sufficient, no Wi-Fi/HA.** Opened 2026-12-09.
+**Christmas gift: the whole rocket is FINISHED by Tue 2026-12-22, Wed 12-23 at the latest** (Scott, 2026-12-17;
+day-by-day plan in `docs/todo.md` section 0; firmware is the long pole).
 
 - Spec: `docs/specs/2026-12-09-tonie-rocket-design.md` (read first).
 - **To-do to assembly: `docs/todo.md`** (started 2026-12-13): decisions, buy, make, test, firmware, assemble, install. Keep detail in the subsystem docs. **Since 2026-12-15 Scott ticks items on a private Claude page** ("Tonie Rocket to-do", artifact `64a498ce-5906-4c66-87c1-5fd24684ce9d`, from `tools/todo_page.py`); sync and republish steps are at the top of todo.md. Republish after every todo.md edit.
