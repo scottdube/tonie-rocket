@@ -221,12 +221,17 @@ Boards
       thickness 0.059 nominal (**caliper it**), outline −0.066 in 5 passes. Ø96 board on a 100 blank leaves
       ~0.8 mm a side past the outline cutter: hold it by the 150 ends. **Board changed 2026-12-16** (console
       on WS2812B: MOSFET gone, U1 gate D + R2 over U1, 3 links R11 CON_DIN 15.24, R12/R13 GND); job re-fed
-      the same day. Still open: 13 sliver FAILs at iso 0.03 (was 10; biggest islands 156, 39, 14 and
-      10 mm²) to look at before cutting;
-      check 2 (mirror) FAILs but is a false alarm, holes checked 89/89 (pcbmill issue 009); probe map at the mill.
-      **Found 2026-12-17: the job has `outline_enabled: false`** (job.json; no `outline=` in `out/millproject`,
-      no outline or clear program in `out/`), so the −0.066 / 5-pass outline above is set but switched off,
-      and nothing clears the islands (the flame bus had `flamebus_clear.ngc`). Turn both on and re-feed before cutting.
+      the same day.
+      **Job fixed 2026-12-17:** the 13 sliver FAILs were GND-pour islands KiCad deleted (cut off from GND by
+      tracks), which on a milled board are blank copper with no isolation round them. Pour now keeps its
+      islands (`gen_pcb_mill.py`, island removal NEVER; they float, DRC lists 11 isolated_copper), and
+      **isolation width 0.036** (was 0.030) eats the 9 specks left at pads (≤ 0.29 mm wide): verify 9 now
+      0 FAIL / 0 WARN / 5 PLANNED (the Ø12 centre and 4 post keepouts, floating, left on; no clear program,
+      the post keepouts hold the hole pads and the centre ring is 2.9 mm from any pad). Toolpath measured
+      against the copper: deepest overlap 0.057 mm (raster rounding), none past 0.1 mm, so the wider passes
+      cut no copper. **Outline ON**: `out/carrier_outline.ngc`, T610 (1/8 in, G37), 5 ramped laps to −0.066.
+      Drill and Edge.Cuts files unchanged. Check 2 (mirror) still FAILs, same details as before = the known
+      false alarm (pcbmill issue 009, holes 89/89). Left for the mill: caliper the blank, probe map, then regen.
 - [ ] Re-import `kicad/carrier-mill/carrier-mill.step` into Fusion doc `Tonie Rocket Carrier Board` (it holds the
       12-13 board; the 12-16 one has no MOSFET and R2 across U1), update the reference in the Assy, check interference.
 

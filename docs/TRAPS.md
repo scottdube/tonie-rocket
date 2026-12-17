@@ -2,6 +2,13 @@
 
 Surprises and corrections, written the turn they were learned.
 
+## Milled boards: a removed pour island is copper, not bare board (2026-12-17)
+
+KiCad's zone island removal (ALWAYS) deletes pour pieces cut off from their net. On a JLCPCB board
+that leaves bare FR4; on a milled board it leaves the blank's copper with no isolation pass round it.
+The carrier had 13 pcbmill sliver FAILs from it (156, 39, 14, 10 mm² fields beside pads). Milled
+boards keep their islands (NEVER): they float, but the V-bit outlines them like any other copper.
+
 ## CAM: a "valid" toolpath can still skip holes (2026-12-10)
 
 The plasma 2D Profile ops held **hand-picked contours** from before the flame holes and the

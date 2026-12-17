@@ -175,6 +175,12 @@ twice** (a hop is two pads joined only by a future link), so `6 0 3` is fully ro
 Link symbols are spaced 22.86 on the sheet (were 15.24 until 2026-12-16: two links of different
 nets touched there and shorted CON_DIN to GND in the netlist; ERC calls it multiple_net_names).
 
+**Pour islands kept (2026-12-17):** `add_gnd_pour` uses island removal NEVER (was ALWAYS): a removed
+island is un-isolated blank copper on a milled board (`docs/TRAPS.md`). The job runs at isolation 0.036.
+Fab files: `kicad-cli pcb export gerbers --layers B.Cu,Edge.Cuts --no-protel-ext -o fab/` and
+`kicad-cli pcb export drill --format excellon --drill-origin absolute --excellon-units in -o fab/` (merged PTH/NPTH).
+The STEP below predates the pour change (copper only; outline and parts unchanged).
+
 STEP for Fusion: `carrier-mill/carrier-mill.step` (2026-12-13, re-exported 2026-12-15 with J10 and
 2026-12-16 for the console strips; the Fusion doc `Tonie Rocket Carrier Board` still holds the 12-13
 one until it is re-imported), origin = board centre (`--user-origin 150x100mm`),

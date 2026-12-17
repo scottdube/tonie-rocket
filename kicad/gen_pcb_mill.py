@@ -548,7 +548,10 @@ def add_gnd_pour(board, ni):
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)
     z.SetThermalReliefGap(mm(0.5))
     z.SetThermalReliefSpokeWidth(mm(0.5))
-    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    # NEVER, not ALWAYS (2026-12-17): on a milled board a removed island is not bare FR4, it is
+    # blank copper with no isolation pass round it (pcbmill sliver FAILs: 156, 39, 14, 10 mm2 fields
+    # next to pads). Kept, each island is drawn copper the V-bit outlines like any other; it floats.
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_NEVER)
     z.SetZoneName("GND_B")
     o = z.Outline()
     o.NewOutline()
