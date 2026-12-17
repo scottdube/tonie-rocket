@@ -6,6 +6,23 @@ after that, a bad joint means cutting something open. Sketch: `tools/console-tes
 same platform as the flame tests). **Not yet run on hardware.** Harness and assembly order:
 `docs/wiring/console-wiring.svg`.
 
+## Order (Scott, 2026-12-17)
+
+Test in stages, because the sensor's wires can't go up until the console is part built:
+
+1. **Lights first** (tests 2, 3 and 7, plus 4 if the switch is wired). No sensor yet: boot says
+   `no VEML7700`, which is expected, and the backlight runs at a fixed level.
+2. Lights pass, then glue the hood and assemble.
+3. Then the sensor: the 5 V check (section 0) before SDA/SCL go to the XIAO, then tests 1, 5, 6 and 8.
+
+Two things from the wiring diagram that this order has to keep:
+- The sensor's +5V/GND taps come off the backlight strip's free OUT end (diagram step 2), and that end
+  sits in the hood's corner bay. Solder the taps before the hood is glued: long, and with the ends taped
+  apart, because they're live during the light test. The 5 V check only needs the sensor, a 5 V supply
+  and a meter, so doing it now tells you whether the taps are needed at all.
+- The sensor's 4 wires go up the Ø5 hole before the CRT carrier goes in (diagram step 6), even if
+  they're not soldered to the sensor yet.
+
 ## 0. Before anything touches the XIAO: the sensor's 5 V check
 
 The harness takes the sensor's VIN off the backlight strip's +5V. That is safe only if this board's
