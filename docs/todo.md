@@ -120,15 +120,16 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [x] Bell `bell.3mf` (lid down, no support)
 - [ ] Bell floor `bell-floor.3mf` (speaker pocket, switch)
 - [x] Charger boss `charger-boss.3mf`: v2 printed 12-14 (bore too loose, plug 2 mm low); **v4** = Ø10 bore, seat up 2 mm, 3 mm shorter above the flange. Reprint and check the plug is flush
-- [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins)
+- [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins; re-exported 12-16 v35 for the cover-hook groove, re-slice)
       **Set up 2026-12-16 (Scott):** face down (LAUNCH face on the plate) on the **smooth Engineering plate**
       (glue stick for PLA), tree supports inside for the back-wall ceiling (40 × 39 at ~49 up, out through the
       open bottom), elephant foot 0, red + black 100 % infill. **Red alone on the left nozzle (AMS HT); white
       and black both in the right AMS**: white is only in the first 3 layers and black only from 0.8 to 3.5 mm,
       so the right nozzle swaps once, and red (every layer, most of the part) never waits on a swap
 - [ ] Launch console bottom cover `launch-bottom-cover.3mf`
-      **Hold: Scott objects to screws on the back edge only (12-16).** Plan: a hook tongue on the front edge into a
-      slot inside the console front wall, so the back screws pull it closed. Not modeled yet (after the carrier).
+      **Front hook added 12-16 (Launch Button v35):** a J on the front edge hooks over the apron's bottom ledge into a
+      groove in the console's black core; tilt it in, then the 2 back screws pull it closed. Flat, countersinks down.
+      **Console changed too (the groove): re-slice `launch-console.3mf`** before printing it.
 - [ ] Binder sensor pod `launch-binder.3mf` (7 objects since v13: black cover, white pages and NASA letters,
       clear window). In Bambu turn it so the BASE (the pocket face) is on the plate; as imported it stands on
       its spine. Glue it to the console top over the 2 pins, wires up through the Ø5 hole. `launch-console.3mf`
@@ -140,7 +141,7 @@ Prints (files in `cad/out/`, PETG on the H2D)
       the VEML7700 when it lands, then resize and reprint if it differs**. Result: outside good, but the clear
       window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
       `cad/README.md` binder section
-- [ ] LAUNCH backlight hood `launch-backlight.3mf` (white; v27 12-16: flat top with a window for the 6-pixel strip)
+- [ ] LAUNCH backlight hood `launch-backlight.3mf` (white; v27 12-16: flat top with a window for the 6-pixel strip; v35: bottom wall notched for the cover hook)
 - [ ] Cut and wire the console strips from the flame's spare WS2812B: 2–3 pixels (CRT carrier; 4 overhang the screen, Scott 12-16, pocket unchanged) + 6 pixels
       (backlight), CRT first in the chain; leads out the slots at the strip ends
 - [ ] CRT button (Launch Button v27): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black,

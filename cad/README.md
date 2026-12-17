@@ -650,6 +650,17 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   3.5 wall** (d88 −0.8 → −3.5) so light behind them shows; the inside of the "A" is a loose red
   island, glue it or print it with the letters. Interference (Launch Button v6, then main doc
   v34): only the two known overlaps. Print the cover flat, countersinks down.
+  **Front hook, Launch Button v35 + Assy v73 (2026-12-16; Scott objected to screws on the back edge only):**
+  a J on the cover's front edge (sketch CoverHook on plane HookMid x −145.8, 32 wide): leg z −139.4 → −137.4
+  (0.1 off the apron's inside face) from the plate up to y 57, tip 2.5 forward over the apron's bottom ledge
+  (y 55.4–57, 0.2 above the ledge top at 55.2). The pocket behind LAUNCH is NOT empty: BlackCore fills it
+  (z −142.2 → −139.5, from y 55.2), so `CoverHookSlot` cuts a groove in BlackCore only, z −142 → −139.5,
+  y 55–57.2, 32.6 wide; it stays below the letters (from y 59) and leaves 0.2 black over the red face.
+  The hood's bottom wall is notched for the leg (`HoodHookNotch`, z −139.7 → −137.1, 33 wide).
+  Fit it by tilting the cover, tip into the groove over the ledge, swing the back up, 2 screws: the
+  screws pull the hook closed. Interference: only the two known pairs. `launch-bottom-cover.3mf`,
+  `launch-backlight.3mf`, `launch-console.3mf` re-exported. Cover still prints flat, countersinks down
+  (the tip's 2.5 overhang is a short bridge-free ledge, no support expected). Groove and fit unproven.
 - **Backlight hood, Launch Button v8 / main doc v35 (2026-12-12):** **Backlight:1**, white PETG
   box glued to the apron's inside face behind the letters, open toward them: x −166.9 → −124.7,
   y 56–69, z −139.5 → −131, 1.2 walls. Profile drawn on YZ (sketch HoodProfile) and extruded
