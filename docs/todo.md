@@ -147,7 +147,7 @@ Prints (files in `cad/out/`, PETG on the H2D)
       v30 12-16: switch wall cut out; **printing in black PETG**, Scott 12-16: plenty on hand) + **switch bracket `crt-switch-bracket.3mf` (black, new v30)**: switch on its 2 pegs, bracket into
       the carrier from behind, 2 × M2 × 6 from the screen side into 2 M2 inserts in the bracket tabs (both in
       Downloads as `-v30`; `cad/README.md` CRT section; **carrier v31 12-16: wings +2 mm (Scott) and the
-      2 screw holes are now through slots 2.4 × 3.4, ±0.5 travel, 1.2 wall to the edge: `crt-carrier-v31.3mf`**; **screen v32 12-16: switch tab +3 mm toward the lens end (Scott: the #748 arm is longer than modeled): `crt-screen-v32.3mf`; **v33: guide posts +3 mm too (Scott), clear at full press: `crt-screen-v33.3mf` supersedes v32**; re-slice, the old `crt-screen-h2d.3mf` plate is stale**),
+      2 screw holes are now through slots 2.4 × 3.4, ±0.5 travel, 1.2 wall to the edge: `crt-carrier-v31.3mf`**; **carrier v34 12-16: slots now OPEN through the wing edge (Scott: the assembly needs them open): `crt-carrier-v34.3mf` supersedes v31**; **screen v32 12-16: switch tab +3 mm toward the lens end (Scott: the #748 arm is longer than modeled): `crt-screen-v32.3mf`; **v33: guide posts +3 mm too (Scott), clear at full press: `crt-screen-v33.3mf` supersedes v32**; re-slice, the old `crt-screen-h2d.3mf` plate is stale**),
       screen plunger `crt-screen.3mf` (clear PETG, tile 2 recipe: 4 mm faces, gyroid 15 %; black mask on
       the front). `launch-console.3mf` carries the opening, screw holes and the pillar for the 4th insert
       (re-exported 12-16 for v24, so re-slice the console if it was already set up). Press the pillar's M2 insert
