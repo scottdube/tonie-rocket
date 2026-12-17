@@ -661,6 +661,10 @@ the origin. v1 (pod) is in the v1/v2 history, rejected (TRAPS.md).
   screws pull the hook closed. Interference: only the two known pairs. `launch-bottom-cover.3mf`,
   `launch-backlight.3mf`, `launch-console.3mf` re-exported. Cover still prints flat, countersinks down
   (the tip's 2.5 overhang is a short bridge-free ledge, no support expected). Groove and fit unproven.
+  **Launch Button v36 + Assy v74 (12-16, Scott wanted the slot supported):** the groove's roof is sloped 45°
+  instead (`CoverHookSlotSlope`, Extrude21, BlackCore only): from y 57.2 at the back (z −142, still 0.2 over the
+  tip) up to y 59.7 at the inside face, so it prints itself upright or face down, nothing to dig out of a 2 mm slot.
+  The slope just reaches the bottoms of the letter pockets (y 59–59.7); the cover is unchanged.
 - **Backlight hood, Launch Button v8 / main doc v35 (2026-12-12):** **Backlight:1**, white PETG
   box glued to the apron's inside face behind the letters, open toward them: x −166.9 → −124.7,
   y 56–69, z −139.5 → −131, 1.2 walls. Profile drawn on YZ (sketch HoodProfile) and extruded
