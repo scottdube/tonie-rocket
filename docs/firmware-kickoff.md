@@ -65,7 +65,9 @@ Nothing in firmware is written yet. Start here, then read the files named below.
    still says "Wi-Fi disabled in firmware". Resolve with Scott: how the hotspot is started (e.g. a
    long press) and when it shuts off; there is no Wi-Fi at my grandson's house.
 3. **The button is the printed CRT** (2026-12-16; the Fayelume 24 mm LED button was dropped for
-   poor quality): a green "screen" plunger on a roller-lever microswitch (D0), lit by a 4-pixel
+   poor quality): a green "screen" plunger on a roller-lever microswitch (D0), **wired NO to GND
+   (2026-12-17): `pinMode(D0, INPUT_PULLUP)`, pressed = LOW; no pull-up on the board** (why NO:
+   `docs/carrier-board.md`, LAUNCH console row), lit by a 4-pixel
    WS2812B strip; the LAUNCH backlight is a 6-pixel strip after it on the same data line (D1, mill
    board). Was: Fayelume LED PWM-dimmed from D1 through the AO3400, backlight wired across it.
 4. **Speaker is the Dayton DMA45-4, 4 Ω.** Open: the 9→5 V buck must take ~0.8 A peaks; Quiet/Loud
