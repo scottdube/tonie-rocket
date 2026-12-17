@@ -133,4 +133,6 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
   don't show this console as the eye sees it (cad/README, coupon notes), so judge by eye, not by this.
   Possible fixes if the underline bothers him later (none chosen): black tape or foil over the notch round
   the hook, or a hood revision that closes the notch with a baffle the hook slides behind.
-- Still to do: test 4 rerun, test 6 by eye, test 8 cross-talk once the console is closed.
+- **Test 4 rerun: pass, 10 of 10** (Scott 12-17, console assembled, screw back in): each press counted
+  once, held 0.22–0.29 s, no doubles. The first run's missing 10 are put down to presses outside its window.
+- Still to do: test 6 by eye, test 8 cross-talk in a dark room with the console closed, binder pocket resize.
