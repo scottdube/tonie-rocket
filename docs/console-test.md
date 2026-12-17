@@ -110,4 +110,15 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
 - Button during these runs: 4 presses, each once, held 0.25–0.38 s, launch shown with `LAUNCH (lux held)`
   and the lux frozen through it (test 6 by the log; the flash itself not yet confirmed by eye). The 10-press
   rerun is still to do.
+- **Binder over the sensor (same bench light):** ~791 lx vs ~1160 bare, so the window passes ~68 %.
+  Hand/cupped 0.17–0.23 lx (backlight 6), phone flashlight 6000–8000 lx. Late in the run it read ~1178 at
+  x1/8: either the binder was lifted (matches the bare 1160) or the x1/8 and x1 ranges disagree by ~40 %;
+  ask before trusting the low-gain scale.
+- Test 8 cross-talk on the open bench, binder on: LEDs added 0.5 lx to 1178 (0 %). The room was far too
+  bright for this to mean much; repeat in a dark room.
+- **Light pollution round the LAUNCH sign (Scott, by eye, backlight at the test's 120/255):** a dirty glow
+  round the letters and light under the front where the bottom cover's hook goes in. Likely path: the
+  hood's own hook notch (33 wide × 2.6, bottom wall, letter side) opens the hood right behind the letters,
+  and with the bottom cover off on the bench nothing closes it. Sketch now has a hand-set backlight
+  (CONSOLE mode `+`/`-`, `A` = back to the sensor) to judge it at lower levels; first held at 40.
 - Still to do: test 4 rerun, test 6 by eye, test 8 cross-talk once the console is closed.

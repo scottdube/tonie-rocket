@@ -15,7 +15,9 @@
 //   2 / 3 = CRT strip has 2 or 3 pixels (default 3)
 //   r g b = every pixel one channel (a dead channel = a bad 5V, GND or data joint)
 //   W = every pixel white at the cap (heaviest load)
-//   o = off   + / - = brightness cap up / down by 10 (walk and holds; CONSOLE mode ignores it)
+//   o = off   + / - = brightness cap up / down by 10 (walk and holds)
+//   In CONSOLE mode + / - set the LAUNCH backlight by hand instead (steps 120 80 60 40 30 20 15 10 6 3);
+//   A = back to the sensor's level. For judging light leaking round the sign at lower levels.
 //   x = cross-talk: lux with all LEDs off vs all white at the cap. Once sealed it should barely move.
 //   i = scan I2C and look for the sensor again
 //   ? = help
@@ -43,6 +45,9 @@ uint32_t lastStep = 0, lastPrint = 0, lastShow = 0;
 bool btnDown = false, btnRaw = false;
 uint32_t btnChangedAt = 0, btnDownAt = 0, presses = 0;
 uint32_t launchUntil = 0;
+int16_t manualBl = -1;                   // CONSOLE mode: -1 = follow the sensor, else a fixed level
+const uint8_t BL_STEPS[] = {120, 80, 60, 40, 30, 20, 15, 10, 6, 3};
+constexpr uint8_t N_BL = sizeof(BL_STEPS);
 
 // ---------- VEML7700 ----------
 // ALS_CONF (reg 0): gain bits 12:11 (00 x1, 01 x2, 10 x1/8, 11 x1/4), IT bits 9:6 (0000 = 100 ms,
@@ -169,7 +174,7 @@ void paintConsole() {
   strip.clear();
   uint32_t now = millis();
   bool launching = now < launchUntil;
-  uint8_t crt = CRT_GREEN, bl = backlightLevel(launching ? heldLux : lux);
+  uint8_t crt = CRT_GREEN, bl = manualBl >= 0 ? manualBl : backlightLevel(launching ? heldLux : lux);
   if (launching) {                        // flash: CRT pulses 4 Hz, backlight full
     crt = ((now / 125) & 1) ? 255 : CRT_GREEN;
     bl = 255;
@@ -213,6 +218,16 @@ void crossTalk() {
                 " will move.\n", on, d, off > 0.01f ? 100.0f * d / off : 0.0f);
 }
 
+// dir +1 = dimmer, -1 = brighter, through BL_STEPS; starts from the level showing now
+void stepBl(int dir) {
+  int cur = manualBl >= 0 ? manualBl : backlightLevel(lux);
+  int next = dir > 0 ? BL_STEPS[N_BL - 1] : BL_STEPS[0];
+  if (dir > 0) { for (uint8_t i = 0; i < N_BL; i++) if (BL_STEPS[i] < cur) { next = BL_STEPS[i]; break; } }   // next dimmer
+  else { for (int i = N_BL - 1; i >= 0; i--) if (BL_STEPS[i] > cur) { next = BL_STEPS[i]; break; } }       // next brighter
+  manualBl = next;
+  Serial.printf("backlight held at %d/255 (A = back to the sensor)\n", manualBl);
+}
+
 void handleKey(char c) {
   switch (c) {
     case 'a': mode = CONSOLE; Serial.println("CONSOLE mode"); break;
@@ -223,10 +238,13 @@ void handleKey(char c) {
     case 'b': mode = HOLD; holdB = cap; holdR = holdG = 0; Serial.println("blue"); break;
     case 'W': mode = HOLD; holdR = holdG = holdB = cap; Serial.println("white"); break;
     case 'o': mode = OFF; Serial.println("off"); break;
-    case '+': cap = min(255, cap + 10); Serial.printf("cap %u\n", cap);
+    case '+': if (mode == CONSOLE) { stepBl(-1); break; }
+              cap = min(255, cap + 10); Serial.printf("cap %u\n", cap);
               if (mode == HOLD) { if (holdR) holdR = cap; if (holdG) holdG = cap; if (holdB) holdB = cap; } break;
-    case '-': cap = max(10, cap - 10); Serial.printf("cap %u\n", cap);
+    case '-': if (mode == CONSOLE) { stepBl(+1); break; }
+              cap = max(10, cap - 10); Serial.printf("cap %u\n", cap);
               if (mode == HOLD) { if (holdR) holdR = cap; if (holdG) holdG = cap; if (holdB) holdB = cap; } break;
+    case 'A': manualBl = -1; Serial.println("backlight follows the sensor"); break;
     case 'x': crossTalk(); break;
     case 'i': findSensor(); break;
     case '?': help(); break;
@@ -298,7 +316,7 @@ void loop() {
     lastPrint = now;
     if (sensorOk && lux >= 0)
       Serial.printf("lux %8.2f (raw %5u, %s)  backlight %3u/255%s  button %s  presses %lu\n", lux, raw,
-                    RANGES[range].name, backlightLevel(now < launchUntil ? heldLux : lux),
+                    RANGES[range].name, manualBl >= 0 ? manualBl : backlightLevel(now < launchUntil ? heldLux : lux),
                     now < launchUntil ? " LAUNCH (lux held)" : "", btnDown ? "DOWN" : "up", (unsigned long)presses);
     else
       Serial.printf("lux  --  (%s)  backlight %3u/255  button %s  presses %lu\n",
