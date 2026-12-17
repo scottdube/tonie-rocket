@@ -82,8 +82,11 @@ On the way: SN74AHCT125N buffer (12-14).
 - [ ] Check stock, else buy: M3 × 8 button ×4 (bell to deck), M3 × 8 flat ×5 (bell floor, console
       cover), M3 × 6 pan ×4 (board to posts), M3 × 8 pan + nut ×4 (speaker)
 - [ ] CRT button fasteners for SLN: M2 × 8 button head ×4 (M2 on record are socket heads at LRD only)
-      + M2 × 10 ×2 for the switch (through its 6.4 body into 2 more #855 inserts); inserts #855, switch #748,
-      the 7 × 12.7 springs (L2-D3 assortment) are on hand
+      (faceplate: 3 into carrier inserts, 1 into the console pillar) + **M2 × 6 ×2** for the switch bracket
+      (screen side, through the carrier's open slots into 2 #855 inserts in the bracket tabs; since v30 the
+      switch itself has no screws, it sits on the bracket's 2 pegs; the old M2 × 10 through the switch body is
+      gone, corrected 12-17). #855 inserts: 6 total (3 carrier, 2 bracket, 1 pillar). Switch #748 and the
+      7 × 12.7 springs (L2-D3 assortment) are on hand
 
 ## 3. Make
 
