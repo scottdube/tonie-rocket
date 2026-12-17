@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1090" width="1400" height="1090" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1400" height="1090" fill="#ffffff"/>
+  <text x="40" y="42" font-size="26" font-weight="bold">LAUNCH console wiring (CRT button, mill carrier)</text>
+  <text x="40" y="66" font-size="14" fill="#555">2026-12-17 · Launch Button v36 / Assy v74 · 26 AWG · a dot = joined; lines that cross without a dot are not joined · strip pad order varies: go by the labels on the strip</text>
+
+  <!-- Carrier -->
+  <rect x="40" y="95" width="230" height="520" rx="8" fill="#f3f3f3" stroke="#444" stroke-width="2"/>
+  <text x="55" y="120" font-size="17" font-weight="bold">Carrier (in the bell)</text>
+  <text x="55" y="185" font-size="14" font-weight="bold">J7 CONSOLE</text>
+  <text x="225" y="135" font-size="13" text-anchor="end">BTN</text>
+  <text x="225" y="180" font-size="13" text-anchor="end">DIN</text>
+  <text x="225" y="210" font-size="13" text-anchor="end">GND</text>
+  <text x="225" y="240" font-size="13" text-anchor="end">+5V</text>
+  <text x="55" y="525" font-size="14" font-weight="bold">J10 LIGHT</text>
+  <text x="225" y="515" font-size="13" text-anchor="end">SDA</text>
+  <text x="225" y="540" font-size="13" text-anchor="end">SCL</text>
+  <text x="225" y="565" font-size="13" text-anchor="end">GND</text>
+  <text x="225" y="590" font-size="13" text-anchor="end">3V3</text>
+  <text x="55" y="268" font-size="12" fill="#555">screw terminals: the</text>
+  <text x="55" y="284" font-size="12" fill="#555">raceway ends land here,</text>
+  <text x="55" y="300" font-size="12" fill="#555">no solder at this end</text>
+  <text x="140" y="565" font-size="11" fill="#888" text-anchor="end">not used →</text>
+  <text x="55" y="610" font-size="11" fill="#555">D0 = BTN, INPUT_PULLUP</text>
+
+  <!-- Raceway -->
+  <rect x="300" y="95" width="200" height="520" rx="8" fill="#eef3f8" stroke="#7a8fa6" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="400" y="330" font-size="15" font-weight="bold" text-anchor="middle">Raceway</text>
+  <text x="400" y="348" font-size="12" text-anchor="middle" fill="#555">gantry leg → Ø6 hole</text>
+  <text x="400" y="364" font-size="12" text-anchor="middle" fill="#555">into the console</text>
+  <text x="400" y="400" font-size="15" font-weight="bold" text-anchor="middle">6 wires</text>
+  <text x="400" y="418" font-size="12" text-anchor="middle" fill="#555">(7 if the sensor</text>
+  <text x="400" y="434" font-size="12" text-anchor="middle" fill="#555">needs its 3V3)</text>
+
+  <!-- Console -->
+  <rect x="530" y="95" width="840" height="520" rx="10" fill="none" stroke="#b01c1c" stroke-width="3"/>
+  <text x="1355" y="120" font-size="17" font-weight="bold" text-anchor="end" fill="#b01c1c">LAUNCH console (inside, open bottom)</text>
+
+  <!-- Switch -->
+  <rect x="600" y="105" width="150" height="135" rx="6" fill="#222"/>
+  <text x="675" y="160" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">#748 switch</text>
+  <text x="675" y="180" font-size="12" fill="#ddd" text-anchor="middle">on the bracket pegs,</text>
+  <text x="675" y="195" font-size="12" fill="#ddd" text-anchor="middle">bracket on the carrier</text>
+  <text x="612" y="134" font-size="12" fill="#fff">NO</text>
+  <text x="612" y="209" font-size="12" fill="#fff">C</text>
+  <text x="612" y="229" font-size="12" fill="#fff">NC: leave empty</text>
+
+  <!-- CRT strip -->
+  <rect x="820" y="250" width="180" height="90" rx="6" fill="#e9f7ec" stroke="#1a9e3a" stroke-width="2"/>
+  <text x="910" y="236" font-size="14" font-weight="bold" text-anchor="middle">CRT strip, 2–3 px</text>
+  <text x="910" y="360" font-size="12" text-anchor="middle" fill="#555">in the carrier tray,</text>
+  <text x="910" y="375" font-size="12" text-anchor="middle" fill="#555">leads out the end slots</text>
+  <text x="832" y="274" font-size="12">GND</text>
+  <text x="832" y="299" font-size="12">DIN</text>
+  <text x="832" y="324" font-size="12">+5V</text>
+  <text x="988" y="274" font-size="12" text-anchor="end">GND</text>
+  <text x="988" y="299" font-size="12" text-anchor="end">DO</text>
+  <text x="988" y="324" font-size="12" text-anchor="end">+5V</text>
+  <text x="910" y="299" font-size="11" text-anchor="middle" fill="#1a9e3a">→ data →</text>
+
+  <!-- Backlight strip -->
+  <rect x="1080" y="250" width="200" height="90" rx="6" fill="#fafafa" stroke="#888" stroke-width="2"/>
+  <text x="1180" y="236" font-size="14" font-weight="bold" text-anchor="middle">LAUNCH backlight, 6 px</text>
+  <text x="1180" y="360" font-size="12" text-anchor="middle" fill="#555">face down in the hood's top</text>
+  <text x="1180" y="375" font-size="12" text-anchor="middle" fill="#555">window, leads out the end notches</text>
+  <text x="1092" y="274" font-size="12">GND</text>
+  <text x="1092" y="299" font-size="12">DIN</text>
+  <text x="1092" y="324" font-size="12">+5V</text>
+  <text x="1268" y="274" font-size="12" text-anchor="end">GND</text>
+  <text x="1268" y="299" font-size="12" text-anchor="end">DO: empty</text>
+  <text x="1268" y="324" font-size="12" text-anchor="end">+5V</text>
+
+  <!-- Sensor -->
+  <rect x="1060" y="440" width="240" height="120" rx="6" fill="#fff8e6" stroke="#c78a00" stroke-width="2"/>
+  <text x="1180" y="487" font-size="14" font-weight="bold" text-anchor="middle">VEML7700</text>
+  <text x="1180" y="503" font-size="12" text-anchor="middle" fill="#555">in the binder on top;</text>
+  <text x="1180" y="518" font-size="12" text-anchor="middle" fill="#555">4 leads up the Ø5 hole</text>
+  <text x="1240" y="458" font-size="12" text-anchor="middle">VIN</text>
+  <text x="1270" y="474" font-size="12" text-anchor="middle">GND</text>
+
+  <!-- Wires -->
+  <g fill="none" stroke-width="3" stroke-linejoin="round">
+    <!-- BTN -->
+    <path d="M270 130 H600" stroke="#d4a000"/>
+    <!-- GND in to switch C -->
+    <path d="M270 205 H600" stroke="#111"/>
+    <!-- GND jumper C to CRT IN GND -->
+    <path d="M585 205 V270 H820" stroke="#111"/>
+    <!-- DIN, hops the GND line -->
+    <path d="M270 175 H570 V199 A6 6 0 0 1 570 211 V295 H820" stroke="#1a9e3a"/>
+    <!-- +5V -->
+    <path d="M270 235 H555 V320 H820" stroke="#d0021b"/>
+    <!-- CRT OUT to backlight IN -->
+    <path d="M1000 270 H1080" stroke="#111"/>
+    <path d="M1000 295 H1080" stroke="#1a9e3a"/>
+    <path d="M1000 320 H1080" stroke="#d0021b"/>
+    <!-- Sensor taps from backlight OUT -->
+    <path d="M1280 270 H1330 V400 H1270 V440" stroke="#111"/>
+    <path d="M1280 320 H1315 V385 H1240 V440" stroke="#d0021b"/>
+    <!-- SDA, SCL -->
+    <path d="M270 510 H1060" stroke="#1f5fd6"/>
+    <path d="M270 535 H1060" stroke="#8e44ad"/>
+    <!-- 3V3 alternative -->
+    <path d="M270 585 H1150 V560" stroke="#e67e22" stroke-dasharray="8 6"/>
+  </g>
+  <text x="1072" y="514" font-size="12">SDA</text>
+  <text x="1072" y="539" font-size="12">SCL</text>
+  <text x="560" y="604" font-size="12" fill="#b35900">ONLY if the 5 V check fails: this wire to VIN instead, and leave the strip +5V tap off</text>
+  <text x="1158" y="578" font-size="11" fill="#b35900">→ VIN</text>
+
+  <!-- wire labels on the raceway -->
+  <g font-size="12" font-weight="bold">
+    <text x="310" y="126" fill="#8a6800">BTN (yellow)</text>
+    <text x="310" y="171" fill="#1a9e3a">DIN (green)</text>
+    <text x="310" y="201" fill="#111">GND (black)</text>
+    <text x="310" y="231" fill="#d0021b">+5V (red)</text>
+    <text x="310" y="506" fill="#1f5fd6">SDA (blue)</text>
+    <text x="310" y="531" fill="#8e44ad">SCL (purple)</text>
+    <text x="310" y="581" fill="#b35900">3V3 (orange, maybe)</text>
+  </g>
+
+  <!-- pins and dots -->
+  <g fill="#fff" stroke="#222" stroke-width="2">
+    <circle cx="270" cy="130" r="5"/><circle cx="270" cy="175" r="5"/><circle cx="270" cy="205" r="5"/><circle cx="270" cy="235" r="5"/>
+    <circle cx="270" cy="510" r="5"/><circle cx="270" cy="535" r="5"/><circle cx="270" cy="560" r="5"/><circle cx="270" cy="585" r="5"/>
+    <circle cx="600" cy="130" r="5"/><circle cx="600" cy="205" r="5"/><circle cx="600" cy="225" r="5"/>
+    <circle cx="820" cy="270" r="5"/><circle cx="820" cy="295" r="5"/><circle cx="820" cy="320" r="5"/>
+    <circle cx="1000" cy="270" r="5"/><circle cx="1000" cy="295" r="5"/><circle cx="1000" cy="320" r="5"/>
+    <circle cx="1080" cy="270" r="5"/><circle cx="1080" cy="295" r="5"/><circle cx="1080" cy="320" r="5"/>
+    <circle cx="1280" cy="270" r="5"/><circle cx="1280" cy="295" r="5"/><circle cx="1280" cy="320" r="5"/>
+    <circle cx="1240" cy="440" r="5"/><circle cx="1270" cy="440" r="5"/>
+    <circle cx="1060" cy="510" r="5"/><circle cx="1060" cy="535" r="5"/>
+  </g>
+  <circle cx="585" cy="205" r="5" fill="#111"/>
+  <text x="640" y="262" font-size="11" fill="#333">GND jumper off the C lug</text>
+  <text x="1080" y="410" font-size="11" fill="#333">5 V + GND taps off the free</text>
+  <text x="1080" y="424" font-size="11" fill="#333">end of the chain (no splice)</text>
+
+  <!-- Assembly order -->
+  <line x1="40" y1="640" x2="1360" y2="640" stroke="#ccc" stroke-width="2"/>
+  <text x="40" y="672" font-size="19" font-weight="bold">Assembly order (it is tight in there: wire and test before the CRT goes in)</text>
+  <g font-size="14">
+    <text x="40" y="702"><tspan font-weight="bold">1  Inserts first.</tspan> M2 (#855): console pillar (from outside), 3 carrier bosses, 2 bracket tabs. M3: 2 cover bosses.</text>
+    <text x="40" y="726"><tspan font-weight="bold">2  Glue the backlight hood</tspan> behind LAUNCH; let it cure.</text>
+    <text x="40" y="750"><tspan font-weight="bold">3  Solder the console harness on the bench, every lead long:</tspan> switch (BTN to NO, GND to C, plus the GND jumper off C), CRT strip IN and OUT,</text>
+    <text x="64" y="770">backlight strip IN, and the +5V / GND taps on the backlight's free OUT end. Solder the switch before it goes on its PETG pegs.</text>
+    <text x="40" y="794"><tspan font-weight="bold">4  Switch onto the bracket pegs,</tspan> bracket into the carrier from behind, 2 × M2 × 6 from the screen side. CRT strip into the tray, leads out the end slots.</text>
+    <text x="40" y="818"><tspan font-weight="bold">5  Thread before the carrier goes in</tspan> (it may hide the Ø5 hole): the 6 raceway wires out the Ø6 hole; SDA, SCL and the 2 taps up the Ø5 hole.</text>
+    <text x="40" y="842"><tspan font-weight="bold">6  Solder the VEML7700 on top, then bench test</tspan> on J7 / J10: strips light (CRT first in the chain), button pressed reads LOW, sensor answers on I2C.</text>
+    <text x="40" y="866"><tspan font-weight="bold">7  CRT stack:</tspan> springs on the screen pins, screen into the window, carrier onto the pins, faceplate from outside, 4 × M2 × 8 (3 carrier, 1 pillar).</text>
+    <text x="64" y="886">Press it: it must click before it lands on the stop posts.</text>
+    <text x="40" y="910"><tspan font-weight="bold">8  Backlight strip face down</tspan> in the hood's top window, leads in the end notches. Sand the hood top's back corner if it binds.</text>
+    <text x="40" y="934"><tspan font-weight="bold">9  Binder:</tspan> sensor on its spacer in the pocket, binder glued onto the 2 pins. Retest.</text>
+    <text x="40" y="958"><tspan font-weight="bold">10 Console onto the gantry</tspan> (2 × M3 × 12 + nylocs in the pad pockets), wires into the raceway, covers snapped on, ends into J7 / J10.</text>
+    <text x="40" y="982"><tspan font-weight="bold">11 Bottom cover last:</tspan> tip the hook into the groove over the apron ledge, swing the back up, 2 × M3 flat head.</text>
+  </g>
+  <g font-size="13" fill="#9a3412">
+    <text x="40" y="1020"><tspan font-weight="bold">Not checked yet:</tspan> sensor 5 V (power VIN at 5 V, nothing on SDA/SCL, meter SDA to GND: ~3.3 V = share 5 V, ~5 V = use 3V3) ·</text>
+    <text x="40" y="1040">the carrier's path into the console · lead lengths (cut long, trim at the dry fit) · leads through the tray slots and the Ø5 / Ø6 holes.</text>
+    <text x="40" y="1060">Order is from the CAD notes, not a dry fit: if step 7 fights the leads, swap 7 and 8.</text>
+  </g>
+</svg>

@@ -1,5 +1,21 @@
 # Bench wiring
 
+## LAUNCH console (`console-wiring.svg` / `.png`, 2026-12-17)
+
+Wiring and assembly order for the console as of Launch Button v36 (CRT button, WS2812B strips, binder
+sensor) on the mill carrier. Scott: very tight inside, so the order matters; one 5 V wire shared by the
+LEDs and the light sensor.
+
+- **6 wires up the raceway** (BTN, DIN, GND, +5V from J7; SDA, SCL from J10), 26 AWG; J10 GND unused.
+- **No splices:** GND lands on the switch's C lug and a jumper goes from C to the CRT strip; the sensor's
+  +5V and GND are taken off the backlight strip's free OUT end (the last pixel's DO stays empty).
+- **The sensor's 5 V is not settled.** `carrier-board.md` says 3V3 only, from the listing (pull-ups on VIN
+  would put 5 V on the ESP32's I2C pins). Check the real board first: VIN at 5 V, nothing on SDA/SCL, meter
+  SDA to GND. ~3.3 V = share 5 V as drawn; ~5 V = a 7th wire from J10 3V3 to VIN and no strip tap.
+- **Order rule:** the harness is soldered and tested before the CRT stack goes in, and the sensor leads go
+  up the Ø5 hole before the carrier can hide it. The order comes from the CAD notes, not a dry fit; the
+  carrier's install path into the console is still unmeasured.
+
 ## LAUNCH backlight mockup (`launch-mockup-wiring.svg`, 2026-12-12)
 
 This is for the printed mockup (Fusion doc `Tonie Rocket LAU Mockup`; test list in `cad/README.md`).
