@@ -136,4 +136,5 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
 - **Test 4 rerun: pass, 10 of 10** (Scott 12-17, console assembled, screw back in): each press counted
   once, held 0.22–0.29 s, no doubles. The first run's missing 10 are put down to presses outside its window.
 - **Test 6: pass** by eye: every press gave the launch flash (Scott).
-- Still to do: test 8 cross-talk in a dark room with the console closed, binder pocket resize.
+- Still to do: test 8 cross-talk in a dark room with the console closed. (Binder resize dropped, Scott 12-17:
+  sensor and binder hot-glued, `cad/README.md`.)

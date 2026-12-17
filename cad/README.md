@@ -823,6 +823,10 @@ x = world x, sketch y = −world z, extrude +y = up), then turned **+6° about y
   pocket (26.5 × 19) and spacer (25.9 × 18.4) were sized to. Far smaller and nearly square, so the board
   would slide about ~10 mm in the pocket and the spacer is the wrong size. Still to measure before the redo:
   thickness, the sensor chip's position on the board, the tallest part, which edge the wires leave from.
+  **Dropped (Scott, 2026-12-17): no pocket resize, no spacer, no reprint.** The 12-15 test print is used as
+  is: the board is hot-glued in the pocket under the window and the binder hot-glued to the console top
+  ("I just don't think we're going to get it perfect, and I don't think it matters"). This reverses the
+  12-15 rejection of hot glue (messy, not undoable): Scott's call. Keep glue off the sensor chip's face.
 - **Print support:** none. Base down, the top cover and window bridge the 26.5 × 19 pocket at 8.3
   (19 mm span, short for PETG; the sag is on the window's inside face, toward the sensor); the cover's
   1.5 lip over the pages on the three open edges is a short overhang. If Bambu's auto support is on

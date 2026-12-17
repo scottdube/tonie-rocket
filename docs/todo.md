@@ -143,7 +143,9 @@ Prints (files in `cad/out/`, PETG on the H2D)
       + clear right; Bambu said ~45 min) as a fit check. Pocket and spacer are from the listing: **measure
       the VEML7700 when it lands, then resize and reprint if it differs**. Result: outside good, but the clear
       window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
-      `cad/README.md` binder section
+      `cad/README.md` binder section. **Scott 12-17: no resize, no spacer, no reprint.** The real board is
+      16.35 × 16.72 (listing implied ~25 × 18); hot-glue it in the pocket under the window, then hot-glue the
+      binder onto the console ("not going to get it perfect, and I don't think it matters")
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white; v38 12-17: closed back, the 5-pixel strip sticks to it by its tape, wire bays open at both back corners; print back wall down)
 - [ ] Cut and wire the console strips from the flame's spare WS2812B: 2–3 pixels (CRT carrier; 4 overhang the screen, Scott 12-16, pocket unchanged) + 5 pixels (Scott 12-17; was 6)
       (backlight), CRT first in the chain; CRT leads out the tray's end slots, backlight leads straight back off the pads into the hood's corner bays (don't bend at the pad)
