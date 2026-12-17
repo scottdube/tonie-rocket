@@ -144,7 +144,13 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
   Scott likes it ("kind of straight ... almost like we planned it"): keep it, no fix.
 - Console-to-gantry nylocks: the installed carrier covers one hex pocket (TRAPS). Scott will try seating
   the nut with tweezers on 12-18 before pulling the carrier.
+- **Test 8 cross-talk, dark (Scott 12-17 evening, console closed, binder glued, cover on): PASS.**
+  - Under a box over the whole console: **0.00 lx, raw 0 at x2 / 800 ms** (resolution ~0.004 lx), both with
+    the normal glow (CRT 40 + backlight 10) and with all 8 px white at cap 60. Lifting a box edge an inch did
+    not move it; box fully off read ~2 lx (the shop had gone dark), so the sensor was live and the zero real.
+  - Open shop at ~1.3 lx, drifting (dusk): all 8 white at 60 added **0.17 lx (13 %)**, light bounced off the
+    bench and room, since under the box it was 0. The normal glow is ~1/5 of that light (~0.03 lx). Firmware:
+    give the night dimming some hysteresis so it can't chase its own reflection.
 - **Binder glued on (Scott, later 12-17):** ~550 lx with it off (reading taken while the glue was going on),
   **~313 lx steady with it glued on: the window passes ~57 %** (loose-binder test earlier: ~68 %).
-- Still to do: test 8 cross-talk in a dark room with the console closed. (Binder resize dropped, Scott 12-17:
-  sensor and binder hot-glued, `cad/README.md`.)
+- Bench test complete 12-17. (Binder resize dropped, Scott 12-17: sensor and binder hot-glued, `cad/README.md`.)
