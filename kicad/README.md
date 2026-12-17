@@ -179,11 +179,11 @@ nets touched there and shorted CON_DIN to GND in the netlist; ERC calls it multi
 island is un-isolated blank copper on a milled board (`docs/TRAPS.md`). The job runs at isolation 0.036.
 Fab files: `kicad-cli pcb export gerbers --layers B.Cu,Edge.Cuts --no-protel-ext -o fab/` and
 `kicad-cli pcb export drill --format excellon --drill-origin absolute --excellon-units in -o fab/` (merged PTH/NPTH).
-The STEP below predates the pour change (copper only; outline and parts unchanged).
+The STEP below was re-exported after the pour change (2026-12-17) and is in Fusion as Carrier Board v2.
 
 STEP for Fusion: `carrier-mill/carrier-mill.step` (2026-12-13, re-exported 2026-12-15 with J10 and
-2026-12-16 for the console strips; the Fusion doc `Tonie Rocket Carrier Board` still holds the 12-13
-one until it is re-imported), origin = board centre (`--user-origin 150x100mm`),
+2026-12-16 for the console strips, 2026-12-17 for the kept pour islands; the Fusion doc
+`Tonie Rocket Carrier Board` v2 holds the 12-17 one), origin = board centre (`--user-origin 150x100mm`),
 1.5 mm board, tracks, pour and silk included (silk since 2026-12-13: without `--include-silkscreen` the STEP has none; pads since the same day: without `--include-pads` every track ends at a bare hole, which Scott read as missing pads). KiCad's +Z is the component side, so flip it in Fusion: the
 board hangs component side down. **The modules are in it** (since 2026-12-13): the MAX98357A, XIAO
 ESP32S3 PLUS and LM2596 models exported from Scott's Fusion docs into `carrier-mill/3d/` (sources and

@@ -232,8 +232,9 @@ Boards
       cut no copper. **Outline ON**: `out/carrier_outline.ngc`, T610 (1/8 in, G37), 5 ramped laps to −0.066.
       Drill and Edge.Cuts files unchanged. Check 2 (mirror) still FAILs, same details as before = the known
       false alarm (pcbmill issue 009, holes 89/89). Left for the mill: caliper the blank, probe map, then regen.
-- [ ] Re-import `kicad/carrier-mill/carrier-mill.step` into Fusion doc `Tonie Rocket Carrier Board` (it holds the
-      12-13 board; the 12-16 one has no MOSFET and R2 across U1), update the reference in the Assy, check interference.
+- [x] Re-import `kicad/carrier-mill/carrier-mill.step` into Fusion doc `Tonie Rocket Carrier Board` (done 2026-12-17:
+      STEP re-exported with the kept pour islands, Carrier Board **v2**, Assy **v76**; same place, no new clash with
+      a neighbour; the Bell posts now sit on copper; detail `cad/README.md`, Carrier board in the Assy).
 
 ## 4. Test and fit
 

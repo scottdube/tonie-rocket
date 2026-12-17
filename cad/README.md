@@ -898,7 +898,7 @@ component (history kept) and inserted back at the old pose:
 | `Tonie Rocket Speaker DMA45` | origin | identity |
 | `Tonie Rocket Toniebox Placeholder` | (0, 0.4, −2.6), hidden | identity |
 | `Tonie Rocket Flame` (v6), `Tonie Rocket Launch Button` (v10) | as before | |
-| `Tonie Rocket Carrier Board` (v1, 2026-12-13) | (0, 55, −76) | rotate_x +90 |
+| `Tonie Rocket Carrier Board` (v2, 2026-12-17; Assy v76) | (0, 55, −76) | rotate_x +90 |
 | `Tonie Rocket Flame Bus Board` (v1, 2026-12-13) | (0, −47.1, 9.19) | identity |
 
 - **Check:** every body volume in v46 equals the v44 baseline to the 6th decimal (plate 451,998.455;
@@ -935,6 +935,18 @@ side) and linked into the Assy as `Tonie Rocket Carrier Board:1` at (0, 55, −7
   body touching the PCB), both harmless.
 - On a STEP change: re-export, open the Carrier Board doc, replace the import, save, update the
   reference in the Assy.
+- **v2 (2026-12-17):** the 12-16 board (console on WS2812B, no MOSFET, R2 across U1) with the pour islands kept,
+  re-exported and imported in a wrapper component `carrier-mill 1:1` (v1 had 32 loose root parts; now 31 under
+  one, so the next swap is one occurrence delete). Assy v76 refreshed only this reference (Launch Button left
+  at v36 of 39). Same box in the Assy: x −48..48, y 32.1..59.7, z −124..−28.
+  **Interference** (board leaf parts, silkscreen left out, vs Bell, Bell Floor, Speaker DMA45, Charger Boss,
+  Deck), run in groups because of the add-in's 20 s budget: every component and module part is clear of all five,
+  and the pads are clear too. **New: Bell vs copper, overlap volume 0.0 cm³ (touching).** The copper is a thin plane at the solder
+  face (y ≈ 55, r ≤ 48) and the only Bell geometry there is the four Ø7 posts ending at y 55, so these are the post ends
+  on copper round the screw holes, which the kept islands now cover (v1 had none there). Printed posts, so
+  nothing electrical. Inside-the-model hits as in v1 (amp model bodies, F1's borrowed body on the PCB, LM2596
+  pins in their solder cones, XIAO shield). **Not finished:** copper vs Bell Floor, Speaker, Charger Boss and Deck
+  (the run timed out), and 87 small-part pairs of the amp/LM2596/XIAO models (budget).
 
 
 ## Flame bus board in the Assy (2026-12-13)
