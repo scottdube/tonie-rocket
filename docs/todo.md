@@ -121,11 +121,11 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [ ] Bell floor `bell-floor.3mf` (speaker pocket, switch)
 - [x] Charger boss `charger-boss.3mf`: v2 printed 12-14 (bore too loose, plug 2 mm low); **v4** = Ø10 bore, seat up 2 mm, 3 mm shorter above the flange. Reprint and check the plug is flush
 - [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins; re-exported 12-16 v35 for the cover-hook groove, re-slice)
-      **Set up 2026-12-16 (Scott):** face down (LAUNCH face on the plate) on the **smooth Engineering plate**
-      (glue stick for PLA), tree supports inside for the back-wall ceiling (40 × 39 at ~49 up, out through the
-      open bottom), elephant foot 0, red + black 100 % infill. **Red alone on the left nozzle (AMS HT); white
-      and black both in the right AMS**: white is only in the first 3 layers and black only from 0.8 to 3.5 mm,
-      so the right nozzle swaps once, and red (every layer, most of the part) never waits on a swap
+      **Set up 2026-12-16 (Scott), UPRIGHT on the open bottom** (decided 21:22; face down with supports put a
+      support strip on the visible top face above LAUNCH, and its PETG interface still left it matte): only
+      supports are under the back-wall ceiling inside; ~4 h 29 m sliced (face down was 3 h 56 m). Elephant foot 0,
+      red + black 100 % infill; red alone on the left nozzle (AMS HT), white and black in the right AMS (they
+      swap every layer through the letter band upright). The cover-hook groove's 2.5 mm roof prints unsupported.
 - [ ] Launch console bottom cover `launch-bottom-cover.3mf`
       **Front hook added 12-16 (Launch Button v35):** a J on the front edge hooks over the apron's bottom ledge into a
       groove in the console's black core; tilt it in, then the 2 back screws pull it closed. Flat, countersinks down.
