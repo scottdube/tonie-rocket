@@ -827,6 +827,10 @@ x = world x, sketch y = −world z, extrude +y = up), then turned **+6° about y
   is: the board is hot-glued in the pocket under the window and the binder hot-glued to the console top
   ("I just don't think we're going to get it perfect, and I don't think it matters"). This reverses the
   12-15 rejection of hot glue (messy, not undoable): Scott's call. Keep glue off the sensor chip's face.
+  **Then (Scott, same day): the board is hot-glued to the console TOP, inside the binder's footprint, and the
+  binder stays loose for now** (glued later or not). The binder's pocket (26.5 × 19 × 8.3) drops over the
+  board; with the board flat on the console the chip sits ~4–5 below the window, fine for an ambient
+  reading. Position the board with the binder dry-fitted on its 2 pins so the chip lands under the window.
 - **Print support:** none. Base down, the top cover and window bridge the 26.5 × 19 pocket at 8.3
   (19 mm span, short for PETG; the sag is on the window's inside face, toward the sensor); the cover's
   1.5 lip over the pages on the three open edges is a short overhang. If Bambu's auto support is on
