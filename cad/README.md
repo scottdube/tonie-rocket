@@ -1112,6 +1112,9 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   soldering; console and CRT on one data chain so each can run its own pattern). **CrtCarrier:** the 4 #762 holes
   filled (Extrude11); a box behind the plate (Extrude13) holds a **4-pixel WS2812B piece** (144/m, the flame's
   12 × 2.2 strip) in a 28.2 × 12.4 pocket with slots at both ends for the leads (Extrude14, sketch CarStripTray).
+  **12-16: the pocket runs ~2 mm past the screen's bottom edge (screen 23.4 tall, 4 px = 27.8, centred 2 low), so Scott
+  cuts the strip to 2–3 pixels; the pocket is left as is (Scott: "ready to print as is"). Turning it across was ruled out:
+  the guide posts leave ~17 mm between them.**
   The strip lies ~15 behind the screen's back, the distance of the good bench test, centred 2 off the screen centre.
   **Backlight hood (Body2):** sloped roof filled flat at z −131 (Extrude8; the Fayelume thread it dodged is gone),
   cavity re-cut with a 1.2 top (Extrude9), an 8 × 39.8 window in the top (Extrude10) for a **6-pixel strip lying
@@ -1121,7 +1124,7 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   y 67.8). The real strip is 2.2 thick but sits partly down in the window; check it at the dry fit, and sand
   the strip's back corner side of the hood top if it binds. Interference in the Launch Button doc after v27: only the old
   PodDrillJig vs Console pair. Files: `out/crt-carrier.3mf`, `out/launch-backlight.3mf` (both exported by body
-  after unhiding; see TRAPS). Data chain: carrier board D1 → U1 gate D → R2 330R → J7.2 → CRT strip (4) →
+  after unhiding; see TRAPS). Data chain: carrier board D1 → U1 gate D → R2 330R → J7.2 → CRT strip (2–3, was 4) →
   LAUNCH strip (6); +5 V and GND from J7.3/J7.4.
 - Renders: `out/crt-button-iso.png` (outside), `out/crt-button-face.png` (straight at the screen),
   `out/crt-button-inside.png` (carrier, console hidden).

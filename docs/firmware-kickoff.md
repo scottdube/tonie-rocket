@@ -51,7 +51,7 @@ Nothing in firmware is written yet. Start here, then read the files named below.
   the one built, cut at SLN) has D3 = LOUD, D4 = QUIET, D8 = I2S LRC, D9 = I2S BCLK, and J7 wired as
   BTN, DIN, GND, +5V. V1 (JLCPCB) keeps D3 QUIET, D4 LOUD, D8 BCLK, D9 LRC. Unchanged on both: D0 BTN,
   D2 flame data, D5 AMP SD, D10 DIN. **D1 differs since 2026-12-16:** on the mill board it is the
-  CONSOLE WS2812B data (through U1 gate D): one chain, CRT strip 4 pixels then LAUNCH backlight 6, so
+  CONSOLE WS2812B data (through U1 gate D): one chain, CRT strip 2–3 pixels (count it on the bench; was 4) then LAUNCH backlight 6, so
   the screen and the sign can do different things (Scott wanted them not blinking in unison). Start
   the CRT at pure green 40/255 (diffusion test 12-16: a glow, not a bright spot). V1 keeps D1 = LED gate. Make the pins a per-board config (table in
   `docs/carrier-board.md`, "Mill version laid out"), not constants.

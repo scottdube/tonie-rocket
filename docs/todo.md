@@ -141,7 +141,7 @@ Prints (files in `cad/out/`, PETG on the H2D)
       window's bridge failed (strands in the pocket); reprint upside down (top on the plate) proposed, see
       `cad/README.md` binder section
 - [ ] LAUNCH backlight hood `launch-backlight.3mf` (white; v27 12-16: flat top with a window for the 6-pixel strip)
-- [ ] Cut and wire the console strips from the flame's spare WS2812B: 4 pixels (CRT carrier) + 6 pixels
+- [ ] Cut and wire the console strips from the flame's spare WS2812B: 2–3 pixels (CRT carrier; 4 overhang the screen, Scott 12-16, pocket unchanged) + 6 pixels
       (backlight), CRT first in the chain; leads out the slots at the strip ends
 - [ ] CRT button (Launch Button v27): faceplate `crt-faceplate.3mf` (black), carrier `crt-carrier.3mf` (black,
       v30 12-16: switch wall cut out; **printing in black PETG**, Scott 12-16: plenty on hand) + **switch bracket `crt-switch-bracket.3mf` (black, new v30)**: switch on its 2 pegs, bracket into
