@@ -111,7 +111,10 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     I2C on the mill board, J10 LIGHT = SDA (D6), SCL (D7), GND, 3V3** (`docs/carrier-board.md`, mill
     pin map). The V1 (JLCPCB) board still has D6/D7/3V3 unconnected. Firmware: `Wire.begin(D6, D7)`
     (GPIO43, 44); they are UART0 TX/RX, so the ROM may chatter on SDA at boot: start with a bus
-    clear (9 SCL pulses) and treat a missing sensor as "no auto dim", never a fault.
+    clear (9 SCL pulses) and treat a missing sensor as "no auto dim", never a fault. **Bench-tested 2026-12-17**
+    (`tools/console-test`, `docs/console-test.md`): VIN must be 3V3 (the board's pull-ups go to VIN); auto-ranging
+    one step per reading gives a capped reading or two on a sudden change, so on raw 65535 jump to the least
+    sensitive range.
   - **Parts (2026-12-15).** On hand: nothing usable (InvenTree: the SparkFun kit's LDR #711 is at 0;
     #57 is a slotted IR interrupter). Options, prices unverified (+40%, estimates):
     1. **I2C sensor on D6 (SDA) / D7 (SCL), no pin swap:** VEML7700 breakout (reads down to very dark

@@ -99,3 +99,15 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
 - **Section 0, the 5 V check: FAILED** (Scott 12-17). VIN at 5 V, SDA/SCL open: SDA to GND almost 5 V, SDA
   to 3Vo 1.6 V. The pull-ups go to VIN, so VIN takes 3V3 (7th wire from J10 3V3 / XIAO 3V3), not the strip's
   +5V. Board measured 16.35 × 16.72 (binder pocket to be resized, `cad/README.md`).
+- VIN on the XIAO's 3V3: SDA reads 3.3 V (Scott). SDA → D6, SCL → D7.
+- **Test 1: pass.** Scan finds 0x10, `VEML7700 OK (ID 0xC481)`, button up at boot.
+- **Test 5: pass** (90 s log). Open bench ~1160 lx (bright shop light, sensor loose beside the lit strips);
+  hand over it 16 lx, cupped 2–6 lx, backlight followed 120 → 40–72; phone flashlight 13,000–17,400 lx
+  (x1/8 range). The range stepped through all four settings without an error.
+  Seen: a big sudden change gives one or two capped readings (raw 65535, e.g. 1887 lx at x1) while the
+  range steps one setting per reading. Harmless here; the real firmware should jump straight to the least
+  sensitive range on a 65535 reading.
+- Button during these runs: 4 presses, each once, held 0.25–0.38 s, launch shown with `LAUNCH (lux held)`
+  and the lux frozen through it (test 6 by the log; the flash itself not yet confirmed by eye). The 10-press
+  rerun is still to do.
+- Still to do: test 4 rerun, test 6 by eye, test 8 cross-talk once the console is closed.
