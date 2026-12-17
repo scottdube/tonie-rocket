@@ -234,7 +234,7 @@ with schematic parity: 0 unconnected, 0 copper or footprint errors, 13 notes (si
 - **J10 LIGHT (2026-12-15, Scott: "add the sensor terminal to the mill carrier")**: a 4-way 3.5 mm
   terminal on the left rim (`terminal_place(4, -100)`), beside the XIAO's D6/D7 end, inside the GND
   rail's arc. Pins **SDA, SCL, GND, 3V3** (silk says so), which is the VEML7700 breakout's VIN GND
-  SCL SDA reversed, so the 4 wires run straight. **3V3 only, never 5 V**: the breakout's pull-ups go
+  SCL SDA reversed, so the 4 wires run straight. **3V3 only, never 5 V** (confirmed on the real board 2026-12-17: VIN at 5 V put ~5 V on SDA): the breakout's pull-ups go
   to its VIN and the S3 pins are not 5 V tolerant. No pull-ups on the carrier (the breakout has them).
   I2C on D6/D7 (GPIO43/44, the UART0 pins, free because the XIAO's USB is native) rather than
   an analog photocell: neither D6 nor D7 has an ADC, and freeing one would mean moving the sound

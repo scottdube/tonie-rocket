@@ -6,12 +6,15 @@ Wiring and assembly order for the console as of Launch Button v38 (CRT button, W
 sensor) on the mill carrier. Scott: very tight inside, so the order matters; one 5 V wire shared by the
 LEDs and the light sensor.
 
-- **6 wires up the raceway** (BTN, DIN, GND, +5V from J7; SDA, SCL from J10), 26 AWG; J10 GND unused.
+- **7 wires up the raceway** (BTN, DIN, GND, +5V from J7; SDA, SCL, 3V3 from J10), 26 AWG; J10 GND unused.
+  SCL is white (Scott 12-17, no purple left).
 - **No splices:** GND lands on the switch's C lug and a jumper goes from C to the CRT strip; the sensor's
   +5V and GND are taken off the backlight strip's free OUT end (the last pixel's DO stays empty).
-- **The sensor's 5 V is not settled.** `carrier-board.md` says 3V3 only, from the listing (pull-ups on VIN
-  would put 5 V on the ESP32's I2C pins). Check the real board first: VIN at 5 V, nothing on SDA/SCL, meter
-  SDA to GND. ~3.3 V = share 5 V as drawn; ~5 V = a 7th wire from J10 3V3 to VIN and no strip tap.
+- **The sensor runs on 3V3 (measured, Scott 2026-12-17):** with VIN at 5 V and nothing on SDA/SCL, SDA read
+  almost 5 V to GND and 1.6 V to the board's 3Vo pin, so its pull-ups go to VIN, as the listing suggested.
+  So VIN comes from J10 3V3 on a 7th wire; the backlight's +5V OUT pad stays empty and only the GND tap is
+  used. VIN is the board's regulator INPUT, so 3.3 V there backfeeds nothing; never put anything on 3Vo
+  (the regulator's output), which is what would backfeed it (Scott's concern).
 - **Backlight hood (Scott, 2026-12-17; hood v38):** wire the strip, stick it by its own tape to the inside of
   the hood's back wall, LEDs toward the letters, leads straight back off the pads into the open corner bays
   (never bent at the pad), dry fit, then glue the hood behind LAUNCH; hot glue or caulk in the bays if light

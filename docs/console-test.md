@@ -51,6 +51,7 @@ The binder's pocket (26.5 × 19) and spacer were sized from the listing, so chec
 | GND (black) | GND | |
 | +5V (red) | 5V | USB powers it: 8 pixels at the test levels ~0.1 A, a launch flash ~0.35 A |
 | SDA (blue) | D6 | |
+| 3V3 (7th wire, 12-17) | 3V3 | to the sensor's VIN, never to its 3Vo |
 | SCL (white; no purple on hand, Scott 12-17) | D7 | |
 
 A bare XIAO drives the strip at 3.3 V where the carrier's U1 gives 5 V. A short strip usually takes 3.3 V
@@ -95,3 +96,6 @@ isn't designed yet (`firmware-kickoff.md`, auto dimming).
   ~2.5 min of a 3 min window, reading "up" throughout = NO wiring correct). Not settled whether the other 10
   fell outside the window or stopped registering. **Rerun it** (10 presses, a flash each) before sealing.
 - SCL wire is **white**, not purple (Scott 12-17: only blue and white left). Diagram updated.
+- **Section 0, the 5 V check: FAILED** (Scott 12-17). VIN at 5 V, SDA/SCL open: SDA to GND almost 5 V, SDA
+  to 3Vo 1.6 V. The pull-ups go to VIN, so VIN takes 3V3 (7th wire from J10 3V3 / XIAO 3V3), not the strip's
+  +5V. Board measured 16.35 × 16.72 (binder pocket to be resized, `cad/README.md`).
