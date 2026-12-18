@@ -76,6 +76,12 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
   BB-4816M: after the flip both flanges point down, the near one 11.4 in front of the bar edge (over the
   bending beam) and the far one ~117 behind it (must hang off the back of the bed). Dry-fit a bent scrap
   on the brake before committing the real blank.
+  BB-4816M manual (Jan 2021, read 12-18): lists the bars only by name (notched long, narrow, wide long,
+  slotted set), **no widths**; Scott recalls ~4 in and ~2 in. Either fits on the 117.4 base (a 4 in bar
+  leaves ~15) and meets the 2 in under-the-bar minimum. Its fig. 13-2 shows a down-turned lip hanging at
+  the front edge, so the near flange has room with the leaf down; rising, the leaf meets the flange tip at
+  ~59° below level and turns the Z with it (the outer bend sees ~3/4 of the inner bend's moment).
+  Unmeasured: the magnet bed's depth behind the bending edge; the far Z needs it under ~117.
   The outer bends are ruled out on the magnetic brake: they clamp only 18.7 (it wants 2 in under the bar)
   and the U body collides with the bar. The SWAG's 2 in V-die is far too wide for an 11.4 leg.
 - Material is not assigned (mass reads as aluminum); colour not set.
