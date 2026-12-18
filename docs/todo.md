@@ -229,7 +229,7 @@ Boards
       0 FAIL / 0 WARN / 5 PLANNED (the Ø12 centre and 4 post keepouts, floating, left on; no clear program,
       the post keepouts hold the hole pads and the centre ring is 2.9 mm from any pad). Toolpath measured
       against the copper: deepest overlap 0.057 mm (raster rounding), none past 0.1 mm, so the wider passes
-      cut no copper. **Outline ON**: `out/carrier_outline.ngc`, T610 (1/8 in, G37), 5 ramped laps to −0.066.
+      cut no copper. **Outline ON**: `out/carrier_outline.ngc`, **T615 fishtail 0.0945 (G37), 3 ramped laps of 0.021 to −0.063 since 12-18** (was T610 1/8 in, 5 laps: T610 was only pcbmill's default, issue 006; Scott: 3 passes).
       Drill and Edge.Cuts files unchanged. Check 2 (mirror) still FAILs, same details as before = the known
       false alarm (pcbmill issue 009, holes 89/89). Left for the mill: caliper the blank, probe map, then regen.
       **SLN parts check (InvenTree, 2026-12-17 evening):** in stock at SLN: XIAO (B3-R3C4, claimed), LM2596 (A3-R7C2), C1 220uF 10V
@@ -246,8 +246,8 @@ Boards
       (182 points, 13 × 14, X 1.03–4.87, Y 0.08–3.85; `probe.inset` 0.08 because the Ø96 copper comes within
       0.095 of the 100 edges, flame bus ran at 0.05). Pictures of the board: `kicad/carrier-mill/plots/fusion-v2-*.png`.
       **Machine time (estimated 12-18 from the G-code: path length ÷ feed, rapids at the 1100MX spec 300 ipm X/Y, 230 Z):** probe **~4–5 min**
-      (182 points; scaled from the flame bus's MEASURED 3.5 min for 168 points, the path model said 15 and was wrong), isolation **~59 min** (521 in at F9), drill ~1.5 min (89 holes, 3 bits, G37 each), outline ~3 min
-      (5 laps); ≈ 1 h 10 min plus tool changes. The probe-map compensation doesn't change it (flame bus: 20.6 min both ways).
+      (182 points; scaled from the flame bus's MEASURED 3.5 min for 168 points, the path model said 15 and was wrong), isolation **~59 min** (521 in at F9), drill ~1.5 min (89 holes, 3 bits, G37 each), outline ~2 min
+      (3 laps, T615); ≈ 1 h 10 min plus tool changes. The probe-map compensation doesn't change it (flame bus: 20.6 min both ways).
       **Checked against the flame bus's MEASURED times** (SLN HA `binary_sensor.tormach_cycle_running`, 12-15 EST): probes
       10:57:38–11:01:06 and 11:51:02–11:54:33 (3.5 min each), isolation 12:18:08–12:39:23 = **21.3 min vs 20.6 estimated (+3 %)**,
       clear 12:40:32–12:43:43 = 3.2 vs 2.7, outline 12:44:26–12:46:29 = 2.0 vs 1.3 (includes its G37). So the isolation
@@ -262,14 +262,14 @@ Boards
          `shop-inventory/scripts/print_part_label.py --stockitem` (template 12): render, look, then `--print` on the
          SLN QL-810W. SLN halves stay in the RB, one label each if the RB has none. Leave what this build uses at SLN.
       1. ~~Caliper the blank~~ **0.056 in** (Scott, 2026-12-17 evening): `blank.thickness_in` 0.056, outline
-         `cam.zcut_outline` −0.063 (0.007 past, as planned at 0.059), 5 passes of 0.0126; drill stays −0.075.
+         `cam.zcut_outline` −0.063 (0.007 past, as planned at 0.059), 3 passes of 0.021 with T615 (12-18); drill stays −0.075.
          Regenerated: same verify state (only map-dependent FAILs + the known check-2 false alarm); probe
          program unchanged, the share copy still matches.
       2. Clamp by the 150 ends only, 150 along X; G54 X/Y at the blank's lower-left corner.
       3. T99: G54 Z0 with PathPilot's Probe-tab Z probe on the copper, **before** the map (flame bus trap).
       4. Run `carrier_probe.ngc` (~4 min); leave G54 alone after.
       5. Claude imports the map, regens, verifies, deploys isolation, drill and outline.
-      6. Touch off T600 and T610 electrically, cut isolation → drill (89 holes, 4 bits) → outline.
+      6. Touch off T600 electrically (T615 and the drills are measured by G37 in their programs), cut isolation → drill (89 holes, 4 bits) → outline.
       7. Legend on the fiberglass side: `kicad/carrier-mill/fab/carrier-silk.svg` (also in the job's `out/`),
          component side up, not mirrored. **Score, never Engrave**; grey = align only. P2S CO2 15 % / 175 mm/s
          / 1 pass, or F1 Ultra 85 % / 300 mm/s / 30 kHz / 4 passes run twice (shop laser log). Line it up
