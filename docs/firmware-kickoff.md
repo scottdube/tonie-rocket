@@ -72,6 +72,18 @@ Nothing in firmware is written yet. Start here, then read the files named below.
    board). Was: Fayelume LED PWM-dimmed from D1 through the AO3400, backlight wired across it.
 4. **Speaker is the Dayton DMA45-4, 4 Ω.** Open: the 9→5 V buck must take ~0.8 A peaks; Quiet/Loud
    levels are set in firmware.
+5. **Sound switch is a MOMENTARY (ON)-OFF-(ON) toggle, not a 3-position latching one** (Scott
+   2026-12-18; the only latching center-off toggle is at LRD, `docs/bom.md`). Off / Quiet / Loud is a
+   state held in firmware: flick up = one step louder, flick down = one step quieter, act on the
+   press edge (debounced; holding it does nothing more), play a short chirp at the new level (none at
+   Off), button glow follows the state. **Saved in NVS and restored at power-up** (Scott "Yeah",
+   12-18). Same wiring as before: center to GND, outer pins to D3/D4 with INPUT_PULLUP; which flick
+   reaches which pin is set by how it is mounted, so map it in firmware after the first test.
+6. **Volume caps on both ends** (Scott 2026-12-18): **Loud has a ceiling** (never louder than a set
+   maximum) and **Quiet has a floor** (never so quiet it can't be heard), so the switch only ever
+   picks between two known-good levels. Both caps are settings on the hotspot page (below), saved in
+   NVS, and sit under the firmware's hard ceiling. Starting values set by ear through the Dayton
+   (`docs/todo.md`, "Quiet / Loud volume levels").
 
 ## Scott's firmware ideas (2026-12-15)
 
