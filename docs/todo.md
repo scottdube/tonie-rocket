@@ -253,7 +253,8 @@ Boards
       clear 12:40:32–12:43:43 = 3.2 vs 2.7, outline 12:44:26–12:46:29 = 2.0 vs 1.3 (includes its G37). So the isolation
       model holds: carrier isolation **~60 min**; the whole carrier job ≈ 70 min of cycle time plus tool changes.
       Morning, in order:
-      0. **REMIND SCOTT first thing: receive the 4 carrier POs** (he confirmed U1 + F1 in hand 12-17 evening; blank and
+      0. **12-18: PO-0327 U1 ×10 and PO-0329 F1 ×10 RECEIVED into SLN RB-12** (Scott: they're in RB-12; stock 1371, 1372). Still to do: PO-0330 blank, PO-0332 VEML7700, the LRD half once bagged.
+         Was: **REMIND SCOTT first thing: receive the 4 carrier POs** (he confirmed U1 + F1 in hand 12-17 evening; blank and
          VEML7700 in hand). Ask which RB holds the AHCT125s, the fuses and the spare VEML7700; blank → RB-06.
          PO-0327 U1 ×10, PO-0329 F1 ×10, PO-0330 blank ×5, PO-0332 VEML7700 ×2 (1 glued in the binder = installed,
          not stock). **Scott splits the extras: half go to LRD, BAGGED AND TAGGED** (Scott 12-17): once the LRD half is
