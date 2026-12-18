@@ -282,6 +282,13 @@ Boards
          (2:40 vs 2:26). UV mask applied between isolation and drill (board off the fixture, back on the work stop);
          mask beaded away in spots after Scotch-Brite + IPA, mostly outside the circle; touch up the cluster by the IC pads.
          No keepout clear (never generated; skipped, the isolation rings each keepout).
+      6b. **Open the mask on the pads, board still in its blank on the MDF fixture** (Scott 12-18): P2S, artwork
+         `kicad/carrier-mill/fab/carrier-mask-open.svg` (`make_mask_open.py`) in BLANK coordinates, 150 × 100, G54 corner
+         bottom-left as on the mill. Pads fitted to the 89 drilled holes (worst 0.002 mm) and checked over the isolation
+         toolpath. Order: Mode = the bed in the machine, focus = calipered fixture + board; ALIGN layer off; score
+         HOLE-CHECK at low power (each ring centred on its 1/8 hole = disc hasn't moved); TEST rows in the waste strip,
+         one setting per row, tin each with the iron; then PADS-large + PADS-mid. Settings are guesses from the 12-08
+         test (6 % / 80 mm/s cleared but barely took solder; `docs/laser/co2-mask-test` in the shop repo).
       7. Legend on the fiberglass side: `kicad/carrier-mill/fab/carrier-silk.svg` (also in the job's `out/`),
          component side up, not mirrored. **Score, never Engrave**; grey = align only. P2S CO2 15 % / 175 mm/s
          / 1 pass, or F1 Ultra 85 % / 300 mm/s / 30 kHz / 4 passes run twice (shop laser log). Line it up
