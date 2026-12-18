@@ -234,7 +234,8 @@ Boards
       false alarm (pcbmill issue 009, holes 89/89). Left for the mill: caliper the blank, probe map, then regen.
       **SLN parts check (InvenTree, 2026-12-17 evening):** in stock at SLN: XIAO (B3-R3C4, claimed), LM2596 (A3-R7C2), C1 220uF 10V
   + 1k/330R/0R (L2-D4 kits), 100nF (BOJACK kit), 2-pos KF350 + 3-pos DB301V 3.5 mm terminals (RB-12). **Not at SLN:**
-  C4 1000uF (LRD only), MAX98357A (LRD only), 3 × 1x7 female sockets (none catalogued at SLN), 2 × 4-pos 3.5 mm terminals
+  C4 1000uF (LRD only: it came in the ALLECIN 0.1–1000uF kit, LRD Cab2-D3; SLN's Xuansn kit stops at 470uF, all 109
+  capacitor parts searched 12-17; same-can stand-in at SLN = #660 470uF 35V 10x16, L2-D4), MAX98357A (LRD only), 3 × 1x7 female sockets (none catalogued at SLN), 2 × 4-pos 3.5 mm terminals
   (J7, J10), single-row male header for the LM2596. **On placed POs, not received:** U1 (PO-0327), F1 (PO-0329), 1.5 mm blank
   (PO-0330, in hand: calipered), VEML7700 (PO-0332, in hand: tested). Ask Scott which of U1/F1 are in hand.
 
