@@ -2,6 +2,24 @@
 
 Surprises and corrections, written the turn they were learned.
 
+## Milled carrier: the silk IS lasered, so silk DRC matters (2026-12-17)
+
+I told Scott a milled board prints no silk. Wrong: he lasers F.Silkscreen onto the fiberglass
+(component) side almost every time, on the F1 Ultra fiber or the P2S CO2 (settings in
+`~/code/docs/laser/README.md`; file from `kicad/make_carrier_silk.py`). So a label on a pad or across
+another outline comes out broken on the real board. The carrier had six such clashes from before
+2026-12-17 (J9 SWITCH across U1, U1's ref on R11, J7/J8 pin labels on R1, R4 and C3 pads);
+`gen_pcb_mill.py` `fix_silk_text` now moves every clashing text with KiCad's own shapes, and DRC
+must show 0 silk_overlap and no text in silk_over_copper.
+
+## gen_pcb_mill.py: one module, one namespace (2026-12-17)
+
+Adding `PAD_GAP = 0.25` (silk to pad) near the end of the file replaced the pad grower's
+`PAD_GAP = 1.0` (copper between pads) defined above it, because Python reads the module-level
+name when `grow_pads` runs. Pads shrank and DRC grew 10 copper clearance violations. Renamed to
+`SILK_PAD_GAP`. After any generator edit, compare pads or the B.Cu Gerber against the job's input,
+not just the silk.
+
 ## Milled boards: a removed pour island is copper, not bare board (2026-12-17)
 
 KiCad's zone island removal (ALWAYS) deletes pour pieces cut off from their net. On a JLCPCB board

@@ -242,6 +242,10 @@ Boards
       4. Run `carrier_probe.ngc` (~4 min); leave G54 alone after.
       5. Claude imports the map, regens, verifies, deploys isolation, drill and outline.
       6. Touch off T600 and T610 electrically, cut isolation → drill (89 holes, 4 bits) → outline.
+      7. Legend on the fiberglass side: `kicad/carrier-mill/fab/carrier-silk.svg` (also in the job's `out/`),
+         component side up, not mirrored. **Score, never Engrave**; grey = align only. P2S CO2 15 % / 175 mm/s
+         / 1 pass, or F1 Ultra 85 % / 300 mm/s / 30 kHz / 4 passes run twice (shop laser log). Line it up
+         on the holes with a jig, not the P2S camera (reads 2–3 % small). Values are on it since 12-17.
 - [x] Re-import `kicad/carrier-mill/carrier-mill.step` into Fusion doc `Tonie Rocket Carrier Board` (done 2026-12-17:
       STEP re-exported with the kept pour islands, Carrier Board **v2**, Assy **v76**; same place, no new clash with
       a neighbour; the Bell posts now sit on copper; detail `cad/README.md`, Carrier board in the Assy).

@@ -607,12 +607,268 @@ def silk(board, fps):
                 r.SetPosition(V((ax + bx) / 2, (ay + by) / 2))
                 r.SetTextAngleDegrees(a)
                 r.SetKeepUpright(False)
+    value_labels(board, fps)
     # title + repo link: on the left rim (Scott's spot, 12-13) until J10 took it 2026-12-15;
     # now the same pair on the empty right rim, outboard of the amp, between H2 and H4
     g.add_text(board, "Tonie Rocket carrier V1-mill 2026-12-15", 39.5, 0.0, 90.0, 1.2)
     g.add_text(board, "github.com/scottdube/tonie-rocket", 42.0, 0.0, 90.0, 1.0)
     g.add_text(board, "XIAO ESP32-S3  USB-C ->", -20.0, -5.0, 0.0, 0.9)
     g.add_text(board, "MAX98357A", 15.2, -11.0, 0.0, 0.9)
+    fix_silk_text(board)
+
+
+VALUE_SKIP = ()          # refs that keep only their reference
+
+
+def _box(bb, grow=0.0):
+    g_ = mm(grow)
+    return (bb.GetLeft() - g_, bb.GetTop() - g_, bb.GetRight() + g_, bb.GetBottom() + g_)
+
+
+def _hit(a, b):
+    return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+
+
+def _courtyard(fp):
+    xs, ys = [], []
+    for it in fp.GraphicalItems():
+        if it.GetLayer() == pcbnew.F_CrtYd:
+            bb = it.GetBoundingBox()
+            xs += [bb.GetLeft(), bb.GetRight()]
+            ys += [bb.GetTop(), bb.GetBottom()]
+    if not xs:
+        return _box(fp.GetBoundingBox(False))
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+VALUE_SHORT = {"0R link": "link", "T2A slow-blow TE5": "T2A"}
+# no single-line spot clears J8, J9's labels and U1 round R4: two lines where its reference was,
+# checked by eye on a render (2026-12-17); the box test overstates angled text
+VALUE_STACKED = {"R4": (-27.0, -29.6, 33.0, 0.8)}
+
+
+def value_labels(board, fps):
+    """"R2 330R" on F.Silk beside each passive's body (2026-12-17, Scott: no values on the silk).
+    The legend is lasered onto the fiberglass side, and the STEP is what he assembles from. The
+    reference on the body centre is hidden by the part, so it is hidden and the label goes on the
+    spot nearest the part (along its axis, then across) that clears, by KiCad's exact shapes, every
+    other part's courtyard, the part's own courtyard by 0.25, every pad and every silk text.
+    Exact shapes, not boxes: a box round a 45 degree part is far bigger than the part and pushed
+    R12's label 5 mm away (Scott's screenshot, 2026-12-17). Where nothing clears, the reference
+    stays as it was (or VALUE_STACKED)."""
+    def bb(item, layer):
+        r = item.GetEffectiveShape(layer).BBox()
+        return (r.GetLeft(), r.GetTop(), r.GetRight(), r.GetBottom())
+
+    parts = [r for r in sorted(fps) if r[0] in "RCF" and r not in VALUE_SKIP]
+    obst = []               # (item, layer, gap, owner ref)
+    for ref, fp in fps.items():
+        for it in fp.GraphicalItems():
+            if it.GetLayer() == pcbnew.F_SilkS:
+                obst.append((it, pcbnew.F_SilkS, SILK_GAP, ref))
+        for pd in fp.Pads():
+            obst.append((pd, pcbnew.F_Cu, SILK_PAD_GAP, ref))
+        r = fp.Reference()
+        if r.IsVisible() and r.GetLayer() == pcbnew.F_SilkS and ref not in parts:
+            obst.append((r, pcbnew.F_SilkS, SILK_GAP, ref))
+    for d in board.GetDrawings():
+        if d.GetLayer() == pcbnew.F_SilkS:
+            obst.append((d, pcbnew.F_SilkS, SILK_GAP, ""))
+    obst = [(it, ly, gp, o, bb(it, ly)) for it, ly, gp, o in obst]
+    # filled courtyards: an outline rectangle's shape is only its border, so a label wholly
+    # inside a part would not touch it; sample the label against the polygon instead
+    crt = []
+    for ref, fp in fps.items():
+        cp = fp.GetCourtyard(pcbnew.F_CrtYd)
+        if cp.OutlineCount():
+            r = cp.BBox()
+            crt.append((ref, cp, (r.GetLeft(), r.GetTop(), r.GetRight(), r.GetBottom())))
+
+    def samples(t):
+        a0 = t.GetTextAngleDegrees()
+        t.SetTextAngleDegrees(0.0)
+        r = t.GetEffectiveShape(pcbnew.F_SilkS).BBox()
+        hl, hh = r.GetWidth() / 2e6, r.GetHeight() / 2e6
+        t.SetTextAngleDegrees(a0)
+        th = math.radians(a0)
+        ux, uy, nx, ny = math.cos(th), -math.sin(th), -math.sin(th), -math.cos(th)
+        c = t.GetEffectiveShape(pcbnew.F_SilkS).BBox().Centre()
+        cx, cy = c.x / 1e6, c.y / 1e6
+        return [pcbnew.VECTOR2I(mm(cx + ux * hl * i + nx * hh * j), mm(cy + uy * hl * i + ny * hh * j))
+                for i in (-1, -0.5, 0, 0.5, 1) for j in (-1, 0, 1)]
+
+    def clear(t, ref):
+        ts = t.GetEffectiveShape(pcbnew.F_SilkS)
+        tb = bb(t, pcbnew.F_SilkS)
+        corners = [(tb[0], tb[1]), (tb[2], tb[1]), (tb[0], tb[3]), (tb[2], tb[3])]
+        rr = [math.hypot(px / 1e6 - g.CX, py / 1e6 - g.CY) for px, py in corners]
+        if max(rr) > g.R_BOARD - 1.2 or min(rr) < 7.5:
+            return False
+        pts = None
+        for o, cp, cb in crt:
+            gm = mm(0.25 if o == ref else 0.0)
+            if not _hit(tb, (cb[0] - gm, cb[1] - gm, cb[2] + gm, cb[3] + gm)):
+                continue
+            pts = pts or samples(t)
+            if any(cp.Contains(q, -1, gm) for q in pts):
+                return False
+        for it, ly, gp, o, ib in obst:
+            if o == ref and ly == pcbnew.F_SilkS:
+                continue                    # its own outline: its courtyard (above) is outside it
+            gm = mm(gp)
+            if not _hit(tb, (ib[0] - gm, ib[1] - gm, ib[2] + gm, ib[3] + gm)):
+                continue
+            if ts.Collide(it.GetEffectiveShape(ly), gm):
+                return False
+        return True
+
+    placed, missed = [], []
+    for ref in parts:
+        fp = fps[ref]
+        val = fp.GetValue()
+        t = g.add_text(board, "%s %s" % (ref, VALUE_SHORT.get(val, val)), 0.0, 0.0, 0.0, 0.8)
+        t.SetKeepUpright(False)
+        pads = [unV(p.GetPosition()) for p in fp.Pads()]
+        mx = sum(p[0] for p in pads) / len(pads)
+        my = sum(p[1] for p in pads) / len(pads)
+        (ax, ay), (bx, by) = pads[0], pads[-1]
+        axis = math.degrees(math.atan2(-(by - ay), bx - ax)) if len(pads) > 1 else 0.0
+        tries = []
+        for ang in (axis, axis + 90.0, 0.0, 90.0):
+            ang = (ang + 90.0) % 180.0 - 90.0           # readable
+            th = math.radians(ang)
+            ux, uy = math.cos(th), -math.sin(th)        # text direction on the board
+            nx, ny = -uy, ux
+            for k in range(0, 41):                      # 0 .. 10 mm from the pads' centre
+                d = k * 0.25
+                for sgn in (1, -1):
+                    for sl in (0.0, 0.75, -0.75, 1.5, -1.5):
+                        tries.append((d + abs(sl) * 0.5 + (0.0 if ang == (axis + 90.0) % 180.0 - 90.0 else 0.3),
+                                      ang, mx + sgn * nx * d + ux * sl, my + sgn * ny * d + uy * sl))
+        tries.sort(key=lambda c: c[0])
+        ok = False
+        for _, ang, x, y in tries:
+            t.SetTextAngleDegrees(ang)
+            t.SetPosition(V(x, y))
+            if clear(t, ref):
+                ok = True
+                break
+        if ok:
+            obst.append((t, pcbnew.F_SilkS, SILK_GAP, ref, bb(t, pcbnew.F_SilkS)))
+            fp.Reference().SetVisible(False)
+            placed.append(ref)
+        elif ref in VALUE_STACKED:
+            board.Remove(t)
+            x, y, ang, size = VALUE_STACKED[ref]
+            t = g.add_text(board, "%s\n%s" % (ref, VALUE_SHORT.get(val, val)), x, y, ang, size)
+            t.SetKeepUpright(False)
+            fp.Reference().SetVisible(False)
+            placed.append(ref + " (2 lines)")
+        else:
+            board.Remove(t)
+            missed.append(ref)
+    print("value labels:", " ".join(placed), "| no room:", " ".join(missed) or "-")
+
+
+SILK_GAP, SILK_PAD_GAP, TEXT_MOVE_MAX, TEXT_SLIDE_MAX = 0.15, 0.25, 2.5, 4.0
+
+
+def _silk_texts(board):
+    """Every visible F.Silk text: board texts, footprint fields and footprint texts."""
+    out = []
+    for d in board.GetDrawings():
+        if d.GetClass() == "PCB_TEXT" and d.GetLayer() == pcbnew.F_SilkS:
+            out.append((d, None))
+    for fp in board.GetFootprints():
+        for f in fp.GetFields():
+            if f.IsVisible() and f.GetLayer() == pcbnew.F_SilkS:
+                out.append((f, fp))
+        for it in fp.GraphicalItems():
+            if it.GetClass() == "PCB_TEXT" and it.GetLayer() == pcbnew.F_SilkS:
+                out.append((it, fp))
+    return out
+
+
+def fix_silk_text(board):
+    """The legend is lasered from F.Silkscreen onto the fiberglass side (Scott, 2026-12-17), so a
+    text on a pad or across another silk item comes out broken. Each clashing text moves the
+    smallest distance (along itself or across, up to TEXT_MOVE_MAX) that clears every silk item
+    by SILK_GAP, every pad by SILK_PAD_GAP and the rim and centre hole. Uses KiCad's own shapes."""
+    def bb(item, layer):
+        r = item.GetEffectiveShape(layer).BBox()
+        return (r.GetLeft(), r.GetTop(), r.GetRight(), r.GetBottom())
+
+    texts = _silk_texts(board)
+    statics = []            # (item, layer, gap, owner footprint)
+    for fp in board.GetFootprints():
+        for it in fp.GraphicalItems():
+            if it.GetLayer() == pcbnew.F_SilkS and it.GetClass() != "PCB_TEXT":
+                statics.append((it, pcbnew.F_SilkS, SILK_GAP, fp))
+        for pd in fp.Pads():
+            statics.append((pd, pcbnew.F_Cu, SILK_PAD_GAP, fp))
+    for d in board.GetDrawings():
+        if d.GetLayer() == pcbnew.F_SilkS and d.GetClass() != "PCB_TEXT":
+            statics.append((d, pcbnew.F_SilkS, SILK_GAP, None))
+    statics = [(it, ly, gp, o, bb(it, ly)) for it, ly, gp, o in statics]
+
+    def clashes(t, owner):
+        ts = t.GetEffectiveShape(pcbnew.F_SilkS)
+        tb = bb(t, pcbnew.F_SilkS)
+        for it, ly, gp, o, ib in statics:
+            if o is not None and o is owner and ly == pcbnew.F_SilkS:
+                continue                      # a field against its own footprint's outline
+            if not _hit(tb, (ib[0] - mm(gp), ib[1] - mm(gp), ib[2] + mm(gp), ib[3] + mm(gp))):
+                continue
+            if ts.Collide(it.GetEffectiveShape(ly), mm(gp)):
+                return it
+        for u, _o in texts:
+            if u is t or not u.IsVisible():
+                continue
+            ub = bb(u, pcbnew.F_SilkS)
+            if _hit(tb, (ub[0] - mm(SILK_GAP), ub[1] - mm(SILK_GAP), ub[2] + mm(SILK_GAP), ub[3] + mm(SILK_GAP))) \
+                    and ts.Collide(u.GetEffectiveShape(pcbnew.F_SilkS), mm(SILK_GAP)):
+                return u
+        corners = [(tb[0], tb[1]), (tb[2], tb[1]), (tb[0], tb[3]), (tb[2], tb[3])]
+        rr = [math.hypot(px / 1e6 - g.CX, py / 1e6 - g.CY) for px, py in corners]
+        if max(rr) > g.R_BOARD - 0.8 or min(rr) < 6.5:
+            return "rim"
+        return None
+
+    # along the text (a) up to TEXT_SLIDE_MAX: a pin label reads outward from its pin, so it stays
+    # in line with it; across (b) up to TEXT_MOVE_MAX
+    sa = [k * 0.25 for k in range(-int(TEXT_SLIDE_MAX * 4), int(TEXT_SLIDE_MAX * 4) + 1)]
+    sb = [k * 0.25 for k in range(-int(TEXT_MOVE_MAX * 4), int(TEXT_MOVE_MAX * 4) + 1)]
+    offs = sorted(((a, b) for a in sa for b in sb
+                   if math.hypot(a, b) <= TEXT_MOVE_MAX + 1e-9 or b == 0),
+                  key=lambda ab: (math.hypot(ab[0], ab[1]), abs(ab[1])))
+    moved, stuck = [], []
+    for t, owner in texts:
+        if not t.IsVisible() or clashes(t, owner) is None:
+            continue
+        x0, y0 = unV(t.GetPosition())
+        th = math.radians(t.GetDrawRotation().AsDegrees())
+        ux, uy, nx, ny = math.cos(th), -math.sin(th), -math.sin(th), -math.cos(th)
+        size0 = t.GetTextHeight()
+        sizes = [size0] + ([mm(0.8)] if size0 > mm(0.8) else [])     # 0.8 = the board's minimum
+        found = False
+        for sz in sizes:
+            t.SetTextSize(pcbnew.VECTOR2I(sz, sz))
+            for a, b in offs:
+                t.SetPosition(V(x0 + a * ux + b * nx, y0 + a * uy + b * ny))
+                if clashes(t, owner) is None:
+                    moved.append("%s %.2f%s" % (t.GetText().replace("\n", "/"), math.hypot(a, b),
+                                                "" if sz == size0 else " at 0.8"))
+                    found = True
+                    break
+            if found:
+                break
+        if not found:
+            t.SetTextSize(pcbnew.VECTOR2I(size0, size0))
+            t.SetPosition(V(x0, y0))
+            stuck.append("%s (%s)" % (t.GetText().replace("\n", "/"), clashes(t, owner).__class__.__name__))
+            continue
+    print("silk text moved:", "; ".join(moved) or "-")
+    print("silk text still clashing:", "; ".join(stuck) or "-")
 
 
 def net_classes(pro):
