@@ -545,3 +545,5 @@ the opening sweeps through the pad. The CRT carrier first clashed (0.19 cm³) an
   **The pocket was too tight to press a nut in by hand** (it barely entered). What worked (Scott 12-18): an
   M3 screw with a washer through the pad's hole from the gantry side, nut threaded on inside, screw
   tightened to draw the nut down into the pocket. Heat (soldering iron on the nut) was the fallback, not needed.
+  **The other pocket was the opposite: too loose** (same print). That nut was hot-glued in its pocket (Scott
+  12-18). So the pocket size misses both ways on one part; for any reprint, check each pocket with a nut first.
