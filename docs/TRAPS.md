@@ -547,3 +547,13 @@ the opening sweeps through the pad. The CRT carrier first clashed (0.19 cm³) an
   tightened to draw the nut down into the pocket. Heat (soldering iron on the nut) was the fallback, not needed.
   **The other pocket was the opposite: too loose** (same print). That nut was hot-glued in its pocket (Scott
   12-18). So the pocket size misses both ways on one part; for any reprint, check each pocket with a nut first.
+
+## OPEN: FireControl rejects the top bracket, "No Program Speed found" (2026-12-18)
+
+Bracket posted with FireControl Plasma v1.6, the same post the shelves loaded with; FireControl
+refused it. Measured differences from the shelf job (doc `Tonie Rocket Top Bracket` v4, Setup1):
+tool **#2 "Mild Steel - 14 GA"** (shelves: "Mild Steel - 16 GA"), machine **"Generic Cutting
+Machine"** assigned (shelf setups had none), model = Body4, the **folded** part (bbox 157 × 115 × 14;
+the flat blank is 177.6 × 115). Cause not established: the .nc file was not read. Fusion quit
+during a `cam_get` parameters read of 2D Profile1's tool (ECONNRESET, then no Fusion process);
+whether that read caused it is unknown.
