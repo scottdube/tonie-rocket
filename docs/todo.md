@@ -236,7 +236,10 @@ Boards
       (182 points, 13 × 14, X 1.03–4.87, Y 0.08–3.85; `probe.inset` 0.08 because the Ø96 copper comes within
       0.095 of the 100 edges, flame bus ran at 0.05). Pictures of the board: `kicad/carrier-mill/plots/fusion-v2-*.png`.
       Morning, in order:
-      1. Caliper the blank (nominal 0.059) and tell Claude the number (sets the thickness and the outline depth).
+      1. ~~Caliper the blank~~ **0.056 in** (Scott, 2026-12-17 evening): `blank.thickness_in` 0.056, outline
+         `cam.zcut_outline` −0.063 (0.007 past, as planned at 0.059), 5 passes of 0.0126; drill stays −0.075.
+         Regenerated: same verify state (only map-dependent FAILs + the known check-2 false alarm); probe
+         program unchanged, the share copy still matches.
       2. Clamp by the 150 ends only, 150 along X; G54 X/Y at the blank's lower-left corner.
       3. T99: G54 Z0 with PathPilot's Probe-tab Z probe on the copper, **before** the map (flame bus trap).
       4. Run `carrier_probe.ngc` (~4 min); leave G54 alone after.
