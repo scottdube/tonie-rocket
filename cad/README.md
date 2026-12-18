@@ -1183,8 +1183,10 @@ screen: the clear PETG edges are what shows, the window's inner wall is not.
   0.4 (sketch moves, same features). Checks: 1 body, 1 lump, 1145.9 mm³; interference none for the hood;
   1.55 to the CRT carrier (unchanged), 0.3 to the bottom cover's hook leg; back face 430.3 mm² = 34.7 × 12.4
   (no hole in it). `out/launch-backlight.3mf` re-exported by body (40 vertices, bbox matches); view
-  `out/backlight-hood-v38-back.png`. Print back wall down, no supports. **The Assy still links the Launch
-  Button at its old version:** it had unsaved changes of unknown origin on 12-17, so it was not updated.
+  `out/backlight-hood-v38-back.png`. Print back wall down, no supports. **Assy v77 (2026-12-17) links Launch
+  Button v39** (was v36). Interference, button parts vs Deck, Bell, Flame, Charger Boss, Top Bracket, Toniebox:
+  only Bell vs UmbilicalMod 5.48 cm³ (= the +5476 mm³ pad tool bodies joined into the Bell, by design),
+  PodDrillJig vs Console 3.55 cm³ (never fitted together), CrtCarrier vs SwitchBracket 0.0002 cm³ (touch).
   Open: the LEDs are now on the back wall, about 5 mm from the letters' back face (strip 2.2 thick), so
   check for hot spots at the dry fit.
 - Renders: `out/crt-button-iso.png` (outside), `out/crt-button-face.png` (straight at the screen),
