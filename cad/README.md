@@ -546,7 +546,11 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   nothing nearer the speaker axis than r 50.5. The speaker back (y 23.1, flange taken as 3) is 9
   below the carrier board's lowest part (y 32.1). Placeholder **Speaker DMA45 v3**: front ring Ø41 ×
   3 (y −9..−6), frame 46 × 46 × 3 (y −6..−3), body Ø40 to y 23.1 (was −25.5..3.6, no ring). The
-  Assy still links Bell Floor v1 and Speaker v1: update both references when the Assy is next saved.
+  **v5 (12-18, Scott): Fillet1 = r3 where the collar meets the floor (the hatch gets handled; a cove
+  prints clean bottom down) + r1 on the collar's outer top edge (flange corners need only r 32.5; the
+  3MF slice reads r 33.6 at 0.2 below the top). Bore and flare left sharp: a 40° kink at these sizes
+  does nothing audible.** The Assy still links Bell Floor v1 and Speaker v1: update both references
+  when the Assy is next saved.
   Unmeasured: the ring's proud height and Ø (drawing 3.0, scaled ~41) and the flange thickness.
   Also: the original 31 × Ø3 grille (GrilleAndSwitch; its switch slot 10 × 4 + 2 × Ø2.2 were deleted from the sketch in **Bell Floor v2, 2026-12-18**) + **Ø6.4 toggle hole at local (0, z 45)** (sketch ToggleHole, Extrude5, through all) for the MOM-OFF-MOM sound switch, M6 bushing measured 0.227 in; checked against `out/bell.3mf` by slicing the mesh y −23.5..8: bell wall r 64.3–67.1 at that spot, nothing inside x ±8, z 37–54, so the switch body (reaches r ≤ 53) clears it; speaker frame ends at z 15. No notch for the lock washer's tab: bend the tab flat or leave that washer off. Re-exported `out/bell-floor.3mf`, mesh slice shows the hole at r 3.17–3.20 and no old screw holes. Hole1 3 × M3
   countersink from below.
