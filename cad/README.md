@@ -53,12 +53,16 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
   - **Two weld flanges** (Scott, 2026-12-10) fold outward from the leg ends and lie flat on
     the plate back (z 0–1.5) out to x ±78.5. Each has **two ¼" (6.35) plug holes** at
     x ±70, y 575 and 640: weld through them to the plate.
-- **Two keyholes on the centerline** for one stud: Ø10 heads at y 580 and 640, each
-  with a 5 mm slot running **up** 12 mm (hang it, drop it onto the screws). The
+- **Two keyholes on the centerline** for one stud: **Ø14 heads at y 580 and 640, each
+  with a 7 mm slot running up 12 mm** (hang it, drop it onto the screws). Sized for a **1/4" lag**
+  (Scott 2026-12-18; 6.35 shank, hex head 11.1 AF / ~12.8 across corners, ~4.4 tall in the 12.5 gap
+  inside the hat); were Ø10 / 5 mm. Doc `Tonie Rocket Top Bracket` v2, sketch BracketKeyholes now
+  dimensioned (d1–d12). The Assy still links v1 (not updated: the Assy has unsaved changes of unknown origin). The
   deck screw at (0, 69) stops it lifting off.
 - Interference check over the whole design: none.
 - `out/top-bracket-flat.dxf` (mm, bend lines on layer BEND): blank **177.6 × 115**, 4 bends,
-  4 plug holes + 2 keyholes. Rewritten to +Z extrusion 2026-12-11 by `fix_dxf_ocs.py` (TRAPS: flat
+  4 plug holes + 2 keyholes (re-exported 2026-12-18 from v2 + `fix_dxf_ocs.py`: keyholes x 81.79–95.79,
+  y 23–45.5 and 83–105.5; blank, bends and plug holes unchanged). Rewritten to +Z extrusion 2026-12-11 by `fix_dxf_ocs.py` (TRAPS: flat
   DXFs had mirrored holes), so the holes read right in any importer (x 8.5 and 169.1).
   `out/top-bracket.png` is the iso view.
 - **Bend lines (from the flat DXF, 2026-12-18), measured from the left edge of the 177.57 blank:** 18.70,
