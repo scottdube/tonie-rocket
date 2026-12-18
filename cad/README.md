@@ -530,7 +530,7 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   z −84 (v34: 46.6 square, 1.5 deep, Extrude4 from sketch SpeakerPocket; was Ø40.6 round, Extrude2
   deleted because removing its circle broke it) + Hole2 4 × Ø3.4 through at (±17.75, z −84 ± 17.75)
   for the Dayton DMA45-4; placeholder component **SpeakerDMA45** (frame 46 × 46 × 3, y −25.5..−22.5,
-  body Ø40 to y 3.6) clears everything in the v34 interference check; 31 × Ø3 grille + switch slot 10 × 4 + 2 × Ø2.2 (GrilleAndSwitch); Hole1 3 × M3
+  body Ø40 to y 3.6) clears everything in the v34 interference check; 31 × Ø3 grille (GrilleAndSwitch; its switch slot 10 × 4 + 2 × Ø2.2 were deleted from the sketch in **Bell Floor v2, 2026-12-18**) + **Ø6.4 toggle hole at local (0, z 45)** (sketch ToggleHole, Extrude5, through all) for the MOM-OFF-MOM sound switch, M6 bushing measured 0.227 in; checked against `out/bell.3mf` by slicing the mesh y −23.5..8: bell wall r 64.3–67.1 at that spot, nothing inside x ±8, z 37–54, so the switch body (reaches r ≤ 53) clears it; speaker frame ends at z 15. No notch for the lock washer's tab: bend the tab flat or leave that washer off. Re-exported `out/bell-floor.3mf`, mesh slice shows the hole at r 3.17–3.20 and no old screw holes. Hole1 3 × M3
   countersink from below.
 - **Deck** (re-exported `out/deck-gantry-flat.dxf`, 385.0 × 161.7 unchanged): Hole1 Ø53 at the
   axis for the boss, Hole2 4 × Ø3.4 at (±68, z −51/−101) for the bell screws.

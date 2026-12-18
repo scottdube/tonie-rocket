@@ -91,7 +91,8 @@ Arrived: clear PETG, white PETG HF, WS2812B 144/m strip (12-12); LED button, T2A
 Arrived 2026-12-16 (Scott): 1.5 mm single-sided blanks (ordered 12-13).
 On the way: SN74AHCT125N buffer (12-14).
 
-- [ ] Mini toggle ON-OFF-ON (SPDT, center off, 6 mm bushing): the Off / Quiet / Loud switch
+- [x] Mini toggle ON-OFF-ON (SPDT, center off, 6 mm bushing): the Off / Quiet / Loud switch
+      **Not bought, not needed (Scott 2026-12-18):** the MOM-OFF-MOM toggle from SLN B3-R1C4 is used, Off/Quiet/Loud latched in firmware (`docs/bom.md`, `docs/firmware-kickoff.md` item 5).
 - [x] 9 V 3 A wall supply, 5.5 × 2.1 barrel, center positive, UL listed
       **ORDERED 2026-12-17 (Scott)**, 5.5 × 2.5; arrival date not recorded (needed for the Mon 12-21 full test).
       **2.5 is fine (12-17):** every 9 V 3 A supply Scott found is 5.5 × 2.5. The supply's plug never meets the
@@ -145,6 +146,7 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [ ] Flame cord cover `flame-cord-cover.3mf` (CA'd on after the soldering)
 - [x] Bell `bell.3mf` (lid down, no support)
 - [ ] Bell floor `bell-floor.3mf` (speaker pocket, switch)
+      **Bell Floor v2 (2026-12-18): a Ø6.4 hole for the toggle's M6 bushing replaces the slide slot; `bell-floor.3mf` re-exported, ready to print.**
 - [x] Charger boss `charger-boss.3mf`: v2 printed 12-14 (bore too loose, plug 2 mm low); **v4** = Ø10 bore, seat up 2 mm, 3 mm shorter above the flange. Reprint and check the plug is flush
 - [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins; re-exported 12-16 v36 for the cover-hook groove, re-slice)
       **Set up 2026-12-16 (Scott), UPRIGHT on the open bottom** (decided 21:22; face down with supports put a

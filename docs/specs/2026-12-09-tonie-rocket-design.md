@@ -202,8 +202,8 @@ hole and the recess wall is a 64.6 mm bridge over the open recess. See `cad/out/
 - **Floor / service hatch** (`cad/out/bell-floor.3mf`), a 3 mm disc Ø133.8 in the exit (y −27..−24), 3
   countersunk M3 screws from below into the floor bosses. 46.6 square pocket 1.5 deep for the
   **Dayton DMA45-4** speaker (Scott 2026-12-12; 46 × 46 frame, 4 × Ø3.4 on a Ø50.2 circle, M3
-  screws from below with nuts on the flange; magnet body Ø40 stands 29 above the floor) with a hex grille of 31 × Ø3 holes under it (sound comes out of the nozzle), and a 10 × 4 slot
-  with 2 × Ø2.2 screw holes for the Off/Quiet/Loud slide switch, toward the wall. Take it off to
+  screws from below with nuts on the flange; magnet body Ø40 stands 29 above the floor) with a hex grille of 31 × Ø3 holes under it (sound comes out of the nozzle), and a **Ø6.4 hole for
+  the Off/Quiet/Loud switch** (a MOM-OFF-MOM mini toggle, M6 bushing, latched in firmware; was a 10 × 4 slide-switch slot until 2026-12-18), toward the wall. Take it off to
   reach the XIAO's USB-C.
 
 **Wire path:** the 9 V lead comes up behind the plate (the wall wart feeds the flame behind the
