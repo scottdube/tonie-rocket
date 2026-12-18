@@ -8,6 +8,7 @@
 | Base continuity: cord barrel center ↔ pin center | | | Ω; anything but ~0 = keep the base |
 | Base continuity: cord barrel sleeve ↔ pin sleeve | | | Ω |
 | Adapter label: V / A / polarity | **9.0 V DC, 1.5 A, center-positive** | 2026-12-09 | photo `docs/reference/adapter-label.jpg`. tonies "Toy Transformer", model DYS819-090150W-1, P/N DYS819-090150-20326, UL E515166, date code 2421. Polarity read from the zoomed symbol: ⊖ on the outer C, ⊕ on the center dot. **Gate (9 V, center +, ≥1 A) PASSES.** |
+| Speaker DMA45-4 front ring: proud of the flange / outside Ø | **3.0 mm / Ø36 mm** | 2026-12-18 | Scott, calipers. The 3.0 matches Dayton's drawing; the Ø36 corrects my ~41 scaled off it. Bell Floor v4 bore is Ø43 × 8. Flange thickness not yet measured |
 | Tonie figure: tallest H | **[vendor] "2 to 3 inches" (51–76 mm)** | 2026-12-11 | tonies factsheet; the bay math assumes ~80, so 76 fits. Caliper the tallest of my grandson's ~20 |
 | Tonie figure: base diameter | | | |
 | Tonie count today | | | |

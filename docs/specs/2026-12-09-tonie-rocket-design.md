@@ -201,7 +201,7 @@ hole and the recess wall is a 64.6 mm bridge over the open recess. See `cad/out/
   leads under the bell plate holds it down. No glue (v2, `cad/README.md` ChargerBoss).
 - **Floor / service hatch** (`cad/out/bell-floor.3mf`), a 3 mm disc Ø133.8 in the exit (y −27..−24), 3
   countersunk M3 screws from below into the floor bosses. The **Dayton DMA45-4** speaker (Scott
-  2026-12-12; 46 × 46 frame, 4 × Ø3.3 holes on a Ø50.2 circle, a Ø~41 ring round the cone standing
+  2026-12-12; 46 × 46 frame, 4 × Ø3.3 holes on a Ø50.2 circle, a Ø36 ring round the cone (measured 12-18) standing
   3.0 proud of the flange's front face) sits face down on a **raised collar** (Bell Floor v4,
   2026-12-18; Scott asked for a raised collar with plenty of room, shaped for more sound, and screws from
   the top into inserts with nothing showing below): Ø68 round, 18 tall, flange on its top face at y −6;

@@ -9,7 +9,8 @@ BELOW (in front of) its own mounting flange. The placeholder `SpeakerDMA45` read
 as the flange thickness (frame 46 × 46 × 3, y −25.5..−22.5, nothing in front). Dayton's spec sheet
 (`daytonaudio.com/images/resources/295-580--dayton-audio-dma45-4-specification-sheet.pdf`; curl
 gets an HTML stub, open it in Chrome) dimensions **3.0 from the flange's front face to the front of
-a rounded ring round the cone, Ø ~41 at its base** (scaled off the drawing), and 26.1 behind.
+a rounded ring round the cone, Ø ~41 at its base** (scaled off the drawing; Scott measured **Ø36**
+the same day, so scaling a catalogue drawing was 5 mm off: measure), and 26.1 behind.
 Holes 4 × Ø3.3 on a 35.5 square (Ø50.2 circle), frame 46 × 46. Seated flange-down in the 1.5 pocket,
 the ring needs 3.0 below y −25.5, i.e. to −28.5: 1.5 mm through the floor's bottom face and into
 the grille. Fix (Scott, 12-18): a raised collar, Bell Floor v4 (`cad/README.md`, BellFloor). Lesson: on a speaker drawing, find which face

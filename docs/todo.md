@@ -150,8 +150,8 @@ Prints (files in `cad/out/`, PETG on the H2D)
       **Bell Floor v2 (2026-12-18): a Ø6.4 hole for the toggle's M6 bushing replaces the slide slot; `bell-floor.3mf` re-exported, ready to print.**
       **Bell Floor v4 (2026-12-18, Scott): raised speaker collar (the DMA45-4's front ring stands 3.0 proud of its flange, so the
       pocket could not work), 4 M3 inserts from the top, grille 109 × Ø3; `bell-floor.3mf` re-exported. Print bottom face down, no
-      supports. Before printing: calipers on the speaker's ring (proud height, drawing 3.0; outside Ø at the flange, scaled ~41;
-      the bore is Ø43 × 8) and the flange thickness (screw length).** v5 (12-18): r3 fillet at the collar base, r1 on its top edge.
+      supports. Ring measured 12-18 (Scott): 3.0 proud, Ø36, so the Ø43 × 8 bore
+      clears it. Still to measure: the flange thickness (screw length).** v5 (12-18): r3 fillet at the collar base, r1 on its top edge.
 - [x] Charger boss `charger-boss.3mf`: v2 printed 12-14 (bore too loose, plug 2 mm low); **v4** = Ø10 bore, seat up 2 mm, 3 mm shorter above the flange. Reprint and check the plug is flush
 - [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins; re-exported 12-16 v36 for the cover-hook groove, re-slice)
       **Set up 2026-12-16 (Scott), UPRIGHT on the open bottom** (decided 21:22; face down with supports put a

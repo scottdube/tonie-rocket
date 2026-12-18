@@ -527,7 +527,7 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   BossRevolve (v1's Revolve1 and sketch were deleted and redrawn). Outer envelope unchanged, so the
   fit to bell, deck and Toniebox is as before (interference re-run 12-13 on Assy v53: none).
 - **BellFloor** (`out/bell-floor.3mf`): disc r 66.9, y −27..−24. **Speaker on a raised collar since
-  Bell Floor v4 (2026-12-18)**: the DMA45-4 has a Ø~41 ring round the cone 3.0 proud of the flange's
+  Bell Floor v4 (2026-12-18)**: the DMA45-4 has a ring round the cone (Ø36, measured) 3.0 proud of the flange's
   front face (TRAPS), so the v34 seat (46.6 square pocket 1.5 deep, Extrude4, + Hole2 4 × Ø3.4
   through) would have pushed the ring 1.5 through the bottom. Both features and Hole2's Sketch6 are
   deleted. Scott chose the collar, asked for plenty of room and a shape that helps the sound, and
@@ -544,14 +544,15 @@ start_offset = world y. Design in `docs/specs/` (Launch deck section); profile n
   mm² each (full 7 deep, not broken into the flare), collar edge at z +26 (toggle body from ~z 37),
   r 42 from the bell axis (wall r 64, floor bosses r 63), and `out/bell.3mf` sliced y −23..31 has
   nothing nearer the speaker axis than r 50.5. The speaker back (y 23.1, flange taken as 3) is 9
-  below the carrier board's lowest part (y 32.1). Placeholder **Speaker DMA45 v3**: front ring Ø41 ×
-  3 (y −9..−6), frame 46 × 46 × 3 (y −6..−3), body Ø40 to y 23.1 (was −25.5..3.6, no ring). The
+  below the carrier board's lowest part (y 32.1). Placeholder **Speaker DMA45 v4**: front ring Ø36 ×
+  3 (y −9..−6; v3 had Ø41 scaled off the drawing), frame 46 × 46 × 3 (y −6..−3), body Ø40 to y 23.1 (was −25.5..3.6, no ring). The
   **v5 (12-18, Scott): Fillet1 = r3 where the collar meets the floor (the hatch gets handled; a cove
   prints clean bottom down) + r1 on the collar's outer top edge (flange corners need only r 32.5; the
   3MF slice reads r 33.6 at 0.2 below the top). Bore and flare left sharp: a 40° kink at these sizes
   does nothing audible.** The Assy still links Bell Floor v1 and Speaker v1: update both references
   when the Assy is next saved.
-  Unmeasured: the ring's proud height and Ø (drawing 3.0, scaled ~41) and the flange thickness.
+  **Measured 12-18 (Scott, calipers): ring 3.0 proud, Ø36** (I had scaled ~41 off the drawing), so the
+  Ø43 bore clears it by 3.5 a side. Still unmeasured: the flange thickness (screw length).
   Also: the original 31 × Ø3 grille (GrilleAndSwitch; its switch slot 10 × 4 + 2 × Ø2.2 were deleted from the sketch in **Bell Floor v2, 2026-12-18**) + **Ø6.4 toggle hole at local (0, z 45)** (sketch ToggleHole, Extrude5, through all) for the MOM-OFF-MOM sound switch, M6 bushing measured 0.227 in; checked against `out/bell.3mf` by slicing the mesh y −23.5..8: bell wall r 64.3–67.1 at that spot, nothing inside x ±8, z 37–54, so the switch body (reaches r ≤ 53) clears it; speaker frame ends at z 15. No notch for the lock washer's tab: bend the tab flat or leave that washer off. Re-exported `out/bell-floor.3mf`, mesh slice shows the hole at r 3.17–3.20 and no old screw holes. Hole1 3 × M3
   countersink from below.
 - **Deck** (re-exported `out/deck-gantry-flat.dxf`, 385.0 × 161.7 unchanged): Hole1 Ø53 at the
