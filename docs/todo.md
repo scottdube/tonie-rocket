@@ -33,7 +33,7 @@ Bolting up a day after the last coat is the plan; pad the bolt heads and go easy
       **Answered 12-17 (Scott): amp and speaker ARE at SLN**; InvenTree still shows them at LRD (not corrected).
 - [ ] **Fri 12-18, steel day:** cut the fifth shelf; deburr, blast and bend all five; cut, bend and plug-weld
       the top bracket; drill S4's holes in the plate; deck bell-screw and console holes through the jigs
-- [ ] **Fri 12-18:** primer + 2K **bought locally** (no time for shipping); carrier job fixed (outline + clear on,
+- [ ] **Fri 12-18:** primer + 2K **bought locally** (no time for shipping); carrier job fixed (outline on; **no keepout clear: never generated, skipped 12-18 (Scott), isolation already rings each keepout**,
       slivers reviewed) and the **carrier milled**; firmware session started (`docs/firmware-kickoff.md`)
 - [ ] **Fri 12-18:** firmware v1 scope settled (proposed: launch on the button with countdown off, idle
       sky-blue breathing, Off/Quiet/Loud, brightness cap; OTA hotspot and auto dimming after delivery)
@@ -277,6 +277,11 @@ Boards
          X2.9530 Y2.1100 → −0.0054. **Read (Scott 12-18): −0.0085 (0.0008 high, the far low corner again, as on the flame bus) and −0.0054 (exact).**
          Kept zwork −0.0035: worst spot still cuts 0.0027 below copper, more than the flame bus's 0.0020 that came out good.
       6. Touch off T600 electrically (T615 and the drills are measured by G37 in their programs), cut isolation → drill (89 holes, 3 bits: T605/606/607) → outline.
+         **Done 12-18:** isolation 10:18–11:18 (59:51 vs 58:45 est), drill done 12:43 (9:48 wall clock with 3 tool changes;
+         the 1/8 came up as T607 although the library has T608: pcbmill issue 010, fixed for new jobs), outline 12:47–12:50
+         (2:40 vs 2:26). UV mask applied between isolation and drill (board off the fixture, back on the work stop);
+         mask beaded away in spots after Scotch-Brite + IPA, mostly outside the circle; touch up the cluster by the IC pads.
+         No keepout clear (never generated; skipped, the isolation rings each keepout).
       7. Legend on the fiberglass side: `kicad/carrier-mill/fab/carrier-silk.svg` (also in the job's `out/`),
          component side up, not mirrored. **Score, never Engrave**; grey = align only. P2S CO2 15 % / 175 mm/s
          / 1 pass, or F1 Ultra 85 % / 300 mm/s / 30 kHz / 4 passes run twice (shop laser log). Line it up
