@@ -270,7 +270,12 @@ Boards
       3. T99: G54 Z0 with PathPilot's Probe-tab Z probe on the copper, **before** the map (flame bus trap).
       4. Run `carrier_probe.ngc` (~4 min); leave G54 alone after.
       5. Claude imports the map, regens, verifies, deploys isolation, drill and outline.
-      6. Touch off T600 electrically (T615 and the drills are measured by G37 in their programs), cut isolation → drill (89 holes, 4 bits) → outline.
+         **Done 12-18:** probe 09:28:36–09:35:12 (6:36 vs 6:35 estimated), 182/182, span 0.0063, map −0.0029..−0.0093
+         (picture `~/PCBMill/carrier/probe/probe-map.svg`). The high node reads −0.0029 where Scott set Z0 (pcbmill TRAPS).
+         Force-deployed 09:45 (Scott): checks 1/6 = 28 isolation points up to 0.008 past the map's top row, 2 = issue 009.
+         Touch-off: T600 at X1.6730 Y1.5300, TOUCH Z −0.0029 (tool page); validate X4.2330 Y0.0800 → −0.0093,
+         X2.9530 Y2.1100 → −0.0054.
+      6. Touch off T600 electrically (T615 and the drills are measured by G37 in their programs), cut isolation → drill (89 holes, 3 bits: T605/606/607) → outline.
       7. Legend on the fiberglass side: `kicad/carrier-mill/fab/carrier-silk.svg` (also in the job's `out/`),
          component side up, not mirrored. **Score, never Engrave**; grey = align only. P2S CO2 15 % / 175 mm/s
          / 1 pass, or F1 Ultra 85 % / 300 mm/s / 30 kHz / 4 passes run twice (shop laser log). Line it up
