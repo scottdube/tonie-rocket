@@ -70,8 +70,12 @@ typed tools. The record is the doc's timeline and its 32 user parameters.
   leg 11.39, base 117.39, leg 11.40, flange 18.69. Inner pair (30.09, 147.48) one way, outer pair the other.
   **Bend order proposed (not yet tried):** inner bends first on the BB-4816M (base under the bar, legs up,
   forms a U with 30 mm walls), then the outer bends in a bench vise gripping each flange at its line and
-  pushing the U body over, away from the side the base points. Flanges first is ruled out: the pre-bent
-  flange either points into the folding beam or turns inward (C channel, not a hat) when the leg goes up.
+  pushing the U body over, away from the side the base points. **Scott (12-18) proposes the reverse: both
+  outer bends, flip the part, both inner bends.** That gets the bend directions right (outer pair one way,
+  inner pair the other); without the flip it makes a C channel. What is not proven is clearance on the
+  BB-4816M: after the flip both flanges point down, the near one 11.4 in front of the bar edge (over the
+  bending beam) and the far one ~117 behind it (must hang off the back of the bed). Dry-fit a bent scrap
+  on the brake before committing the real blank.
   The outer bends are ruled out on the magnetic brake: they clamp only 18.7 (it wants 2 in under the bar)
   and the U body collides with the bar. The SWAG's 2 in V-die is far too wide for an 11.4 leg.
 - Material is not assigned (mass reads as aluminum); colour not set.
