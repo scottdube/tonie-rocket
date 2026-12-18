@@ -548,12 +548,16 @@ the opening sweeps through the pad. The CRT carrier first clashed (0.19 cm³) an
   **The other pocket was the opposite: too loose** (same print). That nut was hot-glued in its pocket (Scott
   12-18). So the pocket size misses both ways on one part; for any reprint, check each pocket with a nut first.
 
-## OPEN: FireControl rejects the top bracket, "No Program Speed found" (2026-12-18)
+## FireControl "No Program Speed found" = the tool's cutting feed is 0 (2026-12-18)
 
-Bracket posted with FireControl Plasma v1.6, the same post the shelves loaded with; FireControl
-refused it. Measured differences from the shelf job (doc `Tonie Rocket Top Bracket` v4, Setup1):
-tool **#2 "Mild Steel - 14 GA"** (shelves: "Mild Steel - 16 GA"), machine **"Generic Cutting
-Machine"** assigned (shelf setups had none), model = Body4, the **folded** part (bbox 157 × 115 × 14;
-the flat blank is 177.6 × 115). Cause not established: the .nc file was not read. Fusion quit
-during a `cam_get` parameters read of 2D Profile1's tool (ECONNRESET, then no Fusion process);
-whether that read caused it is unknown.
+The top bracket posted with FireControl Plasma v1.6 (the post the shelves loaded with) and
+FireControl refused it. **The post writes the program speed as the last line, `(PS<feed>)`;
+the bracket file ended `(PS0)`.** Every other file in the Drive `#Crossfire/Crossfire Pro G-code
+files` folder ends `(PS<n>)` with n > 0 (shelves PS250, Gantry Deck PS225, Fuselage PS175).
+In the body, every straight cut was `F0.` and only the last 0.27" into each corner and the hole
+arcs ran at F56.25 (the reduced corner feed). So tool #2 "Mild Steel - 14 GA" in doc `Tonie Rocket
+Top Bracket` has **cutting feedrate 0**; Fusion validates and posts it without a warning.
+Check before carrying a file to the table: `tail -1 file.nc` must not read `(PS0)`.
+The outline in the file is the flat blank (7.045 × 4.58 in), not the folded part, so the setup's
+folded-looking body was not a problem. Fusion quit during a `cam_get` parameters read of that tool
+(ECONNRESET, then no Fusion process); whether that read caused it is unknown.
