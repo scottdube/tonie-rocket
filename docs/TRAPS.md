@@ -542,3 +542,6 @@ the opening sweeps through the pad. The CRT carrier first clashed (0.19 cm³) an
   is driven from the raceway side), so the fix is order only: nylocks in (a drop of glue), then the carrier.
   Not yet checked: whether the screw tip, through the nut, reaches the carrier. **12-18: plain M3 nuts, not
   nylocks (none on hand)**; thinner, so the tip reaches ~1.6 further in; blue threadlocker on the screw.
+  **The pocket was too tight to press a nut in by hand** (it barely entered). What worked (Scott 12-18): an
+  M3 screw with a washer through the pad's hole from the gantry side, nut threaded on inside, screw
+  tightened to draw the nut down into the pocket. Heat (soldering iron on the nut) was the fallback, not needed.
