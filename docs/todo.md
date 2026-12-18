@@ -25,9 +25,9 @@ Topcoat white (art. 3680223) TDS, read 2026-12-17: dust dry 16 min, dry to touch
 Bolting up a day after the last coat is the plan; pad the bolt heads and go easy on the nylocks.
 **Firmware is the long pole:** not started on 12-17, and nothing runs on the rocket without it.
 
-- [ ] **Thu 12-17:** prints start on the H2D overnight (console, CRT parts, binder, bell, bell floor, cord cover,
+- [x] **Thu 12-17:** prints start on the H2D overnight (console, CRT parts, binder, bell, bell floor, cord cover,
       flame covers if not done)
-- [ ] **Thu 12-17: are the amp and the Dayton at SLN?** InvenTree (read 12-17) has all 3 MAX98357A (#22: LRD RB-04
+- [x] **Thu 12-17: are the amp and the Dayton at SLN?** InvenTree (read 12-17) has all 3 MAX98357A (#22: LRD RB-04
       ×1, LRD F1-R2C6 ×2) and the only DMA45-4 (#52, LRD RB-04) at LRD. If not here, order today. Also never
       bought: the 9 V 3 A wall supply (buy list), which the buck test and the final test both need
       **Answered 12-17 (Scott): amp and speaker ARE at SLN**; InvenTree still shows them at LRD (not corrected).
