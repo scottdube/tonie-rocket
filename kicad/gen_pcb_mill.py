@@ -563,7 +563,7 @@ def add_gnd_pour(board, ni):
 
 TERM_LABELS = dict(g.TERM_LABELS)
 TERM_LABELS["J7"] = ("CONSOLE", ["BTN", "DIN", "GND", "+5V"])
-TERM_LABELS["J10"] = ("LIGHT", ["SDA", "SCL", "GND", "3V3"])
+TERM_LABELS["J10"] = ("LIGHT SENSOR", ["SDA", "SCL", "GND", "3V3"])
 TERM_LABELS["J2"] = (g.TERM_LABELS["J2"][0], list(reversed(g.TERM_LABELS["J2"][1])))   # pins swapped on the mill board
 
 

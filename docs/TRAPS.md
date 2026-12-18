@@ -12,6 +12,15 @@ another outline comes out broken on the real board. The carrier had six such cla
 `gen_pcb_mill.py` `fix_silk_text` now moves every clashing text with KiCad's own shapes, and DRC
 must show 0 silk_overlap and no text in silk_over_copper.
 
+## Fusion: a re-import can land in the Assy's reference copy (2026-12-17)
+
+With the Assy open, three `Tonie Rocket Carrier Board` documents were open: the top-level one and
+two reference copies the Assy had loaded (one still on v2). `doc_activate` by URN picked a v2
+reference copy, the STEP import went into it, and the save failed ("still modified", no new
+version); `doc_close` refused it while the Assy referenced it. Fix: `doc_get`, pick the copy whose
+`version_number` is the latest and that reads saved, and pass its **session handle** to every
+call (`doc_activate`, `expect_document`).
+
 ## gen_pcb_mill.py: one module, one namespace (2026-12-17)
 
 Adding `PAD_GAP = 0.25` (silk to pad) near the end of the file replaced the pad grower's

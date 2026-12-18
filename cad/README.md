@@ -898,7 +898,7 @@ component (history kept) and inserted back at the old pose:
 | `Tonie Rocket Speaker DMA45` | origin | identity |
 | `Tonie Rocket Toniebox Placeholder` | (0, 0.4, −2.6), hidden | identity |
 | `Tonie Rocket Flame` (v6), `Tonie Rocket Launch Button` (v10) | as before | |
-| `Tonie Rocket Carrier Board` (v3, 2026-12-17; Assy v78) | (0, 55, −76) | rotate_x +90 |
+| `Tonie Rocket Carrier Board` (v4, 2026-12-17; Assy v79) | (0, 55, −76) | rotate_x +90 |
 | `Tonie Rocket Flame Bus Board` (v1, 2026-12-13) | (0, −47.1, 9.19) | identity |
 
 - **Check:** every body volume in v46 equals the v44 baseline to the 6th decimal (plate 451,998.455;
@@ -949,7 +949,8 @@ side) and linked into the Assy as `Tonie Rocket Carrier Board:1` at (0, 55, −7
   (the run timed out), and 87 small-part pairs of the amp/LM2596/XIAO models (budget).
 - **v3 (2026-12-17 evening), Assy v78:** the value legend ("R2 330R" beside each passive) and the
   silk clash fixes; copper, drill and outline identical to v2 (`kicad/README.md`, Legend), so the
-  interference record above holds (silk was left out of it).
+  interference record above holds (silk was left out of it). **v4 + Assy v79:** J10's title reads
+  LIGHT SENSOR (silk only).
 
 
 ## Flame bus board in the Assy (2026-12-13)

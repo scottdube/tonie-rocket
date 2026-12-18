@@ -177,7 +177,7 @@ nets touched there and shorted CON_DIN to GND in the netlist; ERC calls it multi
 
 **Legend (2026-12-17):** the silk is lasered onto the fiberglass side (Scott, nearly every board),
 so it is a real layer. Every R, C and F carries "R2 330R" beside its body (`value_labels`, links read
-"R11 link", F1 "F1 T2A"), and `fix_silk_text` moves any text that clashes with a pad or other silk
+"R11 link", F1 "F1 T2A"; J10's title reads "J10 LIGHT SENSOR", Scott 12-17), and `fix_silk_text` moves any text that clashes with a pad or other silk
 (KiCad's exact shapes; filled courtyards via `GetCourtyard`, since an outline's shape is only its border).
 DRC must show 0 silk_overlap and no text in silk_over_copper; the 120 left are part outlines crossing pads.
 Laser file: `python3 kicad/make_carrier_silk.py` → `carrier-mill/fab/carrier-silk.svg` (copied to the
@@ -193,7 +193,7 @@ The STEP below was re-exported after the pour change (2026-12-17) and is in Fusi
 
 STEP for Fusion: `carrier-mill/carrier-mill.step` (2026-12-13, re-exported 2026-12-15 with J10 and
 2026-12-16 for the console strips, 2026-12-17 for the kept pour islands and again for the value legend;
-the Fusion doc `Tonie Rocket Carrier Board` v3 holds the legend one), origin = board centre (`--user-origin 150x100mm`),
+the Fusion doc `Tonie Rocket Carrier Board` v4 holds the legend one), origin = board centre (`--user-origin 150x100mm`),
 1.5 mm board, tracks, pour and silk included (silk since 2026-12-13: without `--include-silkscreen` the STEP has none; pads since the same day: without `--include-pads` every track ends at a bare hole, which Scott read as missing pads). KiCad's +Z is the component side, so flip it in Fusion: the
 board hangs component side down. **The modules are in it** (since 2026-12-13): the MAX98357A, XIAO
 ESP32S3 PLUS and LM2596 models exported from Scott's Fusion docs into `carrier-mill/3d/` (sources and
