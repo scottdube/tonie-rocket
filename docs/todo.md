@@ -237,7 +237,9 @@ Boards
   C4 1000uF (LRD only: it came in the ALLECIN 0.1–1000uF kit, LRD Cab2-D3; SLN's Xuansn kit stops at 470uF, all 109
   capacitor parts searched 12-17; same-can stand-in at SLN = #660 470uF 35V 10x16, L2-D4; **1000uF ORDERED by Scott 12-17 evening**, Amazon:
   the overnight mail sweep makes its stub PO, so no PO by hand; fit the 470 to test if it hasn't landed). **MAX98357A, 3 × 1x7 female sockets, 2 × 4-pos 3.5 mm terminals (J7, J10) and the
-  single-row male header for the LM2596 are IN HAND at SLN (Scott 12-18)**; InvenTree shows none of them at SLN, so its SLN rows are missing (bins not given). **On placed POs, not received:** U1 (PO-0327), F1 (PO-0329), 1.5 mm blank
+  single-row male header for the LM2596 are IN HAND at SLN (Scott 12-18)**: the amp is a spare from a VA project, the terminals and
+  headers come from SLN bulk drawers that InvenTree has never catalogued (same gap as the 12-11 header Akro). **Female headers running
+  light: restock** (Scott 12-18). **On placed POs, not received:** U1 (PO-0327), F1 (PO-0329), 1.5 mm blank
   (PO-0330, in hand: calipered), VEML7700 (PO-0332, in hand: tested). Ask Scott which of U1/F1 are in hand.
 
 **Staged 2026-12-17 evening for the morning:** probe program on the share as `carrier_probe.ngc`
