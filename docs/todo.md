@@ -232,6 +232,16 @@ Boards
       cut no copper. **Outline ON**: `out/carrier_outline.ngc`, T610 (1/8 in, G37), 5 ramped laps to −0.066.
       Drill and Edge.Cuts files unchanged. Check 2 (mirror) still FAILs, same details as before = the known
       false alarm (pcbmill issue 009, holes 89/89). Left for the mill: caliper the blank, probe map, then regen.
+      **Staged 2026-12-17 evening for the morning:** probe program on the share as `carrier_probe.ngc`
+      (182 points, 13 × 14, X 1.03–4.87, Y 0.08–3.85; `probe.inset` 0.08 because the Ø96 copper comes within
+      0.095 of the 100 edges, flame bus ran at 0.05). Pictures of the board: `kicad/carrier-mill/plots/fusion-v2-*.png`.
+      Morning, in order:
+      1. Caliper the blank (nominal 0.059) and tell Claude the number (sets the thickness and the outline depth).
+      2. Clamp by the 150 ends only, 150 along X; G54 X/Y at the blank's lower-left corner.
+      3. T99: G54 Z0 with PathPilot's Probe-tab Z probe on the copper, **before** the map (flame bus trap).
+      4. Run `carrier_probe.ngc` (~4 min); leave G54 alone after.
+      5. Claude imports the map, regens, verifies, deploys isolation, drill and outline.
+      6. Touch off T600 and T610 electrically, cut isolation → drill (89 holes, 4 bits) → outline.
 - [x] Re-import `kicad/carrier-mill/carrier-mill.step` into Fusion doc `Tonie Rocket Carrier Board` (done 2026-12-17:
       STEP re-exported with the kept pour islands, Carrier Board **v2**, Assy **v76**; same place, no new clash with
       a neighbour; the Bell posts now sit on copper; detail `cad/README.md`, Carrier board in the Assy).
