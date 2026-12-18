@@ -248,6 +248,8 @@ Boards
       **Machine time (estimated 12-18 from the G-code: path length ÷ feed, rapids at the 1100MX spec 300 ipm X/Y, 230 Z):** probe **~4–5 min**
       (182 points; scaled from the flame bus's MEASURED 3.5 min for 168 points, the path model said 15 and was wrong), isolation **~59 min** (521 in at F9), drill ~1.5 min (89 holes, 3 bits, G37 each), outline ~3 min
       (5 laps); ≈ 1 h 10 min plus tool changes. The probe-map compensation doesn't change it (flame bus: 20.6 min both ways).
+      **Isolation estimate unproven:** the flame bus cutting was never timed (estimated 20.6 min; Scott recalls it
+      running longer); the one measured time, its probe, came in at 3.5 vs 12 estimated. **Note start/end of today's isolation.**
       Morning, in order:
       0. **REMIND SCOTT first thing: receive the 4 carrier POs** (he confirmed U1 + F1 in hand 12-17 evening; blank and
          VEML7700 in hand). Ask which RB holds the AHCT125s, the fuses and the spare VEML7700; blank → RB-06.
