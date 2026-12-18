@@ -245,9 +245,9 @@ Boards
 **Staged 2026-12-17 evening for the morning:** probe program on the share as `carrier_probe.ngc`
       (182 points, 13 × 14, X 1.03–4.87, Y 0.08–3.85; `probe.inset` 0.08 because the Ø96 copper comes within
       0.095 of the 100 edges, flame bus ran at 0.05). Pictures of the board: `kicad/carrier-mill/plots/fusion-v2-*.png`.
-      **Machine time (estimated 12-18 from the G-code: path length ÷ feed, rapids at the 1100MX spec 300 ipm X/Y, 230 Z):** probe ~15 min
-      (182 points, every move at F10), isolation **~59 min** (521 in at F9), drill ~1.5 min (89 holes, 3 bits, G37 each), outline ~3 min
-      (5 laps); ≈ 1 h 20 min cutting plus tool changes. The probe-map compensation doesn't change it (flame bus: 20.6 min both ways).
+      **Machine time (estimated 12-18 from the G-code: path length ÷ feed, rapids at the 1100MX spec 300 ipm X/Y, 230 Z):** probe **~4–5 min**
+      (182 points; scaled from the flame bus's MEASURED 3.5 min for 168 points, the path model said 15 and was wrong), isolation **~59 min** (521 in at F9), drill ~1.5 min (89 holes, 3 bits, G37 each), outline ~3 min
+      (5 laps); ≈ 1 h 10 min plus tool changes. The probe-map compensation doesn't change it (flame bus: 20.6 min both ways).
       Morning, in order:
       0. **REMIND SCOTT first thing: receive the 4 carrier POs** (he confirmed U1 + F1 in hand 12-17 evening; blank and
          VEML7700 in hand). Ask which RB holds the AHCT125s, the fuses and the spare VEML7700; blank → RB-06.
