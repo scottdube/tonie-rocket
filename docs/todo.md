@@ -274,7 +274,8 @@ Boards
          (picture `~/PCBMill/carrier/probe/probe-map.svg`). The high node reads −0.0029 where Scott set Z0 (pcbmill TRAPS).
          Force-deployed 09:45 (Scott): checks 1/6 = 28 isolation points up to 0.008 past the map's top row, 2 = issue 009.
          Touch-off: T600 at X1.6730 Y1.5300, TOUCH Z −0.0029 (tool page); validate X4.2330 Y0.0800 → −0.0093,
-         X2.9530 Y2.1100 → −0.0054.
+         X2.9530 Y2.1100 → −0.0054. **Read (Scott 12-18): −0.0085 (0.0008 high, the far low corner again, as on the flame bus) and −0.0054 (exact).**
+         Kept zwork −0.0035: worst spot still cuts 0.0027 below copper, more than the flame bus's 0.0020 that came out good.
       6. Touch off T600 electrically (T615 and the drills are measured by G37 in their programs), cut isolation → drill (89 holes, 3 bits: T605/606/607) → outline.
       7. Legend on the fiberglass side: `kicad/carrier-mill/fab/carrier-silk.svg` (also in the job's `out/`),
          component side up, not mirrored. **Score, never Engrave**; grey = align only. P2S CO2 15 % / 175 mm/s
