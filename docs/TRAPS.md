@@ -2,6 +2,19 @@
 
 Surprises and corrections, written the turn they were learned.
 
+## DMA45-4: the 3.0 on the drawing is the front ring, not the flange (2026-12-18)
+
+Scott, holding the speaker, saw that the Bell Floor seat cannot work: part of the driver stands
+BELOW (in front of) its own mounting flange. The placeholder `SpeakerDMA45` read the drawing's 3.0
+as the flange thickness (frame 46 × 46 × 3, y −25.5..−22.5, nothing in front). Dayton's spec sheet
+(`daytonaudio.com/images/resources/295-580--dayton-audio-dma45-4-specification-sheet.pdf`; curl
+gets an HTML stub, open it in Chrome) dimensions **3.0 from the flange's front face to the front of
+a rounded ring round the cone, Ø ~41 at its base** (scaled off the drawing), and 26.1 behind.
+Holes 4 × Ø3.3 on a 35.5 square (Ø50.2 circle), frame 46 × 46. Seated flange-down in the 1.5 pocket,
+the ring needs 3.0 below y −25.5, i.e. to −28.5: 1.5 mm through the floor's bottom face and into
+the grille. Fix: pending Scott's choice (12-18). Lesson: on a speaker drawing, find which face
+each depth dimension starts from before modelling the frame.
+
 ## Milled carrier: the silk IS lasered, so silk DRC matters (2026-12-17)
 
 I told Scott a milled board prints no silk. Wrong: he lasers F.Silkscreen onto the fiberglass
