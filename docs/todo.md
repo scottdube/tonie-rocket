@@ -101,7 +101,7 @@ On the way: SN74AHCT125N buffer (12-14).
 - [ ] Self-etching primer ×2; SprayMax 2K gloss white ×2, red ×1, **black ×1–2** (5 shelves + deck); silver paint pen
 - [ ] Rubber U-channel edge trim for 1.5–2 mm sheet, ~3 m
 - [ ] M4 nylock ×17 (25 pack)
-- [ ] M3 × 8 pan/socket ×3 (backer to cover); M3 × 12 button ×2 + M3 nylock ×2 (console)
+- [ ] M3 × 8 pan/socket ×3 (backer to cover); M3 × 12 button ×2 + M3 nut ×2 (console; plain nuts since 12-18, no nylocks on hand)
 - [ ] Check stock, else buy: M3 × 8 button ×4 (bell to deck), M3 × 8 flat ×5 (bell floor, console
       cover), M3 × 6 pan ×4 (board to posts), M3 × 8 pan + nut ×4 (speaker)
 - [ ] CRT button fasteners for SLN: M2 × 8 button head ×4 (M2 on record are socket heads at LRD only)

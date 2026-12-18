@@ -74,7 +74,7 @@ clear-flame choice. No prices: none verified yet.
 | M3 heat-set insert, M3 × 5.7 (#858): launch console cover bosses, Ø4.0 × 7 holes | 2 | **Have**, SLN AT-D1 (brings the M3 insert total to 16) |
 | M3 × 8 flat (countersunk) head, launch console bottom cover into the bosses | 2 | Buy or check stock (same as the bell floor screws: 5 in all) |
 | M3 × 12 button head, raceway + gantry + console pad (head inside the raceway, driver through the Ø6.4 access holes) | 2 | Buy or check stock |
-| M3 nylon-insert lock nut, captured in the console pad's hex pockets | 2 | Buy or check stock |
+| M3 hex nut, captured in the console pad's hex pockets | 2 | **Plain M3 nuts (Scott 12-18: no nylocks on hand).** 5.5 AF like a nylock, ~2.4 thick vs ~4, so the screw tip runs ~1.6 further toward the CRT carrier. Blue threadlocker on the screw in place of the nylon |
 | Perfboard 40 × 60 | 1 | Check stock |
 | ~~5.5 × 2.1 male barrel plug, long barrel~~ | 0 | **Not needed** (Scott, 2026-12-13): the #1201 pigtail's barrel is the same length as the OEM base's pin, so its molding sits flush with the boss top |
 | Wall screws for the top bracket (into the stud) | 2 | Keyhole heads Ø10, slots 5 wide: a #10 / M5 pan or washer head under 10 mm, shank under 5 mm |

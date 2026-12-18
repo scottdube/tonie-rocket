@@ -540,4 +540,5 @@ the opening sweeps through the pad. The CRT carrier first clashed (0.19 cm³) an
   in hex pockets in the console's gantry-side mount pad, and the installed carrier covers one pocket, so
   once the carrier is in there is no way to seat that nut. The nut needs no access afterwards (the M3 × 12
   is driven from the raceway side), so the fix is order only: nylocks in (a drop of glue), then the carrier.
-  Not yet checked: whether the screw tip, through the nut, reaches the carrier.
+  Not yet checked: whether the screw tip, through the nut, reaches the carrier. **12-18: plain M3 nuts, not
+  nylocks (none on hand)**; thinner, so the tip reaches ~1.6 further in; blue threadlocker on the screw.
