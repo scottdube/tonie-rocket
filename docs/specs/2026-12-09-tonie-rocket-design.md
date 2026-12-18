@@ -200,9 +200,15 @@ hole and the recess wall is a 64.6 mm bridge over the open recess. See `cad/out/
   sits flush with the top in a Ø10 bore (v3; the molding measured just over Ø9), resting on a cone seat lower down; a zip tie on the
   leads under the bell plate holds it down. No glue (v2, `cad/README.md` ChargerBoss).
 - **Floor / service hatch** (`cad/out/bell-floor.3mf`), a 3 mm disc Ø133.8 in the exit (y −27..−24), 3
-  countersunk M3 screws from below into the floor bosses. 46.6 square pocket 1.5 deep for the
-  **Dayton DMA45-4** speaker (Scott 2026-12-12; 46 × 46 frame, 4 × Ø3.4 on a Ø50.2 circle, M3
-  screws from below with nuts on the flange; magnet body Ø40 stands 29 above the floor) with a hex grille of 31 × Ø3 holes under it (sound comes out of the nozzle), and a **Ø6.4 hole for
+  countersunk M3 screws from below into the floor bosses. The **Dayton DMA45-4** speaker (Scott
+  2026-12-12; 46 × 46 frame, 4 × Ø3.3 holes on a Ø50.2 circle, a Ø~41 ring round the cone standing
+  3.0 proud of the flange's front face) sits face down on a **raised collar** (Bell Floor v4,
+  2026-12-18; Scott asked for a raised collar with plenty of room, shaped for more sound, and screws from
+  the top into inserts with nothing showing below): Ø68 round, 18 tall, flange on its top face at y −6;
+  inside, a Ø43 bore 8 deep round the ring, then a 40° flare to Ø60 at the floor, so the front wave
+  is sealed from the back and opens to a hex grille of 109 × Ø3 holes (770 mm² open; the cone is
+  860 mm²; was 31 holes, 219 mm², in a 1.5 pocket the ring could not fit). 4 M3 heat-set inserts in
+  the collar top, M3 screws down through the flange; magnet body Ø40 up to y 23.1. A **Ø6.4 hole for
   the Off/Quiet/Loud switch** (a MOM-OFF-MOM mini toggle, M6 bushing, latched in firmware; was a 10 × 4 slide-switch slot until 2026-12-18), toward the wall. Take it off to
   reach the XIAO's USB-C.
 

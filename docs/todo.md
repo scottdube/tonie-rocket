@@ -104,7 +104,8 @@ On the way: SN74AHCT125N buffer (12-14).
 - [ ] M4 nylock ×17 (25 pack)
 - [ ] M3 × 8 pan/socket ×3 (backer to cover); M3 × 12 button ×2 + M3 nut ×2 (console; plain nuts since 12-18, no nylocks on hand)
 - [ ] Check stock, else buy: M3 × 8 button ×4 (bell to deck), M3 × 8 flat ×5 (bell floor, console
-      cover), M3 × 6 pan ×4 (board to posts), M3 × 8 pan + nut ×4 (speaker)
+      cover), M3 × 6 pan ×4 (board to posts), M3 × 6 or × 8 pan ×4 (speaker, from the top into collar inserts since
+      Bell Floor v4, 12-18; length = measured flange + 5–6)
 - [ ] CRT button fasteners for SLN: M2 × 8 button head ×4 (M2 on record are socket heads at LRD only)
       (faceplate: 3 into carrier inserts, 1 into the console pillar) + **M2 × 6 ×2** for the switch bracket
       (screen side, through the carrier's open slots into 2 #855 inserts in the bracket tabs; since v30 the
@@ -147,6 +148,10 @@ Prints (files in `cad/out/`, PETG on the H2D)
 - [x] Bell `bell.3mf` (lid down, no support)
 - [ ] Bell floor `bell-floor.3mf` (speaker pocket, switch)
       **Bell Floor v2 (2026-12-18): a Ø6.4 hole for the toggle's M6 bushing replaces the slide slot; `bell-floor.3mf` re-exported, ready to print.**
+      **Bell Floor v4 (2026-12-18, Scott): raised speaker collar (the DMA45-4's front ring stands 3.0 proud of its flange, so the
+      pocket could not work), 4 M3 inserts from the top, grille 109 × Ø3; `bell-floor.3mf` re-exported. Print bottom face down, no
+      supports. Before printing: calipers on the speaker's ring (proud height, drawing 3.0; outside Ø at the flange, scaled ~41;
+      the bore is Ø43 × 8) and the flange thickness (screw length).**
 - [x] Charger boss `charger-boss.3mf`: v2 printed 12-14 (bore too loose, plug 2 mm low); **v4** = Ø10 bore, seat up 2 mm, 3 mm shorter above the flange. Reprint and check the plug is flush
 - [ ] Launch console `launch-console.3mf` (10 objects: red face, black core, white letter skins; re-exported 12-16 v36 for the cover-hook groove, re-slice)
       **Set up 2026-12-16 (Scott), UPRIGHT on the open bottom** (decided 21:22; face down with supports put a

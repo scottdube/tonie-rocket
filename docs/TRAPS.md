@@ -12,8 +12,17 @@ gets an HTML stub, open it in Chrome) dimensions **3.0 from the flange's front f
 a rounded ring round the cone, Ø ~41 at its base** (scaled off the drawing), and 26.1 behind.
 Holes 4 × Ø3.3 on a 35.5 square (Ø50.2 circle), frame 46 × 46. Seated flange-down in the 1.5 pocket,
 the ring needs 3.0 below y −25.5, i.e. to −28.5: 1.5 mm through the floor's bottom face and into
-the grille. Fix: pending Scott's choice (12-18). Lesson: on a speaker drawing, find which face
+the grille. Fix (Scott, 12-18): a raised collar, Bell Floor v4 (`cad/README.md`, BellFloor). Lesson: on a speaker drawing, find which face
 each depth dimension starts from before modelling the frame.
+
+## Fusion reference-copy trap, third time: Bell Floor (2026-12-18)
+
+The Bell Floor collar was built in a copy the Assy had loaded (the v2 copy, not the v1 one), every
+feature verified, and `doc_save` made no version ("still modified"); `doc_close` on it failed too. It
+stays in the session modified: **never save it.** Redone in a `doc_open(lineage,
+force_api_open=true)` copy, which saved v3 and v4. The rule above still holds and was skipped: before
+the first edit to a linked part doc, open it top-level with force_api_open and prove a save, even when
+`doc_get` shows a copy on the latest version that reads saved.
 
 ## Milled carrier: the silk IS lasered, so silk DRC matters (2026-12-17)
 
