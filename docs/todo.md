@@ -242,6 +242,11 @@ Boards
       (182 points, 13 × 14, X 1.03–4.87, Y 0.08–3.85; `probe.inset` 0.08 because the Ø96 copper comes within
       0.095 of the 100 edges, flame bus ran at 0.05). Pictures of the board: `kicad/carrier-mill/plots/fusion-v2-*.png`.
       Morning, in order:
+      0. **REMIND SCOTT first thing: receive the 4 carrier POs** (he confirmed U1 + F1 in hand 12-17 evening; blank and
+         VEML7700 in hand). Ask which RB holds the AHCT125s, the fuses and the spare VEML7700; blank → RB-06.
+         PO-0327 U1 ×10, PO-0329 F1 ×10, PO-0330 blank ×5, PO-0332 VEML7700 ×2 (1 glued in the binder = installed,
+         not stock). **Scott splits the extras: half go to LRD** → earmark that half with `scripts/florida.py`
+         (earmark, don't move), after leaving what this build uses.
       1. ~~Caliper the blank~~ **0.056 in** (Scott, 2026-12-17 evening): `blank.thickness_in` 0.056, outline
          `cam.zcut_outline` −0.063 (0.007 past, as planned at 0.059), 5 passes of 0.0126; drill stays −0.075.
          Regenerated: same verify state (only map-dependent FAILs + the known check-2 false alarm); probe
