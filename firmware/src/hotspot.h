@@ -1,11 +1,8 @@
 // The rocket's own Wi-Fi hotspot, for firmware updates at my grandson's house (no Wi-Fi there).
 // Decided 2026-12-19 (docs/firmware-kickoff.md, item 2): on by itself for 10 min after power-up;
-// holding the sound switch UP 3 s brings it back for 10 min; never off while a phone is on it;
-// WPA2 password, because anyone on it can load firmware.
-//
-// The password is NOT in this public repo: create firmware/src/hotspot_secrets.h (gitignored):
-//   #define HOTSPOT_PASS "at-least-8-characters"
-// Keep a copy in a password manager: a rocket whose password is lost can only be updated by USB.
+// holding the sound switch UP 3 s brings it back for 10 min; never off while a phone is on it.
+// OPEN network, no password (Scott 2026-12-19, reversing the same day's WPA2 decision). Anyone in
+// range while it is up can load firmware; the exposure is the 10 min after power-up or a switch hold.
 //
 // Update from a laptop: join "Rocket-XXXX", then  pio run -e mill-ota -t upload
 // or open http://192.168.4.1/ and pick .pio/build/mill/firmware.bin.
@@ -16,12 +13,6 @@
 #include <DNSServer.h>
 #include <Update.h>
 #include "rocket_logic.h"
-
-#if __has_include("hotspot_secrets.h")
-#include "hotspot_secrets.h"
-#else
-#error "Create firmware/src/hotspot_secrets.h with  #define HOTSPOT_PASS \"...\"  (8+ characters; see hotspot.h)"
-#endif
 
 #ifndef FW_VERSION
 #define FW_VERSION "1.0.0-dev"
@@ -90,7 +81,7 @@ void start() {
   WiFi.macAddress(mac);
   snprintf(ssid, sizeof ssid, "Rocket-%02X%02X", mac[4], mac[5]);
   WiFi.mode(WIFI_AP);
-  WiFi.softAP(ssid, HOTSPOT_PASS);
+  WiFi.softAP(ssid);   // open: no password
   dns.start(53, "*", WiFi.softAPIP());   // captive portal: every name answers with the rocket
   web.on("/", HTTP_GET, handleRoot);
   web.on("/update", HTTP_POST, handleUpdateDone, handleUpload);

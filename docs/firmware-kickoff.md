@@ -81,13 +81,16 @@ auto dimming, countdown styles, all-off.
    bell [ESTIMATE], and Wi-Fi bursts on the shared 5 V are an untested buzz risk for the amp) and
    over gesture-only (nothing to remember for the first setup). **Also decided (Scott 12-19, "Yes,
    all three"):** holding the sound switch UP ~3 s brings it back for another 10 min; it never shuts
-   off while a phone is connected (the 10 min counts from the last client leaving); and it has a
-   **password** (anyone on it can load firmware). This repo is PUBLIC: the password goes in a
+   off while a phone is connected (the 10 min counts from the last client leaving); and it ~~has a password~~
+   **is OPEN, no password: Scott reversed that the same day ("get rid of the password") after his
+   phone asked for it.** Cost accepted: anyone in range while it is up can load firmware; exposure is
+   limited to the 10 min after power-up or a switch hold. A physical-presence gate (uploads only right
+   after a switch hold) is the fix if that ever matters; not built. This repo is PUBLIC: the password goes in a
    gitignored header like `tools/led-test/src/wifi_secrets.h`, never in a committed file. Bench check
    once the Dayton plays: any amp buzz with the hotspot up.
    **Built 2026-12-19, not yet run on hardware** (`firmware/src/hotspot.h`): SSID `Rocket-XXXX` (last
-   MAC bytes), WPA2 password in `firmware/src/hotspot_secrets.h` (gitignored; generated, a three-word
-   passphrase; the build stops if the file is missing), captive portal (DNS answers every name with
+   MAC bytes), open (no password since 12-19; the gitignored
+   `hotspot_secrets.h` is gone), captive portal (DNS answers every name with
    192.168.4.1), a plain status + firmware-upload page (the designed settings page replaces it later),
    uploads refused during a launch. From a laptop on the hotspot: `pio run -e mill-ota -t upload`.
 3. **The button is the printed CRT** (2026-12-16; the Fayelume 24 mm LED button was dropped for
