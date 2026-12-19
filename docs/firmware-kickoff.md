@@ -66,10 +66,12 @@ Nothing in firmware is written yet. Start here, then read the files named below.
    **Decided (Scott 2026-12-19): the hotspot comes on by itself for 10 min after power-up, then
    turns off.** Chosen over always-on (visible to the neighbours all day, ~0.1 A constant in the
    bell [ESTIMATE], and Wi-Fi bursts on the shared 5 V are an untested buzz risk for the amp) and
-   over gesture-only (nothing to remember for the first setup). Still proposed, not confirmed: a
-   switch hold brings it back (gesture map below); don't cut it off while a phone is connected;
-   password on the hotspot (it can load firmware). Bench check once the Dayton plays: any amp buzz
-   with the hotspot up.
+   over gesture-only (nothing to remember for the first setup). **Also decided (Scott 12-19, "Yes,
+   all three"):** holding the sound switch UP ~3 s brings it back for another 10 min; it never shuts
+   off while a phone is connected (the 10 min counts from the last client leaving); and it has a
+   **password** (anyone on it can load firmware). This repo is PUBLIC: the password goes in a
+   gitignored header like `tools/led-test/src/wifi_secrets.h`, never in a committed file. Bench check
+   once the Dayton plays: any amp buzz with the hotspot up.
 3. **The button is the printed CRT** (2026-12-16; the Fayelume 24 mm LED button was dropped for
    poor quality): a green "screen" plunger on a roller-lever microswitch (D0), **wired NO to GND
    (2026-12-17): `pinMode(D0, INPUT_PULLUP)`, pressed = LOW; no pull-up on the board** (why NO:
