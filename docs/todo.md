@@ -53,7 +53,8 @@ Bolting up a day after the last coat is the plan; pad the bolt heads and go easy
       fades into the blue breathing (`tools/led-test`).
 - [ ] **Brightness cap** for 109 LEDs: ~600 mA proposed 12-12, not decided (sets the flame +5V current).
 - [ ] **Updates without Wi-Fi:** the rocket starts its own hotspot for OTA. How is it started (e.g. a long
-      press) and when does it shut off?
+      press) and when does it shut off? **Scott 12-19: on by itself for 10 min after power-up**; a switch hold
+      to bring it back and a password still to confirm (`docs/firmware-kickoff.md` item 2).
 - [ ] **All off until the next launch** (idea, Scott 2026-12-19): long press or multi-press turns light and
       sound off; next press wakes it with a launch. Which gesture (long press may be the hotspot's), how
       toddler-proof, and whether off survives a power cut (`docs/firmware-kickoff.md`). Scott 12-19: modes

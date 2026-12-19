@@ -62,8 +62,14 @@ Nothing in firmware is written yet. Start here, then read the files named below.
    ~600 mA was proposed on 12-12 and **not decided**. Power is injected at three points (L1, R1, C)
    from the bus board in the flame.
 2. **OTA via the rocket's own on-demand hotspot** (carrier schematic decision, 12-12). Spec line 14
-   still says "Wi-Fi disabled in firmware". Resolve with Scott: how the hotspot is started (e.g. a
-   long press) and when it shuts off; there is no Wi-Fi at my grandson's house.
+   still says "Wi-Fi disabled in firmware"; there is no Wi-Fi at my grandson's house.
+   **Decided (Scott 2026-12-19): the hotspot comes on by itself for 10 min after power-up, then
+   turns off.** Chosen over always-on (visible to the neighbours all day, ~0.1 A constant in the
+   bell [ESTIMATE], and Wi-Fi bursts on the shared 5 V are an untested buzz risk for the amp) and
+   over gesture-only (nothing to remember for the first setup). Still proposed, not confirmed: a
+   switch hold brings it back (gesture map below); don't cut it off while a phone is connected;
+   password on the hotspot (it can load firmware). Bench check once the Dayton plays: any amp buzz
+   with the hotspot up.
 3. **The button is the printed CRT** (2026-12-16; the Fayelume 24 mm LED button was dropped for
    poor quality): a green "screen" plunger on a roller-lever microswitch (D0), **wired NO to GND
    (2026-12-17): `pinMode(D0, INPUT_PULLUP)`, pressed = LOW; no pull-up on the board** (why NO:
@@ -131,7 +137,7 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
   |---|---|
   | short flick up / down | volume step (item 5) |
   | hold down ~3 s | all off until the next launch (idea above) |
-  | hold up ~3 s | hotspot on: settings page + OTA (item 2) |
+  | hold up ~3 s | hotspot back on for 10 min: settings page + OTA (item 2; it also starts by itself at power-up) |
   | hold either way + press LAUNCH | test modes (countdown styles, demo launch, silent launch) |
   | held at power-up | recovery hotspot, even if the normal firmware path misbehaves |
   Moving the hotspot here clears the long-press clash on LAUNCH.
