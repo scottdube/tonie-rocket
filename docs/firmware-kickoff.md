@@ -118,6 +118,14 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
   - **Nothing from the internet:** the phone is on the rocket's hotspot, so no web fonts or CDN
     scripts; everything inline. Captive portal, so the page opens itself when the phone joins.
 - Not designed yet: which values exactly.
+- **Mockup v1 (2026-12-19, NOT yet approved):** private Claude design canvas "Rocket settings page
+  mockup" (artifact `70b04026-1f3c-47f2-b250-e1e3d9c1315c`), one interactive phone screen: test
+  launch on top, brightness (flame / sky-blue glow / button + LAUNCH sign), sound (switch level read
+  only, Loud ceiling + Quiet floor with Play), nightlight (off by default; color, level, 15/30/60 min),
+  dim in a dark room, countdown style, Save / Undo, firmware update, hotspot note. Dark ground, red
+  test button, sky-blue accents, system font only (the real page loads nothing from the internet).
+  **Open, found while drawing it:** how the nightlight starts. The spec's "hold LAUNCH 2 s" clashes
+  with keeping LAUNCH launch-only (sound-switch idea below); the mockup shows a placeholder.
 - **All off until the next launch (idea, Scott 2026-12-19, not decided):** a long press or a
   multi-press of the LAUNCH button turns everything off, light and sound: flame dark (no idle
   breathing, no nightlight), CRT screen and LAUNCH backlight dark, no chirps. The next normal press
