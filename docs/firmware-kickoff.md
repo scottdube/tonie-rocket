@@ -85,6 +85,11 @@ auto dimming, countdown styles, all-off.
    **password** (anyone on it can load firmware). This repo is PUBLIC: the password goes in a
    gitignored header like `tools/led-test/src/wifi_secrets.h`, never in a committed file. Bench check
    once the Dayton plays: any amp buzz with the hotspot up.
+   **Built 2026-12-19, not yet run on hardware** (`firmware/src/hotspot.h`): SSID `Rocket-XXXX` (last
+   MAC bytes), WPA2 password in `firmware/src/hotspot_secrets.h` (gitignored; generated, a three-word
+   passphrase; the build stops if the file is missing), captive portal (DNS answers every name with
+   192.168.4.1), a plain status + firmware-upload page (the designed settings page replaces it later),
+   uploads refused during a launch. From a laptop on the hotspot: `pio run -e mill-ota -t upload`.
 3. **The button is the printed CRT** (2026-12-16; the Fayelume 24 mm LED button was dropped for
    poor quality): a green "screen" plunger on a roller-lever microswitch (D0), **wired NO to GND
    (2026-12-17): `pinMode(D0, INPUT_PULLUP)`, pressed = LOW; no pull-up on the board** (why NO:

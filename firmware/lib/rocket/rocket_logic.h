@@ -64,6 +64,28 @@ class SoundSwitch {
 
 Sound stepSound(Sound s, int dir);   // Off <-> Quiet <-> Loud, clamped at both ends
 
+// ---- Hotspot (decided 2026-12-19) ---------------------------------------------------------
+// On by itself for 10 min after power-up; a 3 s hold of the sound switch UP brings it back for
+// another 10 min; never off while a phone is connected (the 10 min count from the last one leaving).
+constexpr uint32_t kHotspotMs = 10UL * 60UL * 1000UL;
+
+class HotspotTimer {
+ public:
+  void begin(uint32_t now) { on_ = true; since_ = now; }
+  void request(uint32_t now) { on_ = true; since_ = now; }
+  // Returns whether the hotspot should be up now.
+  bool tick(uint32_t now, uint8_t clients) {
+    if (!on_) return false;
+    if (clients > 0) { since_ = now; return true; }
+    if (now - since_ >= kHotspotMs) on_ = false;
+    return on_;
+  }
+
+ private:
+  bool on_ = false;
+  uint32_t since_ = 0;
+};
+
 // ---- Volume --------------------------------------------------------------------------
 // Quiet and Loud are percentages of full scale, set by ear (later on the settings page),
 // always under the firmware's hard ceiling.

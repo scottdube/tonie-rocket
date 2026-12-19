@@ -138,6 +138,30 @@ void test_step_sound_clamps() {
   TEST_ASSERT_EQUAL(Sound::Quiet, stepSound(Sound::Loud, -1));
 }
 
+// ---- Hotspot ----
+void test_hotspot_on_10_min_after_power_up() {
+  HotspotTimer h; h.begin(0);
+  TEST_ASSERT_TRUE(h.tick(kHotspotMs - 1, 0));
+  TEST_ASSERT_FALSE(h.tick(kHotspotMs, 0));
+  TEST_ASSERT_FALSE(h.tick(kHotspotMs + 60000, 0));   // stays off
+}
+
+void test_hotspot_stays_while_connected_then_counts_from_leaving() {
+  HotspotTimer h; h.begin(0);
+  TEST_ASSERT_TRUE(h.tick(9 * 60000, 1));
+  TEST_ASSERT_TRUE(h.tick(25 * 60000, 1));             // way past 10 min, phone still on
+  TEST_ASSERT_TRUE(h.tick(25 * 60000 + kHotspotMs - 1, 0));
+  TEST_ASSERT_FALSE(h.tick(25 * 60000 + kHotspotMs, 0));
+}
+
+void test_hotspot_request_brings_it_back() {
+  HotspotTimer h; h.begin(0);
+  TEST_ASSERT_FALSE(h.tick(kHotspotMs, 0));
+  h.request(3600000);
+  TEST_ASSERT_TRUE(h.tick(3600000 + kHotspotMs - 1, 0));
+  TEST_ASSERT_FALSE(h.tick(3600000 + kHotspotMs, 0));
+}
+
 // ---- Volume ----
 void test_gain() {
   Levels lv; lv.quietPct = 25; lv.loudPct = 100;
@@ -234,6 +258,9 @@ int main() {
   RUN_TEST(test_switch_hold_fires_once_and_does_not_step);
   RUN_TEST(test_switch_in_between_hold_does_nothing);
   RUN_TEST(test_step_sound_clamps);
+  RUN_TEST(test_hotspot_on_10_min_after_power_up);
+  RUN_TEST(test_hotspot_stays_while_connected_then_counts_from_leaving);
+  RUN_TEST(test_hotspot_request_brings_it_back);
   RUN_TEST(test_gain);
   RUN_TEST(test_limit_scale);
   RUN_TEST(test_launch_ends_in_sky_breath_floor);

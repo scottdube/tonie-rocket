@@ -6,10 +6,11 @@
 //                            to lift-off; ends in the sky-blue breathing. Presses during it ignored.
 //   LAUNCH hold 2 s          nightlight (dim amber, silent, 30 min); a press ends it.
 //   Sound switch flick       up = louder, down = quieter (Off / Quiet / Loud), chirp at the new
-//                            level, saved in flash. 3 s holds are reported but do nothing yet.
+//                            level, saved in flash. Hold UP 3 s: hotspot back on for 10 min.
+//   Hotspot                  "Rocket-XXXX", 10 min after power-up (hotspot.h): firmware updates.
 //   Idle                     flame breathes sky blue (dithered), CRT breathes green, LAUNCH sign 10.
 // Serial (115200): prints what happens. Keys: l = tap LAUNCH, n = hold LAUNCH, u / d = flick the
-// switch up / down, ? = status.
+// switch up / down, U = hold it up (hotspot), ? = status.
 #include <Arduino.h>
 #include <Adafruit_NeoPixel.h>
 #include <Preferences.h>
@@ -18,6 +19,7 @@
 #include "flame.h"
 #include "wav.h"
 #include "led_map.h"   // tools/led-test/src, generated from cad/flame/led_map.csv (one copy only)
+#include "hotspot.h"
 
 using namespace rocket;
 
@@ -206,6 +208,10 @@ void setup() {
   setupI2S();
   audioQ = xQueueCreate(4, 1);
   xTaskCreatePinnedToCore(audioTask, "audio", 4096, nullptr, 5, nullptr, 0);
+
+  net::isBusy = [] { return controller.mode() == Mode::Launch; };
+  net::statusLine = []() -> String { return String("Sound: ") + soundName(sound); };
+  net::begin(millis());
 }
 
 void loop() {
@@ -220,6 +226,7 @@ void loop() {
     if (c == 'l') fakeBtnUntil = now + 150;
     else if (c == 'n') fakeBtnUntil = now + 2300;
     else if (c == 'u' || c == 'd') { fakeSwUp = c == 'u'; fakeSwUntil = now + 150; }
+    else if (c == 'U') { fakeSwUp = true; fakeSwUntil = now + 3200; }   // hold up: hotspot
     else if (c == '?') Serial.printf("mode %d, sound %s, cap %u, budget %.0f mA\n", (int)controller.mode(),
                                      soundName(sound), FLAME_CAP, LED_BUDGET_MA);
   }
@@ -240,8 +247,11 @@ void loop() {
         xQueueSend(audioQ, &cmd, 0);
       }
     }
-  } else if (ev == SwitchEvent::HoldUp || ev == SwitchEvent::HoldDown) {
-    Serial.printf("switch held %s: nothing in v1 (hotspot / all-off later)\n", ev == SwitchEvent::HoldUp ? "up" : "down");
+  } else if (ev == SwitchEvent::HoldUp) {
+    net::request(now);
+    Serial.println("switch held up: hotspot on for 10 min");
+  } else if (ev == SwitchEvent::HoldDown) {
+    Serial.println("switch held down: nothing in v1 (all-off later)");
   }
 
   bool pressed = !digitalRead(PIN_BTN) || (int32_t)(fakeBtnUntil - now) > 0;
@@ -259,6 +269,7 @@ void loop() {
     lastMode = o.mode;
   }
 
+  net::loop(now);
   showFlame(o, now, breathT0);
   showConsole(o, now);
   delay(1);   // fast frames: the dim breathing's dither needs them (tools/led-test BREATHE)
