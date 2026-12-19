@@ -54,6 +54,9 @@ Bolting up a day after the last coat is the plan; pad the bolt heads and go easy
 - [ ] **Brightness cap** for 109 LEDs: ~600 mA proposed 12-12, not decided (sets the flame +5V current).
 - [ ] **Updates without Wi-Fi:** the rocket starts its own hotspot for OTA. How is it started (e.g. a long
       press) and when does it shut off?
+- [ ] **All off until the next launch** (idea, Scott 2026-12-19): long press or multi-press turns light and
+      sound off; next press wakes it with a launch. Which gesture (long press may be the hotspot's), how
+      toddler-proof, and whether off survives a power cut (`docs/firmware-kickoff.md`).
 - [ ] **Countdown on the flame:** digits, steps, pulses or none. Decide after seeing it lit on all 109 LEDs.
 - [ ] **Quiet / Loud volume levels:** set by ear once it plays through the Dayton.
 - [ ] **Auto dimming:** by time (clock set from the phone), by a light sensor, or none? A sensor needs a

@@ -110,6 +110,17 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
   - **Nothing from the internet:** the phone is on the rocket's hotspot, so no web fonts or CDN
     scripts; everything inline. Captive portal, so the page opens itself when the phone joins.
 - Not designed yet: which values exactly.
+- **All off until the next launch (idea, Scott 2026-12-19, not decided):** a long press or a
+  multi-press of the LAUNCH button turns everything off, light and sound: flame dark (no idle
+  breathing, no nightlight), CRT screen and LAUNCH backlight dark, no chirps. The next normal press
+  wakes it and runs a launch. To settle with Scott:
+  - **Long press or multi-press.** Long press is also the candidate for starting the OTA hotspot
+    (item 2), so one gesture each, or the hotspot moves to something rarer (e.g. held at power-up).
+  - **Toddler-proofing:** a 3½-year-old mashing or holding the button is normal use, so the gesture
+    must not fire by accident (e.g. ≥ 3 s hold, or 5 quick presses), and a press during a launch
+    must not cut the launch short.
+  - Confirmation it took (e.g. the flame fades down rather than snapping off), and whether "off"
+    survives a power cut (saved in NVS) or power-up always comes back on.
 - **Auto dimming (idea, Scott 2026-12-15, not decided):** dim by time of day or by a light sensor.
   - *Time:* no Wi-Fi there, so no NTP. The page can set the clock from the phone's time on each
     visit; the ESP32 keeps it within seconds a day while powered, but a power cut loses it (fall back
