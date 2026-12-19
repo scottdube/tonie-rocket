@@ -593,3 +593,9 @@ folded-looking body was not a problem. Fusion quit during a `cam_get` parameters
   first try). Sending `?` gets a status line from a board that is already running.
 - macOS `system_profiler SPAirPortDataType` did not list the board's hotspot while serial said it was
   up: newer macOS hides network names there. Check the hotspot from the board's own log or a phone.
+- Later the same day, two reset-and-read passes showed only the first boot line; the hotspot line
+  came out as soon as `?` was sent. A missing line can be sitting in the USB buffer: send `?`
+  before deciding the board crashed.
+- A phone kept asking for a password after the hotspot went open (same SSID, earlier WPA2): it had
+  the network remembered as secured. It joined after that cleared ("got it now"). Fix: Forget This
+  Network on the phone.

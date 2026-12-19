@@ -9,6 +9,7 @@
 // The settings page (mockup: Claude canvas "Rocket settings page mockup") comes later, here.
 #pragma once
 #include <WiFi.h>
+#include <esp_wifi.h>
 #include <WebServer.h>
 #include <DNSServer.h>
 #include <Update.h>
@@ -91,7 +92,10 @@ void start() {
   });
   web.begin();
   up = true;
-  Serial.printf("hotspot %s up at %s\n", ssid, WiFi.softAPIP().toString().c_str());
+  wifi_config_t cfg;
+  esp_wifi_get_config(WIFI_IF_AP, &cfg);   // what the radio really uses, not what we asked for
+  Serial.printf("hotspot %s up at %s, %s\n", ssid, WiFi.softAPIP().toString().c_str(),
+                cfg.ap.authmode == WIFI_AUTH_OPEN ? "OPEN (no password)" : "SECURED (asks for a password)");
 }
 
 void stop() {
