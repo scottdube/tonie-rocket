@@ -121,6 +121,20 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     must not cut the launch short.
   - Confirmation it took (e.g. the flame fades down rather than snapping off), and whether "off"
     survives a power cut (saved in NVS) or power-up always comes back on.
+- **Sound switch as the grown-ups' control (idea, Scott 2026-12-19, not decided):** the momentary
+  toggle (item 5) can carry the modes too. It sits in the bell floor pointing down (Bell Floor v2,
+  `cad/README.md`), out of the toddler's eye line, so LAUNCH can stay launch-only and never needs a
+  gesture he could hit by accident. **Needs one change to item 5:** step the volume on the RELEASE
+  of a short flick (< ~1 s), not the press edge, or every hold steps the volume and chirps before
+  it is recognized. Proposed map (Claude, 12-19; Scott to confirm):
+  | Gesture | Does |
+  |---|---|
+  | short flick up / down | volume step (item 5) |
+  | hold down ~3 s | all off until the next launch (idea above) |
+  | hold up ~3 s | hotspot on: settings page + OTA (item 2) |
+  | hold either way + press LAUNCH | test modes (countdown styles, demo launch, silent launch) |
+  | held at power-up | recovery hotspot, even if the normal firmware path misbehaves |
+  Moving the hotspot here clears the long-press clash on LAUNCH.
 - **Auto dimming (idea, Scott 2026-12-15, not decided):** dim by time of day or by a light sensor.
   - *Time:* no Wi-Fi there, so no NTP. The page can set the clock from the phone's time on each
     visit; the ESP32 keeps it within seconds a day while powered, but a power cut loses it (fall back

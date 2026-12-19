@@ -56,7 +56,9 @@ Bolting up a day after the last coat is the plan; pad the bolt heads and go easy
       press) and when does it shut off?
 - [ ] **All off until the next launch** (idea, Scott 2026-12-19): long press or multi-press turns light and
       sound off; next press wakes it with a launch. Which gesture (long press may be the hotspot's), how
-      toddler-proof, and whether off survives a power cut (`docs/firmware-kickoff.md`).
+      toddler-proof, and whether off survives a power cut (`docs/firmware-kickoff.md`). Scott 12-19: modes
+      could live on the sound switch (holds, switch + LAUNCH), which keeps LAUNCH launch-only; proposed
+      gesture map in the kickoff doc.
 - [ ] **Countdown on the flame:** digits, steps, pulses or none. Decide after seeing it lit on all 109 LEDs.
 - [ ] **Quiet / Loud volume levels:** set by ear once it plays through the Dayton.
 - [ ] **Auto dimming:** by time (clock set from the phone), by a light sensor, or none? A sensor needs a
