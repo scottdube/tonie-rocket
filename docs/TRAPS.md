@@ -584,3 +584,12 @@ Check before carrying a file to the table: `tail -1 file.nc` must not read `(PS0
 The outline in the file is the flat blank (7.045 × 4.58 in), not the folded part, so the setup's
 folded-looking body was not a problem. Fusion quit during a `cam_get` parameters read of that tool
 (ECONNRESET, then no Fusion process); whether that read caused it is unknown.
+
+## Rocket firmware: boot lines vanish over USB (2026-12-19)
+
+- The XIAO's serial is native USB: after a flash or reset the port drops and comes back, so the
+  boot lines print before anything is listening ("nothing printed" is not a dead board). To see
+  them: pulse RTS to reset, then keep reopening the port for ~10 s and read (pyserial loop; worked
+  first try). Sending `?` gets a status line from a board that is already running.
+- macOS `system_profiler SPAirPortDataType` did not list the board's hotspot while serial said it was
+  up: newer macOS hides network names there. Check the hotspot from the board's own log or a phone.
