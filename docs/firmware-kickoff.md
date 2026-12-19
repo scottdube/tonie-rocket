@@ -56,6 +56,19 @@ Nothing in firmware is written yet. Start here, then read the files named below.
   the CRT at pure green 40/255 (diffusion test 12-16: a glow, not a bright spot). V1 keeps D1 = LED gate. Make the pins a per-board config (table in
   `docs/carrier-board.md`, "Mill version laid out"), not constants.
 
+## v1 scope (started 2026-12-19, Scott: "start the v1 firmware now")
+
+Code in `firmware/` (PlatformIO project at the repo root, `platformio.ini`), as the 12-09 plan's
+Tasks 2-4 laid out, updated for everything below. **In v1:** launch on the RELEASE of a press, with
+`launch.wav` and the flame look tuned on the bench (ported from `tools/led-test`, not restarted);
+sky-blue breathing idle (dithered); nightlight on a 2 s LAUNCH hold; momentary sound switch stepping
+Off/Quiet/Loud on release with a chirp, saved in NVS; console chain (CRT + LAUNCH backlight 10/255,
+not in unison); a firmware LED current limit (estimated from the 12-13 per-channel readings) under
+the brightness cap; pins per board (`-D BOARD_MILL` default, `-D BOARD_V1`). **After v1, same
+session if time allows:** the 10 min power-up hotspot with OTA upload, because once it hangs at the
+house, a firmware without it can only be updated over USB inside the bell. **Later:** settings page,
+auto dimming, countdown styles, all-off.
+
 ## Changed since the 12-09 plan (decide or carry forward)
 
 1. **LED count 109 (was 111 until 2026-12-15), not ~20.** Spec line ~262 still says "~20, under ~1 A". A brightness cap of
