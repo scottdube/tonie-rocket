@@ -307,6 +307,11 @@ Boards
          ferric chloride (InvenTree #1569, SLN WS2-S3) 5–10 s dip, water rinse, citric or vinegar dip for the ferric film,
          rinse, IPA, dry, tin. Try it first on the blank's waste strip (tin one TEST row as lasered, dip the others), then
          pop the disc and dip it. Touch up the bare spots inside the circle with mask first, or the acid etches them too.
+         **12-19 test rows (Scott):** first run left only pad outlines = focus (Mode was slats, fixture on the honeycomb;
+         Honeycomb + remeasured cleared them). **Neither lasered row tinned well**; a fiberglass pen on a pad made it take
+         solder well, scratching with the iron while heating made it take "good enough". So a film is left on the copper.
+         Next: laser the 3rd TEST row with the PADS, then off the fixture ferric-dip the strip and tin that row. Takes solder
+         = dip the disc; doesn't = fiberglass pen every pad (proven fallback).
       7. Legend on the fiberglass side: `kicad/carrier-mill/fab/carrier-silk.svg` (also in the job's `out/`),
          component side up, not mirrored. **Score, never Engrave**; grey = align only. P2S CO2 15 % / 175 mm/s
          / 1 pass, or F1 Ultra 85 % / 300 mm/s / 30 kHz / 4 passes run twice (shop laser log). Line it up
