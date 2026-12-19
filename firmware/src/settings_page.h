@@ -34,7 +34,7 @@ button{font:inherit;cursor:pointer;color:#EEF2F4}
 .tog{flex:none;width:60px;height:36px;border:0;border-radius:18px;padding:3px;display:flex;background:#3A4A52}
 .tog span{width:30px;height:30px;border-radius:50%;background:#F4F6F7}.tog.on{background:#87CEEB;justify-content:flex-end}
 .bar{height:8px;border-radius:4px;background:#2C3A41;overflow:hidden}.bar div{height:8px;width:0}
-.off{opacity:.4;pointer-events:none}.hide{display:none}
+.off{opacity:.4;pointer-events:none}.hide{display:none!important}
 .confirm{background:#172127;border:2px solid #FFB347;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
 footer{border-top:1px solid #26333A;padding:16px 4px 0;display:flex;flex-direction:column;gap:10px}
 </style></head><body><main>
@@ -61,7 +61,7 @@ footer{border-top:1px solid #26333A;padding:16px 4px 0;display:flex;flex-directi
 <section><div class="row"><div><h2>Nightlight</h2><span class="hint" style="font-size:14px">Silent. Off unless you turn it on.</span></div>
 <button class="tog" id="ntog" role="switch" aria-label="Nightlight" onclick="set('nightOn',S.s.nightOn?0:1)"><span></span></button></div>
 <div id="nbody" style="display:flex;flex-direction:column;gap:14px"><span class="hint" style="font-size:14px">Hold LAUNCH for 2 seconds to turn it on. A press turns it off.</span>
-<div style="display:flex;flex-direction:column;gap:8px"><label>Color</label><div class="grid3" id="ncol"></div></div><div id="nlev"></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label>Color</label><div class="grid3" id="ncol"></div></div><div id="nlev"></div><div id="ncon"></div>
 <div style="display:flex;flex-direction:column;gap:8px"><label>Turns off after</label><div class="grid3" id="nmin"></div></div></div></section>
 
 <section style="background:none;padding:4px 0;gap:10px"><span id="note" style="font-size:14px;text-align:center;color:#A9B6BD">Everything is saved.</span>
@@ -89,7 +89,7 @@ function slider(k,label,hint,color,play){return '<div style="display:flex;flex-d
  (play?'<button class="ghost" onclick="playL(\''+k+'\')">Play</button>':'')+'</div></div>'+(hint?'<span class="hint">'+hint+'</span>':'')+
  '<div class="sl"><div class="tr"></div><div class="fl" id="f_'+k+'" style="background:'+color+'"></div><input type="range" min="0" max="100" id="'+k+'" oninput="slide(this)" onchange="slide(this,1)"></div></div>'}
 function build(){var h='';LIGHTS.forEach(function(l){h+=slider(l[0],l[1],l[2],l[3])});$('lights').innerHTML=h;h='';
- SOUNDS.forEach(function(l){h+=slider(l[0],l[1],l[2],'#87CEEB',1)});$('sounds').innerHTML=h;$('nlev').innerHTML=slider('nightLevel','Level','','#FFB347');
+ SOUNDS.forEach(function(l){h+=slider(l[0],l[1],l[2],'#87CEEB',1)});$('sounds').innerHTML=h;$('nlev').innerHTML=slider('nightLevel','Flame level','','#FFB347');$('ncon').innerHTML=slider('nightConsole','Button and LAUNCH sign','Their glow while the nightlight is on. All the way left: dark.','#5BD38A');
  $('ncol').innerHTML=COLORS.map(function(c,i){return '<button class="pick" id="c'+i+'" onclick="set(\'nightColor\','+i+')"><span class="dot" style="background:'+c[1]+'"></span>'+c[0]+'</button>'}).join('');
  $('nmin').innerHTML=MINS.map(function(m){return '<button class="pick" id="m'+m[0]+'" style="font-size:15px" onclick="set(\'nightMin\','+m[0]+')">'+m[1]+'</button>'}).join('')}
 function showVal(k,v){$('v_'+k).textContent=v+'%';$('f_'+k).style.width=fill(v)}
@@ -102,7 +102,7 @@ function lost(){$('lost').classList.remove('hide')}
 function ok(st){$('lost').classList.add('hide');S=st;draw()}
 function phase(t){if(t<1.5)return['3','#87CEEB'];if(t<2.64)return['2','#87CEEB'];if(t<3.34)return['1','#87CEEB'];if(t<5)return['Zero\u2026 ignition','#FFB347'];if(t<23)return['Lift-off','#FF8A2A'];return['Fading to sky blue','#87CEEB']}
 function draw(){if(!S)return;var s=S.s;
- ['flame','glow','sign','loud','quiet','nightLevel'].forEach(function(k){if(drag!==k&&pend[k]===undefined){$(k).value=s[k];showVal(k,s[k])}});
+ ['flame','glow','sign','loud','quiet','nightLevel','nightConsole'].forEach(function(k){if(drag!==k&&pend[k]===undefined){$(k).value=s[k];showVal(k,s[k])}});
  $('sndchip').textContent='Sound: '+S.sound;Array.prototype.forEach.call($('seg').children,function(e){e.className=e.textContent==S.sound?'on':''});
  $('ntog').className='tog'+(s.nightOn?' on':'');$('ntog').setAttribute('aria-checked',!!s.nightOn);$('nbody').className=s.nightOn?'':'off';$('nbody').style.display='flex';$('nbody').style.flexDirection='column';$('nbody').style.gap='14px';
  COLORS.forEach(function(c,i){$('c'+i).className='pick'+(s.nightColor==i?' on':'')});MINS.forEach(function(m){$('m'+m[0]).className='pick'+(s.nightMin==m[0]?' on':'')});

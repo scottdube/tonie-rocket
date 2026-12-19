@@ -172,6 +172,8 @@ void test_settings_defaults_keep_the_bench_look() {
   TEST_ASSERT_EQUAL(90, capFromPct(d.glow));
   TEST_ASSERT_EQUAL(10, scaleSign(10, d.sign));  // LAUNCH sign 10/255 (12-17)
   TEST_ASSERT_EQUAL(0, d.nightOn);               // spec: off unless turned on
+  TEST_ASSERT_EQUAL(8, scaleSign(kCrtNight, d.nightConsole));   // nightlight console as before
+  TEST_ASSERT_EQUAL(10, scaleSign(kBacklight, d.nightConsole));
   TEST_ASSERT_EQUAL(255, scaleSign(200, 100));   // clamped
 }
 
@@ -194,6 +196,20 @@ void test_settings_sanitize_garbage() {
   TEST_ASSERT_EQUAL(kSettingsVersion, s.version);
   TEST_ASSERT_EQUAL(100, s.loud); TEST_ASSERT_EQUAL(95, s.quiet);
   TEST_ASSERT_EQUAL(30, s.nightMin); TEST_ASSERT_EQUAL(1, s.nightOn);
+}
+
+void test_settings_blob_migrates_v1() {
+  Settings mine; setSetting(mine, "flame", 33); setSetting(mine, "nightOn", 1);
+  uint8_t v1[10]; memcpy(v1, &mine, 10); v1[0] = 1;          // what a v1 rocket saved
+  Settings s = loadBlob(v1, sizeof v1);
+  TEST_ASSERT_EQUAL(33, s.flame); TEST_ASSERT_EQUAL(1, s.nightOn);
+  TEST_ASSERT_EQUAL(50, s.nightConsole);                     // new field: default
+  TEST_ASSERT_EQUAL(kSettingsVersion, s.version);
+  Settings same = loadBlob((const uint8_t*)&mine, sizeof mine);
+  TEST_ASSERT_TRUE(sameSettings(same, mine));
+  uint8_t junk[10] = {7};                                      // unknown version: defaults
+  TEST_ASSERT_TRUE(sameSettings(loadBlob(junk, sizeof junk), Settings()));
+  setSetting(mine, "nightConsole", 0); TEST_ASSERT_EQUAL(0, mine.nightConsole);   // 0 = dark allowed
 }
 
 // ---- Hotspot ----
@@ -322,6 +338,7 @@ int main() {
   RUN_TEST(test_settings_defaults_keep_the_bench_look);
   RUN_TEST(test_settings_clamp_and_couple);
   RUN_TEST(test_settings_sanitize_garbage);
+  RUN_TEST(test_settings_blob_migrates_v1);
   RUN_TEST(test_hotspot_on_10_min_after_power_up);
   RUN_TEST(test_hotspot_stays_while_connected_then_counts_from_leaving);
   RUN_TEST(test_hotspot_request_brings_it_back);

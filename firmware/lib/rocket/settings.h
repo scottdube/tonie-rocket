@@ -2,12 +2,13 @@
 // Page design: the "Rocket settings page mockup" canvas (docs/firmware-kickoff.md). Values are
 // percentages so the page needs no knowledge of LED caps or audio gain.
 #pragma once
+#include <stddef.h>
 #include <stdint.h>
 
 namespace rocket {
 
-// Bump when the struct changes: a saved blob of another version is ignored (defaults load).
-constexpr uint8_t kSettingsVersion = 1;
+// Bump when the struct changes; append new fields only, and teach loadBlob the old size.
+constexpr uint8_t kSettingsVersion = 2;   // 2 (12-19): + nightConsole, appended; a v1 blob migrates
 
 struct Settings {
   uint8_t version = kSettingsVersion;
@@ -20,6 +21,8 @@ struct Settings {
   uint8_t nightColor = 0;   // NightColor
   uint8_t nightLevel = 20;  // %
   uint8_t nightMin = 30;    // 15, 30 or 60
+  uint8_t nightConsole = 50;  // % CRT + LAUNCH sign while the nightlight is on (Scott 12-19: its own
+                              // control in the Nightlight group); 50 % = CRT 8, sign 10; 0 = dark
 };
 
 enum class NightColor : uint8_t { Amber, Sky, Warm };
@@ -34,5 +37,8 @@ uint32_t nightRgb(uint8_t color);                // 0xRRGGBB at full scale
 bool setSetting(Settings& s, const char* key, int value);
 void sanitize(Settings& s);   // after loading from flash: anything out of range is pulled back
 bool sameSettings(const Settings& a, const Settings& b);
+// Loads a saved blob of `len` bytes: this version, or an older one whose fields are a prefix of
+// this struct (new fields keep their defaults). Anything else gives defaults. Always sanitized.
+Settings loadBlob(const uint8_t* blob, size_t len);
 
 }  // namespace rocket

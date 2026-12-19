@@ -189,9 +189,12 @@ static void showFlame(const ButtonOut& o, uint32_t now, float breathT0) {
 }
 
 static void showConsole(const ButtonOut& o, uint32_t now) {
-  ConsoleLevels c = consoleLevels(o.mode, o.t, now);
-  c.crt = scaleSign(c.crt, live.sign);
-  c.backlight = scaleSign(c.backlight, live.sign);
+  // The nightlight preview shows the console's nightlight levels too (its own slider, 12-19).
+  bool night = o.mode == Mode::Nightlight || (o.mode == Mode::Idle && preview == PREVIEW_NIGHT);
+  ConsoleLevels c = consoleLevels(night ? Mode::Nightlight : o.mode, o.t, now);
+  uint8_t pct = night ? live.nightConsole : live.sign;
+  c.crt = scaleSign(c.crt, pct);
+  c.backlight = scaleSign(c.backlight, pct);
 #if defined(BOARD_V1)
   ledcWrite(0, c.crt);
 #else
@@ -212,13 +215,11 @@ static void apply() {
 }
 
 static void loadSettings() {
-  Settings s;
-  if (prefs.getBytesLength("cfg") == sizeof s) {
-    prefs.getBytes("cfg", &s, sizeof s);
-    if (s.version != kSettingsVersion) s = Settings();
-  }
-  sanitize(s);
-  saved = live = s;
+  uint8_t blob[sizeof(Settings)];
+  size_t len = prefs.getBytesLength("cfg");
+  if (len > sizeof blob) len = 0;
+  if (len) prefs.getBytes("cfg", blob, len);
+  saved = live = loadBlob(len ? blob : nullptr, len);
   apply();
 }
 
@@ -229,10 +230,10 @@ static String stateJson() {
   char b[400];
   snprintf(b, sizeof b,
            "{\"v\":\"%s\",\"sound\":\"%s\",\"mode\":\"%s\",\"t\":%lu,\"dirty\":%s,\"s\":{\"flame\":%u,\"glow\":%u,"
-           "\"sign\":%u,\"quiet\":%u,\"loud\":%u,\"nightOn\":%u,\"nightColor\":%u,\"nightLevel\":%u,\"nightMin\":%u}}",
+           "\"sign\":%u,\"quiet\":%u,\"loud\":%u,\"nightOn\":%u,\"nightColor\":%u,\"nightLevel\":%u,\"nightMin\":%u,\"nightConsole\":%u}}",
            FW_VERSION, soundName(sound), m, (unsigned long)(controller.mode() == Mode::Launch ? millis() - launchStartMs : 0),
            sameSettings(live, saved) ? "false" : "true", live.flame, live.glow, live.sign, live.quiet, live.loud, live.nightOn,
-           live.nightColor, live.nightLevel, live.nightMin);
+           live.nightColor, live.nightLevel, live.nightMin, live.nightConsole);
   return String(b);
 }
 

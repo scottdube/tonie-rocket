@@ -34,6 +34,7 @@ void sanitize(Settings& s) {
   s.nightColor = clampi(s.nightColor, 0, 2);
   s.nightLevel = clampi(s.nightLevel, 5, 100);
   if (s.nightMin != 15 && s.nightMin != 30 && s.nightMin != 60) s.nightMin = 30;
+  s.nightConsole = clampi(s.nightConsole, 0, 100);
 }
 
 bool setSetting(Settings& s, const char* k, int v) {
@@ -45,6 +46,7 @@ bool setSetting(Settings& s, const char* k, int v) {
   else if (!strcmp(k, "nightOn")) s.nightOn = v ? 1 : 0;
   else if (!strcmp(k, "nightColor")) s.nightColor = clampi(v, 0, 2);
   else if (!strcmp(k, "nightLevel")) s.nightLevel = clampi(v, 0, 100);
+  else if (!strcmp(k, "nightConsole")) s.nightConsole = clampi(v, 0, 100);
   else if (!strcmp(k, "nightMin")) s.nightMin = v <= 20 ? 15 : v <= 45 ? 30 : 60;
   else return false;
   sanitize(s);
@@ -52,5 +54,15 @@ bool setSetting(Settings& s, const char* k, int v) {
 }
 
 bool sameSettings(const Settings& a, const Settings& b) { return memcmp(&a, &b, sizeof a) == 0; }
+
+// Size of each version's struct, all uint8_t fields: v1 had 10, v2 added nightConsole.
+static size_t sizeOfVersion(uint8_t v) { return v == 1 ? 10 : v == kSettingsVersion ? sizeof(Settings) : 0; }
+
+Settings loadBlob(const uint8_t* blob, size_t len) {
+  Settings s;
+  if (blob && len >= 1 && len <= sizeof s && sizeOfVersion(blob[0]) == len) memcpy(&s, blob, len);
+  sanitize(s);
+  return s;
+}
 
 }  // namespace rocket

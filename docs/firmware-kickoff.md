@@ -74,7 +74,9 @@ auto dimming, countdown styles, all-off.
 `hotspot.h` (`/api/*`), `firmware/lib/rocket/settings.{h,cpp}` (values, limits, host-tested). On
 the page: Test launch with countdown phase and Stop; Flame, Sky-blue glow, Button and LAUNCH sign
 (%); Loud and Quiet (%) with Play (2.5 s of the roar at that level, whatever the switch says);
-Nightlight on/off, Amber / Sky blue / Warm white, level, 15 / 30 / 60 min; Save, Undo, Reset to
+Nightlight on/off, Amber / Sky blue / Warm white, flame level, **Button and LAUNCH sign level
+while the nightlight is on** (Scott 12-19: the console gets its own control inside the Nightlight
+group; 50 % = CRT 8 + sign 10, 0 = dark; settings v2, a saved v1 blob carries over), 15 / 30 / 60 min; Save, Undo, Reset to
 defaults (page-only until Save); firmware upload. Dragging shows the change on the rocket at once
 (Flame and Nightlight show a 3 s preview on the idle flame); unsaved changes are dropped when the
 last phone leaves. Saved as one blob in NVS (`cfg`, versioned: a blob of another version loads
