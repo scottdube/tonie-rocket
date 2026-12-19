@@ -14,8 +14,6 @@ constexpr uint16_t kMaxLeds = 128;
 constexpr float kFlameLen = 273.5f;      // led-test FLAME_LEN: keeps the 12-13 shape on the tip LEDs
 constexpr uint32_t kSky = 0x22343B;      // pale sky blue idle (Scott 2026-12-13)
 constexpr float kBreathS = 5.0f, kBreathFloor = 0.35f;
-constexpr uint32_t kNightAmber = 0xFFA030;
-constexpr float kNightLevel = 0.25f;     // of the cap
 // Centre-of-flame roar tuning, Scott 2026-12-16 (led-test keys y / u).
 constexpr float kCentreUp = 0.85f, kCentreWarm = 0.15f, kCentreGain = 0.40f;
 
@@ -30,7 +28,7 @@ class Flame {
   // Each fills out[n * 3] with RGB at full scale (0-255).
   void launch(float t, float lt, float* out) const;   // t = clock s, lt = s since launch start
   void breathe(float tb, float* out) const;           // tb = s since the breath began (at its floor)
-  void nightlight(float* out) const;
+  void nightlight(uint32_t rgb, float* out) const;   // one color on every LED (settings.h nightRgb)
 
  private:
   float spreadOf(uint16_t i) const;

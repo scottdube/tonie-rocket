@@ -69,6 +69,21 @@ session if time allows:** the 10 min power-up hotspot with OTA upload, because o
 house, a firmware without it can only be updated over USB inside the bell. **Later:** settings page,
 auto dimming, countdown styles, all-off.
 
+**Hotspot + OTA built and flashed 12-19** (open network, Scott). **Settings page built the same day
+(Scott: "Build it now")**, ported from the mockup canvas: `firmware/src/settings_page.h` (page),
+`hotspot.h` (`/api/*`), `firmware/lib/rocket/settings.{h,cpp}` (values, limits, host-tested). On
+the page: Test launch with countdown phase and Stop; Flame, Sky-blue glow, Button and LAUNCH sign
+(%); Loud and Quiet (%) with Play (2.5 s of the roar at that level, whatever the switch says);
+Nightlight on/off, Amber / Sky blue / Warm white, level, 15 / 30 / 60 min; Save, Undo, Reset to
+defaults (page-only until Save); firmware upload. Dragging shows the change on the rocket at once
+(Flame and Nightlight show a 3 s preview on the idle flame); unsaved changes are dropped when the
+last phone leaves. Saved as one blob in NVS (`cfg`, versioned: a blob of another version loads
+defaults). **Defaults keep the bench look** (Flame and glow 70 % = cap 90, sign 50 % = sign 10 /
+CRT 20-40), Quiet 15 / Loud 50 still placeholders, **nightlight OFF by default as the spec says**:
+turn it on on the page before the 2 s hold does anything. Left out until the firmware does them:
+Dim in a dark room, Countdown style. Checked in a browser against a stand-in for the API (every
+control, the Loud/Quiet limit, Save, launch phases, Stop); not yet used from a phone on the rocket.
+
 ## Changed since the 12-09 plan (decide or carry forward)
 
 1. **LED count 109 (was 111 until 2026-12-15), not ~20.** Spec line ~262 still says "~20, under ~1 A". A brightness cap of

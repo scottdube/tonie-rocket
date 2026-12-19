@@ -28,8 +28,13 @@ struct ButtonOut {
 
 class Controller {
  public:
-  bool nightlightEnabled = true;   // a settings-page option later; v1 has no page, so on
+  bool nightlightEnabled = true;          // from the settings page
+  uint32_t nightlightMs = kNightlightMs;  // from the settings page (15, 30 or 60 min)
   ButtonOut tick(bool pressedRaw, uint32_t now);
+  // From the settings page: Test launch acts like a tap (the next tick reports startLaunch);
+  // Stop ends a launch or a nightlight at once.
+  void startLaunch(uint32_t now);
+  void stop(uint32_t now);
   Mode mode() const { return mode_; }
 
  private:
@@ -39,6 +44,7 @@ class Controller {
   uint32_t rawChangedAt_ = 0;
   bool pressArmed_ = false;   // a press that began outside a launch and is not used yet
   uint32_t pressStart_ = 0;
+  bool pendingStart_ = false;
 };
 
 // ---- Sound switch: momentary (ON)-OFF-(ON) toggle -----------------------------------

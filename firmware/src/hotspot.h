@@ -6,7 +6,7 @@
 //
 // Update from a laptop: join "Rocket-XXXX", then  pio run -e mill-ota -t upload
 // or open http://192.168.4.1/ and pick .pio/build/mill/firmware.bin.
-// The settings page (mockup: Claude canvas "Rocket settings page mockup") comes later, here.
+// The settings page itself: settings_page.h; its actions are the Hooks main.cpp fills in.
 #pragma once
 #include <WiFi.h>
 #include <esp_wifi.h>
@@ -14,6 +14,7 @@
 #include <DNSServer.h>
 #include <Update.h>
 #include "rocket_logic.h"
+#include "settings_page.h"
 
 #ifndef FW_VERSION
 #define FW_VERSION "1.0.0-dev"
@@ -26,32 +27,49 @@ WebServer web(80);
 DNSServer dns;
 bool up = false;
 bool updateRejected = false;
-bool (*isBusy)() = nullptr;            // true during a launch: no flashing over the clip
-String (*statusLine)() = nullptr;      // e.g. "Sound: Quiet"
 char ssid[16];
 
-const char PAGE_HEAD[] PROGMEM = R"(<!doctype html><html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Rocket</title><style>
-body{margin:0;background:#0F1519;color:#EEF2F4;font:16px -apple-system,system-ui,sans-serif}
-main{max-width:420px;margin:0 auto;padding:24px 16px}h1{font-size:26px;margin:0 0 6px}
-p{color:#A9B6BD;line-height:1.45}section{background:#172127;border-radius:16px;padding:20px;margin:16px 0}
-input[type=file]{width:100%;margin:12px 0;color:#EEF2F4}
-button{width:100%;height:52px;border:0;border-radius:12px;background:#87CEEB;color:#0F1519;font-size:17px;font-weight:700}
-</style></head><body><main><h1>Rocket</h1>)";
+// What the page can do, filled in by main.cpp. stateJson is what every /api call answers with.
+struct Hooks {
+  bool (*isBusy)() = nullptr;                    // true during a launch: no flashing over the clip
+  String (*stateJson)() = nullptr;
+  bool (*set)(const char* key, int value) = nullptr;
+  void (*save)() = nullptr;
+  void (*undo)() = nullptr;                      // also run when the last phone leaves
+  void (*defaults)() = nullptr;
+  void (*launch)() = nullptr;
+  void (*stopLaunch)() = nullptr;
+  void (*play)(bool loud) = nullptr;
+};
+Hooks hooks;
 
-String page(const String& body) {
-  return String(FPSTR(PAGE_HEAD)) + body + "</main></body></html>";
+String page(const String& body) {   // plain page for the upload result
+  return "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+         "<title>Rocket</title></head><body style='margin:0;background:#0F1519;color:#EEF2F4;font:17px system-ui;"
+         "padding:24px 16px'>" + body + "<p><a style='color:#87CEEB' href='/'>Back to the settings</a></p></body></html>";
 }
 
-void handleRoot() {
-  String s = "<p>Firmware " FW_VERSION ", built " __DATE__ " " __TIME__ ".";
-  if (statusLine) s += "<br>" + statusLine();
-  s += "</p><section><form method=post action=/update enctype=multipart/form-data>"
-       "<label for=f>Update firmware (firmware.bin)</label><input id=f type=file name=firmware accept=.bin>"
-       "<button>Upload and restart</button></form></section>"
-       "<p>This Wi-Fi turns off 10 minutes after the last phone leaves. To bring it back, hold the "
-       "sound switch up for 3 seconds.</p>";
-  web.send(200, "text/html", page(s));
+void handleRoot() { web.send_P(200, "text/html", SETTINGS_PAGE); }
+
+void sendState() {
+  web.sendHeader("Cache-Control", "no-store");
+  web.send(200, "application/json", hooks.stateJson ? hooks.stateJson() : String("{}"));
+}
+
+void handleApi() {
+  String u = web.uri();
+  if (u == "/api/set") {
+    if (!hooks.set || !hooks.set(web.arg("k").c_str(), web.arg("v").toInt())) {
+      web.send(400, "application/json", "{\"error\":\"unknown setting\"}");
+      return;
+    }
+  } else if (u == "/api/save" && hooks.save) hooks.save();
+  else if (u == "/api/undo" && hooks.undo) hooks.undo();
+  else if (u == "/api/defaults" && hooks.defaults) hooks.defaults();
+  else if (u == "/api/launch" && hooks.launch) hooks.launch();
+  else if (u == "/api/stop" && hooks.stopLaunch) hooks.stopLaunch();
+  else if (u == "/api/play" && hooks.play) hooks.play(web.arg("which") == "loud");
+  sendState();
 }
 
 void handleUpdateDone() {
@@ -66,7 +84,7 @@ void handleUpdateDone() {
 void handleUpload() {
   HTTPUpload& u = web.upload();
   if (u.status == UPLOAD_FILE_START) {
-    updateRejected = isBusy && isBusy();
+    updateRejected = hooks.isBusy && hooks.isBusy();
     if (!updateRejected) Update.begin(UPDATE_SIZE_UNKNOWN);
     Serial.printf("update: %s%s\n", u.filename.c_str(), updateRejected ? " REJECTED (launch running)" : "");
   } else if (u.status == UPLOAD_FILE_WRITE && !updateRejected) {
@@ -77,19 +95,49 @@ void handleUpload() {
   }
 }
 
+// Bench diagnosis: who joined, whether they got an address, how strong they are at the rocket.
+void onWifiEvent(arduino_event_id_t e, arduino_event_info_t info) {
+  if (e == ARDUINO_EVENT_WIFI_AP_STACONNECTED) {
+    const uint8_t* m = info.wifi_ap_staconnected.mac;
+    Serial.printf("hotspot: phone joined (..:%02X:%02X)\n", m[4], m[5]);
+  } else if (e == ARDUINO_EVENT_WIFI_AP_STADISCONNECTED) {
+    const uint8_t* m = info.wifi_ap_stadisconnected.mac;
+    Serial.printf("hotspot: phone left (..:%02X:%02X)\n", m[4], m[5]);
+  } else if (e == ARDUINO_EVENT_WIFI_AP_STAIPASSIGNED) {
+    Serial.printf("hotspot: gave address %s\n", IPAddress(info.wifi_ap_staipassigned.ip.addr).toString().c_str());
+  }
+}
+
+String stations() {
+  wifi_sta_list_t list;
+  if (!up || esp_wifi_ap_get_sta_list(&list) != ESP_OK) return up ? "hotspot up" : "hotspot off";
+  String s = "hotspot up, " + String(list.num) + " phone(s)";
+  for (int i = 0; i < list.num; i++) s += ", " + String(list.sta[i].rssi) + " dBm";
+  return s;
+}
+
 void start() {
   uint8_t mac[6];
   WiFi.macAddress(mac);
   snprintf(ssid, sizeof ssid, "Rocket-%02X%02X", mac[4], mac[5]);
+  static bool hooked = false;
+  if (!hooked) { WiFi.onEvent(onWifiEvent); hooked = true; }
   WiFi.mode(WIFI_AP);
   WiFi.softAP(ssid);   // open: no password
   dns.start(53, "*", WiFi.softAPIP());   // captive portal: every name answers with the rocket
-  web.on("/", HTTP_GET, handleRoot);
-  web.on("/update", HTTP_POST, handleUpdateDone, handleUpload);
-  web.onNotFound([] {                     // phones probing for a captive portal land on the page
-    web.sendHeader("Location", "http://" + WiFi.softAPIP().toString() + "/", true);
-    web.send(302, "text/plain", "");
-  });
+  static bool routed = false;             // routes once: start() runs again after every stop()
+  if (!routed) {
+    routed = true;
+    web.on("/", HTTP_GET, handleRoot);
+    web.on("/api/state", HTTP_GET, sendState);
+    for (const char* a : {"/api/set", "/api/save", "/api/undo", "/api/defaults", "/api/launch", "/api/stop", "/api/play"})
+      web.on(a, HTTP_POST, handleApi);
+    web.on("/update", HTTP_POST, handleUpdateDone, handleUpload);
+    web.onNotFound([] {                   // phones probing for a captive portal land on the page
+      web.sendHeader("Location", "http://" + WiFi.softAPIP().toString() + "/", true);
+      web.send(302, "text/plain", "");
+    });
+  }
   web.begin();
   up = true;
   wifi_config_t cfg;
@@ -111,7 +159,11 @@ void begin(uint32_t now) { timer.begin(now); }
 void request(uint32_t now) { timer.request(now); }
 
 void loop(uint32_t now) {
-  bool want = timer.tick(now, up ? WiFi.softAPgetStationNum() : 0);
+  static uint8_t lastStations = 0;
+  uint8_t st = up ? WiFi.softAPgetStationNum() : 0;
+  if (st == 0 && lastStations > 0 && hooks.undo) hooks.undo();   // unsaved changes don't outlive the visit
+  lastStations = st;
+  bool want = timer.tick(now, st);
   if (want && !up) start();
   else if (!want && up) stop();
   if (up) {

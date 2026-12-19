@@ -38,8 +38,12 @@ ButtonOut Controller::tick(bool raw, uint32_t now) {
   }
 
   uint32_t t = now - modeStart_;
+  if (pendingStart_) {
+    pendingStart_ = false;
+    o.startLaunch = true;
+  }
   if ((mode_ == Mode::Launch && t >= kLaunchEndMs) ||
-      (mode_ == Mode::Nightlight && t >= kNightlightMs)) {
+      (mode_ == Mode::Nightlight && t >= nightlightMs)) {
     mode_ = Mode::Idle;
     modeStart_ = now;
     t = 0;
@@ -47,6 +51,21 @@ ButtonOut Controller::tick(bool raw, uint32_t now) {
   o.mode = mode_;
   o.t = t;
   return o;
+}
+
+void Controller::startLaunch(uint32_t now) {
+  if (mode_ == Mode::Launch) return;
+  mode_ = Mode::Launch;
+  modeStart_ = now;
+  pendingStart_ = true;
+  pressArmed_ = false;   // a press already down when the page fired must not launch again
+}
+
+void Controller::stop(uint32_t now) {
+  mode_ = Mode::Idle;
+  modeStart_ = now;
+  pendingStart_ = false;
+  pressArmed_ = false;
 }
 
 // ---- Sound switch -----------------------------------------------------------------------

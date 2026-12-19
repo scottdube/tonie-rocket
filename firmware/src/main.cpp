@@ -1,13 +1,15 @@
 // Tonie rocket firmware v1 (2026-12-19). Behavior and looks live in firmware/lib/rocket (host
-// tested); this file is the hardware: pins, LED chains, I2S audio, the saved sound level.
+// tested); this file is the hardware: pins, LED chains, I2S audio, settings kept in flash.
 //
 // What it does (decisions: docs/firmware-kickoff.md, spec Behavior section):
 //   LAUNCH tap (on release)  27 s launch: launch.wav + the flame look approved 12-16, CRT blinking
 //                            to lift-off; ends in the sky-blue breathing. Presses during it ignored.
-//   LAUNCH hold 2 s          nightlight (dim amber, silent, 30 min); a press ends it.
+//   LAUNCH hold 2 s          nightlight, if turned on in the settings (silent; color, level and
+//                            15/30/60 min from the settings); a press ends it.
 //   Sound switch flick       up = louder, down = quieter (Off / Quiet / Loud), chirp at the new
 //                            level, saved in flash. Hold UP 3 s: hotspot back on for 10 min.
-//   Hotspot                  "Rocket-XXXX", 10 min after power-up (hotspot.h): firmware updates.
+//   Hotspot                  "Rocket-XXXX", 10 min after power-up (hotspot.h): the settings page
+//                            (settings_page.h) and firmware updates.
 //   Idle                     flame breathes sky blue (dithered), CRT breathes green, LAUNCH sign 10.
 // Serial (115200): prints what happens. Keys: l = tap LAUNCH, n = hold LAUNCH, u / d = flick the
 // switch up / down, U = hold it up (hotspot), ? = status.
@@ -18,6 +20,7 @@
 #include "rocket_logic.h"
 #include "flame.h"
 #include "wav.h"
+#include "settings.h"
 #include "led_map.h"   // tools/led-test/src, generated from cad/flame/led_map.csv (one copy only)
 #include "hotspot.h"
 
@@ -39,13 +42,13 @@ constexpr bool HAS_CONSOLE_CHAIN = true;
 // after the first test if up makes it quieter (docs/firmware-kickoff.md, item 5).
 constexpr bool SWITCH_UP_IS_A = true;
 
-// ---- Settings that become settings-page values later ----------------------------------------
-constexpr uint8_t FLAME_CAP = 90;          // of 255: the cap the look was tuned at on the bench
+// ---- Fixed limits (the page's values live in Settings, settings.h) -------------------------------
 constexpr float LED_BUDGET_MA = 1500;      // firmware limit, flame + console (cap NOT decided:
                                            // the peak estimate is printed after every launch)
 constexpr uint8_t CRT_PX = 3;              // count on the bench (console-test 'w'); 2 or 3
 constexpr uint8_t LAUNCH_PX = 5;
-Levels levels;                             // Quiet 15 %, Loud 50 %: placeholders, set by ear
+Settings live, saved;                      // live = what the rocket shows now; saved = in flash
+Levels levels;                             // from live.quiet / live.loud (read by the audio task)
 
 // ---- Hardware -------------------------------------------------------------------------------
 extern const uint8_t launch_wav_start[] asm("_binary_sounds_firmware_launch_wav_start");
@@ -67,13 +70,15 @@ float frameF[MAP_LEDS * 3];
 uint8_t frame8[MAP_LEDS * 3];
 
 // ---- Audio: one task on core 0 plays the clip or a chirp; the gain is read live -------------
-enum AudioCmd : uint8_t { PLAY_LAUNCH = 1, CHIRP_UP = 2, CHIRP_DOWN = 3 };
+enum AudioKind : uint8_t { PLAY_LAUNCH = 1, CHIRP_UP = 2, CHIRP_DOWN = 3, PLAY_SAMPLE = 4 };
+struct AudioCmd { uint8_t kind; uint8_t pct; };   // pct 0 = follow the switch, else a fixed level
 QueueHandle_t audioQ;
-volatile bool audioBusy = false;
+volatile bool audioBusy = false, audioAbort = false;
+volatile uint8_t fixedPct = 0;
 
 static void writeMono(int16_t* mono, size_t n) {
   static int16_t frames[256 * 2];
-  uint16_t g = gainQ8(sound, levels);
+  uint16_t g = fixedPct ? (uint16_t)((uint32_t)fixedPct * 256 / 100) : gainQ8(sound, levels);
   for (size_t j = 0; j < n; j++) frames[2 * j] = frames[2 * j + 1] = applyGain(mono[j], g);
   size_t written;
   i2s_write(I2S_NUM_0, frames, n * 4, &written, portMAX_DELAY);
@@ -82,18 +87,32 @@ static void writeMono(int16_t* mono, size_t n) {
 static void audioTask(void*) {
   static int16_t mono[256];
   for (;;) {
-    uint8_t cmd;
+    AudioCmd cmd;
     if (xQueueReceive(audioQ, &cmd, portMAX_DELAY) != pdTRUE) continue;
     audioBusy = true;
-    if (cmd == PLAY_LAUNCH) {
+    audioAbort = false;
+    fixedPct = cmd.pct;
+    if (cmd.kind == PLAY_SAMPLE) {   // 2.5 s of the roar (from 7 s), so Play sounds like a launch
+      const uint32_t from = wav.sampleRate * 7, total = wav.sampleRate * 5 / 2, fadeN = wav.sampleRate / 5;
+      for (uint32_t i = 0; i < total && !audioAbort; i += 256) {
+        uint32_t k = total - i < 256 ? total - i : 256;
+        memcpy(mono, wav.data + 2 * (from + i), k * 2);
+        for (uint32_t j = 0; j < k; j++) {
+          uint32_t s = i + j;
+          float env = s < fadeN / 10 ? s / (fadeN / 10.0f) : s > total - fadeN ? (total - s) / (float)fadeN : 1;
+          mono[j] = (int16_t)(mono[j] * env);
+        }
+        writeMono(mono, k);
+      }
+    } else if (cmd.kind == PLAY_LAUNCH) {
       uint32_t n = wav.dataLen / 2;
-      for (uint32_t i = 0; i < n; i += 256) {
+      for (uint32_t i = 0; i < n && !audioAbort; i += 256) {
         uint32_t k = n - i < 256 ? n - i : 256;
         memcpy(mono, wav.data + 2 * i, k * 2);   // embedded data may be unaligned
         writeMono(mono, k);
       }
     } else {   // a 90 ms chirp, higher going up; 8 ms fades so it doesn't click
-      const float hz = cmd == CHIRP_UP ? 1760 : 1175;
+      const float hz = cmd.kind == CHIRP_UP ? 1760 : 1175;
       const uint32_t total = wav.sampleRate * 90 / 1000, fadeN = wav.sampleRate * 8 / 1000;
       for (uint32_t i = 0; i < total; i += 256) {
         uint32_t k = total - i < 256 ? total - i : 256;
@@ -106,6 +125,7 @@ static void audioTask(void*) {
       }
     }
     i2s_zero_dma_buffer(I2S_NUM_0);
+    fixedPct = 0;
     audioBusy = false;
   }
 }
@@ -132,15 +152,28 @@ static void setupI2S() {
 
 // ---- LEDs -------------------------------------------------------------------------------------
 float launchPeakMa = 0;
+uint32_t launchStartMs = 0;
+// While a slider is dragged the idle flame shows what it sets, for a few seconds.
+enum Preview : uint8_t { PREVIEW_NONE, PREVIEW_FLAME, PREVIEW_NIGHT };
+Preview preview = PREVIEW_NONE;
+uint32_t previewUntil = 0;
+constexpr uint32_t PREVIEW_MS = 3000;
 
 static void showFlame(const ButtonOut& o, uint32_t now, float breathT0) {
   float t = now / 1000.0f;
-  switch (o.mode) {
-    case Mode::Launch:     flame.launch(t, o.t / 1000.0f, frameF); break;
-    case Mode::Nightlight: flame.nightlight(frameF); break;
-    case Mode::Idle:       flame.breathe(t - breathT0, frameF); break;
+  if (preview != PREVIEW_NONE && (o.mode != Mode::Idle || (int32_t)(previewUntil - now) <= 0)) preview = PREVIEW_NONE;
+  uint8_t cap;
+  if (o.mode == Mode::Launch || preview == PREVIEW_FLAME) {
+    flame.launch(t, o.mode == Mode::Launch ? o.t / 1000.0f : 12.0f, frameF);   // 12 s = mid roar
+    cap = capFromPct(live.flame);
+  } else if (o.mode == Mode::Nightlight || preview == PREVIEW_NIGHT) {
+    flame.nightlight(nightRgb(live.nightColor), frameF);
+    cap = capFromPct(live.nightLevel);
+  } else {
+    flame.breathe(t - breathT0, frameF);
+    cap = capFromPct(live.glow);
   }
-  const float k = FLAME_CAP / 255.0f;
+  const float k = cap / 255.0f;
   float sum = 0;
   for (int i = 0; i < MAP_LEDS * 3; i++) { frameF[i] *= k; sum += frameF[i]; }
   float s = limitScale((uint32_t)sum, MAP_LEDS + CRT_PX + LAUNCH_PX, LED_BUDGET_MA);
@@ -157,6 +190,8 @@ static void showFlame(const ButtonOut& o, uint32_t now, float breathT0) {
 
 static void showConsole(const ButtonOut& o, uint32_t now) {
   ConsoleLevels c = consoleLevels(o.mode, o.t, now);
+  c.crt = scaleSign(c.crt, live.sign);
+  c.backlight = scaleSign(c.backlight, live.sign);
 #if defined(BOARD_V1)
   ledcWrite(0, c.crt);
 #else
@@ -169,6 +204,72 @@ static void showConsole(const ButtonOut& o, uint32_t now) {
 // ---- Setup / loop ---------------------------------------------------------------------------------
 static const char* soundName(Sound s) { return s == Sound::Loud ? "Loud" : s == Sound::Quiet ? "Quiet" : "Off"; }
 
+static void apply() {
+  levels.quietPct = live.quiet;
+  levels.loudPct = live.loud;
+  controller.nightlightEnabled = live.nightOn;
+  controller.nightlightMs = live.nightMin * 60UL * 1000UL;
+}
+
+static void loadSettings() {
+  Settings s;
+  if (prefs.getBytesLength("cfg") == sizeof s) {
+    prefs.getBytes("cfg", &s, sizeof s);
+    if (s.version != kSettingsVersion) s = Settings();
+  }
+  sanitize(s);
+  saved = live = s;
+  apply();
+}
+
+static void startLaunch(uint32_t now);
+
+static String stateJson() {
+  const char* m = controller.mode() == Mode::Launch ? "launch" : controller.mode() == Mode::Nightlight ? "night" : "idle";
+  char b[400];
+  snprintf(b, sizeof b,
+           "{\"v\":\"%s\",\"sound\":\"%s\",\"mode\":\"%s\",\"t\":%lu,\"dirty\":%s,\"s\":{\"flame\":%u,\"glow\":%u,"
+           "\"sign\":%u,\"quiet\":%u,\"loud\":%u,\"nightOn\":%u,\"nightColor\":%u,\"nightLevel\":%u,\"nightMin\":%u}}",
+           FW_VERSION, soundName(sound), m, (unsigned long)(controller.mode() == Mode::Launch ? millis() - launchStartMs : 0),
+           sameSettings(live, saved) ? "false" : "true", live.flame, live.glow, live.sign, live.quiet, live.loud, live.nightOn,
+           live.nightColor, live.nightLevel, live.nightMin);
+  return String(b);
+}
+
+static void hookPage() {
+  net::hooks.isBusy = [] { return controller.mode() == Mode::Launch; };
+  net::hooks.stateJson = stateJson;
+  net::hooks.set = [](const char* k, int v) {
+    if (!setSetting(live, k, v)) return false;
+    apply();
+    if (!strcmp(k, "flame")) { preview = PREVIEW_FLAME; previewUntil = millis() + PREVIEW_MS; }
+    else if (!strncmp(k, "night", 5) && live.nightOn) { preview = PREVIEW_NIGHT; previewUntil = millis() + PREVIEW_MS; }
+    return true;
+  };
+  net::hooks.save = [] {
+    saved = live;
+    prefs.putBytes("cfg", &saved, sizeof saved);
+    Serial.println("settings saved");
+  };
+  net::hooks.undo = [] {
+    if (sameSettings(live, saved)) return;
+    live = saved;
+    apply();
+    Serial.println("settings: unsaved changes dropped");
+  };
+  net::hooks.defaults = [] { live = Settings(); apply(); };
+  net::hooks.launch = [] { controller.startLaunch(millis()); };
+  net::hooks.stopLaunch = [] {
+    controller.stop(millis());
+    audioAbort = true;
+  };
+  net::hooks.play = [](bool loud) {
+    if (audioBusy || controller.mode() == Mode::Launch) return;
+    AudioCmd c{PLAY_SAMPLE, loud ? live.loud : live.quiet};
+    xQueueSend(audioQ, &c, 0);
+  };
+}
+
 void setup() {
   Serial.begin(115200);
   pinMode(PIN_BTN, INPUT_PULLUP);   // CRT microswitch wired NO to GND: pressed = LOW
@@ -176,11 +277,12 @@ void setup() {
   pinMode(PIN_SW_B, INPUT_PULLUP);
 
   prefs.begin("rocket", false);
-  uint8_t saved = prefs.getUChar("snd", (uint8_t)Sound::Quiet);
-  sound = saved <= 2 ? (Sound)saved : Sound::Quiet;
+  uint8_t snd = prefs.getUChar("snd", (uint8_t)Sound::Quiet);
+  sound = snd <= 2 ? (Sound)snd : Sound::Quiet;
+  loadSettings();
 
   flameStrip.begin();
-  flameStrip.setBrightness(255);    // scaling is done in showFlame, by FLAME_CAP and the limit
+  flameStrip.setBrightness(255);    // scaling is done in showFlame, by the settings and the limit
   flameStrip.show();
 #if defined(BOARD_V1)
   ledcSetup(0, 5000, 8);
@@ -206,11 +308,10 @@ void setup() {
   Serial.printf("rocket v1: launch.wav %u Hz %u ch %u bit %.1f s; sound %s\n", wav.sampleRate, wav.channels,
                 wav.bits, wav.dataLen / 2.0f / wav.sampleRate, soundName(sound));
   setupI2S();
-  audioQ = xQueueCreate(4, 1);
+  audioQ = xQueueCreate(4, sizeof(AudioCmd));
   xTaskCreatePinnedToCore(audioTask, "audio", 4096, nullptr, 5, nullptr, 0);
 
-  net::isBusy = [] { return controller.mode() == Mode::Launch; };
-  net::statusLine = []() -> String { return String("Sound: ") + soundName(sound); };
+  hookPage();
   net::begin(millis());
 }
 
@@ -227,8 +328,8 @@ void loop() {
     else if (c == 'n') fakeBtnUntil = now + 2300;
     else if (c == 'u' || c == 'd') { fakeSwUp = c == 'u'; fakeSwUntil = now + 150; }
     else if (c == 'U') { fakeSwUp = true; fakeSwUntil = now + 3200; }   // hold up: hotspot
-    else if (c == '?') Serial.printf("mode %d, sound %s, cap %u, budget %.0f mA\n", (int)controller.mode(),
-                                     soundName(sound), FLAME_CAP, LED_BUDGET_MA);
+    else if (c == '?') Serial.printf("%s; mode %d, sound %s, cap %u, budget %.0f mA\n", net::stations().c_str(), (int)controller.mode(),
+                                     soundName(sound), capFromPct(live.flame), LED_BUDGET_MA);
   }
 
   bool fakeSw = (int32_t)(fakeSwUntil - now) > 0;
@@ -243,7 +344,7 @@ void loop() {
       prefs.putUChar("snd", (uint8_t)sound);
       Serial.printf("sound %s (saved)\n", soundName(sound));
       if (sound != Sound::Off && !audioBusy) {   // no chirp at Off, none over a launch
-        uint8_t cmd = ev == SwitchEvent::StepUp ? CHIRP_UP : CHIRP_DOWN;
+        AudioCmd cmd{(uint8_t)(ev == SwitchEvent::StepUp ? CHIRP_UP : CHIRP_DOWN), 0};
         xQueueSend(audioQ, &cmd, 0);
       }
     }
@@ -257,15 +358,18 @@ void loop() {
   bool pressed = !digitalRead(PIN_BTN) || (int32_t)(fakeBtnUntil - now) > 0;
   ButtonOut o = controller.tick(pressed, now);
   if (o.startLaunch) {
-    uint8_t cmd = PLAY_LAUNCH;
+    AudioCmd cmd{PLAY_LAUNCH, 0};
     xQueueReset(audioQ);   // a pending chirp must not delay the countdown
+    audioAbort = true;     // nor a Play sample still running
     xQueueSend(audioQ, &cmd, 0);
     launchPeakMa = 0;
+    launchStartMs = now;
   }
   if (o.mode != lastMode) {
     if (lastMode == Mode::Launch) Serial.printf("launch done: LED peak ~%.0f mA (estimate)\n", launchPeakMa);
     Serial.printf("mode %s at %lu ms\n", o.mode == Mode::Launch ? "LAUNCH" : o.mode == Mode::Nightlight ? "NIGHTLIGHT" : "idle", now);
     if (o.mode == Mode::Idle) breathT0 = now / 1000.0f;   // the breath starts at its floor
+    if (lastMode == Mode::Launch && o.mode != Mode::Launch) audioAbort = true;   // Stop from the page
     lastMode = o.mode;
   }
 

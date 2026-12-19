@@ -1,6 +1,8 @@
 #include <unity.h>
+#include <string.h>
 #include "rocket_logic.h"
 #include "flame.h"
+#include "settings.h"
 
 using namespace rocket;
 
@@ -138,6 +140,62 @@ void test_step_sound_clamps() {
   TEST_ASSERT_EQUAL(Sound::Quiet, stepSound(Sound::Loud, -1));
 }
 
+// ---- Settings page hooks ----
+void test_page_launch_fires_once_and_runs_the_clip() {
+  Sim s; s.run(false, 100);
+  s.c.startLaunch(s.now);
+  s.run(false, 100);
+  TEST_ASSERT_EQUAL(1, s.starts);
+  TEST_ASSERT_EQUAL(Mode::Launch, s.last.mode);
+  s.c.startLaunch(s.now);                 // a second Test launch during one does nothing
+  s.run(false, 100);
+  TEST_ASSERT_EQUAL(1, s.starts);
+}
+
+void test_page_stop_ends_launch() {
+  Sim s; s.tap(); s.run(false, 3000);
+  s.c.stop(s.now); s.run(false, 100);
+  TEST_ASSERT_EQUAL(Mode::Idle, s.last.mode);
+}
+
+void test_nightlight_length_follows_setting() {
+  Sim s; s.c.nightlightMs = 15UL * 60UL * 1000UL; s.hold();
+  s.run(false, 14UL * 60UL * 1000UL);
+  TEST_ASSERT_EQUAL(Mode::Nightlight, s.last.mode);
+  s.run(false, 61UL * 1000UL);
+  TEST_ASSERT_EQUAL(Mode::Idle, s.last.mode);
+}
+
+void test_settings_defaults_keep_the_bench_look() {
+  Settings d;
+  TEST_ASSERT_EQUAL(90, capFromPct(d.flame));   // the cap the look was approved at
+  TEST_ASSERT_EQUAL(90, capFromPct(d.glow));
+  TEST_ASSERT_EQUAL(10, scaleSign(10, d.sign));  // LAUNCH sign 10/255 (12-17)
+  TEST_ASSERT_EQUAL(0, d.nightOn);               // spec: off unless turned on
+  TEST_ASSERT_EQUAL(255, scaleSign(200, 100));   // clamped
+}
+
+void test_settings_clamp_and_couple() {
+  Settings s;
+  TEST_ASSERT_FALSE(setSetting(s, "bogus", 5));
+  TEST_ASSERT_TRUE(setSetting(s, "flame", 250)); TEST_ASSERT_EQUAL(100, s.flame);
+  TEST_ASSERT_TRUE(setSetting(s, "flame", 0));   TEST_ASSERT_EQUAL(10, s.flame);   // never dark
+  setSetting(s, "loud", 40); setSetting(s, "quiet", 60);
+  TEST_ASSERT_EQUAL(35, s.quiet);                // pushed below Loud
+  setSetting(s, "loud", 20);
+  TEST_ASSERT_EQUAL(40, s.loud);                 // can't go under Quiet + 5
+  setSetting(s, "nightMin", 50); TEST_ASSERT_EQUAL(60, s.nightMin);
+  setSetting(s, "nightColor", 9); TEST_ASSERT_EQUAL(2, s.nightColor);
+}
+
+void test_settings_sanitize_garbage() {
+  Settings s; memset(&s, 0xFF, sizeof s);
+  sanitize(s);
+  TEST_ASSERT_EQUAL(kSettingsVersion, s.version);
+  TEST_ASSERT_EQUAL(100, s.loud); TEST_ASSERT_EQUAL(95, s.quiet);
+  TEST_ASSERT_EQUAL(30, s.nightMin); TEST_ASSERT_EQUAL(1, s.nightOn);
+}
+
 // ---- Hotspot ----
 void test_hotspot_on_10_min_after_power_up() {
   HotspotTimer h; h.begin(0);
@@ -258,6 +316,12 @@ int main() {
   RUN_TEST(test_switch_hold_fires_once_and_does_not_step);
   RUN_TEST(test_switch_in_between_hold_does_nothing);
   RUN_TEST(test_step_sound_clamps);
+  RUN_TEST(test_page_launch_fires_once_and_runs_the_clip);
+  RUN_TEST(test_page_stop_ends_launch);
+  RUN_TEST(test_nightlight_length_follows_setting);
+  RUN_TEST(test_settings_defaults_keep_the_bench_look);
+  RUN_TEST(test_settings_clamp_and_couple);
+  RUN_TEST(test_settings_sanitize_garbage);
   RUN_TEST(test_hotspot_on_10_min_after_power_up);
   RUN_TEST(test_hotspot_stays_while_connected_then_counts_from_leaving);
   RUN_TEST(test_hotspot_request_brings_it_back);

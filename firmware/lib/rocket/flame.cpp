@@ -140,11 +140,11 @@ void Flame::breathe(float tb, float* out) const {
   }
 }
 
-void Flame::nightlight(float* out) const {
+void Flame::nightlight(uint32_t rgb, float* out) const {
   for (uint16_t i = 0; i < n_; i++) {
-    out[i * 3 + 0] = (kNightAmber >> 16) * kNightLevel;
-    out[i * 3 + 1] = ((kNightAmber >> 8) & 0xFF) * kNightLevel;
-    out[i * 3 + 2] = (kNightAmber & 0xFF) * kNightLevel;
+    out[i * 3 + 0] = (float)(rgb >> 16);
+    out[i * 3 + 1] = (float)((rgb >> 8) & 0xFF);
+    out[i * 3 + 2] = (float)(rgb & 0xFF);
   }
 }
 
