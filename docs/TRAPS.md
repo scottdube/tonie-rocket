@@ -599,3 +599,8 @@ folded-looking body was not a problem. Fusion quit during a `cam_get` parameters
 - A phone kept asking for a password after the hotspot went open (same SSID, earlier WPA2): it had
   the network remembered as secured. It joined after that cleared ("got it now"). Fix: Forget This
   Network on the phone.
+- Hotspot dropping off the phone's list (2026-12-19 10:15): the laptop's scan (CoreWLAN, all
+  networks; a scan *by name* returned 0 while scan-all listed it) showed `Rocket-314C` OPEN on ch 1
+  at **−68 dBm with the laptop beside the board**. That is weak for under a meter; the XIAO
+  ESP32-S3 has no antenna of its own, only the U.FL for the FPC antenna (`kicad/README.md`).
+  Check the FPC antenna is clicked on before blaming firmware.
