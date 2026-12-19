@@ -310,8 +310,9 @@ Boards
          **12-19 test rows (Scott):** first run left only pad outlines = focus (Mode was slats, fixture on the honeycomb;
          Honeycomb + remeasured cleared them). **Neither lasered row tinned well**; a fiberglass pen on a pad made it take
          solder well, scratching with the iron while heating made it take "good enough". So a film is left on the copper.
-         Next: laser the 3rd TEST row with the PADS, then off the fixture ferric-dip the strip and tin that row. Takes solder
-         = dip the disc; doesn't = fiberglass pen every pad (proven fallback).
+         More power helped: 12 % tinned better, **15 % / 80 better again but still needed the pen, then took solder really
+         well. Decided (Scott 12-19): PADS at 15 % / 80, Honeycomb, then fiberglass pen on every pad.** Ferric dip not
+         needed for this board.
       7. Legend on the fiberglass side: `kicad/carrier-mill/fab/carrier-silk.svg` (also in the job's `out/`),
          component side up, not mirrored. **Score, never Engrave**; grey = align only. P2S CO2 15 % / 175 mm/s
          / 1 pass, or F1 Ultra 85 % / 300 mm/s / 30 kHz / 4 passes run twice (shop laser log). Line it up
