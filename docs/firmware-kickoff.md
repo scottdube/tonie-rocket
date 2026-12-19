@@ -122,7 +122,10 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
   mockup" (artifact `70b04026-1f3c-47f2-b250-e1e3d9c1315c`), one interactive phone screen: test
   launch on top, brightness (flame / sky-blue glow / button + LAUNCH sign), sound (switch level read
   only, Loud ceiling + Quiet floor with Play), nightlight (off by default; color, level, 15/30/60 min),
-  dim in a dark room, countdown style, Save / Undo, firmware update, hotspot note. Dark ground, red
+  dim in a dark room, countdown style, Save / Undo, firmware update, hotspot note. **Reset to
+  defaults** (Scott 12-19) asks to confirm, then puts the defaults on the page as unsaved changes
+  (Save writes them, Undo goes back), so a mis-tap costs nothing. Firmware: defaults are compiled
+  in; "reset" = erase the settings NVS namespace and reload. Dark ground, red
   test button, sky-blue accents, system font only (the real page loads nothing from the internet).
   **Open, found while drawing it:** how the nightlight starts. The spec's "hold LAUNCH 2 s" clashes
   with keeping LAUNCH launch-only (sound-switch idea below); the mockup shows a placeholder.
