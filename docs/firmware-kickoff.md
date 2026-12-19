@@ -127,8 +127,12 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
   (Save writes them, Undo goes back), so a mis-tap costs nothing. Firmware: defaults are compiled
   in; "reset" = erase the settings NVS namespace and reload. Dark ground, red
   test button, sky-blue accents, system font only (the real page loads nothing from the internet).
-  **Open, found while drawing it:** how the nightlight starts. The spec's "hold LAUNCH 2 s" clashes
-  with keeping LAUNCH launch-only (sound-switch idea below); the mockup shows a placeholder.
+  **Nightlight starts with a long press on LAUNCH: decided, Scott 2026-12-19 ("legit"),** as the
+  spec's 2 s hold had it, when the nightlight is turned on in settings (off: the hold does nothing);
+  a press ends it. Consequence for the firmware: **a launch fires on the RELEASE of a short press
+  (< 2 s), not the press edge**, or every hold would launch first (presses during a launch are
+  ignored). The lag is the length of a tap; judge it on the bench. A toddler who holds it gets the
+  nightlight instead of a launch, which is harmless. Everything else stays off LAUNCH (switch map below).
 - **All off until the next launch (idea, Scott 2026-12-19, not decided):** a long press or a
   multi-press of the LAUNCH button turns everything off, light and sound: flame dark (no idle
   breathing, no nightlight), CRT screen and LAUNCH backlight dark, no chirps. The next normal press
@@ -142,8 +146,8 @@ Scott: "the brightness and the volume limits should be able to be set in the roc
     survives a power cut (saved in NVS) or power-up always comes back on.
 - **Sound switch as the grown-ups' control (idea, Scott 2026-12-19, not decided):** the momentary
   toggle (item 5) can carry the modes too. It sits in the bell floor pointing down (Bell Floor v2,
-  `cad/README.md`), out of the toddler's eye line, so LAUNCH can stay launch-only and never needs a
-  gesture he could hit by accident. **Needs one change to item 5:** step the volume on the RELEASE
+  `cad/README.md`), out of the toddler's eye line, so LAUNCH carries only launch (press) and nightlight (2 s hold,
+  decided 12-19, above) and nothing he could hit by accident. **Needs one change to item 5:** step the volume on the RELEASE
   of a short flick (< ~1 s), not the press edge, or every hold steps the volume and chirps before
   it is recognized. Proposed map (Claude, 12-19; Scott to confirm):
   | Gesture | Does |

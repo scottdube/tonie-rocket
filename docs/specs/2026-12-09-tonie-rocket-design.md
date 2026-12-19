@@ -314,6 +314,8 @@ steel deck; since 2026-12-11 it hangs under, so revisit if the nozzle idea goes 
   **Amended 2026-12-15 (Scott): the nightlight is a setting on the rocket's settings page, not
   assumed.** Off unless turned on there; with it off, a 2 s hold does nothing (or whatever else the
   hold is given). Its color, level and timeout belong on the same page.
+  **Confirmed 2026-12-19 (Scott): the long press on LAUNCH starts the nightlight**; the launch then
+  fires on the release of a short press so a hold never launches first (`docs/firmware-kickoff.md`).
 - **Sound switch:** Off / Quiet / Loud. Nightlight always silent.
 - Known conflict: a launch with sound plays over a Tonie story on the box above. The Off/Quiet setting covers it.
 
